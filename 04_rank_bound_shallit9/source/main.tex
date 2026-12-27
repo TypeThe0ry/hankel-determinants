@@ -21,8 +21,9 @@
 \keywords{Hankel determinant, morphic word, automatic sequence, rank}
 
 \begin{document}
+\emergencystretch=2em
 \begin{abstract}
-Let $a=1223231423141232\cdots$ be the fixed point of the morphism $1\mapsto12$, $2\mapsto23$, $3\mapsto14$, $4\mapsto32$, and let $K_n(k)=(a_{k+i+j})_{0\le i,j<n}$. Shallit asked in 2014 whether $\det K_n(k)\ne0$ for all $n\ge1$ and $k\ge0$. This question remains open, and this note does not answer it. We prove, with computer assistance, that for every $k$ the matrix $K_n(k)$ is nonsingular for $n\le131072$, has rank at least $0.6143\,n$ for all $n$, and has rank at least $0.9748\,n$ for $n\ge2^{48}$. For each fixed $k$, consecutive orders $r<R$ with nonzero determinant therefore satisfy $R\le2.1834\,r+1$, and $R\le1.0518\,r+O(1)$ as $r\to\infty$. Likewise, for each order $n$ a run of consecutive shifts $k$ with zero determinant has length at most $1.1834\,n+1$, and at most $0.0518\,n+O(1)$ for large $n$. The method compresses the Hankel form by tile polynomials of the morphism. We show that it is invariant under adding a constant to the sequence, so by itself it cannot give more than corank at most one; the remaining question is exactly whether a certain rational number attached to each window is zero.
+Let $a=1223231423141232\cdots$ be the fixed point of the morphism $1\mapsto12$, $2\mapsto23$, $3\mapsto14$, $4\mapsto32$, and let $K_n(k)=(a_{k+i+j})_{0\le i,j<n}$. Shallit asked in 2014 whether $\det K_n(k)\ne0$ for all $n\ge1$ and $k\ge0$. This question remains open, and this note does not answer it. We prove, with computer assistance, that for every $k$ the matrix $K_n(k)$ is nonsingular for $n\le131072$, has rank at least $0.6143\,n$ for all $n$, and has rank at least $0.97479\,n$ for $n\ge2^{48}$. For each fixed $k$, consecutive orders $r<R$ with nonzero determinant therefore satisfy $R\le2.1834\,r+1$, and $R\le1.0518\,r+O(1)$ as $r\to\infty$. Likewise, for each order $n$ a run of consecutive shifts $k$ with zero determinant has length at most $1.1834\,n+1$, and at most $0.0518\,n+O(1)$ for large $n$. The method compresses the Hankel form by tile polynomials of the morphism. We show that it is invariant under adding a constant to the sequence, so by itself it cannot give more than corank at most one; the remaining question is exactly whether a certain rational number attached to each window is zero.
 \end{abstract}
 \maketitle
 
@@ -39,7 +40,7 @@ For all $k\ge0$ the following hold.
 \begin{enumerate}
 \item $\rk K_n(k)=n$ for $1\le n\le131072$.
 \item $\rk K_n(k)\ge\max\bigl(131072,\rho(n)\bigr)$ for $n>131072$, where $\rho$ is the explicit function defined in~\eqref{rho}; moreover $\rho(n)\ge\frac{80560}{131135}\,n>0.6143\,n$.
-\item $\rk K_n(k)\ge0.97480\,n$ for $n\ge2^{48}$.
+\item $\rk K_n(k)\ge0.97479\,n$ for $n\ge2^{48}$.
 \end{enumerate}
 \end{theorem}
 
@@ -129,7 +130,7 @@ with $\det A(y)=-y(y-1)$ and $(D,E,F)^{(1)}=(1,2,3)$.
 If $(b,e)$ is a template and $s=2^\ell$, then the degree-$e$ monomials formed from $g^{(bs)}$ are linearly independent over $\Q(x^b)$, hence also over $\Q(x^{bs})$.
 \end{lemma}
 \begin{proof}
-By \eqref{rec}, $(D,E,F)^{(bs)}=W\,(D,E,F)^{(b)}$ with $W=A(x^{bs/2})\cdots A(x^{2b})A(x^b)$, which is invertible over $\Q(x^b)$. So the degree-$e$ monomials at level $bs$ are the image of those at level $b$ under the invertible matrix $\mathrm{Sym}^e(W)$.
+By \eqref{rec}, $(D,E,F)^{(bs)}=W\,(D,E,F)^{(b)}$ where \[W=A(x^{bs/2})\cdots A(x^{2b})A(x^b).\] This matrix is invertible over $\Q(x^b)$. So the degree-$e$ monomials at level $bs$ are the image of those at level $b$ under the invertible matrix $\mathrm{Sym}^e(W)$.
 \end{proof}
 
 \subsection{The compressed matrix}
@@ -181,9 +182,9 @@ The matrix $J$ is block upper triangular, so it suffices to show that $\mathcal 
 
 \subsection{The function $\rho$}
 Let $\mathcal T$ be the set of the eleven templates in Table~\ref{tab}. For $n>131072$ define
-\begin{equation}\label{rho}
+{\small\begin{equation}\label{rho}
 \rho(n)=\max\bigl\{\,r_e\,s\,q\;:\;(b,e)\in\mathcal T,\ s=2^\ell,\ \tau\text{ admissible},\ q>0,\ q+H'\le131072\,\bigr\},
-\end{equation}
+\end{equation}}
 with $\max\emptyset=0$. When $q+H'\le131072$, the matrix in Proposition~\ref{compress} is invertible by part~(1) of Theorem~\ref{main}.
 
 \section{Proof of Theorem~\ref{main} and Corollary~\ref{gapcor}}\label{sec:comp}
@@ -226,10 +227,12 @@ By Proposition~\ref{compress} and part~(1), $\rk K_n(k)\ge\rho(n)$. Also $\rk K_
 \]
 attained at $n=208639$ with the template $(32,6)$, $s=1$, $\tau=0$, and the bound $131082$.
 
-For $n\ge2^{19}$ the program treats each block $[2^m,2^{m+1})$, $19\le m\le90$, with a single parameter choice per block and exact values at the right ends of its steps. The largest resulting bound for $2n/\rho(n)-1$ is $2.1161<143098/65541$, and the corresponding lower bounds for $\rho(n)/n$ exceed $0.63$. (To keep the search short, \texttt{constants.py} skips parameter choices with more than $5000$ steps in a block; \texttt{constants\_check.py} bounds each step by the worst case of the block and keeps all choices, and obtains the smaller bound $2.1003$.) For $s>L(e-1)$ the integers $U$ and $H$ do not depend on $s$. Doubling $s$ therefore maps the parameter choices for block $m$ to choices for block $m+1$ with the same ratios, so the bounds persist for all $m>90$. This proves part~(2), and by Corollary~\ref{gapgen} with $N=131072$ the second statement of Corollary~\ref{gapcor}. The first statement is part~(1).
+For $n\ge2^{19}$ the program treats each block $[2^m,2^{m+1})$, $19\le m\le90$, with a single parameter choice per block and exact values at the right ends of its steps. The largest resulting bound for $2n/\rho(n)-1$ is below $2.1161<143098/65541$, and the corresponding lower bounds for $\rho(n)/n$ exceed $0.63$. (To keep the search short, \texttt{constants.py} skips parameter choices with more than $5000$ steps in a block; \texttt{constants\_check.py} bounds each step by the worst case of the block and keeps all choices, and obtains the smaller bound $2.1003$.) For $s>L(e-1)$ the integers $U$ and $H$ do not depend on $s$. Doubling $s$ therefore maps the parameter choices for block $m$ to choices for block $m+1$ with the same ratios, so the bounds persist for all $m>90$. This proves part~(2), and by Corollary~\ref{gapgen} with $N=131072$ the second statement of Corollary~\ref{gapcor}. The first statement is part~(1).
 
 \subsection{Part (3)}
-The same program bounds $\rho(n)/n$ from below on each block $[2^m,2^{m+1})$, $48\le m\le108$. For a fixed parameter choice the ratio increases with $Q$, so it is smallest at the right end of the first step in the block. The minimum over these blocks is $0.97480$, at $m=48$, with the template $(16384,179)$; \texttt{constants\_check.py} gives the same value. For $70\le m\le108$ the optimal choice has $s\ge2^{40}>L(e-1)$, so every block $m>108$ inherits the bound of the block $m-39$. This proves part~(3). The last statement of Corollary~\ref{gapcor} follows from Corollary~\ref{gapgen}, since $2/0.97480-1<1.0518$.
+The same program bounds $\rho(n)/n$ from below on each block $[2^m,2^{m+1})$, $48\le m\le108$. For a fixed parameter choice the ratio increases with $Q$, so it is smallest at the right end of the first step in the block. The minimum of the computed block bounds occurs at $m=48$ with the template $(16384,179)$ and equals
+\[\frac{274385841684480}{281479271677951}>0.97479.\]
+The second program \texttt{constants\_check.py} gives the same value. For $70\le m\le108$ the optimal choice has $s\ge2^{40}>L(e-1)$, so every block $m>108$ inherits the bound of the block $m-39$. This proves part~(3). The last statement of Corollary~\ref{gapcor} follows from Corollary~\ref{gapgen}, since $2/0.97479-1<1.0518$.
 
 
 \section{Limits of the method}\label{sec:limit}
@@ -254,7 +257,7 @@ Starting instead from Hankel matrices of unbounded order that are known to be in
 \section{Templates for all sizes}
 
 \subsection{A reformulation}
-By \eqref{rec}, $(D,E,F)^{(b)}=A(x^{b/2})\cdots A(x^2)A(x)\,(1,2,3)^{\mathsf T}$. Evaluate at the $b$ roots $\omega$ of $x^b=y$ over an algebraic closure of $\Q(y)$. When $L\le b$, the pair $(b,e)$ is a template exactly when the $b$ points $[D:E:F](\omega)$ of the projective plane impose independent conditions on curves of degree $e$. Computations give the maximal number of conditions, $\min\bigl(\binom{e+2}2,b\bigr)$, for all $b\le512$ and eighteen values of $e\le40$. We have no proof for all $b$.
+By \eqref{rec}, $(D,E,F)^{(b)}=A(x^{b/2})\cdots A(x^2)A(x)\,(1,2,3)^{\mathsf T}$. We evaluate this identity at the $b$ roots $\omega$ of $x^b=y$ over an algebraic closure of $\Q(y)$. When $L\le b$, the pair $(b,e)$ is a template exactly when the $b$ points $[D:E:F](\omega)$ of the projective plane impose independent conditions on curves of degree $e$. Computations give the maximal number of conditions, $\min\bigl(\binom{e+2}2,b\bigr)$, for all $b\le512$ and eighteen values of $e\le40$. We have no proof for all $b$.
 
 \subsection{Defective templates}
 \begin{proposition}\label{defect}

@@ -302,7 +302,7 @@ which is at most the stated bound.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{Z:thm:upper}]
-Let $M$ be large and $R=\lfloor\frac14\log_2M-\log_2\log_2M\rfloor$, so that $2^{4R}\le M/(\log_2M)^4$ and $2^R\ge M^{1/4}/(2\log_2M)$. By the prime number theorem the interval $(R,2R]$ contains at least $R/(2\log R)$ primes for large $R$; let $r_1<\dots<r_s$ be the $s=\lfloor R/(2\log R)\rfloor$ smallest of them. For large $M$ we have $r_1>R>d^\varphi$ and
+For sufficiently large $M$, set $R=\lfloor\frac14\log_2M-\log_2\log_2M\rfloor$, so that $2^{4R}\le M/(\log_2M)^4$ and $2^R\ge M^{1/4}/(2\log_2M)$. By the prime number theorem the interval $(R,2R]$ contains at least $R/(2\log R)$ primes for large $R$; let $r_1<\dots<r_s$ be the $s=\lfloor R/(2\log R)\rfloor$ smallest of them. For large $M$ we have $r_1>R>d^\varphi$ and
 \[
 \frac{2^{R}}{8R}\le B=\frac{2^{r_1}-1}{3r_1}\le\frac{2^{2R}}{3R},\qquad N_i\le B\,2^{r_i}\le\frac{2^{4R}}{3R},
 \]
@@ -590,7 +590,7 @@ For all $n\ge2$, as polynomial identities in $w_0,\dots,w_{K+1}$,
 In particular $\cH_\w(n)=(-1)^n\cG_\w(n)\sum_kw_k^2/u_k$ whenever all $u_k\ne0$.
 \end{proposition}
 \begin{proof}
-It suffices to prove the identities for indeterminate weights, in the rational form $\cH_\w(n)/\cG_\w(n)=(-1)^n\sum_kw_k^2/u_k$ together with the product formula for $\cG_\w(n)$. The induction hypothesis will be applied to the weights $\w'$ of Theorem~\ref{C:thm:SU}(b); the weights $w'_0,\dots,w'_K$, the only ones that enter for the index $m$, are again algebraically independent, so the rational form remains legitimate for them. For $n\in\{2,3,4\}$ direct expansion of the determinants gives
+For indeterminate weights it suffices to prove $\cH_\w(n)/\cG_\w(n)=(-1)^n\sum_kw_k^2/u_k$ together with the product formula for $\cG_\w(n)$. The induction hypothesis will be applied to the weights $\w'$ of Theorem~\ref{C:thm:SU}(b); the weights $w'_0,\dots,w'_K$, the only ones that enter for the index $m$, are again algebraically independent, so the rational form remains legitimate for them. For $n\in\{2,3,4\}$ direct expansion of the determinants gives
 \begin{gather*}
 \cH_\w(2)=-w_0^2,\qquad \cG_\w(2)=2w_0-w_1,\qquad \cG_\w(3)=(2w_0-w_1)(2w_1-w_2),\\ \cG_\w(4)=-(4w_0-w_2)(2w_1-w_2)^2,\qquad \cH_\w(3)=2w_0^2w_1-w_0^2w_2+2w_0w_1^2-w_1^3,\\
 \cH_\w(4)=(2w_1-w_2)(4w_0^2w_1-2w_0^2w_2+4w_0w_1^2-w_1^2w_2),

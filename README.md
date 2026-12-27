@@ -38,7 +38,7 @@ The concrete claims concern zero sets for selected digits and families of bases.
 
 ## 04 · [Linear rank bounds for the shifted Hankel matrices of Shallit's four-letter morphic word](04_rank_bound_shallit9/paper.pdf)
 
-[ProofRush](https://github.com/yoshi0703/ProofRush/releases/tag/shallit-hankel-v0.1.0) already provides a linear rank bound. This draft claims rank at least 0.6143 n uniformly and 0.9748 n for n ≥ 2⁴⁸. Full nonsingularity for arbitrary orders and shifts remains unproved here.
+[ProofRush](https://github.com/yoshi0703/ProofRush/releases/tag/shallit-hankel-v0.1.0) already provides a linear rank bound. This draft claims rank at least 0.6143 n uniformly and 0.97479 n for n ≥ 2⁴⁸. Full nonsingularity for arbitrary orders and shifts remains unproved here.
 
 [TeX](04_rank_bound_shallit9/source) · [Supplement](04_rank_bound_shallit9/supplement.zip)
 
