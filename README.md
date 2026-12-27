@@ -60,4 +60,6 @@ Paper 01 includes the proofs from earlier unpublished drafts on digit sums. Pape
 
 ## Citation
 
+[Download BibTeX entries for the five revised drafts](papers.bib). Each entry links to the exact PDF revision.
+
 For an individual draft, cite Yutian Fu, the title printed on the PDF, the manuscript date (25 December 2026), and the exact Git commit or tag consulted. For the original PDFs, use the [versioned collection](https://github.com/TypeThe0ry/hankel-determinants/tree/v0.1.0). Include the paper number and theorem number when reporting a check. The release date refers to the repository snapshot.
