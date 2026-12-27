@@ -1,6 +1,6 @@
 # Hankel determinants of digital and morphic sequences
 
-Five research drafts by Yutian Fu, based on manuscripts dated 25 December 2026.
+Two Zenodo preprints and three research drafts by Yutian Fu, based on manuscripts dated 25 December 2026.
 
 The collection studies when shifted Hankel matrices are singular, how their ranks grow, and how digit expansions determine zero sets. It connects number theory, automatic sequences and combinatorics on words.
 
@@ -8,9 +8,9 @@ The collection studies when shifted Hankel matrices are singular, how their rank
 
 | Research question | Manuscript |
 | --- | --- |
-| Which shifts and orders give singular matrices for base-b digit sums? | [01 · Digit sums](01_base_b_digit_sums/paper.pdf) |
+| Which shifts and orders give singular matrices for base-b digit sums? | [01 · Digit sums](01_base_b_digit_sums/paper.pdf) · [10.5281/zenodo.25688486](https://doi.org/10.5281/zenodo.25688486) |
 | Which digit-counting sequences have explicit determinant zero sets? | [02 · Digit counts](02_digit_counts/paper.pdf) |
-| Are zero sets at roots of unity automatic in any base? | [03 · Weighted binary digits](03_zeros_roots_of_unity/paper.pdf) |
+| Are zero sets at roots of unity automatic in any base? | [03 · Weighted binary digits](03_zeros_roots_of_unity/paper.pdf) · [10.5281/zenodo.25688732](https://doi.org/10.5281/zenodo.25688732) |
 | How large is the rank for Shallit’s four-letter morphic word? | [04 · Rank bounds](04_rank_bound_shallit9/paper.pdf) |
 | Can period-four perturbations of the paperfolding sequence avoid all zero determinants? | [05 · Seven values](05_seven_values/paper.pdf) |
 
@@ -56,10 +56,10 @@ For corrections, please open an issue with the paper number, theorem or page, an
 
 ## Relationships between drafts
 
-Paper 01 includes the proofs from earlier unpublished drafts on digit sums. Paper 02 derives the ternary cases again and cites [the archived text of paper 01, Section 2.7](https://github.com/TypeThe0ry/hankel-determinants/blob/v0.1.0/01_base_b_digit_sums/paper.pdf) to identify the overlap. Papers 03–05 do not cite other papers in this collection.
+Paper 01 includes the proofs from earlier unpublished drafts on digit sums. Paper 02 derives the ternary cases again and cites [the archived text of paper 01, Section 2.7](https://doi.org/10.5281/zenodo.25688486) to identify the overlap. Papers 03–05 do not cite other papers in this collection.
 
 ## Citation
 
 [Download BibTeX entries for the five revised drafts](papers.bib). Each entry links to the exact PDF revision.
 
-For an individual draft, cite Yutian Fu, the title printed on the PDF, the manuscript date (25 December 2026), and the exact Git commit or tag consulted. For the original PDFs, use the [versioned collection](https://github.com/TypeThe0ry/hankel-determinants/tree/v0.1.0). Include the paper number and theorem number when reporting a check. The release date refers to the repository snapshot.
+For papers 01 and 03, cite the Zenodo v1 DOIs in the table above (27 December 2026). For the other drafts, cite Yutian Fu, the title printed on the PDF, the manuscript date (25 December 2026), and the exact Git commit or tag consulted. For the original PDFs, use the [versioned collection](https://github.com/TypeThe0ry/hankel-determinants/tree/v0.1.0). Include the paper number and theorem number when reporting a check. The release date refers to the repository snapshot.

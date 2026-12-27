@@ -14,3 +14,22 @@ keywords:
   - digital sums
   - computational number theory
   - paperfolding sequence
+references:
+  - type: unpublished
+    title: "Hankel determinants of the base-b sum of digits: vanishing, coranks and all shifts"
+    authors:
+      - family-names: Fu
+        given-names: Yutian
+    year: 2026
+    doi: "10.5281/zenodo.25688486"
+    url: "https://doi.org/10.5281/zenodo.25688486"
+    version: "v1"
+  - type: unpublished
+    title: "Zeros of the binary-digit Hankel determinants of Sobolewski and Ulas"
+    authors:
+      - family-names: Fu
+        given-names: Yutian
+    year: 2026
+    doi: "10.5281/zenodo.25688732"
+    url: "https://doi.org/10.5281/zenodo.25688732"
+    version: "v1"
