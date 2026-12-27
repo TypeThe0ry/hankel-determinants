@@ -1,0 +1,65 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\p}{\mathfrak{p}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cG}{\widetilde{\mathcal{G}}}
+\newcommand{\w}{\mathbf{w}}
+\title[Zeros of binary-digit Hankel determinants]{Zeros of the binary-digit Hankel determinants of Sobolewski and Ulas}
+\author{Yutian Fu}
+\address{UWCSEA Dover, Singapore}
+\date{25 December 2026 (draft)}
+\begin{document}
+\begin{abstract}
+Let $H(n,t)$ be the Hankel determinant of order $n$ of the binary sum of digits in which the $j$th digit has weight $t^j$, and let $Z_t=\{n:H(n,t)=0\}$. We answer or settle several questions of Sobolewski and Ulas and of Schubr on these zeros. (1) Every nonzero root $t$ of some $H(n,t)$ is a unit away from $2$, and at the primes above $2$ it has valuation $0$, $\frac12$ or $1$ relative to $2$; the rational roots are exactly $0,2,-1,-2$. By a certified finite search, Schubr's conjectural description of $Z_t$ holds at $t=-1\pm i$ and at all roots of $H(n,t)$, $n\le256$, other than $0$, roots of unity and twice roots of unity, apart from the roots of one polynomial of degree $8$ (two polynomials for $n\le512$). (2) For a root of unity $\zeta\ne1$ the set $Z_\zeta$ has density zero, with an explicit rate, and $\#(Z_\zeta\cap[1,X])\ge\frac18X^{1/d}$ for $\zeta$ of order $d$ and $X\ge2^{2d}$. (3) $Z_\zeta$ is not $b$-automatic for any base $b\ge2$, which answers a question of Schubr; the zero sets predicted by Schubr's conjecture for other $t$ are automatic exactly in the bases $2^k$. (4) We give a short proof of the conjecture of Sobolewski and Ulas on $Z_{2\zeta}$, describe the non-vanishing orders by the runs of $n-1$, and show that their number up to $X$ has exact order $\log X$ for $d=2$ and $X^{\log_2\rho_{d-1}}$ for $d\ge3$, $\rho_{d-1}$ the $(d-1)$-bonacci constant.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+For $v=\sum_{j\ge0}\varepsilon_j(v)2^j$ with $\varepsilon_j(v)\in\{0,1\}$ and $t\in\C$ put $S(v,t)=\sum_j\varepsilon_j(v)t^j$, $H(n,t)=\det[S(i+j,t)]_{0\le i,j<n}$ and $Z_t=\{n\ge0:H(n,t)=0\}$. These determinants were introduced and studied by Sobolewski and Ulas~\cite{SU}, who asked a number of questions about their zeros. Schubr~\cite{Sch} has since found a formula expressing $H(n,t)$, for $t$ outside $\{0\}\cup\{2\zeta:\zeta\text{ a root of unity}\}$, as a nonzero determinant times a sum with one term for each binary digit of $n-1$, and used it to answer several of those questions; he also posed new ones. This paper collects four results on the zeros that build on the work of Sobolewski and Ulas and of Schubr.
+
+\begin{itemize}
+\item In Section~\ref{partR} we give a partial answer to the question of Sobolewski and Ulas which algebraic integers can be roots \cite[p.~26, question~(1)]{SU} by the arithmetic restrictions of Theorem~\ref{R:thm:main} and Corollaries~\ref{R:cor:factor} and~\ref{R:cor:rational}, and we verify Schubr's Conjecture~6.2 \cite{Sch} for individual roots by a certified finite search (Theorem~\ref{R:thm:cert}).
+\item In Section~\ref{partZ} we show that $Z_\zeta$ has density zero for every root of unity $\zeta\ne1$ (Theorem~\ref{Z:thm:upper}) and give lower bounds (Theorem~\ref{Z:thm:lower}).
+\item In Section~\ref{partQ} we show that $Z_\zeta$ is not automatic in any base (Theorem~\ref{Q:thm:main} and Corollary~\ref{Q:cor}), which answers Schubr's Question~6.1, and that the sets of Schubr's Conjecture~6.2 are automatic exactly in the bases $2^k$ (Theorem~\ref{Q:thm:Bc}).
+\item In Section~\ref{partC} we give a short proof of the conjecture of Sobolewski and Ulas on the zeros at $t=2\zeta$ \cite[Conjecture~5.7]{SU}, first proved in the trureturing repository \cite{TR}, and determine the exact order of growth of the non-vanishing orders (Theorem~\ref{C:thm:main} and Corollary~\ref{C:cor:count}).
+\end{itemize}
+
+Each of Sections~\ref{partR}--\ref{partC} begins with its own statement of results and the precise relation to earlier work, and recalls the form of the run formula it uses, so that it can be read on its own; Section~\ref{partC} uses the polynomial form of the recursion of Sobolewski and Ulas (Proposition~\ref{C:prop:run}), which also covers the values $t=2\zeta$ excluded from Schubr's formula. Section~\ref{partQ} uses Theorem~\ref{R:thm:cert} and Theorem~\ref{C:thm:main} only in Corollary~\ref{Q:cor:other} and the final remark; the sections are otherwise independent. Theorem~\ref{R:thm:cert}, Proposition~\ref{R:prop:survey} and the computed exponents in the second part of Theorem~\ref{Z:thm:lower} rest on computations; all other proofs do not.
+
+\input{parts}
+
+\section*{Computations and supplement}
+The supplement contains, for each section, the programs and logs named in it, with a README; the software used is Python~3.12.16 with python-flint~0.9.0, SymPy, mpmath and NumPy, and a C compiler for the counting programs of Section~\ref{partZ}. Theorem~\ref{R:thm:cert} is certified by the programs \texttt{cert.py}, \texttt{cert3.py} and \texttt{cert3\_one.py}, whose outputs are the logs listed in Section~\ref{R:sec:cert}. The program \texttt{check\_q61.py} checks the lemmas of Section~\ref{partQ} numerically and in exact arithmetic, and \texttt{check\_c57.py} checks Theorem~\ref{C:thm:main} and Corollary~\ref{C:cor:count} against determinants computed modulo primes and in exact arithmetic; \texttt{check\_base\_symbolic.py} and \texttt{check\_run\_formula\_modp.py} check Proposition~\ref{C:prop:run}. Apart from Theorem~\ref{R:thm:cert}, Proposition~\ref{R:prop:survey} and the computed exponents in Theorem~\ref{Z:thm:lower}, the proofs do not depend on these computations.
+
+\section*{Use of AI tools}
+The results, proofs, programs and text of this paper were produced by Claude Opus~5.5 (Anthropic; model identifier \texttt{claude-opus-5-5}), used through Claude Code version 2.1.354, under the direction of the author, between 23 and 25 December 2026; Proposition~\ref{C:prop:run}, its proof and the programs \texttt{check\_base\_symbolic.py} and \texttt{check\_run\_formula\_modp.py} were first written in December 2026 with Claude Mythos~5.2 (model identifier \texttt{claude-mythos-5-2}, Claude Code version 2.1.348) for an earlier draft of the author, revised on 23 December 2026 with Claude Opus~5.6 and Claude Opus~5.5 (model identifiers \texttt{claude-opus-5-6}, \texttt{claude-opus-5-5}; the tool switches between them) in Claude Code 2.1.354, and read there by a referee instance of the same system. Each of Sections~\ref{partR}--\ref{partC} was first written as a separate note and read by one or more further instances of the same model, run as independent sub-agents and asked to act as referees; each checked the proofs by hand and the statements with its own programs (for Section~\ref{partR} this included an independent exact certificate for $t=-1\pm i$ in $\Q(i)$). These reads found and led to the correction of: a missing exclusion of $t=0$ and a non-rigorous use of interval arithmetic (corrected; output unchanged), and one wrong state count, in Section~\ref{partR}; three computed exponents rounded in the wrong direction in Section~\ref{partZ}; a count of exceptional polynomials in Section~\ref{partQ}; and, in Section~\ref{partC}, a gap in the archimedean estimate for non-principal $\zeta$ (closed by Galois conjugation) two overstatements of novelty relative to \cite{SU} and \cite{Sch}, and an unverified statement about the form of the proof in \cite{TR}. A further sub-agent read the assembled paper for consistency; it found no mathematical error and several assembly defects, notation clashes and imprecise statements, which were corrected. No human referee has read the paper. The author is responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{AS} J.-P. Allouche and J. Shallit, \emph{Automatic Sequences: Theory, Applications, Generalizations}, Cambridge University Press, 2003.
+\bibitem{Ev} J.-H. Evertse, \emph{On equations in $S$-units and the Thue--Mahler equation}, Invent. Math. \textbf{75} (1984), 561--584.
+\bibitem{Ma} K.~Mahler, \emph{Zur Approximation algebraischer Zahlen. I. \"Uber den gr\"o{\ss}ten Primteiler bin\"arer Formen}, Math. Ann. \textbf{107} (1933), 691--730.
+\bibitem{L4H} Lean4Human, formalization target L4H-20261209-153910-33C2-SobolewskiUlasHankelZeroSetAutomaticity, GitHub organization \texttt{lean4human}, 9 December 2026.
+\bibitem{Sch} S.~Schubr, \emph{Zero sets of binary-digit Hankel determinants: runs, infinitude and non-automaticity at roots of unity}, Zenodo, doi:10.5281/zenodo.25519836, 22 December 2026.
+\bibitem{SU} B.~Sobolewski and M.~Ulas, \emph{Hankel determinants of weighted binary sums of digits}, arXiv:2607.09376, 2026.
+\bibitem{TR} The trureturing project, issue \#12688 and pull request \#12866, \emph{Sobolewski--Ulas Conjecture~5.7 for every order}, merged 4 October 2026, \url{https://github.com/the-omega-institute/trureturing/pull/12866}.
+\bibitem{TR29614} The trureturing project, issue 29614, \emph{Research return: Sobolewski periodic odd-weight Hankel determinant automaticity}, 12 November 2026, \url{https://github.com/the-omega-institute/trureturing/issues/29614}, accessed 19 December 2026.
+\end{thebibliography}
+\end{document}

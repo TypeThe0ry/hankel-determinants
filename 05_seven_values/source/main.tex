@@ -1,0 +1,420 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Zero-avoiding integer sequences with seven values},pdfauthor={Yutian Fu}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\frp}[1]{\langle #1\rangle}
+\newcommand{\transp}{^{\mathsf T}}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\tr}{tr}
+
+\title{Zero-avoiding integer sequences with seven values}
+\author{Yutian Fu\\[2pt] \small UWCSEA Dover, Singapore\\ \small \texttt{yutian\_fu@icloud.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A sequence of integers is called zero-avoiding if all of its shifted Hankel determinants are nonzero.
+Shallit and Shallit constructed such a sequence with eight values and stated, with details deferred to a future paper, a second one with seven values.
+We give a proof for their seven-value sequence and construct another zero-avoiding sequence with a different set of seven values.
+Both results follow from one criterion, which concerns perturbations of the paperfolding sequence by sequences of period four and reduces each case to a finite list of congruences.
+The proofs are self-contained. They combine a parity descent for the paperfolding sequence modulo primes $p\equiv3\pmod4$, due to Lai and Sprang, with a transfer to the perturbed sequences and an analysis of the determinants modulo $p^2$.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 11C20; Secondary 11B85, 15B05, 68R15.
+
+\noindent\textbf{Keywords.} Hankel determinant, paperfolding sequence, automatic sequence.
+
+\section{Introduction}
+
+For a sequence $x=(x_j)_{j\ge 0}$ and integers $i\ge 0$, $n\ge 1$, let
+\[
+ H^x_i(n)=\det\,(x_{i+r+s})_{0\le r,s<n}
+\]
+be the Hankel determinant of order $n$ at shift $i$, and put $H^x_i(0)=1$.
+Following Shallit and Shallit \cite{SS}, we call an integer sequence $x$ \emph{zero-avoiding} if $H^x_i(n)\ne 0$ for all $i\ge0$ and $n\ge1$.
+The property strengthens overlap-freeness, and Shallit \cite{OWR} asked whether a sequence with finitely many values can have it.
+Cavalcante \cite{Cav} obtained an example with three real values.
+For integers, Shallit and Shallit \cite{SS} gave an example with eight values; at least three values are necessary \cite{SS}.
+
+Section~6 of \cite{SS} also defines a sequence $A$ with seven values.
+Let $\lambda=(\lambda_j)_{j\ge0}$ be the paperfolding sequence over $\{1,-1\}$, given by
+\begin{equation}\label{eq:lambda}
+ \lambda_{2j}=(-1)^j,\qquad \lambda_{2j+1}=\lambda_j\qquad(j\ge0).
+\end{equation}
+For $r\ge0$ the block $(A_{4r},A_{4r+1},A_{4r+2},A_{4r+3})$ depends on the parity of $r$ and on $\lambda_{r+1}$ as in Table~\ref{tab:A}.
+It is stated in \cite{SS} that $A$ is zero-avoiding and that this can be proved with techniques similar to those used for eight values; the details are announced for a future paper.
+The sequence $A$ and the statement about it are therefore due to Shallit and Shallit.
+We give a proof, found independently of the announced one, together with a second example.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+$r$ & $\lambda_{r+1}$ & $(A_{4r},A_{4r+1},A_{4r+2},A_{4r+3})$ & $b_{2r+1}$ & $b_{2r+2}$\\
+\midrule
+even & $\phantom{-}1$ & $(169,169,117,32)$ & $\phantom{-}0$ & $\phantom{-}1$\\
+even & $-1$ & $(323,271,326,326)$ & $-1$ & $\phantom{-}0$\\
+odd & $\phantom{-}1$ & $(169,169,271,323)$ & $\phantom{-}1$ & $\phantom{-}0$\\
+odd & $-1$ & $(323,271,117,23)$ & $\phantom{-}0$ & $-1$\\
+\bottomrule
+\end{tabular}
+\caption{The sequence $A$ of \cite[Section~6]{SS}. The last two columns list values of the sequence $b$ defined in \eqref{eq:b}.}
+\label{tab:A}
+\end{table}
+
+The second example uses the auxiliary sequence
+\begin{equation}\label{eq:b}
+ b_j=\tfrac12(\lambda_{j+1}+\lambda_{j+2})\in\{-1,0,1\}\qquad(j\ge0).
+\end{equation}
+By \eqref{eq:lambda}, $b_l\in\{-1,0\}$ if $l\equiv0,1\pmod 4$ and $b_l\in\{0,1\}$ if $l\equiv2,3\pmod4$.
+We define $B=(B_j)_{j\ge0}$ by Table~\ref{tab:B}: the term $B_{2l}$ depends on $l\bmod4$ and $b_l$, and the term $B_{2l+1}$ depends on $l\bmod 4$ and $b_{l+1}$.
+The sequence begins
+\[
+ 126,61,50,50,137,841,61,137,841,61,50,50,137,61,50,26,\dots.
+\]
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c@{\qquad}cc@{\qquad\qquad}cc}
+\toprule
+ & \multicolumn{2}{c@{\qquad\qquad}}{$B_{2l}$} & \multicolumn{2}{c}{$B_{2l+1}$}\\
+$l \bmod 4$ & $b_l=0$ & $b_l\ne0$ & $b_{l+1}=0$ & $b_{l+1}\neq0$\\
+\midrule
+$0$ & $126$ & $841$ & $\phantom{0}61$ & $841$\\
+$1$ & $\phantom{0}50$ & $\phantom{0}61$ & $\phantom{0}62$ & $\phantom{0}50$\\
+$2$ & $126$ & $137$ & $841$ & $\phantom{0}61$\\
+$3$ & $\phantom{0}61$ & $\phantom{0}50$ & $\phantom{0}26$ & $137$\\
+\bottomrule
+\end{tabular}
+\caption{The sequence $B$.}
+\label{tab:B}
+\end{table}
+
+\begin{theorem}\label{thm:main}
+The sequences $A$ and $B$ are zero-avoiding. They take the values
+\[
+ \{23,32,117,169,271,323,326\}\quad\text{and}\quad\{26,50,61,62,126,137,841\},
+\]
+respectively. More precisely, for $x\in\{A,B\}$ and all $n\ge1$,
+\[
+ H^x_i(n)\not\equiv0\pmod 9\ \ (i\text{ odd}),\qquad H^x_i(n)\not\equiv0\pmod{121}\ \ (i\text{ even}).
+\]
+\end{theorem}
+
+The argument of \cite{SS} for eight values rests on a theorem of Adiceam and Badziahin \cite{AB}: over fields of characteristic $p\equiv3\pmod4$, the Laurent series with the coefficients $\lambda_n$ is a counterexample to the $t$-adic Littlewood conjecture of de Mathan and Teuli\'e \cite{MT}.
+Lai and Sprang \cite{LS} gave counterexamples in every odd characteristic with a much shorter proof, and for $p\equiv3\pmod4$ their series is the one of \cite{AB}.
+The key property in their proof \cite[Proposition~2.3]{LS} is, for $p\equiv3\pmod4$, the statement that we need about $\lambda$ (Proposition~\ref{prop:window} below).
+Our proof of it is a version of theirs, written in terms of the sequence $\lambda$. We include it because the identity on which it rests, Lemma~\ref{lem:quad}, is used again for the perturbed sequences, and because it makes the paper self-contained.
+The new part of the paper consists of Sections~\ref{sec:kernel} to~\ref{sec:proof}.
+
+\paragraph{Strategy.}
+The starting point is a quadratic identity (Lemma~\ref{lem:quad}): if a polynomial $Q$ acts on $\lambda$ through the shift operator, then an alternating sum of the resulting values, weighted by the coefficients of $Q$, equals $\pm Q(\ii)Q(-\ii)$.
+Modulo a prime $p\equiv3\pmod 4$ this is a norm from $\F_{p^2}$, and it vanishes only if $Q(\ii)=0$.
+This is the obstruction identified in \cite{AB}, where determinants of even order appear as sums of two squares.
+As in \cite{LS}, splitting $Q$ into its even and odd parts then halves the degree, and descent shows that no nonzero $Q$ of degree at most $d$ with $Q(1)=Q(-1)=0$ annihilates $d$ consecutive terms (Proposition~\ref{prop:window}).
+In Section~\ref{sec:kernel} we transfer this statement to $b+\rho$, where $\rho=(x,y,-x,-y,x,\dots)$ and $x+y\ne1$.
+In Section~\ref{sec:criterion} we consider sequences whose even part is $\pm(\kappa+p\psi_l)$ modulo $p^2$ and whose odd part is a multiple of $\pm(b+\rho)$ modulo $p$.
+Their determinants of even order at even shifts are units modulo $p$.
+For odd order, a singular matrix modulo $p$ has a one-dimensional kernel, and the determinant modulo $p^2$ is expressed by a quadratic form in the kernel vector.
+This form is controlled for suitable $\psi$, which gives the criterion, Theorem~\ref{thm:criterion}.
+Theorem~\ref{thm:main} follows by applying the criterion with $p=3$ at odd shifts and with $p=11$ at even shifts.
+
+\paragraph{Notation.}
+$T$ is the shift operator, $(Tx)_j=x_{j+1}$, so that $(Q(T)x)_j=\sum_cq_cx_{j+c}$ for $Q=\sum_cq_cX^c$.
+We say that $Q$ \emph{annihilates} $x$ at the position $j$ if $(Q(T)x)_j=0$.
+Throughout, $p$ is a prime with $p\equiv3\pmod4$ and $\F_{p^2}=\F_p(\ii)$ with $\ii^2=-1$.
+For $z=u+v\ii$ with $u,v\in\F_p$ we write $\Real z=u$, $\bar z=u-v\ii$ and $N(z)=z\bar z=u^2+v^2$.
+Since $-1$ is not a square modulo $p$, $N(z)=0$ only for $z=0$.
+If $Q\in\F_p[X]$, then $Q(-\ii)=\overline{Q(\ii)}$.
+
+\section{The paperfolding sequence}\label{sec:paper}
+
+\begin{lemma}\label{lem:quad}
+Let $R$ be a commutative ring and let $\ii$ denote a square root of $-1$ in $R[X]/(X^2+1)$. For $Q=\sum_{c=0}^dq_cX^c\in R[X]$ and $j\ge0$,
+\[
+ \sum_{c=0}^d(-1)^cq_c\,(Q(T)\lambda)_{2j+c}=(-1)^jQ(\ii)Q(-\ii).
+\]
+\end{lemma}
+\begin{proof}
+The left side is $\sum_{c,e}(-1)^cq_cq_e\lambda_{2j+c+e}$. If $c+e$ is odd, the terms for $(c,e)$ and $(e,c)$ cancel. If $c+e=2g$, then $\lambda_{2j+c+e}=(-1)^{j+g}$, and the term is $(-1)^{j+g+c}q_cq_e$. The right side is $(-1)^j\sum_{c,e}(-1)^e\,\ii^{c+e}q_cq_e$. Again the terms with $c+e$ odd cancel in pairs, and for $c+e=2g$ the term is $(-1)^{j+g+e}q_cq_e$, where $(-1)^e=(-1)^c$.
+\end{proof}
+
+The following proposition is the case $p\equiv3\pmod4$ of \cite[Proposition~2.3]{LS}, where it is stated for $s\ge1$ in the language of Laurent series. The hypothesis $Q(1)=Q(-1)=0$ and the parity descent in the proof are taken from there.
+
+\begin{proposition}[Lai and Sprang]\label{prop:window}
+Let $K$ be a field of characteristic $p\equiv3\pmod4$, and let $d,s\ge0$. If $Q\in K[X]$ satisfies $\deg Q\le d$ and $Q(1)=Q(-1)=0$, and if $Q$ annihilates $\lambda$ at the $d$ positions $s,\dots,s+d-1$, then $Q=0$.
+\end{proposition}
+\begin{proof}
+The hypotheses are homogeneous linear equations for the coefficients of $Q$ with coefficients in $\F_p$. A nonzero solution over $K$ implies a nonzero solution over $\F_p$, so we may assume $K=\F_p$. We use induction on $d$. If $d\le1$, then $Q$ has more zeros than its degree allows, and $Q=0$.
+
+Let $d\ge2$ and $I=\{s,\dots,s+d-1\}$. Write $Q=(X-1)\widetilde Q$. Then $\deg\widetilde Q\le d-1$ and $\widetilde Q(-1)=0$. Since $(T-1)\widetilde Q(T)\lambda=Q(T)\lambda$ vanishes on $I$, the sequence $\widetilde Q(T)\lambda$ is equal to a constant $C$ at the positions $s,\dots,s+d$. Choose $j$ with $2j\in\{s,s+1\}$. The positions $2j+c$ with $0\le c\le d-1$ lie in this range, and Lemma~\ref{lem:quad} for $\widetilde Q$ gives
+\[
+ (-1)^jN(\widetilde Q(\ii))=C\sum_c(-1)^c\tilde q_c=C\,\widetilde Q(-1)=0 .
+\]
+Hence $\widetilde Q(\ii)=0$, and therefore $Q(\ii)=0$.
+
+Write $Q=Q_0(X^2)+XQ_1(X^2)$. From $Q(1)=Q(-1)=0$ we get $Q_0(1)=Q_1(1)=0$. From $Q(\ii)=Q_0(-1)+\ii\,Q_1(-1)=0$ we get $Q_0(-1)=Q_1(-1)=0$. By \eqref{eq:lambda}, for all $j\ge0$,
+\begin{align*}
+ (Q(T)\lambda)_{2j}&=(-1)^jQ_0(-1)+(Q_1(T)\lambda)_j=(Q_1(T)\lambda)_j,\\
+ (Q(T)\lambda)_{2j+1}&=(Q_0(T)\lambda)_j-(-1)^{j}Q_1(-1)=(Q_0(T)\lambda)_j.
+\end{align*}
+So $Q_1$ annihilates $\lambda$ at every $j$ with $2j\in I$, and $Q_0$ annihilates $\lambda$ at every $j$ with $2j+1\in I$. If $d$ is even, there are $d/2$ consecutive positions of each kind, $\deg Q_0\le d/2$ and $\deg Q_1\le d/2-1$. If $d$ is odd, there are at least $(d-1)/2$ positions of each kind, and both degrees are at most $(d-1)/2$. In both cases the induction hypothesis with $\lfloor d/2\rfloor<d$ in place of $d$ gives $Q_0=Q_1=0$.
+\end{proof}
+
+\section{Perturbations of period four}\label{sec:kernel}
+
+Fix $x,y\in\F_p$, let $\rho=(x,y,-x,-y,x,\dots)$ be the corresponding sequence of period four, and put $F=b+\rho$ over $\F_p$, where $b$ is defined in \eqref{eq:b}. With $\zeta=x-y\ii$ we have $\rho_l=\Real(\zeta\,\ii^l)$, and therefore $(U(T)\rho)_l=\Real(\zeta\,U(\ii)\,\ii^l)$ for $U\in\F_p[X]$.
+
+Let $U\in\F_p[X]$ with $U(1)=0$. Put $Q=(1+X)U$ and $\widetilde Q=Q/(X-1)$. Then $\widetilde Q\in\F_p[X]$, $\deg\widetilde Q=\deg U$ if $U\neq0$, $\widetilde Q(-1)=0$, and $\widetilde Q(\ii)=-\ii\,U(\ii)$. For $t\ge0$ define
+\[
+ G_t=(\widetilde Q(T)\lambda)_t-\Real\bigl((1+\ii)\zeta\,\widetilde Q(\ii)\,\ii^t\bigr).
+\]
+
+\begin{lemma}\label{lem:G}
+For all $t\ge1$, $G_{t+1}-G_t=2\,(U(T)F)_{t-1}$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:b}, $(T-1)\widetilde Q(T)\lambda=Q(T)\lambda$ has the value $2(U(T)b)_{t-1}$ at $t$. The second term of $G$ changes by
+\[
+ -\Real\bigl((1+\ii)\zeta\,Q(\ii)\,\ii^t\bigr)=-\Real\bigl((1+\ii)^2\zeta\,U(\ii)\,\ii^t\bigr)=-2\Real\bigl(\zeta\,U(\ii)\,\ii^{t+1}\bigr)=2\Real\bigl(\zeta\,U(\ii)\,\ii^{t-1}\bigr),
+\]
+which is $2(U(T)\rho)_{t-1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:norm}
+Let $U=\sum_{a=0}^nu_aX^a\in\F_p[X]$ with $n\geq 0$ and $U(1)=0$, and suppose that $U$ annihilates $F$ at the positions $s,\dots,s+m-1$, where $s\ge0$ and $m\geq 1$.
+\begin{enumerate}
+\item[\textup{(a)}] If $m=n+1$, or if $m=n$ and $s$ is odd, then $(1-x-y)\,N(U(\ii))=0$.
+\item[\textup{(b)}] If $m=n$ and $s$ is even, then $(1-x-y)\,N(U(\ii))=\pm2\,u_n\,(U(T)F)_{s+n}$.
+\item[\textup{(c)}] If $m=n$, $s$ is even and $s\ge2$, then $(1-x-y)\,N(U(\ii))=\pm2\,u_0\,(U(T)F)_{s-1}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:G}, $G$ is equal to a constant $C$ at the positions $s+1,\dots,s+m+1$. Let $j\ge0$, and write $\widetilde Q=\sum_{c=0}^n\tilde q_cX^c$. We have $N(\widetilde Q(\ii))=N(U(\ii))$ and
+\[
+ \sum_c(-1)^c\tilde q_c\Real\bigl((1+\ii)\zeta\,\widetilde Q(\ii)\,\ii^{2j+c}\bigr)=(-1)^j\Real\bigl((1+\ii)\zeta\,\widetilde Q(\ii)\widetilde Q(-\ii)\bigr)=(-1)^j(x+y)N(U(\ii)),
+\]
+because $(1+\ii)(x-y\ii)=(x+y)+(x-y)\ii$. Together with Lemma~\ref{lem:quad} for $\widetilde Q$ this gives
+\begin{equation}\label{eq:Gsum}
+ \sum_{c=0}^n(-1)^c\tilde q_c\,G_{2j+c}=(-1)^j(1-x-y)\,N(U(\ii)).
+\end{equation}
+If all positions $2j+c$ with $0\le c\le n$ lie in $[s+1,s+m+1]$, the left side is $C\,\widetilde Q(-1)=0$. In case (a) this can be arranged: if $m=n+1$, take $2j\in\{s+1,s+2\}$, and if $m=n$ and $s$ is odd, take $2j=s+1$.
+
+In case (b) take $2j=s+2$. Only the position $s+n+2$, with $c=n$, lies outside the interval. By Lemma~\ref{lem:G}, $G_{s+n+2}=C+2(U(T)F)_{s+n}$, and $\tilde q_n=u_n$. So the left side of \eqref{eq:Gsum} is $C\widetilde Q(-1)+(-1)^n2u_n(U(T)F)_{s+n}$, where $\widetilde Q(-1)=0$.
+
+In case (c) take $2j=s$. Only the position $s$, with $c=0$, lies outside the interval. By Lemma~\ref{lem:G}, $G_s=C-2(U(T)F)_{s-1}$, and $\tilde q_0=-u_0$. So the left side of \eqref{eq:Gsum} is $2u_0(U(T)F)_{s-1}$.
+\end{proof}
+
+\begin{proposition}\label{prop:kernel}
+Assume $x+y\ne1$ in $\F_p$. Let $s\ge0$ and $m\ge1$. If $U\in\F_p[X]$ satisfies $\deg U\le m-1$ and $U(1)=0$, and if $U$ annihilates $F$ at the positions $s,\dots,s+m-1$, then $U=0$.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:norm}(a) with $n=m-1$ gives $N(U(\ii))=0$, so $U(\ii)=0$ and $U(T)\rho=0$. Hence $U$ annihilates $b$ at $s,\dots,s+m-1$, that is, $(1+X)U$ annihilates $\lambda$ at the $m$ positions $s+1,\dots,s+m$. This polynomial has degree at most $m$ and vanishes at $1$ and $-1$. By Proposition~\ref{prop:window} it is $0$.
+\end{proof}
+
+\begin{corollary}\label{cor:space}
+Assume $x+y\ne1$. Let $s\ge0$, $m\ge1$, and let $V$ be the space of all $U=\sum_{a=0}^mu_aX^a\in\F_p[X]$ with $U(1)=0$ that annihilate $F$ at the $m$ positions $s,\dots,s+m-1$. Then $\dim V\le1$. If $0\ne U\in V$, then $u_m\ne0$, $u_0\ne0$, $(U(T)F)_{s+m}\ne0$, and $(U(T)F)_{s-1}\ne0$ if $s\ge1$.
+\end{corollary}
+\begin{proof}
+If $u_m=0$, then $\deg U\le m-1$ and Proposition~\ref{prop:kernel} gives $U=0$. If $(U(T)F)_{s+m}=0$, or if $s\ge1$ and $(U(T)F)_{s-1}=0$, then $U$ has degree at most $m$ and annihilates $F$ at $m+1$ consecutive positions, and again $U=0$. If $u_0=0$, then $U/X$ has degree at most $m-1$, vanishes at $1$ and annihilates $F$ at $s+1,\dots,s+m$, so $U=0$. Finally, two linearly independent elements of $V$ would have a nonzero linear combination with $u_m=0$.
+\end{proof}
+
+\section{A criterion}\label{sec:criterion}
+
+\begin{theorem}\label{thm:criterion}
+Let $p\equiv3\pmod4$ be prime. Let $x,y,\alpha,\gamma,\kappa\in\Z$ and $h\ge0$ be such that
+\[
+ x+y\not\equiv1,\qquad \alpha\gamma\kappa\not\equiv0\pmod p,
+\]
+and let $F=b+\rho$ with $\rho=(x,y,-x,-y,x,\dots)$. Let $\varepsilon\in\{0,-1\}$, where $\varepsilon=-1$ is allowed only if $h\ge1$. Let $\omega=(\omega_0,\omega_1,-\omega_0,-\omega_1,\omega_0,\dots)$ be an integer sequence of period four, and suppose that either $\omega\equiv0\pmod p$ or
+\begin{equation}\label{eq:nonres}
+ (\omega_0^2+\omega_1^2)\left(\frac{2}{\gamma(1-x-y)}\right)^{2}-\alpha^2\quad\text{is not a square modulo }p.
+\end{equation}
+Let $e$ be an integer sequence such that for all $l\ge0$
+\begin{align}
+ (-1)^le_{2l+1}&\equiv\gamma F_{l+h}\pmod p,\label{eq:odd}\\
+ (-1)^le_{2l}&\equiv\kappa+p\,(\alpha\gamma F_{l+h+\varepsilon}+\omega_l)\pmod{p^2}.\label{eq:even}
+\end{align}
+Then $H^e_{2k}(n)\not\equiv0\pmod{p^2}$ for all $k\ge0$ and $n\ge1$, and $H^e_{2k}(n)\not\equiv0\pmod p$ if $n$ is even.
+\end{theorem}
+
+We write $\varphi_l=(-1)^le_{2l+1}$ and $\psi_l=\alpha\gamma F_{l+h+\varepsilon}+\omega_l$, and we let $\hat e$ be the sequence with $\hat e_{2l}=(-1)^l\kappa$ and $\hat e_{2l+1}=e_{2l+1}$. Then $\hat e\equiv e\pmod p$. The proof uses the following identity, which is \cite[Proposition~4]{SS} for $\kappa=1$.
+
+\begin{lemma}\label{lem:square}
+For $k,m\ge0$, $H^{\hat e}_{2k}(2m+1)=(-1)^{k+m}\kappa\,D^2$ with $D\in\Z$.
+\end{lemma}
+\begin{proof}
+Order the rows and the columns by the parity of their indices, and multiply the rows and columns with indices $2a$ and $2a+1$ by $(-1)^a$. This does not change the determinant. The matrix becomes $(-1)^kM$ with
+\[
+ M=\begin{pmatrix}\kappa\,\one_{m+1}\one_{m+1}\transp&\Phi\\ \Phi\transp&-\kappa\,\one_m\one_m\transp\end{pmatrix}
+ =W\begin{pmatrix}\kappa&0&0\\0&0&I_m\\0&I_m&-\kappa\,\one_m\one_m\transp\end{pmatrix}W\transp,
+\]
+where $\Phi=(\varphi_{k+a+c})_{0\le a\le m,\,0\le c<m}$, $\one_m$ is the column of $m$ ones, and $W$ is the block diagonal matrix with the blocks $(\one_{m+1}\mid\Phi)$ and $I_m$. The middle factor has determinant $(-1)^m\kappa$. So the claim holds with $D=\det(\one_{m+1}\mid\Phi)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+\emph{Step 1: the kernel modulo $p$.}
+Let $M$ be the Hankel matrix of $e$ (equivalently, of $\hat e$) modulo $p$ at shift $2k$ and of order $n$. Let $w$ be a vector over $\F_p$ with $Mw=0$, and put
+\[
+ u_a=(-1)^aw_{2a},\quad v_c=(-1)^cw_{2c+1},\quad U=\sum_au_aX^a,\quad V=\sum_cv_cX^c .
+\]
+If $n=2m$, both sums have $m$ terms; if $n=2m+1$, the first has $m+1$ terms and the second has $m$ terms. After division by $(-1)^{k+a}$ the rows $2a$ and $2a+1$ of $Mw=0$ are
+\begin{equation}\label{eq:rows}
+ \kappa U(1)+(V(T)\varphi)_{k+a}=0,\qquad (U(T)\varphi)_{k+a}-\kappa V(1)=0 .
+\end{equation}
+Multiply the first equation by $u_a$ and sum over all even rows; multiply the second by $v_a$ and sum over all odd rows. Since
+\[
+ \sum_au_a(V(T)\varphi)_{k+a}=\sum_{a,c}u_av_c\varphi_{k+a+c}=\sum_cv_c(U(T)\varphi)_{k+c},
+\]
+we obtain $-\kappa U(1)^2=\kappa V(1)^2$. As $-1$ is not a square modulo $p$, $U(1)=V(1)=0$. By \eqref{eq:rows}, $V$ annihilates $\varphi$ at $k+a$ for all even rows $2a$, and $U$ annihilates $\varphi$ at $k+a$ for all odd rows $2a+1$. Since $\varphi_l\equiv\gamma F_{l+h}$, the same holds for $F$ at the positions $k+h+a$.
+
+If $n=2m$, then $U$ and $V$ have degree at most $m-1$ and annihilate $F$ at $m$ consecutive positions. By Proposition~\ref{prop:kernel}, $U=V=0$. Thus $M$ is invertible, which proves the theorem for even $n$.
+
+Let $n=2m+1$. If $m=0$, then $H^e_{2k}(1)=e_{2k}\equiv\pm\kappa\not\equiv0\pmod p$. Let $m\ge1$. Then $V$ has degree at most $m-1$ and annihilates $F$ at $m+1$ positions, so $V=0$. The polynomial $U$ lies in the space of Corollary~\ref{cor:space} with $s=k+h$. In particular, the kernel of $M$ has dimension at most one.
+
+\emph{Step 2: the determinant modulo $p^2$.}
+Suppose that $p\mid H^e_{2k}(2m+1)$. Then the kernel of $M$ is spanned by a vector $w$ with $w_{2a}=(-1)^au_a$ and $w_{2a+1}=0$, where $U\ne0$. Since $M$ is symmetric of corank one, $\adj M=\beta\,ww\transp$ with $\beta\in\F_p$, $\beta\ne0$. Let $\widehat M$ be the Hankel matrix of $\hat e$ over $\Z$ at shift $2k$ and of order $2m+1$, and let $\nu_{2l}=(-1)^l\psi_l$, $\nu_{2l+1}=0$. By \eqref{eq:even}, $e\equiv\hat e+p\nu\pmod{p^2}$. By Lemma~\ref{lem:square}, $p\mid\det\widehat M$ implies $p^2\mid\det\widehat M$. With $E=(\nu_{2k+r+c})_{0\le r,c\le2m}$ we get
+\[
+ H^e_{2k}(2m+1)\equiv\det\widehat M+p\tr(\adj(\widehat M)E)\equiv p\,\beta\,w\transp Ew\pmod{p^2},
+\]
+and
+\[
+ w\transp Ew=\sum_{a,c=0}^m(-1)^{a+c}u_au_c(-1)^{k+a+c}\psi_{k+a+c}=(-1)^kS,\qquad S=\sum_{a,c=0}^mu_au_c\psi_{k+a+c}.
+\]
+It remains to show that $S\ne0$ in $\F_p$.
+
+\emph{Step 3: the quadratic form.}
+Put $s=k+h$ and $\eta=\omega_0-\omega_1\ii$, so that $\omega_l=\Real(\eta\,\ii^l)$. Then
+\[
+ S=\alpha\gamma\sum_{a=0}^mu_a(U(T)F)_{s+\varepsilon+a}+\Real(z),\qquad z=\eta\,\ii^kU(\ii)^2 .
+\]
+In the sum only one term is nonzero, since $U$ annihilates $F$ at $s,\dots,s+m-1$. So $S=\alpha\tau+\Real(z)$ with
+\[
+ \tau=\gamma u_m(U(T)F)_{s+m}\ \text{ if }\varepsilon=0,\qquad \tau=\gamma u_0(U(T)F)_{s-1}\ \text{ if }\varepsilon=-1 .
+\]
+By Corollary~\ref{cor:space}, $\tau\ne0$; note that $s\ge1$ if $\varepsilon=-1$. If $\omega\equiv0$, then $S=\alpha\tau\ne0$.
+
+Let $\omega\not\equiv0$. If $s$ is odd, Lemma~\ref{lem:norm}(a) gives $U(\ii)=0$, and $S=\alpha\tau\ne0$. If $s$ is even, Lemma~\ref{lem:norm}(b) or~(c), according to $\varepsilon$, gives $N(U(\ii))=\pm g\tau$ with $g=2/(\gamma(1-x-y))$; in case (c) we have $s\ge2$, because $s\geq1$ is even. Suppose that $S=0$. Then $z=-\alpha\tau+\beta'\ii$ with $\beta'\in\F_p$, and
+\[
+ \alpha^2\tau^2+\beta'^2=N(z)=N(\eta)\,N(U(\ii))^2=(\omega_0^2+\omega_1^2)\,g^2\tau^2 .
+\]
+So $(\omega_0^2+\omega_1^2)g^2-\alpha^2=(\beta'/\tau)^2$ is a square modulo $p$, contrary to \eqref{eq:nonres}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+For odd $i=2k+1$ we have $H^x_i(n)=H^{Tx}_{2k}(n)$. It therefore suffices to apply Theorem~\ref{thm:criterion} to $e=Tx$ with $p=3$ and to $e=x$ with $p=11$, for $x\in\{A,B\}$. The parameters are listed in Table~\ref{tab:param}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccccccc}
+\toprule
+$e$ & $p$ & $\kappa$ & $\gamma$ & $h$ & $(x,y)$ & $\alpha$ & $\varepsilon$ & $(\omega_0,\omega_1)$\\
+\midrule
+$TA$ & $3$ & $4$ & $1$ & $2$ & $(1,-1)$ & $-1$ & $-1$ & $(0,0)$\\
+$A$ & $11$ & $4$ & $8$ & $1$ & $(-6,6)$ & $1$ & $0$ & $(0,-1)$\\
+$TB$ & $3$ & $1$ & $1$ & $1$ & $(0,2)$ & $1$ & $0$ & $(0,0)$\\
+$B$ & $11$ & $5$ & $1$ & $1$ & $(7,6)$ & $1$ & $-1$ & $(4,0)$\\
+\bottomrule
+\end{tabular}
+\caption{Parameters in Theorem~\ref{thm:criterion}.}
+\label{tab:param}
+\end{table}
+
+\emph{Conditions on the parameters.} The sum $x+y$ is $0$, $0$, $2$ and $13$, respectively, and is not congruent to $1$ modulo $p$. Condition \eqref{eq:nonres} is needed only for $p=11$. For $A$ we have $2/(\gamma(1-x-y))=1/4\equiv3$, and the number in \eqref{eq:nonres} is $1\cdot9-1=8$. For $B$ we have $2/(\gamma(1-x-y))\equiv-2$, and the number is $16\cdot4-1=63\equiv8$. The squares modulo $11$ are $0,1,3,4,5,9$, so $8$ is not a square.
+
+\emph{The congruences for $A$.} Let $\rho=(1,-1,-1,1,1,\dots)$, $\rho'=(-6,6,6,-6,-6,\dots)$ and $\omega=(0,-1,0,1,0,\dots)$. Conditions \eqref{eq:odd} and \eqref{eq:even} read
+\begin{align}
+ (-1)^lA_{2l+2}&\equiv b_{l+2}+\rho_{l+2}\pmod3,\label{eq:A1}\\
+ (-1)^lA_{2l+1}&\equiv4-3(b_{l+1}+\rho_{l+1})\pmod9,\label{eq:A2}\\
+ (-1)^lA_{2l+1}&\equiv8(b_{l+1}+\rho'_{l+1})\pmod{11},\label{eq:A3}\\
+ (-1)^lA_{2l}&\equiv4+11\bigl(8(b_{l+1}+\rho'_{l+1})+\omega_l\bigr)\pmod{121}.\label{eq:A4}
+\end{align}
+By \eqref{eq:lambda} and \eqref{eq:b},
+\[
+ b_{2r+1}=\tfrac12\bigl(\lambda_{r+1}-(-1)^{r}\bigr),\qquad b_{2r+2}=\tfrac12\bigl(\lambda_{r+1}+(-1)^r\bigr),
+\]
+which gives the last two columns of Table~\ref{tab:A}. For $l=2r$ and for $l=2r+1$, the terms of $A$ in \eqref{eq:A2}--\eqref{eq:A4} belong to the block with index $r$, and $b_{l+1}$ is $b_{2r+1}$ or $b_{2r+2}$. So both sides depend only on the row of Table~\ref{tab:A}, and there are eight cases for each congruence. In \eqref{eq:A1}, put $l+2=2r+2$ or $l+2=2r+1$; the term of $A$ is then $A_{4r+2}$ or $A_{4r}$, and again both sides depend only on the row of the table. The verification is immediate. For example, let $r$ be even and $\lambda_{r+1}=1$. For $l=2r$, the right side of \eqref{eq:A4} is $4+11(8\cdot6+0)=532\equiv48$ and $A_{4r}=169\equiv48\pmod{121}$. For $l=2r+1$ it is $4+11(8\cdot7-1)=609\equiv4$ and $-A_{4r+2}=-117\equiv4\pmod{121}$.
+
+\emph{The congruences for $B$.} Let $\rho=(0,2,0,-2,0,\dots)$, $\rho'=(7,6,-7,-6,7,\dots)$ and $\omega=(4,0,-4,0,4,\dots)$. The conditions read
+\begin{align}
+ (-1)^lB_{2l+2}&\equiv b_{l+1}+\rho_{l+1}\pmod3,\label{eq:B1}\\
+ (-1)^lB_{2l+1}&\equiv1+3(b_{l+1}+\rho_{l+1})\pmod9,\label{eq:B2}\\
+ (-1)^lB_{2l+1}&\equiv b_{l+1}+\rho'_{l+1}\pmod{11},\label{eq:B3}\\
+ (-1)^lB_{2l}&\equiv5+11(b_l+\rho'_l+\omega_l)\pmod{121}.\label{eq:B4}
+\end{align}
+Each of them involves a single entry of Table~\ref{tab:B}, so there are again eight cases for each congruence. For example, for $l\equiv0\pmod 4$ and $b_l=0$ the right side of \eqref{eq:B4} is $5+11\cdot11\equiv5$ and $B_{2l}=126\equiv5\pmod{121}$.
+
+All $64$ cases are also checked by a program in the supplementary material. Finally, every entry of Tables~\ref{tab:A} and~\ref{tab:B} occurs: already the first $64$ terms of either sequence contain all of its seven values. This completes the proof of Theorem~\ref{thm:main}.\qed
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}\label{rem:eight}
+The eight-value sequence of \cite{SS} is $a_j=441+d_j$ with $d_j=7c_j+3c_{j+1}$, where $c_{2l}=(-1)^l$ and $c_{2l+1}=(-1)^lb_l$. Theorem~\ref{thm:criterion} with $x=y=0$ and $\omega=0$ applies to $e=d$ with $p=3$, $\kappa=7$, $\gamma=1$, $h=0$, $\alpha=1$, $\varepsilon=0$, and to $e=Td$ with $p=7$, $\kappa=\gamma=-3$, $h=1$, $\alpha=2$, $\varepsilon=-1$. This gives another proof of \cite[Theorem~2]{SS}: $H^a_i(n)$ is not divisible by $9$ for even $i$ and not divisible by $49$ for odd $i$. Moreover, \cite[Lemma~3]{SS}, which is derived there from \cite{AB}, is Proposition~\ref{prop:window} for $s\geq1$ and thus also follows from \cite{LS}.
+\end{remark}
+
+\begin{remark}
+The condition $x+y\ne1$ in Proposition~\ref{prop:kernel} cannot be omitted. For $p\in\{3,7,11\}$ and each of the $p$ pairs $(x,y)$ with $x+y=1$, a computation finds $s<24$ and $m\le12$ for which the conclusion fails.
+\end{remark}
+
+\begin{remark}
+We do not know whether Theorem~\ref{thm:criterion} can produce a zero-avoiding sequence with fewer than seven values.
+\end{remark}
+
+\paragraph{Three values.}
+It is an open problem whether three integer values suffice; candidates given by fixed points of morphisms are proposed in \cite[Section~4]{SS}. The sequence $c+2$, with $c$ as in Remark~\ref{rem:eight}, is another candidate. It takes the values $1,2,3$. We have only the following computational evidence.
+
+\begin{proposition}\label{prop:three}
+$H^{c+2}_i(n)\ne0$ for all $i\ge0$ and $1\le n\le4094$.
+\end{proposition}
+\begin{proof}
+We first show that for $K\ge2$ and $n\le2^K-1$ every window $(c_i,\dots,c_{i+2n-2})$ also occurs at a shift $i'\le12\cdot2^K-3$. Let $g=\lfloor i/2\rfloor+1$. The window is determined by the parity of $i$, the parity of $g$, and the terms $\lambda_g,\dots,\lambda_{g+n}$, whose number is at most $2^K$. If $t+1=2^vu$ with $u$ odd, then $\lambda_t=1$ if $u\equiv1\pmod4$ and $\lambda_t=-1$ otherwise. Hence $\lambda_t$ is determined by $t+1$ modulo $2^{K+1}$ unless $2^K\mid t+1$. Exactly one $t_0\in[g,g+2^K)$ satisfies $2^K\mid t_0+1$; let $t_0+1=2^Kq$. Among the integers $3$ and $5$ if $q$ is odd, and among $2$ and $6$ if $q$ is even, there is a $q'$ with $\lambda_{2^Kq'-1}=\lambda_{t_0}$. Put $g'=g+2^K(q'-q)$. Then $g'\equiv g\pmod{2^{K+1}}$, the terms of $\lambda$ at $g',\dots,g'+n$ agree with those at $g,\dots,g+n$, and $1\le g'\le6\cdot2^K-1$. So $i'=i+2(g'-g)$ has the required property.
+
+For $K=12$ it remains to consider $n\le4094$ and $i\le49149$. We computed these determinants modulo the prime $2^{61}-1$ with the Desnanot--Jacobi identity
+\[
+ H_i(n+1)\,H_{i+2}(n-1)=H_i(n)\,H_{i+2}(n)-H_{i+1}(n)^2 .
+\]
+All residues are nonzero, so that all divisions are legitimate. The program is part of the supplementary material.
+\end{proof}
+
+\section*{Supplementary material}
+The supplementary archive contains the programs for the finite checks in Section~\ref{sec:proof}, for Proposition~\ref{prop:three}, and for numerical tests of the other statements, with a description of how to run them. The proofs in Sections~\ref{sec:paper} to~\ref{sec:proof} do not depend on a computer.
+
+\section*{Declaration on the use of artificial intelligence}
+The proofs, the programs and the text of this paper were developed with substantial use of Claude (Anthropic), including the model Claude Opus 5.6. The sequence $B$ was found by a computer search designed with the same tool. OpenAI Codex was used in earlier exploratory searches; none of their results is used here.
+\textbf{[To be completed by the author before submission: which proofs and computations the author has checked personally, and a statement of responsibility for the content.]}
+
+\section*{Declarations}
+The author received no funding for this work and declares no competing interests.
+
+\begin{thebibliography}{99}
+\bibitem{AB} F.~Adiceam and D.~Badziahin, On the $P(t)$-adic Littlewood conjecture in characteristics $\ell\equiv3\pmod 4$, \emph{Adv. Math.} \textbf{503} (2026), Article 111213; arXiv:2509.12826.
+\bibitem{Cav} C.~de Souza Cavalcante, A verified Dakota number-wall certificate for nonvanishing shifted Hankel determinants, preprint, version 2 (2026), \href{https://doi.org/10.5281/zenodo.22253667}{doi:10.5281/zenodo.22253667}.
+\bibitem{LS} L.~Lai and J.~Sprang, On the $P(t)$-adic Littlewood conjecture in odd characteristics, preprint, arXiv:2606.00633v1 (30 May 2026).
+\bibitem{MT} B.~de Mathan and O.~Teuli\'e, Probl\`emes diophantiens simultan\'es, \emph{Monatsh. Math.} \textbf{143} (2004), 229--245.
+\bibitem{OWR} J.~Shallit, On patterns and pattern avoidance, in: \emph{Mini-Workshop: Combinatorics on Words}, Oberwolfach Report 37/2010 (2010), Problems 43 and 44, 2233--2234.
+\bibitem{SS} C.~Shallit and J.~Shallit, A sequence over an integer alphabet of size 8 with all nonzero shifted Hankel determinants, preprint, arXiv:2612.10148v3 (16 December 2026).
+\end{thebibliography}
+\end{document}

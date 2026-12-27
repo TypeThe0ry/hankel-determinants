@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\emergencystretch=4em
+\raggedbottom
+\newtheorem{theorem}{Theorem}[subsection]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sS}{\mathcal S}
+\newcommand{\XY}[2]{\mathcal{#1}\!\mathcal{#2}}
+\title[Hankel determinants of the base-$b$ sum of digits]{Hankel determinants of the base-$b$ sum of digits:\\ vanishing, coranks and all shifts}
+\author{Yutian Fu}
+\address{UWCSEA Dover, Singapore}
+\date{25 December 2026 (draft)}
+\subjclass[2020]{Primary 11A63; Secondary 11C20, 15A15, 11B85}
+\keywords{sum of digits, Hankel determinant, $b$-adic valuation, automatic sequence}
+\begin{document}
+\begin{abstract}
+Let $b\ge3$ and let $s_b(m)$ be the sum of the base-$b$ digits of $m$. Sobolewski and Ulas asked for base-$b$ analogues of their results on the Hankel determinants of binary digit sums, and for the Hankel determinants of shifted digital sequences. We determine, for every shift $k\ge0$, the orders $n$ at which $[s_b(i+j+k)]_{0\le i,j<n}$ is singular: apart from $(n,k)=(1,0)$, this happens if and only if, for some $l\ge1$, the remainders of $n$ and of $n+k$ modulo $b^l$ both lie in $[b^{l-1}+2,\,b^l-b^{l-1}-1]$. For $k=0$ this says that $\det[s_b(i+j)]\ne0$ exactly when $n\ge2$ and $n\in\{d,d+1,d+2\}$ for an integer $d$ whose base-$b$ digits are all $0$ or $b-1$; we show moreover that the corank is the distance from $n$ to this set, that for arbitrary weights the determinants vanish outside the same set, and we evaluate them, up to sign, inside it. We obtain the analogous statements for the sequence $1+\nu_b(m)$, $\nu_b$ the $b$-adic valuation, and show that the Hankel determinant of the number of digits $2$ in ternary expansions vanishes exactly when $2n-1$ is a power of $3$, while the one for the digit $1$ never vanishes for $n\ge2$. The proofs remove the last base-$b$ digit and are elementary.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+This paper has two parts. Section~\ref{partI} treats the unshifted determinants $\det[s_b(i+j)]$ (Theorem~\ref{I:main}), their coranks (Corollary~\ref{I:corank}), arbitrary digit weights (Theorems~\ref{I:weighted} and~\ref{I:values}), the valuation sequence (Theorem~\ref{I:val}) and two ternary digit-counting sequences (Theorems~\ref{I:T:thmmain} and~\ref{I:T:thmone}). Section~\ref{partS} determines the singular orders for every shift $k$ (Theorem~\ref{S:main}); for $k=0$ it gives a second proof of Theorem~\ref{I:main}. The two sections use the same reduction, which removes the last base-$b$ digit, but are written to be read independently, and each fixes its own notation; in particular the symbols $H_n$, $W$, $\sigma$ and $\theta$ are defined separately in each. Each section ends with a list of the numerical checks made for it; the proofs do not depend on them, except that the machine proofs with Walnut in Section~\ref{S:sec:verif} are offered as an additional check.
+
+\input{parts}
+
+\section*{Use of AI tools}
+This work was carried out with substantial assistance from AI systems. Section~\ref{partI} was produced with Claude Mythos 5.2 (Anthropic; model identifier \texttt{claude-mythos-5-2}), used through Claude Code version 2.1.348: the AI system found the statements experimentally, devised the proofs, wrote and ran the programs, searched for prior work, and drafted the text. A second AI system, OpenAI Codex (codex-cli 0.177.4, model \texttt{gpt-6.1-sol}), was used four times as a referee of drafts of that section; three of its remarks led to changes of wording. A separate instance of the first system, which had not seen the proofs, read the complete draft of that section as a referee; it found no error in any theorem, proposition, lemma or corollary; one remark (Remark~\ref{I:rem:values}) was incorrect and was corrected, one omitted step was added to the proof of Theorem~\ref{I:values}, and several wordings were changed. On 23 December 2026 the statements on earlier work were revised with Claude Opus 5.6 and Claude Opus 5.5 (model identifiers \texttt{claude-opus-5-6}, \texttt{claude-opus-5-5}; the tool switches between them), used through Claude Code version 2.1.354; that revision changed no mathematical statement or proof.
+
+Section~\ref{partS} (statements, proofs, programs and text) was produced by Claude Opus 5.5 (model identifier \texttt{claude-opus-5-5}), used through Claude Code version 2.1.354, on 23 and 24 December 2026, extending the unpublished manuscript~\cite{F4}, produced in the same way. The machine proofs of Section~\ref{S:sec:verif} were made with Walnut 8.0-alpha, which is not an AI system. Three further instances of the same model, run as sub-agents, each checked one part of that section independently, reading every proof by hand and writing their own exact-arithmetic checks; none found a false statement; they found one gap (Lemma~\ref{S:cycle} (P1) was used for $\mu=1$ without its hypothesis $D_q\ne0$, which is not needed there), several incomplete justifications and some unclear wording, all corrected. The two sections were assembled into this paper on 25 December 2026 with Claude Opus 5.5 in Claude Code 2.1.354, changing only cross-references and the introduction.
+
+These checks are AI checks of AI-produced work and do not replace review by a human mathematician. The search for prior work was made with web searches and the public interfaces of arXiv, Zenodo and OpenAlex. The paper has not been read by a human referee. The author directed the project and is responsible for the content.
+
+\section*{Statements and declarations}
+\emph{Funding.} No funding was received for this work.\\
+\emph{Competing interests.} The author has no competing interests to declare.\\
+\emph{Data availability.} No data sets were generated or analyzed. The programs, their logs and the Walnut command files used for the checks listed at the end of Sections~\ref{partI} and~\ref{partS} are in the supplementary material of this paper.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{F3} Y.~Fu, \emph{A block-circulant identity for digit-counting sequences and the Hankel determinants of the shifted sum of digits}, manuscript, 2026.
+\bibitem{F4} Y.~Fu, \emph{The singular Hankel matrices of the shifted ternary sum of digits}, manuscript, 2026.
+\bibitem{Walnut} H.~Mousavi, \emph{Automatic theorem proving in Walnut}, preprint, arXiv:1603.06017, 2016; J.~Shallit, \emph{The Logical Approach to Automatic Sequences}, Cambridge University Press, 2022.
+\bibitem{He} Z.~He, \emph{Finite-state and division-free recursions for digital Hankel determinants}, Zenodo, doi:10.5281/zenodo.25117494, 2026 (record removed; abstract indexed by OpenAlex as W7250730930).
+\bibitem{Sch1} S.~Schubr, \emph{Binary digit Hankel determinants: formulas, zeros, and automaticity}, Zenodo, doi:10.5281/zenodo.25336111, 2026.
+\bibitem{Sch2} S.~Schubr, \emph{Zero sets of binary-digit Hankel determinants: runs, infinitude and non-automaticity at roots of unity}, Zenodo, doi:10.5281/zenodo.25519836, 2026.
+\bibitem{SU} B.~Sobolewski and M.~Ulas, \emph{Hankel determinants of weighted binary sums of digits}, preprint, arXiv:2607.09376v1, 2026.
+\bibitem{FKS} R.~Fokkink, C.~Kraaikamp and J.~Shallit, \emph{Hankel matrices for the period-doubling sequence}, Indag.\ Math.\ \textbf{28} (2017), 108--119.
+\bibitem{HH} Y. Hu and G.-N. Han, \emph{On the automaticity of the Hankel determinants of a family of automatic sequences}, preprint, arXiv:1806.05864, 2018.
+\bibitem{Iohvidov} I.~S. Iohvidov, \emph{Hankel and Toeplitz Matrices and Forms: Algebraic Theory}, Birkh\"auser, 1982.
+\bibitem{WW} Z.-X. Wen and W. Wu, \emph{Hankel determinants of the Cantor sequence}, preprint, arXiv:1407.3578, 2014.
+\end{thebibliography}
+\end{document}

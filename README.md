@@ -1,0 +1,43 @@
+# Hankel determinants of digital and morphic sequences
+
+Five research drafts by Yutian Fu, manuscript snapshot of 25 December 2026.
+
+**Review status.** AI systems produced most of the mathematics, proofs, code and prose under the author’s direction. The author reports a preliminary human check. These drafts have not been peer reviewed. Correctness and priority remain open to scrutiny. See each PDF for the detailed AI disclosure.
+
+The PDFs and TeX files preserve the original drafts. The comparison notes below supplement their literature reviews. In particular, please read the update for paper 05 before citing it.
+
+## 01 · [Hankel determinants of the base-b sum of digits: vanishing, coranks and all shifts](01_base_b_digit_sums/paper.pdf)
+
+The candidate advance is an explicit singularity criterion for every shift in bases b ≥ 3. Earlier work attributed to Z. He reportedly gives recursions. Its full text was unavailable for comparison.
+
+[TeX](01_base_b_digit_sums/source) · [Supplement](01_base_b_digit_sums/supplement.zip)
+
+## 02 · [Hankel determinants of digit-counting sequences: a last-digit reduction and zero sets in every base](02_digit_counts/paper.pdf)
+
+The concrete claims concern zero sets for selected digits and families of bases. A general recursion does not classify every digit. The extent of overlap with He’s recursion remains uncertain. The ternary examples also appear in draft 01.
+
+[TeX](02_digit_counts/source) · [Supplement](02_digit_counts/supplement.zip)
+
+## 03 · [Zeros of the binary-digit Hankel determinants of Sobolewski and Ulas](03_zeros_roots_of_unity/paper.pdf)
+
+[Schubr, edition 3](https://research.luminaryoddities.org/LO-2026-0699) already gives non-automaticity in bases that are powers of two. The proposed extensions include all integer bases, quantitative density bounds and arithmetic restrictions on roots. The finite search has explicit exceptions.
+
+[TeX](03_zeros_roots_of_unity/source) · [Supplement](03_zeros_roots_of_unity/supplement.zip)
+
+## 04 · [Linear rank bounds for the shifted Hankel matrices of Shallit's four-letter morphic word](04_rank_bound_shallit9/paper.pdf)
+
+[ProofRush](https://github.com/yoshi0703/ProofRush/releases/tag/shallit-hankel-v0.1.0) already provides a linear rank bound. This draft claims rank at least 0.6143 n uniformly and 0.9748 n for n ≥ 2⁴⁸. Full nonsingularity for arbitrary orders and shifts remains unproved here.
+
+[TeX](04_rank_bound_shallit9/source) · [Supplement](04_rank_bound_shallit9/supplement.zip)
+
+## 05 · [Zero-avoiding integer sequences with seven values](05_seven_values/paper.pdf)
+
+**Related work update.** [Henry Chan Jung, 25 December 2026](https://www.transoperability.com/research/1300/) also gives a proof for the Shallit–Shallit sequence A using period-four perturbations. No priority is claimed for A or that technique. The separate example B uses {26, 50, 61, 62, 126, 137, 841}. Whether B is equivalent to a known construction remains to be checked.
+
+[TeX](05_seven_values/source) · [Supplement](05_seven_values/supplement.zip)
+
+## Checking small examples
+
+Run `python3 checks.py` with assertions enabled. This additional AI-written script uses fraction-free elimination on integer matrices. It tests small examples of one claim per draft and prints the tested ranges. It cannot establish the infinite statements or validate the full computational certificates. The original computational materials are in each supplement.
+
+For corrections, please open an issue with the paper number, theorem or page, and a reproducible example or reference.
