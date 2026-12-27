@@ -2,6 +2,18 @@
 
 Five research drafts by Yutian Fu, manuscript snapshot of 25 December 2026.
 
+The collection studies when shifted Hankel matrices are singular, how their ranks grow, and how digit expansions determine zero sets. It connects number theory, automatic sequences and combinatorics on words.
+
+[Download v0.1.0](https://github.com/TypeThe0ry/hankel-determinants/releases/tag/v0.1.0) · [Exact checks](checks.py) · [Citation metadata](CITATION.cff)
+
+| Research question | Manuscript |
+| --- | --- |
+| Which shifts and orders give singular matrices for base-b digit sums? | [01 · Digit sums](01_base_b_digit_sums/paper.pdf) |
+| Which digit-counting sequences have explicit determinant zero sets? | [02 · Digit counts](02_digit_counts/paper.pdf) |
+| Are zero sets at roots of unity automatic in any base? | [03 · Weighted binary digits](03_zeros_roots_of_unity/paper.pdf) |
+| How large is the rank for Shallit’s four-letter morphic word? | [04 · Rank bounds](04_rank_bound_shallit9/paper.pdf) |
+| Can period-four perturbations of the paperfolding sequence avoid all zero determinants? | [05 · Seven values](05_seven_values/paper.pdf) |
+
 **Review status.** AI systems produced most of the mathematics, proofs, code and prose under the author’s direction. The author reports a preliminary human check. These drafts have not been peer reviewed. Correctness and priority remain open to scrutiny. See each PDF for the detailed AI disclosure.
 
 The PDFs and TeX files preserve the original drafts. The comparison notes below supplement their literature reviews. In particular, please read the update for paper 05 before citing it.
@@ -41,3 +53,7 @@ The concrete claims concern zero sets for selected digits and families of bases.
 Run `python3 checks.py` with assertions enabled. This additional AI-written script uses fraction-free elimination on integer matrices. It tests small examples of one claim per draft and prints the tested ranges. It cannot establish the infinite statements or validate the full computational certificates. The original computational materials are in each supplement.
 
 For corrections, please open an issue with the paper number, theorem or page, and a reproducible example or reference.
+
+## Citation
+
+For an individual draft, cite Yutian Fu, the title printed on the PDF, the manuscript date (25 December 2026), and the [versioned collection](https://github.com/TypeThe0ry/hankel-determinants/tree/v0.1.0). Include the paper number and theorem number when reporting a check. The release date refers to the repository snapshot.

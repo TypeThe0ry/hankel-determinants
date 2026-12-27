@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Cite the individual manuscript for its mathematical claims. Cite this snapshot for the accompanying code and checks."
+type: software
+title: "Hankel determinants of digital and morphic sequences — research drafts and computational supplements"
+authors:
+  - family-names: Fu
+    given-names: Yutian
+version: "0.1.0"
+date-released: 2026-12-27
+repository-code: "https://github.com/TypeThe0ry/hankel-determinants"
+keywords:
+  - Hankel determinants
+  - automatic sequences
+  - combinatorics on words
+  - digital sums
+  - computational number theory
+  - paperfolding sequence
