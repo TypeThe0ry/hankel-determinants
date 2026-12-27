@@ -41,6 +41,8 @@ We give a proof for their seven-value sequence and construct another zero-avoidi
 Both results follow from one criterion, which concerns perturbations of the paperfolding sequence by sequences of period four and reduces each case to a finite list of congruences.
 The proofs are self-contained. They combine a parity descent for the paperfolding sequence modulo primes $p\equiv3\pmod4$, due to Lai and Sprang, with a transfer to the perturbed sequences and an analysis of the determinants modulo $p^2$.
 \end{abstract}
+\noindent\textbf{Related work.} \href{https://www.transoperability.com/research/1300/}{Henry Chan Jung (25 December 2026)} also gives a proof for the Shallit--Shallit sequence $A$ using period-four perturbations. We claim no priority for $A$ or this technique. Whether the example $B$ is equivalent to a known construction remains open here.
+
 
 \noindent\textbf{2020 Mathematics Subject Classification.} Primary 11C20; Secondary 11B85, 15B05, 68R15.
 
@@ -127,7 +129,7 @@ The argument of \cite{SS} for eight values rests on a theorem of Adiceam and Bad
 Lai and Sprang \cite{LS} gave counterexamples in every odd characteristic with a much shorter proof, and for $p\equiv3\pmod4$ their series is the one of \cite{AB}.
 The key property in their proof \cite[Proposition~2.3]{LS} is, for $p\equiv3\pmod4$, the statement that we need about $\lambda$ (Proposition~\ref{prop:window} below).
 Our proof of it is a version of theirs, written in terms of the sequence $\lambda$. We include it because the identity on which it rests, Lemma~\ref{lem:quad}, is used again for the perturbed sequences, and because it makes the paper self-contained.
-The new part of the paper consists of Sections~\ref{sec:kernel} to~\ref{sec:proof}.
+The argument is developed in Sections~\ref{sec:kernel} to~\ref{sec:proof}.
 
 \paragraph{Strategy.}
 The starting point is a quadratic identity (Lemma~\ref{lem:quad}): if a polynomial $Q$ acts on $\lambda$ through the shift operator, then an alternating sum of the resulting values, weighted by the coefficients of $Q$, equals $\pm Q(\ii)Q(-\ii)$.
@@ -403,8 +405,10 @@ All residues are nonzero, so that all divisions are legitimate. The program is p
 The supplementary archive contains the programs for the finite checks in Section~\ref{sec:proof}, for Proposition~\ref{prop:three}, and for numerical tests of the other statements, with a description of how to run them. The proofs in Sections~\ref{sec:paper} to~\ref{sec:proof} do not depend on a computer.
 
 \section*{Declaration on the use of artificial intelligence}
+Across this project, Yutian Fu selected open problems posed by Shallit, formulated conjectures and directed the research. Fu reports preliminary checks of proofs and ran verification programs. The scope of these checks has not been itemized by paper. They do not establish independent verification of all results. AI systems produced most of the mathematics, proofs, code and prose. The tool details below follow the manuscript. Fu does not recall the complete model history.
+
 The proofs, the programs and the text of this paper were developed with substantial use of Claude (Anthropic), including the model Claude Opus 5.6. The sequence $B$ was found by a computer search designed with the same tool. OpenAI Codex was used in earlier exploratory searches; none of their results is used here.
-\textbf{[To be completed by the author before submission: which proofs and computations the author has checked personally, and a statement of responsibility for the content.]}
+
 
 \section*{Declarations}
 The author received no funding for this work and declares no competing interests.
