@@ -1,0 +1,13 @@
+n  16 windows  210  ln|H| min      8.8 (k=754) median     15.7  (min-med)/n -0.432  1%-quantile/n gap -0.323 | /(n ln n): min 0.198 med 0.354 | GS min_i|R_ii|: min over windows 0.0228 (k=754, at column 15) median 0.916
+n  24 windows  322  ln|H| min     18.6 (k=741) median     26.2  (min-med)/n -0.316  1%-quantile/n gap -0.277 | /(n ln n): min 0.243 med 0.343 | GS min_i|R_ii|: min over windows 0.00757 (k=247, at column 23) median 1.04
+n  32 windows  434  ln|H| min     26.1 (k=726) median     36.0  (min-med)/n -0.308  1%-quantile/n gap -0.254 | /(n ln n): min 0.236 med 0.325 | GS min_i|R_ii|: min over windows 0.00641 (k=1520, at column 31) median 0.821
+n  48 windows  658  ln|H| min     49.5 (k=328) median     59.1  (min-med)/n -0.200  1%-quantile/n gap -0.135 | /(n ln n): min 0.267 med 0.318 | GS min_i|R_ii|: min over windows 0.00525 (k=328, at column 47) median 0.731
+n  64 windows  882  ln|H| min     71.0 (k=266) median     83.1  (min-med)/n -0.190  1%-quantile/n gap -0.165 | /(n ln n): min 0.267 med 0.312 | GS min_i|R_ii|: min over windows 0.00276 (k=312, at column 63) median 0.723
+n  96 windows 1330  ln|H| min    114.4 (k=661) median    133.7  (min-med)/n -0.202  1%-quantile/n gap -0.151 | /(n ln n): min 0.261 med 0.305 | GS min_i|R_ii|: min over windows 0.00209 (k=850, at column 95) median 0.581
+n 128 windows 1778  ln|H| min    164.5 (k=479) median    188.5  (min-med)/n -0.187  1%-quantile/n gap -0.143 | /(n ln n): min 0.265 med 0.303 | GS min_i|R_ii|: min over windows 0.00155 (k=479, at column 127) median 0.616
+n 192 windows 2674  ln|H| min    253.0 (k=1316) median    304.7  (min-med)/n -0.269  1%-quantile/n gap -0.233 | /(n ln n): min 0.251 med 0.302 | GS min_i|R_ii|: min over windows 1.55e-05 (k=313, at column 191) median 0.571
+n 256 windows 3570  ln|H| min    395.1 (k=1247) median    430.6  (min-med)/n -0.139  1%-quantile/n gap -0.119 | /(n ln n): min 0.278 med 0.303 | GS min_i|R_ii|: min over windows 0.000788 (k=390, at column 255) median 0.519
+n 384 windows 5362  ln|H| min    630.3 (k=2648) median    695.2  (min-med)/n -0.169  1%-quantile/n gap -0.142 | /(n ln n): min 0.276 med 0.304 | GS min_i|R_ii|: min over windows 7.59e-05 (k=1906, at column 383) median 0.42
+n 512 windows 7154  ln|H| min    895.3 (k=3643) median    968.4  (min-med)/n -0.143  1%-quantile/n gap -0.123 | /(n ln n): min 0.280 med 0.303 | GS min_i|R_ii|: min over windows 0.000259 (k=1205, at column 511) median 0.426
+
+[exited with code 0]

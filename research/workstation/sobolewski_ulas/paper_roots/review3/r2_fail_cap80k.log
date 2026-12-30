@@ -1,0 +1,2 @@
+(2, 1, 1, 1, 1, 2) (2, 2, 1, 1, 2, 2, 1) {'states': 52696, 'on_paths': 6, 'unres': 0, 'acyclic': True, 'paths': [(2, 1, 1, 1, 1, 2)], 'ok': True}
+EXIT 0

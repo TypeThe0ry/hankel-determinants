@@ -1,0 +1,7 @@
+("a0 U=-1/K', Ut=1/K", True) 396
+(0, 'G!=0', True, True, 'r<0') 396
+(1, 'G!=0', True, True, 'r<0') 53
+(2, 'G!=0', True, True, 'r<0') 6
+(3, 'G!=0', True, True, 'r<0') 1
+nonregular 221
+regular hat pairs with G=0 (m,q,r',Y): []

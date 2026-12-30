@@ -1,0 +1,129 @@
+nonsingular orders <= N: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 157]
+det H5_1 = 3
+red53 explicit done
+r530-r532 done
+hat2 done
+q=0 class=q0
+q=1: Phat_1(t_1)/Phihat_1 = 11/4  t_1 = 9/4  det H5_4 = 88
+q=1 class=q1
+q=2 class=532
+q=3 class=deg1
+q=4 class=deg2
+q=5 class=532
+q=6 class=530
+q=7 class=530
+q=8 class=532
+q=9 class=deg1
+q=16 class=deg2
+q=17 class=532
+q=18 class=530
+q=19 class=530
+q=20 class=532
+q=21 class=deg1
+q=22 class=deg2
+q=23 class=532
+q=24 class=530
+q=25 class=530
+q=26 class=532
+q=27 class=deg1
+q=52 class=deg2
+q=53 class=532
+q=54 class=530
+q=55 class=530
+q=56 class=532
+q=57 class=deg1
+q=58 class=deg2
+q=59 class=532
+q=60 class=530
+q=61 class=530
+q=62 class=532
+q=63 class=deg1
+q=70 class=deg2
+q=71 class=532
+q=72 class=530
+q=73 class=530
+q=74 class=532
+q=75 class=deg1
+q=76 class=deg2
+q=77 class=532
+q=78 class=530
+q=79 class=530
+q=80 class=532
+need-q list covered
+532 ok u=0
+532 ok u=1
+532 ok u=2
+532 ok u=5
+532 ok u=6
+532 ok u=7
+532 ok u=8
+532 ok u=17
+532 ok u=18
+532 ok u=19
+532 ok u=20
+532 ok u=23
+532 ok u=24
+532 ok u=25
+532 ok u=26
+532 ok u=53
+532 ok u=54
+532 ok u=55
+532 ok u=56
+532 ok u=59
+532 ok u=60
+532 ok u=61
+532 ok u=62
+532 ok u=71
+532 ok u=72
+532 ok u=73
+532 ok u=74
+532 ok u=77
+532 ok u=78
+532 ok u=79
+532 ok u=80
+  (i) u=2 |T31/T3|=6  2|delta||r+1|=6  paper c|D_{u+1}||r+1|=6
+  (ii) u=2 |T32/T31|=8/3  2|delta r|/|r+1|=8/3  paper |delta r|/|r+1|=4/3
+530 ok u=2
+  (i) u=6 |T31/T3|=11/2  2|delta||r+1|=11/2  paper c|D_{u+1}||r+1|=22
+  (ii) u=6 |T32/T31|=6/11  2|delta r|/|r+1|=6/11  paper |delta r|/|r+1|=3/11
+530 ok u=6
+  (i) u=8 |T31/T3|=304/3  2|delta||r+1|=304/3  paper c|D_{u+1}||r+1|=1216/3
+  (ii) u=8 |T32/T31|=52/19  2|delta r|/|r+1|=52/19  paper |delta r|/|r+1|=26/19
+530 ok u=8
+  (i) u=18 |T31/T3|=71/13  2|delta||r+1|=71/13  paper c|D_{u+1}||r+1|=1136
+  (ii) u=18 |T32/T31|=11/284  2|delta r|/|r+1|=11/284  paper |delta r|/|r+1|=11/568
+530 ok u=18
+  (i) u=20 |T31/T3|=82/11  2|delta||r+1|=82/11  paper c|D_{u+1}||r+1|=82/11
+  (ii) u=20 |T32/T31|=24/41  2|delta r|/|r+1|=24/41  paper |delta r|/|r+1|=12/41
+530 ok u=20
+  (i) u=24 |T31/T3|=280/3  2|delta||r+1|=280/3  paper c|D_{u+1}||r+1|=71680/3
+  (ii) u=24 |T32/T31|=304/35  2|delta r|/|r+1|=304/35  paper |delta r|/|r+1|=152/35
+530 ok u=24
+  (i) u=26 |T31/T3|=19708/19  2|delta||r+1|=19708/19  paper c|D_{u+1}||r+1|=1049411584/19
+  (ii) u=26 |T32/T31|=1040/379  2|delta r|/|r+1|=1040/379  paper |delta r|/|r+1|=520/379
+530 ok u=26
+  (i) u=54 |T31/T3|=1419/260  2|delta||r+1|=1419/260  paper c|D_{u+1}||r+1|=151117824
+  (ii) u=54 |T32/T31|=71/18447  2|delta r|/|r+1|=71/18447  paper |delta r|/|r+1|=71/36894
+530 ok u=54
+  (i) u=56 |T31/T3|=131/284  2|delta||r+1|=131/284  paper c|D_{u+1}||r+1|=33536/71
+  (ii) u=56 |T32/T31|=11/262  2|delta r|/|r+1|=11/262  paper |delta r|/|r+1|=11/524
+530 ok u=56
+  (i) u=60 |T31/T3|=153/22  2|delta||r+1|=153/22  paper c|D_{u+1}||r+1|=306/11
+  (ii) u=60 |T32/T31|=82/153  2|delta r|/|r+1|=82/153  paper |delta r|/|r+1|=41/153
+530 ok u=60
+  (i) u=62 |T31/T3|=4240/41  2|delta||r+1|=4240/41  paper c|D_{u+1}||r+1|=16960/41
+  (ii) u=62 |T32/T31|=156/265  2|delta r|/|r+1|=156/265  paper |delta r|/|r+1|=78/265
+530 ok u=62
+  (i) u=72 |T31/T3|=3616/39  2|delta||r+1|=3616/39  paper c|D_{u+1}||r+1|=15166603264/3
+  (ii) u=72 |T32/T31|=70/113  2|delta r|/|r+1|=70/113  paper |delta r|/|r+1|=35/113
+530 ok u=72
+  (i) u=74 |T31/T3|=4176/35  2|delta||r+1|=4176/35  paper c|D_{u+1}||r+1|=280246616064/35
+  (ii) u=74 |T32/T31|=2432/261  2|delta r|/|r+1|=2432/261  paper |delta r|/|r+1|=1216/261
+530 ok u=74
+  (i) u=78 |T31/T3|=36205/38  2|delta||r+1|=36205/38  paper c|D_{u+1}||r+1|=10932222151066910720/19
+  (ii) u=78 |T32/T31|=256204/2785  2|delta r|/|r+1|=256204/2785  paper |delta r|/|r+1|=128102/2785
+530 ok u=78
+  (i) u=80 |T31/T3|=3667680/379  2|delta||r+1|=3667680/379  paper c|D_{u+1}||r+1|=48662160424382331931852800/379
+  (ii) u=80 |T32/T31|=62920/22923  2|delta r|/|r+1|=62920/22923  paper |delta r|/|r+1|=31460/22923
+530 ok u=80
+TOTAL FAILS 0

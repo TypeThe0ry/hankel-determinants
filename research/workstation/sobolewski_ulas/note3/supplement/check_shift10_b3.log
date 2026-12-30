@@ -1,0 +1,13 @@
+=== Lemma on H^(4): ratios of T^(4), theta^(4), last entries, positivity; u < 27 ===
+ok 0.5 s
+=== W^(3): last entries at 3u+1 and 3u+3 ===
+ok 0.8 s
+=== red10: det H^(10)_n, n<100 ===
+ok 1.3 s
+=== P^(4)/Phi: q=3u+1 (Phi=0), closed forms at q=3u+2 (u=3p+2) and q=3u (u=3p+2), lower bounds; u< 27 ===
+ok 1.6 s
+=== Theorem for k=10, n<400 (mod 2^61-1) and the window ===
+ok 23.2 s
+=== coverage of the case analysis, n < 300000 ===
+ok 25.5 s
+all checks passed

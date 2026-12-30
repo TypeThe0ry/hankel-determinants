@@ -1,0 +1,7 @@
+t^2+2t+2 primes [998244353, 1000033] zeros n<=260: [4, 13, 52, 205] ... count 4 primitive compositions (low end first): {(2,)}
+   matches prediction exactly: True
+t^3+3t^2+2t+2 primes [1000003, 998244353] zeros n<=260: [5, 37] ... count 2 primitive compositions (low end first): {(2, 1)}
+   matches prediction exactly: True
+t^3+2t^2+2t+2 primes [1000003, 998244353] zeros n<=260: [] ... count 0 primitive compositions (low end first): set()
+t^2+t+2 primes [1000003, 998244353] zeros n<=260: [7, 55] ... count 2 primitive compositions (low end first): {(1, 2)}
+   matches prediction exactly: True

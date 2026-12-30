@@ -1,0 +1,4 @@
+(1, 6, 1, 1) {'states': 4, 'unresolved': 0, 'cycle': False, 'paths': [(1, 1, 6, 1)]} 0.9
+(7, 1, 1) {'states': 3, 'unresolved': 0, 'cycle': False, 'paths': [(1, 1, 7)]} 1.6
+(2,) {'states': 3, 'unresolved': 0, 'cycle': False, 'paths': [(2,)]} 0.0
+(2, 1, 1, 1, 1, 2) {'states': 2363, 'unresolved': 0, 'cycle': False, 'paths': [(2, 1, 1, 1, 1, 2)]} 27.3

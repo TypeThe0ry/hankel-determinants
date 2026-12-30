@@ -1,0 +1,7 @@
+flint: retained factors 235 len8 120
+flint: shared []
+primitive comps 236 with no retained factor [(1,)] with >1 []
+sympy agrees with flint on lengths >= 1 : True 235
+facmap_9 (len<=8): 235 equal to mine: True
+facmap_16 (len<=8): 235 equal to mine: True
+facmap_16 factors shared between len<=8 and longer comps: 0

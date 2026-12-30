@@ -1,0 +1,60 @@
+p=2 nmax=512 kmax=4096 period=8192 cross=2105509 inside=916910 inner=465110 outer=698583 max_window_used=76 zero_tail=0
+p=2 nmax=512 kmax=4096 period=16384 cross=4208314 inside=1837690 inner=929918 outer=1396302 max_window_used=76 zero_tail=0
+p=2 MATCH doubled_period_cells=2101761 direct_det_cells=12 zeros=1046966 sha256=718bd1b7af130abd05afc1ad840b8d914158ef6e340d555d9cc1720455a64796
+p=2 direct (n,k,H_mod_p): [(61, 400, 0), (64, 4096, 0), (127, 0, 0), (128, 1024, 0), (256, 4096, 0), (257, 1357, 1), (384, 1701, 1), (509, 1, 0), (511, 4095, 0), (512, 0, 0), (512, 2048, 0), (512, 4096, 0)]
+e candidates full_shape full_distinct common_2x16 cumulative_2x16 common_2x8
+0          1 512x4096             1           1               1          1
+1          4 256x2048             4           3               4          3
+2         16 128x1024            16          16              20         16
+3         64 64x512            64          64              84         63
+4        256 32x256           256         254             338        250
+5       1024 16x128          1024        1019            1357        980
+6       4096 8x64          4096        4071            5415       3665
+7      16384 4x32         16384       16155           21409      12074
+8      65536 2x16         62723       62723           82542      30180
+p=2 elapsed_s=2.412
+p=3 nmax=512 kmax=4096 period=8192 cross=2800874 inside=305946 inner=382724 outer=696568 max_window_used=12 zero_tail=0
+p=3 nmax=512 kmax=4096 period=16384 cross=5602423 inside=610946 inner=765636 outer=1393219 max_window_used=12 zero_tail=0
+p=3 MATCH doubled_period_cells=2101761 direct_det_cells=12 zeros=695335 sha256=aebfa060a25541789e218fcf85c107f7b392d8eed9be06e77c6362c3d9c97c45
+p=3 direct (n,k,H_mod_p): [(61, 400, 0), (64, 4096, 0), (127, 0, 1), (128, 1024, 1), (256, 4096, 2), (257, 1357, 1), (384, 1701, 2), (509, 1, 1), (511, 4095, 2), (512, 0, 2), (512, 2048, 1), (512, 4096, 1)]
+e candidates full_shape full_distinct common_2x16 cumulative_2x16 common_2x8
+0          1 512x4096             1           1               1          1
+1          4 256x2048             4           4               5          4
+2         16 128x1024            16          16              21         16
+3         64 64x512            64          64              85         64
+4        256 32x256           256         256             341        256
+5       1024 16x128          1024        1024            1365       1024
+6       4096 8x64          4096        4095            5460       4092
+7      16384 4x32         16384       16382           21842      16340
+8      65536 2x16         65527       65527           87364      65057
+p=3 elapsed_s=2.701
+p=5 nmax=512 kmax=4096 period=8192 cross=3348711 inside=79502 inner=201673 outer=556226 max_window_used=8 zero_tail=0
+p=5 nmax=512 kmax=4096 period=16384 cross=6696544 inside=159234 inner=403673 outer=1112773 max_window_used=8 zero_tail=0
+p=5 MATCH doubled_period_cells=2101761 direct_det_cells=12 zeros=421312 sha256=89d8a41b21c807ffe31d6501aea35df17cdc54ecfd286c5e43fd7abbc90f0035
+p=5 direct (n,k,H_mod_p): [(61, 400, 0), (64, 4096, 3), (127, 0, 1), (128, 1024, 1), (256, 4096, 2), (257, 1357, 2), (384, 1701, 3), (509, 1, 1), (511, 4095, 3), (512, 0, 4), (512, 2048, 4), (512, 4096, 4)]
+e candidates full_shape full_distinct common_2x16 cumulative_2x16 common_2x8
+0          1 512x4096             1           1               1          1
+1          4 256x2048             4           4               5          4
+2         16 128x1024            16          16              21         16
+3         64 64x512            64          64              85         64
+4        256 32x256           256         256             341        256
+5       1024 16x128          1024        1024            1365       1024
+6       4096 8x64          4096        4096            5461       4096
+7      16384 4x32         16384       16384           21845      16384
+8      65536 2x16         65536       65536           87381      65535
+p=5 elapsed_s=2.480
+p=7 nmax=512 kmax=4096 period=8192 cross=3589763 inside=30269 inner=116824 outer=449256 max_window_used=7 zero_tail=0
+p=7 nmax=512 kmax=4096 period=16384 cross=7179059 inside=60783 inner=233917 outer=898465 max_window_used=7 zero_tail=0
+p=7 MATCH doubled_period_cells=2101761 direct_det_cells=12 zeros=299414 sha256=421d6c6a6360c1ff55524805f8f07caec0f4824c5b385d9755cd10ae139e573f
+p=7 direct (n,k,H_mod_p): [(61, 400, 3), (64, 4096, 4), (127, 0, 1), (128, 1024, 0), (256, 4096, 2), (257, 1357, 6), (384, 1701, 2), (509, 1, 2), (511, 4095, 3), (512, 0, 3), (512, 2048, 2), (512, 4096, 2)]
+e candidates full_shape full_distinct common_2x16 cumulative_2x16 common_2x8
+0          1 512x4096             1           1               1          1
+1          4 256x2048             4           4               5          4
+2         16 128x1024            16          16              21         16
+3         64 64x512            64          64              85         64
+4        256 32x256           256         256             341        256
+5       1024 16x128          1024        1024            1365       1024
+6       4096 8x64          4096        4096            5461       4096
+7      16384 4x32         16384       16384           21845      16384
+8      65536 2x16         65536       65536           87381      65536
+p=7 elapsed_s=2.323

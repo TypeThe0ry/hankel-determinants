@@ -1,0 +1,130 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cG}{\widetilde{\mathcal{G}}}
+\newcommand{\w}{\mathbf{w}}
+\newcommand{\N}{\mathbb{N}}
+\title[Hankel determinants at twice a root of unity]{The binary-digit Hankel determinants at twice a root of unity: a short proof of the Sobolewski--Ulas conjecture}
+\author{Yutian Fu}
+\address{UWCSEA Dover, Singapore}
+\date{24 December 2026 (draft)}
+\begin{document}
+\begin{abstract}
+Let $H(n,t)$ be the Hankel determinant of order $n$ of the binary sum of digits in which the $j$th digit has weight $t^j$. Sobolewski and Ulas showed that for a root of unity $\zeta$ of order $d\ge2$ the determinant $H(n,2\zeta)$ vanishes on an explicit set $A_d$ of orders, and conjectured that it vanishes nowhere else; the conjecture was proved in the trureturing repository. We give a short proof, from the product form of the recursion of Sobolewski and Ulas: $H(n,2\zeta)\ne0$ if and only if the binary expansion of $n-1$ either has all runs shorter than $d$, or has exactly one run of length at least $d$, of length exactly $d$, with at most one run below it. As a consequence the number of $n\le X$ with $H(n,2\zeta)\ne0$ has exact order $\log X$ for $d=2$ and $X^{\log_2\rho_{d-1}}$ for $d\ge3$, where $\rho_{d-1}$ is the $(d-1)$-bonacci constant; this shows that the upper bounds of Sobolewski and Ulas are sharp. The description is equivalent to Schubr's regular language for the zero set; what is new is the short proof of non-vanishing and the matching lower bound.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For complex weights $\w=(w_j)_{j\ge0}$ and $m=\sum_j\varepsilon_j2^j$ with $\varepsilon_j\in\{0,1\}$ let $s_\w(m)=\sum_j\varepsilon_jw_j$ and $\cH_\w(n)=\det[s_\w(i+j)]_{0\le i,j<n}$. For $w_j=t^j$ write $H(n,t)$. Sobolewski and Ulas \cite[Theorem~5.4]{SU} proved that, for a root of unity $\zeta$ of order $d\ge2$, $H(n,2\zeta)=0$ for all $n$ in
+\[
+A_d=\bigcup_{l\ge d+1}\ \bigcup_{s\ge1\ \mathrm{odd}}\bigl[2^ls-z_{d,l},\,2^ls+z_{d,l}+1\bigr],\qquad z_{d,l}=\frac{2^r(2^{\kappa d}-1)}{2^d-1}-\begin{cases}2,&r<d,\\1,&r=d,\end{cases}
+\]
+where $l=\kappa d+r$ with $\kappa\ge1$, $1\le r\le d$. They conjectured \cite[Conjecture~5.7]{SU} that $H(n,2\zeta)\ne0$ for every other $n\ge2$, and asked for a finer description of the set of non-vanishing orders \cite[Problem~6.6]{SU}; their Theorem~5.5 shows that this set is sparse. The conjecture was proved in the trureturing project (issue~\#12688 and pull request~\#12866, merged on 4~October 2026) \cite{TR}, as reported by Schubr \cite[Section~5.1]{Sch}, who also showed that $A_d$ is $2$-automatic by giving a regular language for it \cite[Theorem~5.3]{Sch}. We have not read the trureturing proof. Schubr's run formula \cite[Theorem~3.3]{Sch} excludes exactly the values $t\in\{0\}\cup\{2\zeta\}$, where the determinant $\cG$ in it can vanish; the polynomial form of Proposition~\ref{prop:run} below, with its exponents $E_k$, is what handles these values.
+
+Here we give a short proof that reads the answer off the product form of the recursion of Sobolewski and Ulas, and describe the non-vanishing orders directly by the runs of $n-1$. A \emph{run} of a binary word is a maximal block of equal letters.
+
+\begin{theorem}\label{thm:main}
+Let $\zeta$ be a root of unity of order $d\ge2$ and $n\ge2$. Then $H(n,2\zeta)\ne0$ if and only if the binary word of $n-1$ (without leading zeros)
+\begin{itemize}
+\item[(i)] has all runs of length at most $d-1$, or
+\item[(ii)] has exactly one run of length at least $d$, this run has length exactly $d$, and it is the lowest or the second lowest run.
+\end{itemize}
+Equivalently, $\{n\ge2:H(n,2\zeta)=0\}=A_d\cap\N_{\ge2}$.
+\end{theorem}
+
+In (ii) the run below the long run, if there is one, has length at most $d-1$ by the uniqueness of the long run. For example, for $d=2$ the non-vanishing orders are the $n$ for which $n-1$ is $(10)^j1$, $(10)^j$, $(10)^j11$, $(10)^j110$, $(10)^j100$ or $(10)^j1001$ in binary, $j\ge0$ (with the words beginning with $1$); this agrees with the set $\N_{\ge2}\setminus A_2=\bigcup_k\{n_k-1,n_k,n_k+1\}$, $n_k=\lceil2^{k+2}/3\rceil$, of \cite[Section~5]{SU}, that is, each term of an explicit sequence and its two neighbours.
+
+\begin{corollary}\label{cor:count}
+Let $N_d(X)=\#\{2\le n\le X:H(n,2\zeta)\ne0\}$. Then $N_2(X)\asymp\log X$, and for $d\ge3$, $N_d(X)\asymp X^{\alpha_d}$ with $\alpha_d=\log_2\rho_{d-1}$, where $\rho_{d-1}\in(1,2)$ is the positive root of $x^{d-1}=x^{d-2}+\dots+x+1$. For instance $\alpha_3=\log_2\frac{1+\sqrt5}2=0.6942\ldots$
+\end{corollary}
+
+Sobolewski and Ulas \cite[Theorem~5.5]{SU} proved the upper bounds $N_2(X)\le3\log_2X$ and $N_d(X)=O(X^{\delta_d})$, and recorded $\delta_d<1+\log_2(1-2^{-d})$; in their proof $\delta_d=\log_2R$ where $R$ is the root in $(1,2)$ of $x^{d-1}-x^{d-2}-\dots-1$, that is, $R=\rho_{d-1}$ and $\delta_d=\alpha_d$. Corollary~\ref{cor:count} thus shows that their bounds are sharp up to a constant factor; the new content is the matching lower bound, which rests on the non-vanishing part of Theorem~\ref{thm:main}. Theorem~\ref{thm:main} gives a description of the kind asked for in \cite[Problem~6.6]{SU}, together with the exact counting order.
+
+\section{The product form of the recursion}
+We use the recursion of Sobolewski and Ulas \cite[Theorem~4.2]{SU} in the following unrolled form; for $w_j=t^j$ its quotient form is \cite[Theorem~3.3]{Sch}, and \cite[Proposition~3.7]{SU} describes the bordered determinant below as a product of factors $w_l-2^{l-j}w_j$. Let $d_\w(m)=s_\w(m+1)-s_\w(m)$ and let $\cG_\w(n)$ be the determinant of the $n\times n$ matrix with entries $d_\w(i+j)$ in the columns $j<n-1$ and $1$ in the last column.
+
+\begin{definition}\label{def:data}
+Let $n\ge2$ and $N=n-1=\sum_{k=0}^Kb_k2^k$ with $b_K=1$. For $0\le k\le K$ let $r_k$ be the number of $j$ with $k\le j\le K$ and $b_k=b_{k+1}=\dots=b_j$ (so the positions $p,\dots,p+L-1$ of a run of length $L$ have $r_k=L,\dots,1$), and
+\begin{itemize}
+\item level $k$ is of \emph{type} (b) if $k=0$ or $b_{k-1}=b_k$, and of type (a) otherwise;
+\item $n_K=n$, and $n_{k-1}=n_k-2^k$ if level $k$ is of type (b), $n_{k-1}=2^{k+1}-n_k+1$ if it is of type (a);
+\item $E_k=2^k$ for type (b) and $E_k=2n_k-2^{k+1}-1$ for type (a);
+\item $c_k=\varepsilon_k2^{2n_k-3\cdot2^k-1}$ for type (b), with $\varepsilon_k=-1$ if $n_k\in\{2,4\}$ and $\varepsilon_k=1$ otherwise, and $c_k=(-1)^{n_k}$ for type (a);
+\item $u_k=\bigl(w_{k+r_k}-2^{r_k}w_k\bigr)/2^{r_k-1}$.
+\end{itemize}
+\end{definition}
+
+By induction on $K-k$, $2^k<n_k\le2^{k+1}$, and $n_k-1$ has the binary digits $b_k\dots b_0$ if $b_k=1$ and the complementary digits if $b_k=0$; hence $E_k\ge1$ for all $k$.
+
+\begin{proposition}[{\cite[Theorem~4.2]{SU}, unrolled}]\label{prop:run}
+For all $n\ge2$, as polynomial identities in $w_0,\dots,w_{K+1}$, with a sign $\pm$ depending only on $n$,
+\[
+\cG_\w(n)=\prod_{k=0}^Kc_ku_k^{E_k},\qquad
+\cH_\w(n)=(-1)^n\Bigl(\prod_{k=0}^Kc_k\Bigr)\sum_{k=0}^Kw_k^2\,u_k^{E_k-1}\prod_{i\ne k}u_i^{E_i}.
+\]
+\end{proposition}
+\begin{proof}
+For $n\le4$ this is checked by expanding the determinants. For $n\ge5$ it follows by induction from the two cases of \cite[Theorem~4.2]{SU}: in case (a) ($n\le3\cdot2^{K-1}$) the order drops to $m=2^{K+1}-n+1$ and $m-1$ has the complementary digits of $b_{K-1}\cdots b_0$, which have the same runs; in case (b) the order drops to $m=n-2^K$ with weights $\w'$ in which $w_K$ is replaced by $w_{K+1}/2$, the top run loses its top digit, and for $k$ in the top run $(w'_K-2^{r_k-1}w_k)/2^{r_k-2}=u_k$. Dividing the two relations of \cite[Theorem~4.2]{SU} gives $\cH_\w(n)/\cG_\w(n)=(-1)^n\sum_kw_k^2/u_k$ for indeterminate weights, which together with the product formula for $\cG_\w$ is the claim, since all $E_k\ge1$. We gave the details in an earlier note \cite[Proposition~6]{Fu}; the identities were also checked against determinants for random weights modulo $2^{61}-1$ and $2\le n\le1030$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+Specialize Proposition~\ref{prop:run} to $w_j=t^j$ and $t=2\zeta$. Then $w_k\ne0$, $c_k\ne0$, and
+\[
+u_k=\frac{t^k\bigl(t^{r_k}-2^{r_k}\bigr)}{2^{r_k-1}}=2\,(2\zeta)^k\bigl(\zeta^{r_k}-1\bigr),
+\]
+which vanishes exactly when $d\mid r_k$. Let $Z=\{k:d\mid r_k\}$.
+
+\emph{If $|Z|\ge2$}, every summand in the formula for $H(n,2\zeta)$ contains a factor $u_i^{E_i}$ with $i\in Z$, $i\ne k$, and $E_i\ge1$; so $H(n,2\zeta)=0$.
+
+\emph{If $Z=\{k_0\}$}, every summand with $k\ne k_0$ contains $u_{k_0}^{E_{k_0}}=0$, and the summand $k=k_0$ is nonzero if and only if $E_{k_0}=1$. If $k_0=0$, level $0$ is of type (b) and $E_0=1$. If $k_0\ge1$ and level $k_0$ is of type (b), $E_{k_0}=2^{k_0}\ge2$. If $k_0\ge1$ is of type (a), $E_{k_0}=1$ means $n_{k_0}=2^{k_0}+1$, that is, $b_{k_0-1}=\dots=b_0\ne b_{k_0}$. So $H(n,2\zeta)\ne0$ if and only if either $k_0=0$, or $k_0$ is the lowest position of its run and all positions below $k_0$ form one run.
+
+Now $r_k$ runs through $L,L-1,\dots,1$ on a run of length $L$, so a run contributes to $Z$ exactly $\lfloor L/d\rfloor$ positions, and if $d\le L<2d$ the contributed position is the one with $r_k=d$, which is the lowest position of the run only if $L=d$. Hence $Z=\{k_0\}$ means: exactly one run has length $\ge d$, and its length is $<2d$. Combined with the previous paragraph ($k_0=0$ means that the long run is the lowest run and has length $d$; otherwise it has length $d$ and exactly one run lies below it), this is condition (ii).
+
+\emph{If $Z=\varnothing$}, i.e.\ all runs have length $<d$ (condition (i)), we first note that $H(n,t)\in\mathbb Z[t]$ and that all roots of unity of order $d$ are conjugate over $\mathbb Q$; hence $H(n,2\zeta)=0$ if and only if $H(n,2e^{2\pi i/d})=0$, and we may assume $\zeta=e^{2\pi i/d}$, so that $|\zeta-1|=2\sin(\pi/d)$. (The sets $Z$ in the other two cases do not depend on the choice of $\zeta$.) Now all $u_k\ne0$ and
+\[
+H(n,2\zeta)=(-1)^n\Bigl(\prod_kc_ku_k^{E_k}\Bigr)\sum_{k=0}^K\frac{w_k^2}{u_k},\qquad \frac{w_k^2}{u_k}=\frac{(2\zeta)^{k}}{2(\zeta^{r_k}-1)} .
+\]
+Since $\zeta^{r_k}\ne1$ is a $d$th root of unity, $2\sin(\pi/d)\le|\zeta^{r_k}-1|\le2$. The top position $K$ has $r_K=1$, so its summand has modulus $2^{K-1}/|\zeta-1|=2^{K-1}/(2\sin(\pi/d))$ by our choice of $\zeta$, while the other summands have modulus at most $2^{k-1}/(2\sin(\pi/d))$ each, with total at most $(2^{K}-1)/(2\cdot2\sin(\pi/d))<2^{K-1}/(2\sin(\pi/d))$. So the sum does not vanish and $H(n,2\zeta)\ne0$.
+
+This proves the first statement. For the second, by \cite[Theorem~5.4]{SU} every $n\in A_d$ is a zero, so it remains to show that every $n\ge2$ for which neither (i) nor (ii) holds lies in $A_d$.
+
+\begin{lemma}\label{lem:Ad}
+Let $n\ge2$, $m=n-1$, and suppose $m$ has a run $R$ of length $L$ such that either \textup{(a)} $L>d$, or \textup{(b)} $L=d$ and the positions below $R$ are nonempty and do not form a single run of length $<d$. Then $n\in A_d$. Every $m$ satisfying neither \textup{(i)} nor \textup{(ii)} has such a run.
+\end{lemma}
+Lemma~\ref{lem:Ad} is the direction of Schubr's proof of \cite[Theorem~5.3]{Sch} that we need (the word $Y$, the comparison with \cite[Lemma~5.2]{Sch} and the split by the sign of $e$ are his); we include it for completeness.
+\begin{proof}
+For the last sentence: if some run has length $>d$, take it; if all long runs have length $d$ and there are at least two of them, take the upper one of the two lowest long runs, below which lies a long run; if there is exactly one long run, of length $d$, (ii) fails, so at least two runs lie below it.
+
+Let $R$ occupy the positions $p,\dots,p+L-1$ with digit $y$, put $l=p+L$ and let $x=1-y$; if $R$ is the top run then $y=1$ and we read $b_l=0=x$ as a leading zero. Let $Y$ be the length-$l$ word $Y_{l-1}\cdots Y_0$ with $Y_i=1$ if $b_i=b_l$ and $Y_i=0$ otherwise. Then $Y=0^dT$ where $T$ has length $l-d=p+L-d\ge1$; if $L>d$, $T$ begins with $0$, and if $L=d$, $T$ is the word of the positions below $R$ with $1$ for the digit $x$, which by hypothesis is not $1^j$ with $1\le j\le d-1$.
+
+We claim $[Y]_2\le z_{d,l}$. Note $l\ge d+1$; write $l=\kappa d+r$ as above. If $\kappa\ge2$, the binary word of $z_{d,l}$ of length $l$ begins with $0^{d-1}1$ \textup{(}it is $(0^{d-1}1)^{\kappa-1}0^d1^{r-1}0$ for $r<d$ and $(0^{d-1}1)^{\kappa-1}0^d1^d$ for $r=d$, see \cite[Lemma~5.2]{Sch}; directly, $2^r(2^{\kappa d}-1)/(2^d-1)=\sum_{j<\kappa}2^{r+jd}$\textup{)}, so $Y<z_{d,l}$. If $\kappa=1$, then $z_{d,l}=0^d1^{r-1}0$ \textup{(}$r<d$\textup{)} or $0^d1^d$ \textup{(}$r=d$\textup{)} and $|T|=r$; for $r=d$ the claim is clear, and for $r<d$ it holds because $T\ne1^r$: if $L>d$, $T$ begins with $0$, and if $L=d$ this is the hypothesis.
+
+If $x=1$, then $b_l=1$, $s=\lfloor m/2^l\rfloor$ is odd and $m=2^ls+e$ with $e=m\bmod2^l=[Y]_2\in[0,z_{d,l}]$, so $n=2^ls+e+1\in[2^ls-z_{d,l},2^ls+z_{d,l}+1]$. If $x=0$, then $b_l=0$, $s=\lfloor m/2^l\rfloor+1\ge1$ is odd, and $m=2^ls+e$ with $e=(m\bmod2^l)-2^l=-[Y]_2-1\ge-z_{d,l}-1$, so $n=2^ls+e+1\ge2^ls-z_{d,l}$, and $n\le2^ls$. In both cases $n\in A_d$.
+\end{proof}
+
+\section{Proof of Corollary~\ref{cor:count}}
+The binary words of length $\ell$ beginning with $1$ correspond to the compositions of $\ell$ (the run lengths). Let $F(\ell)$ be the number of compositions of $\ell$ into parts at most $d-1$. For $d=2$, $F(\ell)=1$; for $d\ge3$, $F$ satisfies $F(\ell)=F(\ell-1)+\dots+F(\ell-d+1)$, and $F(\ell)\asymp\rho_{d-1}^\ell$. The words of type (i) of length $\ell$ number $F(\ell)$. A word of type (ii) of length $\ell$ is a composition $(a_1,\dots,a_s,d)$ or $(a_1,\dots,a_s,d,j)$ with all $a_i\le d-1$ and $1\le j\le d-1$ (and $s\ge0$), so there are $F(\ell-d)+\sum_{j<d}F(\ell-d-j)$ of them (with $F(0)=1$, $F(<0)=0$). For $d\ge3$ the number of words of length $\ell$ is therefore $\asymp\rho_{d-1}^\ell$. The orders $2\le n\le X$ have $n-1$ of length $\ell\le\lfloor\log_2(X-1)\rfloor+1$, which gives the upper bound $N_d(X)\ll\rho_{d-1}^{\log_2X}=X^{\alpha_d}$, and all words of length $\lfloor\log_2X\rfloor$ give orders $n\le X$, which gives the matching lower bound. For $d=2$ there are between $1$ and $3$ words of each length $\ell\ge1$, so $N_2(X)\asymp\log X$. \qed
+
+\section*{Verification}
+The program \texttt{check\_c57.py} (Python~3.12.16, python-flint~0.9.0, NumPy) checks: the equality of $A_d$ with the set described in Theorem~\ref{thm:main}, for $2\le d\le7$ and $n<2^{15}$; Theorem~\ref{thm:main} against determinants $H(n,2\zeta)$ computed modulo a prime $p\equiv1\pmod d$ with $\zeta$ an element of order $d$ in $\mathbb F_p$ (an independent check by a second program used every element of order $d$), for $2\le d\le8$ and $n<150$ (a nonzero residue certifies $H(n,2\zeta)\ne0$; every predicted zero was also zero modulo $p$); exact integer determinants at $t=-2$ for $n<60$; and the counts in Corollary~\ref{cor:count} for $d=3,4,5$ up to $2^{16}$. Its output is \texttt{check\_c57.log}. The proofs do not depend on these computations.
+
+\section*{Use of AI tools}
+The proof, the program and the text of this note were produced by Claude Opus~5.5 (Anthropic; model identifier \texttt{claude-opus-5-5}), used through Claude Code version 2.1.354, under the direction of the author, on 24 December 2026. A separate instance of the same model, given only the manuscript and the cited papers, read the proofs as a referee and wrote its own check program; its corrections were incorporated. The author is responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{Fu} Y.~Fu, \emph{The zero set of the Hankel determinants of the alternating binary sum of digits}, manuscript, 24 December 2026.
+\bibitem{Sch} S.~Schubr, \emph{Zero sets of binary-digit Hankel determinants: runs, infinitude and non-automaticity at roots of unity}, Zenodo, doi:10.5281/zenodo.25519836, 22 December 2026.
+\bibitem{SU} B.~Sobolewski and M.~Ulas, \emph{Hankel determinants of weighted binary sums of digits}, arXiv:2607.09376, 2026.
+\bibitem{TR} The trureturing project, issue \#12688 and pull request \#12866, \emph{Sobolewski--Ulas Conjecture~5.7 for every order}, merged 4 October 2026, \url{https://github.com/the-omega-institute/trureturing/pull/12866}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,8 @@
+reg gd msd_3 msd_3 "([0,0]|[1,0]|[2,0])*[1,1]([0,0]|[1,0]|[2,0])*";
+def idd "?msd_3 $gd(x,p) & (E y y+1=x & $gd(y,p))";
+def itt "?msd_3 E y y+1=x & $gd(y,p)";
+def ihh "?msd_3 $idd(p,x) & (E y y+1=x & $idd(p,y))";
+def gg "?msd_3 E p $gd(a,p) & $gd(b,p)";
+def dd "?msd_3 E p $idd(p,a) & $idd(p,b)";
+def tt "?msd_3 E p $itt(p,a) & $itt(p,b)";
+def hh "?msd_3 E p $ihh(p,a) & $ihh(p,b)";

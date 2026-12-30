@@ -1,0 +1,7 @@
+deg1 u=3 q=9 n=28 True True G1_u 0 D3_{q+1} 0 S3 0 G3_q 0 T4_{q+1} 0
+deg2 u=4 q=14 n=43 True True D3_q 0 S3_q 0 G3_q 0 T4_q 0
+deg1 u=9 q=27 n=82 True True G1_u 0 D3_{q+1} 0 S3 0 G3_q 0 T4_{q+1} 0
+deg2 u=16 q=50 n=151 True True D3_q 0 S3_q 0 G3_q 0 T4_q 0
+deg1 u=21 q=63 n=190 True True G1_u 0 D3_{q+1} 0 S3 0 G3_q 0 T4_{q+1} 0
+deg2 u=22 q=68 n=205 True True D3_q 0 S3_q 0 G3_q 0 T4_q 0
+deg1 u=27 q=81 n=244 True True G1_u 0 D3_{q+1} 0 S3 0 G3_q 0 T4_{q+1} 0

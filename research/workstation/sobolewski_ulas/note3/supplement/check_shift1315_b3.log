@@ -1,0 +1,13 @@
+=== Lemma H5: exact relations, theta, zero sets, positivity, last entries; u < 27 ===
+ok 0.5 s
+=== Lemma W5: D^(5), G^(5), sigma^(5), zero sets; q<45 ===
+ok 2.3 s
+=== reduction formulas for k=13,14,15, n<90 ===
+ok 2.9 s
+=== the cases of P^(5,mu)_q/Phi^(5)_q, q=3u+rho', u < 27 ===
+ok 84 cases 3.2 s
+=== Theorem for k=13,14,15, n<400 (mod 2^61-1) ===
+ok 51.7 s
+=== case lists, n<300000 ===
+ok 58.8 s
+all checks passed

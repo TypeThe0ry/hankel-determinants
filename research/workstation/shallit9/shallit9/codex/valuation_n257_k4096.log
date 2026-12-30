@@ -1,0 +1,54 @@
+N=257 K=0..4096 independently matched prefix length=4609
+Exact integer wall finished; Bareiss fallbacks=0
+p=2147483647 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483629 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483587 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483579 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483563 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483549 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483543 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483497 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483489 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483477 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483423 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483399 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483353 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483323 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483269 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483249 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483237 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483179 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483171 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483137 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483123 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483077 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483069 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483059 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483053 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483033 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147483029 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482951 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482949 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482943 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482937 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482921 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482877 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482873 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482867 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482859 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482819 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482817 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482811 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482801 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482763 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482739 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482697 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482693 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482681 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482663 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482661 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482621 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482591 compared n<= 257 certified highest rows=0 remaining max n=257 pivot-zero tail cells=0
+p=2147482583 compared n<= 257 certified highest rows=257 remaining max n=0 pivot-zero tail cells=0
+Certified 1052929 signed integers by 52646450 modular comparisons across 50 primes; pivot-zero tail cells=0
+Output finished; integer zero cells=0

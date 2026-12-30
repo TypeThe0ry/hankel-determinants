@@ -1,0 +1,42 @@
+2026-12-08T16:19:08+08:00 handoff: CHAIN_STOP set, waiting for old chain 955155
+2026-12-08T16:22:29+08:00 old chain gone
+archived+deleted r68 (73 files, archive 176108 B, freed ~802343 B)
+archived+deleted r72 (14 files, archive 43499 B, freed ~257142 B)
+archived r73 (14 files, 50810 B), local kept
+2026-12-08T16:24:31+08:00 new chain PID 30731
+2026-12-09T08:52:03+08:00 handoff2: CHAIN_STOP set, waiting for old chain 1458717
+2026-12-09T09:21:15+08:00 old chain gone
+Running as unit: shallit9-chain.service; invocation ID: 65a253bd94ef4c2e84f7e1029ba0e6cc
+2026-12-09T09:21:47+08:00 new chain PID 3432107 FIRST=90 PREV=r89
+2026-12-09T13:15:43+08:00 handoff2: CHAIN_STOP set, waiting for old chain 3432107
+2026-12-09T14:08:37+08:00 old chain gone
+Running as unit: shallit9-chain.service; invocation ID: 03168ae6573940ef83c10d3c134a9015
+2026-12-09T14:09:14+08:00 new chain PID 105186 FIRST=93 PREV=r92
+2026-12-09T15:54:56+08:00 handoff2: CHAIN_STOP set, waiting for old chain 105186
+2026-12-09T15:57:36+08:00 old chain gone
+Running as unit: shallit9-chain.service; invocation ID: e2f3b7ce7d414ff38f788afc80d104e1
+2026-12-09T15:58:16+08:00 new chain PID 2320707 FIRST=95 PREV=r94
+2026-12-09T17:04:15+08:00 handoff2: CHAIN_STOP set, waiting for old chain 2320707
+2026-12-09T17:27:37+08:00 old chain gone
+Running as unit: shallit9-chain.service; invocation ID: ecba12003d174c748ad15bc09f40cbb4
+2026-12-09T17:28:13+08:00 new chain PID 3793500 FIRST=98 PREV=r97
+2026-12-09T19:02:38+08:00 handoff2: .handoff_pending set, waiting for old chain 1417806
+2026-12-09T19:45:52+08:00 old chain gone
+Running as unit: shallit9-chain.service; invocation ID: cbb5011d88154b52a0cca8bb5144995b
+2026-12-09T19:46:31+08:00 new chain PID 2346253 FIRST=101 PREV=r100
+2026-12-09T20:20:14+08:00 handoff_parallel: .handoff_pending set, waiting for old chain 2346253
+2026-12-09T20:39:45+08:00 old chain gone
+Running as unit: shallit9-chain.service; invocation ID: 4919f7903a8240bb8729100eee89f4fe
+2026-12-09T20:40:40+08:00 parallel supervisor PID 3469365, first parallel round 103, INIT_PREV=r102
+2026-12-10T00:16:38+08:00 handoff_pchain: .handoff_pending set, waiting for supervisor 3469365
+2026-12-10T01:23:42+08:00 supervisor gone
+Running as unit: shallit9-chain.service; invocation ID: 48ad301882954b9889074530334458fd
+2026-12-10T01:24:36+08:00 parallel supervisor relaunched PID 1316898
+2026-12-10T07:25:45+08:00 handoff_pchain: .handoff_pending set, waiting for supervisor 
+2026-12-10T07:25:45+08:00 supervisor gone
+Running as unit: shallit9-chain.service; invocation ID: 8e3b3950204d4dbfbcb423bf112000bb
+2026-12-10T07:26:37+08:00 parallel supervisor relaunched PID 767637
+2026-12-10T12:51:18+08:00 handoff_pchain: .handoff_pending set, waiting for supervisor 767637
+2026-12-10T14:21:53+08:00 supervisor gone
+Running as unit: shallit9-chain.service; invocation ID: 88520ccf0eba4845b123136ec8aed8df
+2026-12-10T14:22:45+08:00 parallel supervisor relaunched PID 1289281

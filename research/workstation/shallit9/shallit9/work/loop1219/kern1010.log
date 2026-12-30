@@ -1,0 +1,8 @@
+code (1, 0, 1, 0) e 0 distinct kernel samples 1 of 1
+code (1, 0, 1, 0) e 1 distinct kernel samples 4 of 4
+code (1, 0, 1, 0) e 2 distinct kernel samples 16 of 16
+code (1, 0, 1, 0) e 3 distinct kernel samples 64 of 64
+code (1, 0, 1, 0) e 4 distinct kernel samples 256 of 256
+code (1, 0, 1, 0) e 5 distinct kernel samples 1024 of 1024
+code (1, 0, 1, 0) e 6 distinct kernel samples 4096 of 4096
+code (1, 0, 1, 0) e 7 distinct kernel samples 9856 of 16384

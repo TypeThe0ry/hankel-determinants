@@ -1,0 +1,8 @@
+Statements for the Taylor & Francis submission form (the same text is in the manuscript)
+
+Disclosure statement:        No potential conflict of interest was reported by the author.
+Funding:                     No funding was received for this work.        [TT: confirm]
+Data availability statement: The programs and the logs of the runs that support this article are provided as supplementary material.
+AI usage disclosure:         see the section "Use of AI tools" of the manuscript (tool names, versions, and what each was used for).
+MSC 2020:                    Primary 11B85; Secondary 11C20, 15B05, 68Q45
+Keywords:                    sum of digits, Hankel determinant, automatic sequence, roots of polynomials, interval arithmetic

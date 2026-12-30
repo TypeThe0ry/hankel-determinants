@@ -1,0 +1,931 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\emergencystretch=4em
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\cD}{\mathcal D}
+\title[Digit-counting sequences and the shifted sum of digits]{A block-circulant identity for digit-counting sequences\\ and the Hankel determinants\\ of the shifted sum of digits}
+\author{Yutian Fu}
+\address{UWCSEA Dover, Singapore}
+\date{19 December 2026 (draft)}
+\subjclass[2020]{Primary 11A63; Secondary 11C20, 15A15, 11B85}
+\keywords{digit-counting sequence, sum of digits, Hankel determinant, block circulant, $b$-adic valuation}
+\begin{document}
+\begin{abstract}
+We prove eleven results on determinants connected with Problems~6.8 and~6.9 of Sobolewski and Ulas on Hankel determinants of digital sequences. First, for every base $b\ge2$ and every digit $a\ne0$, the Hankel matrix of order $bq$ of the first differences of the sequence counting the digit $a$ is, after a permutation of rows and columns, a block circulant, and its determinant is an explicit product over the $b$-th roots of unity of linear forms in two quantities attached to the matrix of order $q$. For odd $b$ this shows that the determinant of order $bq$ vanishes if and only if the one of order $q$ does. Second, for $b\ge3$ the Hankel matrix $[1+\nu_b(i+j+2)]_{0\le i,j<n}$ of the shifted $b$-adic valuation is nonsingular if and only if $n-1$, $n$ or $n+1$ has all its base-$b$ digits equal to $0$ or $b-1$. Third, for $b\ge3$ the Hankel matrix $[s_b(i+j+1)]_{0\le i,j<n}$ of the shifted sum of digits is nonsingular if and only if one of $n-2$, $n-1$, $n$, $n+1$ has all its base-$b$ digits equal to $0$ or $b-1$, and its corank is the distance from $n$ to the nearest such order. Fourth and fifth, the same holds for the matrix $[s_b(i+j+2)]_{0\le i,j<n}$ with the five numbers $n-2,\dots,n+2$, and for the matrix $[s_b(i+j+3)]_{0\le i,j<n}$ with the six numbers $n-2,\dots,n+3$. Sixth, the same holds for the matrix $[s_b(i+j+4)]_{0\le i,j<n}$ with the seven numbers $n-2,\dots,n+4$. Problem~6.8 asks for the Hankel determinants of shifts of weighted binary sums of digits; our results concern the unweighted sum of digits in base $b\ge3$ and the shifts by one to seven, and they give the vanishing pattern and the coranks, not the values. We also state a conjecture, supported by exact computations in bases $3$ to $8$, which describes the singular Hankel matrices of $s_b(m+k)$ for all shifts $k$. Seventh, we prove one of its two implications for all $k$: the determinants which the conjecture predicts to vanish do vanish. Eighth, we prove the conjecture for the shift by five in every base $b\ge4$; for $b\ge5$ this is the first case in which singular matrices occur at orders within distance two of the elements of $\cD$. Ninth, we prove the conjecture for every shift $k$ smaller than the base $b$, tenth, for the shift by five in base $3$, and eleventh, for the shifts by six to twelve in base $3$; so the conjecture holds for all $k\le5$ and all $b\ge3$, and for all $k\le12$ in base $3$, including the shift by nine, the first one in base $3$ with singular matrices at orders next to the elements of $\cD$. On the way we determine the nonsingular shifted valuation matrices $[1+\nu_b(i+j+t+1)]_{i,j<n}$ for all $t\le b-1$.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}
+\enlargethispage{6pt}
+Sobolewski and Ulas~\cite{SU} studied the Hankel determinants of weighted binary sums of digits and asked, among other things, for Hankel determinants of shifted sequences \cite[Problem~6.8]{SU} and of other digital sequences, such as sequences counting the occurrences of a block of digits in base $b$ \cite[Problem~6.9]{SU}. In~\cite{F2} the vanishing pattern of $\det[s_b(i+j)]_{i,j<n}$ was determined for the base-$b$ sum of digits $s_b$, $b\ge3$, and the two sequences counting a fixed nonzero digit in base $3$ were treated. The method there removes the last digit: a matrix of order $n$ is reduced to matrices of order about $n/b$. (Hu and Han~\cite{HH} studied, modulo~$2$, the Hankel determinants of $\pm1$-valued automatic sequences, including parities of digit counts.) This note contains eleven further results of this kind. The first two are partial results; the next four determine the singular Hankel matrices of the sequences $s_b(m+1)$, $s_b(m+2)$, $s_b(m+3)$ and $s_b(m+4)$, and their coranks. The seventh, for all shifts, proves one implication of the conjecture of Section~\ref{sec:shift} (Theorem~\ref{zerohalf}), the eighth proves the conjecture for the shift by five in bases $b\ge4$ (Theorems~\ref{fivethm} and~\ref{fivefour}), the ninth for all shifts smaller than the base (Theorem~\ref{smallk}), the tenth for the shift by five in base $3$ (Theorem~\ref{fivethree}), and the eleventh for the shifts by six to twelve in base $3$ (Theorems~\ref{sixseven}, \ref{nine}, \ref{ten} and~\ref{eleventwelve}).
+
+Throughout, $\one$ is an all-ones vector, $U=\one\one^T$ an all-ones matrix of the appropriate size, $\adj$ the adjugate, and $[P]$ equals $1$ if the statement $P$ holds and $0$ otherwise. Empty determinants are $1$.
+
+\subsection*{Digit-counting sequences}
+Let $b\ge2$ and $1\le a\le b-1$. Let $c_a(m)$ be the number of digits equal to $a$ in the base-$b$ expansion of $m\ge0$, and put
+\begin{gather*} d(m)=c_a(m+1)-c_a(m),\qquad \Delta_q=\bigl[d(i+j)\bigr]_{0\le i,j<q},\\ \delta_q=\det\Delta_q,\qquad \tau_q=\one^T\adj(\Delta_q)\one, \end{gather*}
+so that $\delta_0=1$, $\tau_0=0$ and $\det(\Delta_q+cU)=\delta_q+c\,\tau_q$ for every $c$. Let
+\[ F_{b,a}(x,y)=\prod_{\zeta^b=1,\ \zeta\ne1}\bigl(x+\zeta^a(1-\zeta)\,y\bigr). \]
+It is the resultant with respect to $z$ of $1+z+\dots+z^{b-1}$ and $x+z^a(1-z)y$, so it has integer coefficients.
+\begin{theorem}\label{circ}
+Let $q\ge0$ and let $c$ be an indeterminate. Then
+\[ \det\bigl(\Delta_{bq}+cU\bigr)=(-1)^{q\lfloor b/2\rfloor}\,\bigl(\delta_q+bc\,\tau_q\bigr)\,F_{b,a}(\delta_q,\tau_q). \]
+Equivalently, with $\varepsilon=(-1)^{q\lfloor b/2\rfloor}$,
+\[ \delta_{bq}=\varepsilon\,\delta_q\,F_{b,a}(\delta_q,\tau_q),\qquad \tau_{bq}=\varepsilon\,b\,\tau_q\,F_{b,a}(\delta_q,\tau_q). \]
+\end{theorem}
+For example
+\begin{gather*}
+F_{2,1}=x-2y,\qquad F_{3,1}=x^2+3y^2,\qquad F_{3,2}=x^2-3xy+3y^2,\\
+F_{4,1}=(x-2y)(x^2+2xy+2y^2),\qquad F_{4,2}=(x+2y)(x^2-2xy+2y^2),\\
+F_{5,1}=x^4+5xy^3+5y^4,\qquad F_{5,2}=x^4+5x^2y^2+5y^4,\\ F_{6,1}=(x-2y)(x+y)^2(x^2+3y^2).
+\end{gather*}
+For $b=3$ these are the norm forms of $\mathbb Z[e^{2\pi i/3}]$ used in \cite[Section~7]{F2}, where the case $b=3$ of Theorem~\ref{circ} is proved up to sign.
+\begin{corollary}\label{odd}
+\textup{(i)} $b\,\tau_q\,\delta_{bq}=\delta_q\,\tau_{bq}$ for all $q\ge0$.
+
+\textup{(ii)} If $b$ is odd, then $F_{b,a}(x,y)>0$ for all real $(x,y)\ne(0,0)$. Consequently $\delta_{bq}=0$ if and only if $\delta_q=0$, and $\tau_{bq}=0$ if and only if $\tau_q=0$.
+
+\textup{(iii)} If $b$ is even, then $F_{b,a}(x,y)$ is divisible by $x+(-1)^a\,2y$.
+\end{corollary}
+Theorem~\ref{circ} covers only the orders divisible by $b$. For $b=3$ the remaining two residues were handled in~\cite{F2} by rank-three updates, and together with a positivity argument this determined the singular Hankel matrices $[c_a(i+j)]$; for $b\ge4$ we have no proof of the corresponding statements (Remark~\ref{base4}).
+
+\subsection*{A shifted valuation determinant}
+Let $b\ge3$, let $\nu_b(m)$ be the exponent of the largest power of $b$ dividing $m\ge1$, and let $\cD=\cD_b$ be the set of non-negative integers all of whose base-$b$ digits lie in $\{0,b-1\}$. Put
+\[ W_n=\bigl[1+\nu_b(i+j+1)\bigr]_{0\le i,j<n},\qquad W^{(1)}_n=\bigl[1+\nu_b(i+j+2)\bigr]_{0\le i,j<n}. \]
+By \cite[Theorem~1.3]{F2}, $W_n$ is nonsingular if and only if $n\in\cD\cup(\cD+1)$. For the shifted matrices the answer is as follows.
+\begin{theorem}\label{shiftW}
+Let $b\ge3$ and $n\ge0$. The matrix $W^{(1)}_n$ is nonsingular if and only if $n\in\cD\cup(\cD-1)\cup(\cD+1)$. For these $n$ the number $\sigma^{(1)}_n=\one^T\bigl(W^{(1)}_n\bigr)^{-1}\one$ is positive if $n\ge1$, and $\sigma^{(1)}_0=0$. More precisely, if $n\ge1$ and $n=bq+\rho\in\cD$, so that $q\in\cD$ and $\rho\in\{0,b-1\}$, and $p=q+[\rho=b-1]$, then
+\[ \bigl|\det W^{(1)}_n\bigr|=\bigl|\det W_p\bigr|^{\,b-1}\,\bigl|\det W^{(1)}_q\bigr|\,(1+t),\qquad \sigma^{(1)}_n=\frac{t}{1+t},\qquad t=(b-1)\,\sigma_p+\sigma^{(1)}_q, \]
+where $\sigma_p=\one^TW_p^{-1}\one=(b-1)b^k/(b^{k+1}-1)$, $k=\nu_b(p)$; note that $p\ge1$.
+\end{theorem}
+The determinants at all orders are given, up to sign, by the recursion of Proposition~\ref{W1sys}. For $b=3$ the nonsingular orders are $0,1,2,3,5,6,7,8,9,17,18,19,\dots$.
+
+\subsection*{Strategy}
+In Theorems~\ref{circ} and~\ref{shiftW} the indices $i<n$ are sorted by their last digit $r=i\bmod b$. For Theorem~\ref{circ}, $d(bm+r)$ does not depend on $m$ when $r\le b-2$, and $d(bm+b-1)=d(m)-[a=b-1]$. Hence $\Delta_{bq}$ consists of $b^2$ blocks of size $q$, which are multiples of $U$ except for $b$ blocks $\Delta_q+\mathrm{const}\cdot U$ on the anti-diagonal; reversing the order of the block rows gives a block circulant, the discrete Fourier transform splits it into $b$ matrices of the form $\Delta_q+\lambda U$, and $\det(\Delta_q+\lambda U)=\delta_q+\lambda\tau_q$. For Theorem~\ref{shiftW}, $\nu_b(i+j+2)$ vanishes unless the last digits of $i$ and $j$ add up to $b-2$ or to $2b-2$; so for $n=bq+\rho$ with $\rho\in\{0,b-1\}$ the matrix $W^{(1)}_n-U$ consists of $b-1$ copies of $W_p$ in block anti-diagonal position and one copy of $W^{(1)}_q$, and a rank-one update gives the recursion. Positivity of $\sigma_p$, known from~\cite{F2}, and of $\sigma^{(1)}_q$, by induction, keeps $1+t$ away from zero. For the other residues $\rho$ some of the blocks are rectangular; with one pair of rectangular blocks ($\rho=1$ and $\rho=b-2$) the determinant is a product involving the square of a bordered determinant from~\cite{F2}, and with two or more it vanishes.
+
+\subsection*{Shifted digit sums}
+For $k\ge0$ let $H^{(k)}_n=[s_b(i+j+k)]_{0\le i,j<n}$. By \cite[Theorem~1.1 and Corollary~1.2]{F2}, for $b\ge3$ the matrix $H^{(0)}_n$ is nonsingular if and only if $n\ne1$ and one of $n-2$, $n-1$, $n$ lies in $\cD$, and its corank is the distance from $n$ to the nearest such order. For the shift by one we prove the following.
+\begin{theorem}\label{one}
+Let $b\ge3$ and $n\ge0$. The matrix $H^{(1)}_n=[s_b(i+j+1)]_{0\le i,j<n}$ is nonsingular if and only if one of the numbers $n-2$, $n-1$, $n$, $n+1$ lies in $\cD$, and in general the corank of $H^{(1)}_n$ is the distance from $n$ to the nearest order with this property. Equivalently, if $d<e$ are consecutive elements of $\cD$ and $d+2\le n<e+2$, then the corank of $H^{(1)}_n$ is $\max\bigl(0,\min(n-d-2,\ e-1-n)\bigr)$. Moreover, for $n\ge1$ we have $\one^T\adj(H^{(1)}_n)\one\ne0$ if and only if $n\in\cD\cup(\cD+1)$, and then $\one^T\bigl(H^{(1)}_n\bigr)^{-1}\one>0$.
+\end{theorem}
+For $b=3$ the nonsingular orders are $0,1,\dots,10$, $17,\dots,28$, $53,\dots$. The proof is in Section~\ref{sec:one}. As in~\cite{F2} the last digit is removed, but now the classes of indices with the last digits $0$ and $b-1$ stay coupled to each other, and for $n=bq+1$ and $n=bq+b-1$ the reduced matrix is $H^{(1)}_{q+1}$ plus a symmetric matrix of rank at most two (Lemma~\ref{corner}). Its determinant involves $h=\det H^{(1)}$ and $T=\one^T\adj(H^{(1)})\one$ at the two orders $q$ and $q+1$ and, linearly, the bordered determinant $\gamma_q=\det[\,[s_b(i+j+1)]_{i\le q,\,j<q}\mid\one\,]$, of which the Desnanot--Jacobi identity gives only the square. Three facts are carried through the induction along $\cD$: the ratio $T_{q+1}/T_q$, suitably normalized, stays in $[-\frac12,0)$ or in $(-\infty,-2]$ according to the last digit of $q$; the product $\gamma_qT_qG_q/D_q$, with a bordered valuation determinant $G_q$ and $D_q=\det W_q$, is non-negative; and $h_n/T_n>0$. The second fact comes from a linear recursion for $\gamma$ itself (Proposition~\ref{rec}), and with it all terms in the formula for $h_n/T_n$ have the same sign. The vanishing of the determinants at the other orders follows from the result of~\cite{F2} for $H^{(0)}$ and one more Desnanot--Jacobi identity (Proposition~\ref{vanish1}).
+
+For the shift by two we prove the same pattern.
+\begin{theorem}\label{twothm}
+Let $b\ge3$ and $n\ge0$. The matrix $H^{(2)}_n=[s_b(i+j+2)]_{0\le i,j<n}$ is nonsingular if and only if one of the numbers $n-2$, $n-1$, $n$, $n+1$, $n+2$ lies in $\cD$, and in general the corank of $H^{(2)}_n$ is the distance from $n$ to the nearest order with this property. Moreover, if $n\ge1$ and one of $n-1$, $n$, $n+1$ lies in $\cD$, then $\det H^{(2)}_n$ and $\det H^{(0)}_{n+1}$ have opposite signs.
+\end{theorem}
+For $b=3$ the nonsingular orders are $0,1,\dots,10$, $16,\dots,28$, $52,\dots$. The proof is in Section~\ref{sec:two}. By the Desnanot--Jacobi identity and Theorem~\ref{one}, only the orders $n$ with one of $n-1$, $n$, $n+1$ in $\cD$ need a new argument (Proposition~\ref{two}). For these, $\det H^{(2)}_n/\det H^{(0)}_{n+1}$ is the entry $\chi_{n+1}$ in the first row and column of $(H^{(0)}_{n+1})^{-1}$. Removing the last digit as in~\cite{F2} expresses $\chi$ at the order $bq+\rho$ through the three numbers $\one^TM^{-1}\one$, $e_0^TM^{-1}\one$, $e_0^TM^{-1}e_0$ for $M=H^{(0)}_{q}$ or $H^{(0)}_{q+1}$ and for the valuation matrices $M=W_q$, $W_{q+1}$ (Proposition~\ref{chirec}). For the valuation matrices these numbers satisfy explicit recursions and inequalities (Lemma~\ref{Wgram}). At the orders in $\cD+1$ the recursion gives $\chi=\xi+\mu^2/\eta$, where $\eta$, $1-\mu$ and $-\xi$ are, up to constant factors, the sums of the numbers $\sigma$, $\alpha$, $\beta$ of the valuation matrices along the chain $n\mapsto\lceil n/b\rceil$, and $\chi<0$ follows from the Cauchy--Schwarz inequality. At an order in $\cD\cup(\cD+2)$ the recursion bounds $\chi$ by its value at a smaller order.
+
+For the shift by three the pattern is again the same.
+\begin{theorem}\label{threethm}
+Let $b\ge3$ and $n\ge0$. The matrix $H^{(3)}_n=[s_b(i+j+3)]_{0\le i,j<n}$ is nonsingular if and only if one of the numbers $n-2$, $n-1$, $n$, $n+1$, $n+2$, $n+3$ lies in $\cD$, and in general the corank of $H^{(3)}_n$ is the distance from $n$ to the nearest order with this property. Moreover, if one of $n-1$, $n$, $n+1$, $n+2$ lies in $\cD$, then $\det H^{(3)}_n$ and $\det H^{(1)}_{n+1}$ have the same sign if $n=0$ or $b$ divides $n+1$, and opposite signs otherwise.
+\end{theorem}
+For $b=3$ the nonsingular orders are $0,1,\dots,10$, $15,\dots,28$, $51,\dots$. The proof is in Section~\ref{sec:three}, and it is shorter than those for the shifts by one and by two. By Proposition~\ref{two} only the orders $n$ with one of $n-1,\dots,n+2$ in $\cD$ need an argument, and for these $\det H^{(3)}_n/\det H^{(1)}_{n+1}$ is the entry $\bar\chi_{n+1}$ in the first row and column of $M^{-1}$, $M=H^{(1)}_{n+1}$. When the order of $M$ grows by one, the three numbers $\one^TM^{-1}\one$, $e_0^TM^{-1}\one$, $e_0^TM^{-1}e_0$ change by $k_1^2/s$, $k_1k_2/s$, $k_2^2/s$ with real $k_1,k_2$ and the ratio $s$ of the two determinants (Lemma~\ref{border}). At the orders divisible by $b$ an explicit vector shows that the matrix of these three numbers has rank one, with $\bar\chi>0$ (Lemma~\ref{mult}). The orders $1$ and $b-1$ are computed directly. At the orders $bq+1$ and $bq+b-1$ with $q\ge1$, and at the orders next to a multiple of $b$ at which $\one^T\adj(H^{(1)}_n)\one=0$, the lemma on consecutive orders reduces the sign of $\bar\chi$ to the sign of $e_0^TM^{-1}\one$, and this number is negative there: at the latter orders the vector $M^{-1}\one$ is obtained explicitly from kernel vectors of valuation matrices (Lemma~\ref{spread}), and at the former it is computed from the quantities of Section~\ref{sec:one} (Lemma~\ref{mu3}). At the remaining orders $\bar\chi$ is at most its negative value at a neighbouring order.
+
+For the shift by four the pattern is the same once more.
+\begin{theorem}\label{fourthm}
+Let $b\ge3$ and $n\ge0$. The matrix $H^{(4)}_n=[s_b(i+j+4)]_{0\le i,j<n}$ is nonsingular if and only if one of the numbers $n-2,n-1,\dots,n+4$ lies in $\cD$, and in general the corank of $H^{(4)}_n$ is the distance from $n$ to the nearest order with this property. Moreover, let $n\ge1$ and let one of $n$, $n+1$, $n+2$ lie in $\cD$. If $b\ge4$, then $\det H^{(4)}_n$ and $\det H^{(0)}_{n+2}$ have the same sign if $n\equiv0$ or $n\equiv b-3\pmod b$, and opposite signs otherwise. If $b=3$, they have opposite signs if $n\equiv1,2,4$ or $5\pmod 9$, and the same sign otherwise.
+\end{theorem}
+For $b=3$ the nonsingular orders are $0,1,\dots,10$, $14,\dots,28$, $50,\dots$, and for $b=4$ they are $0,1,\dots,5$, $8,\dots,17$, $44,\dots$. The proof is in Section~\ref{sec:four}. By Jacobi's theorem, $\det H^{(4)}_n/\det H^{(0)}_{n+2}$ is the leading $2\times2$ minor $m_{n+2}$ of the inverse of $H^{(0)}_{n+2}$. At the orders $N\equiv0,1\pmod b$ an explicit vector, whose first two entries vanish only for $b\ge4$, expresses the second row of the inverse through the quantities $\phi_N,\psi_N,\chi_N$ of Section~\ref{sec:two}, and $m_N<0$ follows from $\chi_N<0$ and from what is known about $\phi_N$ and $\psi_N$ (Lemma~\ref{easy4}). At the orders $N\equiv2,b-1\pmod b$ the minor is computed from a neighbouring order by the relation between consecutive orders, and its positivity is an inequality between the sums of Section~\ref{sec:two}, proved by bounding these sums term by term (Lemma~\ref{hard4}). The orders $n$ with $n-1\in\cD$ or $n+3\in\cD$ are then treated as in Section~\ref{sec:three}, with $H^{(2)}_{n+1}$ in the place of $H^{(1)}_{n+1}$ (Proposition~\ref{chit}). For $b=3$ the explicit vectors have one more nonzero entry, which adds a term to the formulas; its sign depends on the residue of the order modulo $9$, and the same steps go through with other estimates (Section~\ref{ss:three4}). For the shift by five and $b\ge5$ the same approach, with the leading $2\times2$ minor of the inverse of $H^{(1)}_{n+2}$, determines the singular matrices (Theorem~\ref{fivethm} in Section~\ref{sec:five}); here, for the first time, singular matrices occur at orders within distance two of elements of $\cD$, namely at $n=bq-2$ with $bq$ or $bq-1$ in $\cD$. For $b=4$ two of the explicit vectors have one more nonzero entry, as for $b=3$ and $k=4$, and the signs follow a rule modulo $16$ (Theorem~\ref{fivefour}). For every shift $k<b$ we prove the conjecture below in Section~\ref{sec:small} (Theorem~\ref{smallk}) by removing the last digit directly from $H^{(k)}_n$: since $k<b$, the matrix splits into a part of the shape met in Section~\ref{sec:one}, now with the parameter $b-k$ in place of $b-1$, and a chain of shifted valuation matrices, and the determinants near the elements of $\cD$ are given by closed formulas whose nonvanishing follows from Theorems~\ref{shiftW} and~\ref{one}, Proposition~\ref{inv} and one new fact on bordered shifted valuation determinants (Lemma~\ref{G1}). For $b=3$ and $k=5$ we prove it in Section~\ref{sec:fivethree} (Theorem~\ref{fivethree}) by removing two digits; the shifted valuation matrices that appear are described in Proposition~\ref{Wt}. For $b=3$ and $6\le k\le12$ the same method works (Section~\ref{sec:sixseven}, Theorems~\ref{sixseven}, \ref{nine}, \ref{ten} and~\ref{eleventwelve}); here the matrices $H^{(3)}$ and $H^{(6)}$ have a simple block form after removing the last digit, and the quotients that decide the nonvanishing have closed forms. The remaining cases are $k\ge6$ with $k\ge b$, except $6\le k\le12$ for $b=3$; there the nonvanishing predicted by the conjecture is open except at the orders of Proposition~\ref{two}.
+
+Finally we prove, for all shifts, one of the two implications of the conjecture on the singular matrices $H^{(k)}_n$ which is stated in Section~\ref{sec:shift} (Conjecture~\ref{rule}): for $l\ge1$ let $\mathcal G_l$ be the set of integers $m\ge0$ whose remainder modulo $b^l$ lies in the interval $[\,b^{l-1}+2,\ b^l-b^{l-1}-1\,]$.
+\begin{theorem}\label{zerohalf}
+Let $b\ge3$, $n\ge1$, $k\ge0$ and $l\ge1$. If $n\in\mathcal G_l$ and $n+k\in\mathcal G_l$, then $\det H^{(k)}_n=0$.
+\end{theorem}
+Conjecture~\ref{rule} says that these are the only singular matrices $H^{(k)}_n$ with $n\ge1$ and $(n,k)\ne(1,0)$; by \cite{F2} and Theorems~\ref{one}--\ref{fourthm}, together with Lemma~\ref{intervals}, this is true for $k\le4$, by Theorems~\ref{fivethm} and~\ref{fivefour} it is true for $k=5$ and $b\ge4$, and by Theorem~\ref{smallk} it is true for all $k<b$. The proof of Theorem~\ref{zerohalf}, at the end of Section~\ref{sec:shift}, exhibits a vector in the kernel: the difference $s_b(m+b^{l-1})-s_b(m)$ depends only on the $b$-adic valuation of $\lfloor m/b^{l-1}\rfloor+1$, so a vector supported on two residue classes modulo $b^l$ which differ by $b^{l-1}$, with opposite entries on the two classes, is mapped by $H^{(k)}_n$ to a multiple of $\one$ as soon as its entries satisfy a homogeneous system with fewer equations than unknowns; the conditions on $n$ and $n+k$ ensure that there are two such pairs of classes with the same system, and the difference of the two vectors lies in the kernel.
+
+Section~\ref{sec:shift} states a conjecture describing all singular matrices $H^{(k)}_n$, for all shifts $k$ (Conjecture~\ref{rule}), with exact computations in bases $3$ to $8$. For $k\le4$ it says that the singular orders are those of an interval between consecutive elements of $\cD$, as for $k=0$ and $k=1$ (Lemma~\ref{intervals}); for some larger $k$ it predicts further singular orders; the smallest such $k$ is $5$ if $b\ge5$, $9$ if $b=3$ and $11$ if $b=4$. For all $k$ we prove that the determinants vanish in these intervals, when they are not empty, and do not vanish at the two orders next to them (Proposition~\ref{two}). For $k\le4$ the conjecture is thus a theorem (\cite{F2}, Theorems~\ref{one}, \ref{twothm}, \ref{threethm} and~\ref{fourthm}); for $k=5$ and $b\ge4$ it is a theorem as well (Corollary~\ref{fivecor} and Theorem~\ref{fivefour}), and so it is for all $k<b$ (Theorem~\ref{smallk}); and so it is for $5\le k\le12$ and $b=3$ (Theorems~\ref{fivethree}, \ref{sixseven}, \ref{nine}, \ref{ten} and~\ref{eleventwelve}); in the remaining cases ($k\ge6$ with $k\ge b$, except $6\le k\le12$ for $b=3$) the determinants predicted to vanish do vanish (Theorem~\ref{zerohalf}), and the nonvanishing of the others is open at the orders not covered by Proposition~\ref{two}. Theorem~\ref{shiftW} arose as a step in an earlier attempt at the shift by two.
+
+\section{Proof of Theorem \ref{circ}}
+\begin{lemma}\label{dig}
+Put $e_r=[r+1=a]-[r=a]$ for $0\le r\le b-1$; thus $e_{b-1}=-[a=b-1]$. Then for all $m\ge0$ we have $d(bm+r)=e_r$ if $0\le r\le b-2$, and $d(bm+b-1)=d(m)+e_{b-1}$.
+\end{lemma}
+\begin{proof}
+If $r\le b-2$, the expansions of $bm+r$ and $bm+r+1$ differ only in the last digit, which is $r$ and $r+1$ respectively. Since $a\ne0$, $c_a(bm')=c_a(m')$ for all $m'$, so $c_a(b(m+1))-c_a(bm+b-1)=c_a(m+1)-c_a(m)-[a=b-1]$.
+\end{proof}
+\begin{lemma}\label{rk1}
+For a square matrix $A$ and a scalar $\lambda$, $\det(A+\lambda U)=\det A+\lambda\,\one^T\adj(A)\one$.
+\end{lemma}
+\begin{proof}
+For invertible $A$ this is the matrix determinant lemma, $\det(A+\lambda\one\one^T)=\det A\,(1+\lambda\one^TA^{-1}\one)$. Both sides are polynomials in the entries of $A$, so the identity holds in general.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{circ}]
+Write $i=bi'+r$ and $j=bj'+r'$ with $0\le r,r'<b$ and $0\le i',j'<q$, and order the indices by $r$ and then by $i'$. This permutes rows and columns simultaneously and does not change the determinant. We have $i+j=b(i'+j')+r+r'$. By Lemma~\ref{dig}, if $r+r'\le b-2$ then $d(i+j)=e_{r+r'}$; if $r+r'=b-1$ then $d(i+j)=d(i'+j')+e_{b-1}$; and if $r+r'\ge b$ then $i+j=b(i'+j'+1)+(r+r'-b)$ with $r+r'-b\le b-2$, so $d(i+j)=e_{r+r'-b}$. Hence
+\[ \Delta_{bq}+cU=P\otimes\Delta_q+C\otimes U,\qquad C=\bigl(e_{(r+r')\bmod b}+c\bigr)_{0\le r,r'<b}, \]
+where $P$ is the $b\times b$ permutation matrix with ones in the positions $r+r'=b-1$, and $U$ is of size $q$. Multiply on the left by $P\otimes I_q$, whose determinant is $(\det P)^q=(-1)^{q\lfloor b/2\rfloor}$. Since $P^2=I$,
+\[ (P\otimes I_q)(\Delta_{bq}+cU)=I_b\otimes\Delta_q+C'\otimes U,\qquad C'_{r,r'}=C_{b-1-r,r'}=g\bigl((r'-r)\bmod b\bigr), \]
+with $g(t)=e_{(t-1)\bmod b}+c$. Thus $C'$ is a circulant. For each $\zeta$ with $\zeta^b=1$ the vector $(\zeta^{r})_{0\le r<b}$ is an eigenvector of $C'$ with eigenvalue $\lambda_\zeta=\sum_{t=0}^{b-1}g(t)\zeta^t$, and these $b$ vectors form an invertible matrix $\Phi$. Conjugating by $\Phi\otimes I_q$ turns $I_b\otimes\Delta_q+C'\otimes U$ into the direct sum of the matrices $\Delta_q+\lambda_\zeta U$, so by Lemma~\ref{rk1}
+\[ \det(\Delta_{bq}+cU)=(-1)^{q\lfloor b/2\rfloor}\prod_{\zeta^b=1}\bigl(\delta_q+\lambda_\zeta\tau_q\bigr). \]
+Finally $\sum_{t}e_{(t-1)\bmod b}\,\zeta^t=\zeta\sum_{u=0}^{b-1}e_u\zeta^u=\zeta(\zeta^{a-1}-\zeta^{a})=\zeta^a(1-\zeta)$, because $1\le a\le b-1$. So $\lambda_1=bc$ and $\lambda_\zeta=\zeta^a(1-\zeta)$ for $\zeta\ne1$. The formulas for $\delta_{bq}$ and $\tau_{bq}$ are the constant term and the coefficient of $c$.
+\end{proof}
+\begin{proof}[Proof of Corollary \ref{odd}]
+(i) is immediate from the two formulas. For (ii) and (iii) let $\zeta=e^{2\pi ij/b}$ with $1\le j\le b-1$. Then $1-\zeta=-2i\sin(\pi j/b)\,e^{\pi ij/b}$, so
+\[ \zeta^a(1-\zeta)=-2i\sin(\pi j/b)\,e^{\pi ij(2a+1)/b}. \]
+This number is real if and only if $e^{\pi ij(2a+1)/b}=\pm i$, that is, $2j(2a+1)\equiv b\pmod{2b}$. If $b$ is odd this is impossible, so no factor of $F_{b,a}$ is real; the factors for $\zeta$ and $\bar\zeta$ are complex conjugate for real $x,y$, and $F_{b,a}(x,y)$ is a product of $(b-1)/2$ numbers $|x+\zeta^a(1-\zeta)y|^2$, each positive unless $x=y=0$. The two equivalences follow from Theorem~\ref{circ}: if $\delta_q\ne0$ or $\tau_q\ne0$ then $F_{b,a}(\delta_q,\tau_q)\ne0$. If $b$ is even and $j=b/2$, then $\zeta=-1$ and $\zeta^a(1-\zeta)=(-1)^a\,2$.
+\end{proof}
+\begin{remark}\label{base4}
+For $b=4$, $a=1$, exact computations for $q\le28$ (program \texttt{check\_digit\_counts.py}) show the following relations for the other residues: for $(n,m)=(4q+1,q)$ and for $(n,m)=(4q+3,q+1)$,
+\[ \delta_n\,\bigl(\delta_m^2+4\delta_m\tau_m-2\tau_m^2\bigr)=\tau_n\,\bigl(\delta_m^2+\tau_m^2\bigr),\qquad(\delta_n,\tau_n)\ne(0,0), \]
+and $\tau_{4q+2}=-3\,\delta_{4q+2}$ with $\delta_{4q+2}<0$. We have not proved them. The Hankel determinants $\det[c_1(i+j)]_{i,j<n}$ in base $4$ are nonzero for $2\le n\le120$, but the positivity argument of~\cite{F2} does not carry over: the ratio $\det[c_1(i+j)]_{i,j<n}/\one^T\adj([c_1(i+j)]_{i,j<n})\one$, whose analogue in base~$3$ is non-negative \cite[Section~7]{F2}, takes both signs (already for $2\le n\le60$). In base $5$ the determinants $\det[c_1(i+j)]_{i,j<n}$ with $n\le150$ vanish exactly for $n=1,3,13,63$.
+\end{remark}
+
+\section{Proof of Theorem \ref{shiftW}}
+Let $N_n=W_n-U=[\nu_b(i+j+1)]$ and $N^{(1)}_n=W^{(1)}_n-U=[\nu_b(i+j+2)]$. As in~\cite{F2} put
+\[ D_n=\det W_n,\qquad S_n=\one^T\adj(W_n)\one,\qquad G_n=\det\bigl[\,W_{(n+1)\times n}\mid\one\,\bigr], \]
+where $W_{(n+1)\times n}=[1+\nu_b(i+j+1)]_{0\le i\le n,\,0\le j<n}$, and
+\[ D^{(1)}_n(c)=\det\bigl(N^{(1)}_n+cU\bigr),\qquad D^{(1)}_n=D^{(1)}_n(1)=\det W^{(1)}_n,\qquad S^{(1)}_n=\one^T\adj\bigl(W^{(1)}_n\bigr)\one, \]
+so that $D^{(1)}_n(c)=D^{(1)}_n+(c-1)S^{(1)}_n$ by Lemma~\ref{rk1}, and $D_0=G_0=D^{(1)}_0=1$, $S_0=S^{(1)}_0=0$. We use the following facts from \cite[Corollary~3.2]{F2}: $G_n\ne0$ if and only if $n\in\cD$; $D_n\ne0$ if and only if $n\in\cD\cup(\cD+1)$; and for $n\in\cD\cup(\cD+1)$, $n\ge1$, the number $\sigma_n=S_n/D_n$ has the value stated in Theorem~\ref{shiftW}, so $\sigma_n>0$.
+\begin{proposition}\label{W1sys}
+Let $b\ge3$ and $n=bq+\rho$ with $0\le\rho<b$. Up to a sign that does not depend on $c$,
+\begin{align*}
+D^{(1)}_{bq}(c)&=D_q^{\,b-2}\Bigl(D^{(1)}_q\bigl(D_q+(b-1)c\,S_q\bigr)+c\,D_q\,S^{(1)}_q\Bigr),\\
+D^{(1)}_{bq+b-1}(c)&=D_{q+1}^{\,b-2}\Bigl(D^{(1)}_q\bigl(D_{q+1}+(b-1)c\,S_{q+1}\bigr)+c\,D_{q+1}\,S^{(1)}_q\Bigr),\\
+D^{(1)}_{bq+1}(c)&=c\,D_q^{\,b-3}\,D^{(1)}_q\,G_q^2,\qquad\qquad D^{(1)}_{bq+b-2}(c)=c\,D_{q+1}^{\,b-3}\,D^{(1)}_q\,G_q^2,
+\end{align*}
+and $D^{(1)}_n(c)=0$ for $2\le\rho\le b-3$. For $b=3$ the two formulas of the last line coincide.
+\end{proposition}
+\begin{proof}
+Write $i=bi'+r$, $j=bj'+r'$ and sort the indices $i<n$ by $r$ and then by $i'$; the class of $r$ has $n_r=q+[r<\rho]$ elements. Now $i+j+2=b(i'+j')+r+r'+2$ is divisible by $b$ only if $r+r'=b-2$ or $r+r'=2b-2$. In the first case $\nu_b(i+j+2)=1+\nu_b(i'+j'+1)$, and both $r$ and $r'$ are at most $b-2$. In the second case $r=r'=b-1$ and $\nu_b(i+j+2)=1+\nu_b(i'+j'+2)$. Since $n_{b-1}=q$, the matrix $N^{(1)}_n$ is the direct sum of $W^{(1)}_q$ (class $b-1$) and of a matrix $M$ on the classes $0,\dots,b-2$, whose block in row class $r$ and column class $r'$ is $[1+\nu_b(i'+j'+1)]$ of shape $n_r\times n_{b-2-r}$ if $r+r'=b-2$ and zero otherwise.
+
+$\rho=0$ and $\rho=b-1$. All classes $r\le b-2$ have $p$ elements, where $p=q$ resp.\ $p=q+1$, so $M=\Pi\otimes W_p$ with the permutation matrix $\Pi$ of size $b-1$ that has ones in the positions $r+r'=b-2$. If $W_p$ and $W^{(1)}_q$ are invertible, then $\det N^{(1)}_n=\pm D_p^{\,b-1}D^{(1)}_q$ and, since $(\Pi\otimes W_p)^{-1}=\Pi\otimes W_p^{-1}$,
+\[ \one^T\bigl(N^{(1)}_n\bigr)^{-1}\one=(b-1)\frac{S_p}{D_p}+\frac{S^{(1)}_q}{D^{(1)}_q}, \]
+so Lemma~\ref{rk1} gives $D^{(1)}_n(c)=\pm D_p^{\,b-2}\bigl(D^{(1)}_q(D_p+(b-1)cS_p)+cD_pS^{(1)}_q\bigr)$. Both sides are polynomials in the entries of two matrices of sizes $p$ and $q$ put in the places of $W_p$ and $W^{(1)}_q$, so the identity holds without the assumption of invertibility.
+
+$1\le\rho\le b-2$. The classes $r<\rho$ have $q+1$ elements and the classes $\rho\le r\le b-2$ have $q$. The pair $\{r,b-2-r\}$ consists of classes of different sizes exactly when $r<\rho\le b-2-r$ or $b-2-r<\rho\le r$; there are $\min(\rho,b-1-\rho)$ such pairs, and each contributes to $M$ a block $\begin{psmallmatrix}0&R\\R^T&0\end{psmallmatrix}$ with $R=W_{(q+1)\times q}$, which is singular. If $2\le\rho\le b-3$ there are at least two such pairs, so $N^{(1)}_n$ has corank at least $2$ and $\det(N^{(1)}_n+cU)=0$. If $\rho=1$ or $\rho=b-2$ there is exactly one, the pair $\{0,b-2\}$; call its block $B$. The remaining classes $1,\dots,b-3$ all have $q$ elements if $\rho=1$ and $q+1$ elements if $\rho=b-2$, and together with class $b-1$ they form a block $C$ with $\det C=\pm D_p^{\,b-3}D^{(1)}_q$, $p=q$ resp.\ $q+1$. By \cite[Lemma~2.2(iii)]{F2}, $\det B=0$ and $\one^T\adj(B)\one=\pm G_q^2$, and by part (ii) of that lemma, for the direct sum $\one^T\adj(B\oplus C)\one=\det C\cdot\one^T\adj(B)\one+\det B\cdot\one^T\adj(C)\one$. Hence $\det N^{(1)}_n=0$ and $D^{(1)}_n(c)=c\,\one^T\adj(N^{(1)}_n)\one=\pm c\,D_p^{\,b-3}D^{(1)}_qG_q^2$.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{shiftW}]
+Let $\mathcal E=\cD\cup(\cD-1)\cup(\cD+1)$. Since $b\ge3$, an integer $bq+\rho\ge0$ with $0\le\rho<b$ lies in $\cD$ if and only if $q\in\cD$ and $\rho\in\{0,b-1\}$. It follows that
+\begin{align*}
+bq\in\mathcal E&\iff q\in\cD\cup(\cD+1), & bq+1\in\mathcal E&\iff q\in\cD,\\
+bq+b-1\in\mathcal E&\iff q\in\cD\cup(\cD-1), & bq+b-2\in\mathcal E&\iff q\in\cD,
+\end{align*}
+and that $bq+\rho\notin\mathcal E$ for $2\le\rho\le b-3$. (For instance $bq\in\cD-1$ would require the last digit $1$ of $bq+1$ to be $0$ or $b-1$, and $bq\in\cD+1$ means $b(q-1)+b-1\in\cD$, i.e.\ $q-1\in\cD$. For $b=3$ the residues $1$ and $b-2$ coincide, and so do the two conditions.) Note that $\cD\cup(\cD+1)\subseteq\mathcal E$ and $\cD\cup(\cD-1)\subseteq\mathcal E$.
+
+We prove by induction on $n$ that $D^{(1)}_n\ne0$ if and only if $n\in\mathcal E$, and that $\sigma^{(1)}_n=S^{(1)}_n/D^{(1)}_n$ is positive for $n\in\mathcal E$, $n\ge1$. The case $n=0$ is clear. Let $n=bq+\rho\ge1$.
+
+$\rho\in\{0,b-1\}$. Let $p=q+[\rho=b-1]\ge1$. By Proposition~\ref{W1sys} with $c=1$, $D^{(1)}_n=\pm D_p^{\,b-2}\bigl(D^{(1)}_q(D_p+(b-1)S_p)+D_pS^{(1)}_q\bigr)$. If $n\notin\mathcal E$, then $p\notin\cD\cup(\cD+1)$ by the equivalences above, so $D_p=0$ and $D^{(1)}_n=0$ because $b-2\ge1$. If $n\in\mathcal E$, then $p\in\cD\cup(\cD+1)$ and $q\in\mathcal E$, so $D_p\ne0$, $\sigma_p>0$, $D^{(1)}_q\ne0$ and $\sigma^{(1)}_q\ge0$ by induction. With $t=(b-1)\sigma_p+\sigma^{(1)}_q>0$ we get $D^{(1)}_n=\pm D_p^{\,b-1}D^{(1)}_q(1+t)\ne0$, and comparing the coefficients of $c$ in Proposition~\ref{W1sys} gives $S^{(1)}_n=\pm D_p^{\,b-1}D^{(1)}_q\,t$ with the same sign, so $\sigma^{(1)}_n=t/(1+t)>0$.
+
+$\rho\in\{1,b-2\}$. By Proposition~\ref{W1sys}, $D^{(1)}_n=\pm D_p^{\,b-3}D^{(1)}_qG_q^2$ with $p=q$ or $q+1$. If $n\in\mathcal E$ then $q\in\cD$, so $G_q\ne0$, $D^{(1)}_q\ne0$ by induction, and $D_q\ne0$, $D_{q+1}\ne0$; hence $D^{(1)}_n\ne0$. Moreover $D^{(1)}_n(0)=0$ means $S^{(1)}_n=D^{(1)}_n$, so $\sigma^{(1)}_n=1$. If $n\notin\mathcal E$ then $q\notin\cD$, so $G_q=0$ and $D^{(1)}_n=0$.
+
+$2\le\rho\le b-3$. Then $n\notin\mathcal E$ and $D^{(1)}_n=0$ by Proposition~\ref{W1sys}.
+
+The displayed formulas of Theorem~\ref{shiftW} are those obtained in the case $\rho\in\{0,b-1\}$ for $q\in\cD$.
+\end{proof}
+
+\section{Shifted digit sums}\label{sec:shift}
+Recall $H^{(k)}_n=[s_b(i+j+k)]_{0\le i,j<n}$. For $b\ge3$ and consecutive elements $d<e$ of $\cD$ the matrix $H^{(0)}_n$ with $d+2\le n\le e$ has corank $\min(n-d-2,\,e-n)$ by~\cite{F2}, and $H^{(1)}_n$ with $d+2\le n<e+2$ has corank $\max(0,\min(n-d-2,\,e-1-n))$ by Theorem~\ref{one}. Computations suggest the following description of all singular matrices $H^{(k)}_n$.
+\begin{conjecture}\label{rule}
+Let $b\ge3$, $n\ge1$, $k\ge0$ and $(n,k)\ne(1,0)$. For $l\ge1$ let $\mathcal G_l$ be the set of integers $m\ge0$ whose remainder modulo $b^l$ lies in the interval $[\,b^{l-1}+2,\ b^l-b^{l-1}-1\,]$. Then $\det H^{(k)}_n=0$ if and only if there is an $l\ge1$ such that $n\in\mathcal G_l$ and $n+k\in\mathcal G_l$.
+\end{conjecture}
+By \cite[Lemma~2.3]{F2} the corank of $H^{(k)}_n$ is the distance from $n$ to the nearest order at which $\det H^{(k)}$ does not vanish, so Conjecture~\ref{rule} would give all coranks. The implication ``if'' of the conjecture is Theorem~\ref{zerohalf}, proved at the end of this section; only the implication ``only if'' is conjectural, and the computations below test it. The remainders in question are those of the orders $d+3,\dots,e-1$ between the consecutive elements $d=b^{l-1}-1$ and $e=b^l-b^{l-1}$ of $\cD$, at which $H^{(0)}$ is singular. With exact determinants the conjecture was confirmed for $3\le b\le8$, $n\le60$ and $k\le60$ (program \texttt{check\_zero\_rule.py}). For small $k$ it has a simpler form.
+\begin{lemma}\label{intervals}
+Let $b\ge3$, $n\ge1$ and $k\ge0$. If no element of $\cD$ lies in the interval $[n-2,n+k]$, then $n\in\mathcal G_l$ and $n+k\in\mathcal G_l$ for some $l\ge1$. The converse holds if $k\le4$.
+\end{lemma}
+\begin{proof}
+The pairs of consecutive elements $d<e$ of $\cD$ are the pairs $d=yb^l+b^{l-1}-1$, $e=yb^l+(b-1)b^{l-1}$ with $y\in\cD$ and $l\ge1$, and then the integers in $[d+3,e-1]$ are the numbers $yb^l+\varrho$ with $b^{l-1}+2\le\varrho\le b^l-b^{l-1}-1$. If no element of $\cD$ lies in $[n-2,n+k]$, then $n\ge3$ because $0\in\cD$, and for the largest $d\in\cD$ below $n-2$ and the next element $e$ of $\cD$ we have $d+3\le n\le n+k\le e-1$; so $n$ and $n+k$ lie in $\mathcal G_l$. Conversely, let $n=Yb^l+\varrho$ and $n+k=Y'b^l+\varrho'$ with $\varrho,\varrho'\in[b^{l-1}+2,\ b^l-b^{l-1}-1]$. If $Y'>Y$, then $k\ge b^l+(b^{l-1}+2)-(b^l-b^{l-1}-1)=2b^{l-1}+3\ge5$. If $Y'=Y$, then every $m\in[n-2,n+k]$ has a remainder modulo $b^l$ between $b^{l-1}$ and $b^l-b^{l-1}-1$, so its digit at $b^{l-1}$ is neither $0$ nor $b-1$, and $m\notin\cD$.
+\end{proof}
+So for $k\le4$ Conjecture~\ref{rule} says that, for $n\ge2$, $\det H^{(k)}_n\ne0$ if and only if $e-k\le n\le e+2$ for some $e\in\cD$; for $k=0$, $1$, $2$ and $3$ this is \cite[Theorem~1.1]{F2} and Theorems~\ref{one}, \ref{twothm} and~\ref{threethm}, and for $k=4$ it is Theorem~\ref{fourthm}. For every $k$ the conjecture contains the statement that $\det H^{(k)}_n=0$ when no element of $\cD$ lies in $[n-2,n+k]$; this part is proved in Proposition~\ref{two}, and by Lemma~\ref{intervals} it is a special case of Theorem~\ref{zerohalf}.
+\begin{remark}\label{data}
+With exact integer arithmetic (program \texttt{check\_shifts.py}) the formula $\max(0,\min(n-d-2,\ e-k-n))$ for general $k$ was compared with the corank of $H^{(k)}_n$ for
+$b=3$, $1\le k\le12$, $n\le90$; $b=4$, $1\le k\le12$, $n\le100$; $b=5$, $1\le k\le6$, $n\le130$; $b=6$, $1\le k\le7$, $n\le120$; and $b=7$, $1\le k\le8$, $n\le110$. It holds in this range for $k\le8$ and $k=10,11,12$ if $b=3$; for $k\le10$ if $b=4$; for $k\le4$ and $k=6$ if $b=5$; and for $k\le4$ if $b=6,7$. It fails for $b=3$, $k=9$ (at $n=5,14,23,50,59,68,77$), for $b=4$, $k=11$ (at $n=11,43,59$) and $k=12$ (at $n=10,11,42,43,58,59$), for $b=5$, $k=5$ (at $n=3,18,23,98,103,118,123$), for $b=6$, $k=5$ (at $n=4,28,34$) and also $k=6,7$, and for $b=7$, $k=5$ (at $n=5,40,47$) and also $k=6,7,8$. In every case of failure in this range the matrix is singular at an order where the formula gives corank $0$; no nonsingular order was found outside the predicted ones. So this formula can hold only for small $k$; in all five bases it holds for $k\le4$ in the computed range, the cases $k=1,2,3$ are Theorems~\ref{one}, \ref{twothm} and~\ref{threethm}, and the case $k=4$ is Theorem~\ref{fourthm}. All the failures listed are singular orders predicted by Conjecture~\ref{rule}, and they are singular by Theorem~\ref{zerohalf}, with $n$ and $n+k$ in different blocks of length $b^l$: for instance, for $b=5$ and $k=5$ the orders $n=3,18,23$ and $n+k=8,23,28$ have the remainder $3$ modulo $5$, and $\mathcal G_1$ consists of the integers with this remainder.
+\end{remark}
+\begin{observation}\label{obs}
+In the same ranges the following holds; for the third determinant it is not proved.
+
+For every $d\in\cD$ with $d+3$ in the computed range the determinants $\det H^{(1)}_{d+2}$, $\det H^{(2)}_{d+2}$ and $\det[s_b(i+j-1)]_{0\le i,j<d+3}$, where $s_b(-1)=0$, are nonzero. The first is a case of Theorem~\ref{one}, and the second is a case of Theorem~\ref{twothm}. The third equals $-\det H^{(1)}_{d+2}\cdot\varrho_d$ with $\varrho_d=v^T\bigl(H^{(1)}_{d+2}\bigr)^{-1}v$ and $v=(s_b(0),\dots,s_b(d+1))^T$, and for $d=b^k-1$, $k\ge1$, the computed values are $\varrho_d=(b-1)k-1$.
+\end{observation}
+We now turn to the shift $k=1$. The next three statements are the first steps of the proof of Theorem~\ref{one}, which is completed in Section~\ref{sec:one}. Write $h_n=\det H^{(1)}_n$ and $T_n=\one^T\adj(H^{(1)}_n)\one$, so that $h_0=1$, $T_0=0$, $h_1=T_1=1$, and let $D_q=\det W_q$, $S_q=\one^T\adj(W_q)\one$ as in Section~3.
+\begin{proposition}\label{vanish1}
+Let $b\ge3$ and let $d<e$ be consecutive elements of $\cD$. Then $\det H^{(1)}_n=0$ for $d+3\le n\le e-2$. Thus $\det H^{(1)}_n=0$ whenever none of $n-2$, $n-1$, $n$, $n+1$ lies in $\cD$.
+\end{proposition}
+\begin{proof}
+The Desnanot--Jacobi identity for the matrix $H^{(0)}_{n+1}$ and its first and last rows and columns reads
+\[ \det H^{(0)}_{n+1}\,\det H^{(2)}_{n-1}=\det H^{(0)}_n\,\det H^{(2)}_n-\bigl(\det H^{(1)}_n\bigr)^2\qquad(n\ge1). \]
+For $d+3\le n\le e-2$ both $n$ and $n+1$ lie in the interval $[d+3,e-1]$, which contains no element of $\cD\cup(\cD+1)\cup(\cD+2)$, so $\det H^{(0)}_n=\det H^{(0)}_{n+1}=0$ by \cite[Theorem~1.1]{F2}.
+\end{proof}
+\begin{proposition}\label{step1}
+Let $b\ge3$ and $q\ge0$. There is a sign $\varepsilon\in\{1,-1\}$ such that
+\[ T_{bq}=\varepsilon(b-1)^{(b-1)q}D_q^{\,b-1}\,T_q,\qquad 2h_{bq}=\varepsilon(b-1)^{(b-1)q}D_q^{\,b-2}\bigl(2D_q(h_q+(b-1)T_q)-b\,S_q\,T_q\bigr). \]
+In particular, if $T_q\ne0$ and $D_q\ne0$, then $T_{bq}\ne0$ and the numbers $\theta^{(1)}_n=h_n/T_n$ satisfy
+\[ \theta^{(1)}_{bq}=\theta^{(1)}_q+(b-1)-\tfrac b2\,\sigma_q,\qquad \sigma_q=S_q/D_q. \]
+\end{proposition}
+\begin{proof}
+Let $n=bq$, write $i=bi'+r$, $j=bj'+r'$, and let $w(m)=1+\nu_b(m)$. If $r+r'+1<b$ then $s_b(i+j+1)=s_b(i'+j')+r+r'+1$, and otherwise $s_b(i+j+1)=s_b(i'+j'+1)+r+r'+1-b$. Since $s_b(m+1)=s_b(m)+b-(b-1)w(m+1)$, in both cases
+\[ s_b(i+j+1)=s_b(i'+j')+r+r'+1-(b-1)\,[r+r'\ge b-1]\,w(i'+j'+1). \]
+All classes have $q$ elements. Apply the following operations to $H^{(1)}_n$. First, for $r=0,\dots,b-2$ in this order subtract row $bi'+r+1$ from row $bi'+r$. The rows of class $b-1$ are unchanged, with entries $s_b(i'+j'+1)+r'$, and a row of class $r\le b-2$ gets the entries $-1+(b-1)[r+r'=b-2]\,w(i'+j'+1)$. Second, do the same with columns: in row class $b-1$ the entries become $-1$ for $r'\le b-2$ and stay $s_b(i'+j'+1)+b-1$ for $r'=b-1$; in row class $r\le b-2$ they become $(b-1)\bigl([r+r'=b-2]-[r+r'=b-3]\bigr)w(i'+j'+1)$ for $r'\le b-2$ and stay $-1$ for $r'=b-1$. Third, for $r'=b-3,\dots,0$ in this order add column $bj'+r'+1$ to column $bj'+r'$. Then column class $r'\le b-2$ has the entries $-(b-1-r')$ in row class $b-1$ and $(b-1)[r+r'=b-2]\,w(i'+j'+1)$ in row class $r\le b-2$. Putting class $b-1$ first we get
+\[ h_n=\det\begin{pmatrix}H^{(1)}_q+(b-1)U&-\one v^T\\ -\one\one^T&Z\end{pmatrix},\qquad Z=(b-1)\,\Pi\otimes W_q, \]
+where $v$ has the entry $b-1-r'$ at the positions of class $r'\le b-2$ and $\Pi$ is the permutation matrix of size $b-1$ with ones in the positions $r+r'=b-2$. The same operations applied to $\begin{psmallmatrix}H^{(1)}_n&\one\\ \one^T&0\end{psmallmatrix}$ turn the border into the indicator vector of class $b-1$. By \cite[Lemma~2.2(iv)]{F2}, applied with $-v$ and $-\one$ in the places of its vectors $v$ and $u$ so that the two signs cancel, and because $\one^T\adj(A+cU)\one=\one^T\adj(A)\one$ for every square matrix $A$ (apply Lemma~\ref{rk1} to $\det(A+(c+t)U)$), we obtain
+\[ h_n=\det Z\,\bigl(h_q+(b-1)T_q\bigr)-\bigl(v^T\adj(Z)\one\bigr)\,T_q,\qquad T_n=\det Z\cdot T_q. \]
+If $D_q\ne0$ then $\det Z=\varepsilon(b-1)^{(b-1)q}D_q^{\,b-1}$ and $v^TZ^{-1}\one=\frac1{b-1}\sum_{r'=0}^{b-2}(b-1-r')\,\sigma_q=\frac b2\sigma_q$, which gives the two formulas. Both sides are polynomials in the entries of a matrix put in the place of $W_q$, so the formulas hold also for $D_q=0$.
+\end{proof}
+\begin{corollary}\label{powers}
+For $b\ge3$ and $k\ge0$ we have $\det H^{(1)}_{b^k}\ne0$, $T_{b^k}\ne0$ and $\theta^{(1)}_{b^k}=1+k(b-1)-\frac b2\sum_{j=0}^{k-1}\sigma_{b^j}>0$.
+\end{corollary}
+\begin{proof}
+Induction on $k$, starting from $h_1=T_1=1$. For $q=b^{k-1}$ we have $q\in\cD+1$, so $D_q\ne0$ and $\sigma_q=(b-1)b^{k-1}/(b^k-1)\in(0,1]$ by \cite[Corollary~3.2]{F2}. Proposition~\ref{step1} gives $T_{bq}\ne0$ and $\theta^{(1)}_{bq}\ge\theta^{(1)}_q+\frac b2-1>0$; the formula for $\theta^{(1)}_{b^k}$ follows by summation, and $h_{b^k}=\theta^{(1)}_{b^k}T_{b^k}\ne0$.
+\end{proof}
+Proposition~\ref{step1} is the analogue for the shift $k=1$ of \cite[Proposition~4.1(1)]{F2} for the orders divisible by $b$. For the other residues the classes have different sizes and the row operations above are not available; Section~\ref{sec:one} uses a different reduction, which works for all residues and gives Proposition~\ref{step1} again, with the sign $\varepsilon$.
+
+For the shift $k=2$ we have no such direct reduction; Section~\ref{sec:two} uses instead the first entry of the inverse of $H^{(0)}_{n+1}$. The formulas of Han and Yang~\cite{HY} express shifted Hankel determinants through the Hankel continued fraction of the generating function, and may give another approach; we have read only the statements of their Sections~1 and~2 and have not used them. The matrix $W^{(1)}_q$ of Theorem~\ref{shiftW} is the matrix $[1+\nu_b(i+j+1)]_{0\le i\le q,\,0\le j<q}$ with its first row deleted, so $\pm\det W^{(1)}_q$ is the first coordinate of the vector of signed maximal minors of that $(q+1)\times q$ matrix, which spans its left kernel when the kernel is one-dimensional. Such kernel vectors occur in the reduction of~\cite{F2}, and Theorem~\ref{shiftW} arose in an attempt to prove $\det H^{(2)}_{d+2}\ne0$ along these lines. The first coordinate of the normalised kernel vector is the number $a_q$ of Lemma~\ref{Wgram}; Theorem~\ref{shiftW} itself is not used in the proofs of Theorems~\ref{one}, \ref{twothm}, \ref{threethm} and~\ref{fourthm}.
+
+\begin{proof}[Proof of Theorem~\ref{zerohalf}]
+In this proof (only) let $B=b^{l-1}$, $P=b^l$, $c=b-1$, $w(m)=1+\nu_b(m)$ for $m\ge1$, $n=PQ+r$ and $n+k=PQ'+r'$ with $0\le r,r'<P$; by assumption $r$ and $r'$ lie in $[B+2,\,P-B-1]$. For an integer $m\ge0$ write $m=Bu+v$ with $0\le v<B$; then $s_b(m)=s_b(u)+s_b(v)$ and $s_b(m+B)=s_b(u+1)+s_b(v)$, so
+\begin{equation}\tag{$\ast$}\label{stepB}
+s_b(m+B)-s_b(m)=b-c\,w\bigl(\lfloor m/B\rfloor+1\bigr).
+\end{equation}
+Here $w(\lfloor m/B\rfloor+1)=1$ unless the remainder of $m$ modulo $P$ is at least $P-B$, and in that case $\lfloor m/B\rfloor+1=b(\lfloor m/P\rfloor+1)$ and $w(\lfloor m/B\rfloor+1)=1+w(\lfloor m/P\rfloor+1)$.
+
+Let $t$ be an integer with $0\le t\le r-B-1$, and let $L$ be the remainder of $r-r'-t-B$ modulo $P$. We call $t$ \emph{admissible} if $r\le L\le P-B$. Let $t$ be admissible. The number $r-r'-t-B$ lies in the interval $(-P,r)$, because $t\le r-B-1$ and $r'\le P-B-1$; since $r\le L$, this gives $L=P+r-r'-t-B$. As $k=P(Q'-Q)+r'-r$ and $Q'\ge Q$ (because $k\ge0$), we get $L+t+k=PK-B$ with $K=Q'-Q+1\ge1$; note that $K$ does not depend on $t$. The indices $Pj+t$ and $Pj+t+B$ with $0\le j\le Q$ are pairwise distinct and smaller than $n$, because $t<t+B<r<P$. Choose rational numbers $\zeta_0,\dots,\zeta_Q$, not all zero, such that
+\begin{equation}\tag{$\ast\ast$}\label{zetasys}
+\sum_{j=0}^{Q}\zeta_j\,w(i'+j+K)=0\qquad(0\le i'<Q);
+\end{equation}
+these are $Q$ homogeneous linear equations in $Q+1$ unknowns, and they do not depend on $t$. We fix such a choice for all admissible $t$. Let $y$ be the vector of length $n$ with $y_{Pj+t}=-\zeta_j$, $y_{Pj+t+B}=\zeta_j$ for $0\le j\le Q$ and all other entries zero. By \eqref{stepB}, for $0\le i<n$,
+\[ \bigl(H^{(k)}_ny\bigr)_i=\sum_{j=0}^{Q}\zeta_j\Bigl(b-c\,w\bigl(\lfloor(i+Pj+t+k)/B\rfloor+1\bigr)\Bigr). \]
+Write $i=Pi'+\rho$ with $0\le\rho<P$. The remainder of $i+Pj+t+k$ modulo $P$ is that of $\rho+t+k$, and it is at least $P-B$ if and only if $L\le\rho\le L+B-1$, because $\rho+t+k\equiv\rho-L-B\pmod P$ and $L+B-1\le P-1$. For the other $i$ we get $(H^{(k)}_ny)_i=(b-c)\sum_j\zeta_j=\sum_j\zeta_j$. Let $L\le\rho\le L+B-1$. Then $\rho\ge r$, so $i<n$ forces $i'<Q$; and $\rho+t+k=PK-B+(\rho-L)$ with $0\le\rho-L<B$, so $\lfloor(i+Pj+t+k)/P\rfloor+1=i'+j+K$. By \eqref{zetasys}, $(H^{(k)}_ny)_i=(b-c)\sum_j\zeta_j-c\sum_j\zeta_jw(i'+j+K)=\sum_j\zeta_j$ again. So
+\[ H^{(k)}_n\,y=\Bigl(\sum_{j}\zeta_j\Bigr)\one,\qquad y\ne0 . \]
+
+We claim that there are two admissible values $t_1<t_2$. When $t$ runs through $0,1,\dots,r-B-1$, the number $P-r'+1+(r-B-1-t)=P+r-r'-t-B$ runs through the integers of the interval $J=[\,P-r'+1,\ P-r'+r-B\,]$ and is congruent to $r-r'-t-B$ modulo $P$; so each element of $J\cap[r,P-B]$, which lies in $[0,P-1]$, is the remainder $L$ of the corresponding $t$, and this $t$ is admissible. If $r\ge r'$, then $J\cap[r,P-B]=[\max(r,P-r'+1),\,P-B]$, and $\max(r,P-r'+1)\le P-B-1$ because $r\le P-B-1$ and $r'\ge B+2$. If $r<r'$, then $J\cap[r,P-B]=[\max(r,P-r'+1),\,P-r'+r-B]$, which contains at least two integers because $P-r'-B\ge1$ and $r-B-1\ge1$. This proves the claim.
+
+Let $y^{(1)}$, $y^{(2)}$ be the vectors constructed for $t_1$, $t_2$ with the same numbers $\zeta_j$. Then $H^{(k)}_ny^{(1)}=H^{(k)}_ny^{(2)}=\bigl(\sum_j\zeta_j\bigr)\one$, so $y^{(1)}-y^{(2)}$ lies in the kernel of $H^{(k)}_n$. It is not zero: $y^{(1)}$ has a nonzero entry in the residue class $t_1$ modulo $P$, and $y^{(2)}$ vanishes on this class, which is neither $t_2$ nor $t_2+B$ because $t_1<t_2<t_2+B<P$.
+\end{proof}
+
+\section{The Hankel determinants of \texorpdfstring{$s_b(m+1)$}{s\_b(m+1)}}\label{sec:one}
+In this section we prove Theorem~\ref{one}. Throughout, $b\ge3$, $c=b-1$, $w(m)=1+\nu_b(m)$, and $h_n$, $T_n$, $D_n$, $S_n$ are as in Section~\ref{sec:shift}. We write $\sigma_n=S_n/D_n$, $\theta_n=h_n/T_n$ when the denominators are not zero, and
+\[ G_n=\det\bigl[\,W_{(n+1)\times n}\mid\one\,\bigr],\qquad \gamma_n=\det\bigl[\,A_{(n+1)\times n}\mid\one\,\bigr],\qquad \Phi_n=D_nT_{n+1}+c\,D_{n+1}T_n, \]
+where $W_{(n+1)\times n}=[w(i+j+1)]_{i\le n,\,j<n}$ and $A_{(n+1)\times n}=[s_b(i+j+1)]_{i\le n,\,j<n}$; so $G_0=\gamma_0=\Phi_0=1$. We use \cite[Corollary~3.2]{F2}: $G_n\ne0$ if and only if $n\in\cD$; $D_n\ne0$ if and only if $n\in\cD\cup(\cD+1)$; and $\sigma_n=(b-1)b^k/(b^{k+1}-1)$ with $k=\nu_b(n)$ for $n\in\cD\cup(\cD+1)$, $n\ge1$. In particular $\frac{b-1}{b}<\sigma_n\le1$ for these $n$, and $\sigma_n=1$ if and only if $b\nmid n$. Let $\operatorname{sg}(k)=(-1)^{\lfloor k/2\rfloor}$; this is the determinant of the permutation matrix of size $k$ with ones on the anti-diagonal, and $\operatorname{sg}(k)=-\operatorname{sg}(k-2)$.
+
+\subsection{Three lemmas on determinants}
+\begin{lemma}\label{tools}
+\textup{(i)} Let $A$, $Z$ be square matrices, $a,a'$ vectors of the size of $A$ and $u,v$ vectors of the size of $Z$. Then
+\[ \det\begin{pmatrix}A&a\,v^T\\ u\,a'^T&Z\end{pmatrix}=\det A\,\det Z-\bigl(a'^T\adj(A)\,a\bigr)\bigl(v^T\adj(Z)\,u\bigr). \]
+\textup{(ii)} Let $A$ be a square matrix and $a,f$ vectors. Then $f^T\adj(A)\,a$ is the determinant of the matrix obtained from $A$ by replacing the column with index $j$ by $a$ if $f=e_j$ is a unit vector; it is the coefficient of $x$ in $\det(A+x\,af^T)$; and $f^T\adj(A+x\,aa''^T)\,a=f^T\adj(A)\,a$ for every vector $a''$ and scalar $x$.\\
+\textup{(iii)} Let $M$ be a symmetric matrix of order $m+1$ with leading principal submatrix $M_m$ of order $m$, and let $e=e_m$ be the last unit vector. Then
+\[ \bigl(\one^T\adj(M)\,e\bigr)^2=\det M_m\cdot\one^T\adj(M)\one-\det M\cdot\one^T\adj(M_m)\one, \]
+and $\one^T\adj(M)\,e=\det[\,M'\mid\one\,]$, where $M'$ is $M$ without its last column.
+\end{lemma}
+\begin{proof}
+(i) Both sides are polynomials in the entries, so we may assume that $Z$ is invertible. The Schur complement of $Z$ is $A-\kappa\,aa'^T$ with $\kappa=v^TZ^{-1}u$, and $\det(A-\kappa\,aa'^T)=\det A-\kappa\,a'^T\adj(A)a$. (ii) The first claim is the expansion along the new column, the second is the formula $\det(A+af^T)=\det A+f^T\adj(A)a$, and the third follows from it, since $\det(A+a(xa''+yf)^T)=\det A+(xa''+yf)^T\adj(A)a$ has the coefficient $f^T\adj(A)a$ at $y$. (iii) The last claim is (ii) with $f=e$, $a=\one$, since $\adj(M)$ is symmetric. Let $B=\begin{psmallmatrix}M&\one\\ \one^T&0\end{psmallmatrix}$, of order $m+2$. The Desnanot--Jacobi identity for the last two rows and columns of $B$ reads $\det B\cdot\det M_m=\det\begin{psmallmatrix}M_m&\one\\ \one^T&0\end{psmallmatrix}\det M-\beta^2$, where $\beta$ is the determinant of $B$ without its row $m$ and its last column; by symmetry the other minor has the same value. This matrix is the transpose of $[\,M'\mid\one\,]$. Since $\det B=-\one^T\adj(M)\one$ and likewise for $M_m$, the identity follows.
+\end{proof}
+For $M=H^{(1)}_{n+1}$ and $M=W_{n+1}$ Lemma~\ref{tools}(iii) gives
+\begin{equation}\label{jac}
+\begin{aligned}
+\gamma_n&=\one^T\adj\bigl(H^{(1)}_{n+1}\bigr)e_n, &\qquad \gamma_n^2&=h_nT_{n+1}-h_{n+1}T_n,\\
+G_n&=\one^T\adj(W_{n+1})e_n, & G_n^2&=D_nS_{n+1}-D_{n+1}S_n .
+\end{aligned}
+\end{equation}
+\begin{lemma}\label{pair}
+Let $R=W_{(q+1)\times q}$ and $B=\begin{psmallmatrix}0&R\\ R^T&0\end{psmallmatrix}$, of order $2q+1$. Then $\det B=0$. If $y$ is a vector of length $2q+1$ whose first $q+1$ entries are equal to $1$, then $y^T\adj(B)\one=(-1)^qG_q^2$; and $e_q^T\adj(B)\one=(-1)^qD_qG_q$, where $e_q$ is the unit vector of the last of the first $q+1$ coordinates.
+\end{lemma}
+\begin{proof}
+The first $q+1$ rows of $B$ are supported on $q$ columns, so $\det B=0$. For a vector $y=(y',y'')$ we have $y^T\adj(B)\one=-\det\begin{psmallmatrix}0&R&\one\\ R^T&0&\one\\ y'^T&y''^T&0\end{psmallmatrix}$. The first $q+1$ rows of this matrix vanish in the first $q+1$ columns, so its determinant is $(-1)^{q+1}\det[\,R\mid\one\,]\cdot\det[\,R\mid y'\,]$. Finally $\det[\,R\mid\one\,]=G_q$ and $\det[\,R\mid e_q\,]=D_q$.
+\end{proof}
+\begin{lemma}\label{valsign}
+For $q\ge0$,
+\begin{align*}
+D_{bq}&=\operatorname{sg}(b)^q D_q^{\,b-1}(D_q+bS_q), & G_{bq}&=\operatorname{sg}(b)^q D_q^{\,b-1}G_q,\\
+D_{bq+b-1}&=(-1)^q\operatorname{sg}(b-2)^{q+1}D_{q+1}^{\,b-2}G_q^2, & G_{bq+b-1}&=\operatorname{sg}(b)^{q+1}D_{q+1}^{\,b-1}G_q,
+\end{align*}
+and $D_{bq+1}=(-1)^q\operatorname{sg}(b-2)^{q}D_q^{\,b-2}G_q^2$. Consequently, for $q\in\cD$ the numbers $g_n=G_n/D_n$ and $\delta_n=D_{n+1}/D_n$ satisfy
+\[ g_{bq}=\frac{g_q}{1+b\sigma_q},\quad \delta_{bq}=\frac{g_q^2}{1+b\sigma_q},\qquad g_{bq+b-1}=-\frac{D_{q+1}}{G_q},\quad \delta_{bq+b-1}=-\frac{D_{q+1}^2(1+b\sigma_{q+1})}{G_q^2}, \]
+where $\sigma_0=0$. Hence for $n\in\cD$, $n\ge1$, we have $\delta_n>0$ if $b\mid n$ and $\delta_n<0$ otherwise, and $g_n^2=\delta_n(\sigma_{n+1}-\sigma_n)$.
+\end{lemma}
+\begin{proof}
+Up to sign the five formulas are \cite[Proposition~3.1]{F2}; we repeat the argument with the signs. Let $N_n=W_n-U$ and sort the indices by their class $r=i\bmod b$ and then by $i'=\lfloor i/b\rfloor$, in rows and columns simultaneously. The block of $N_n$ in row class $r$ and column class $r'$ is $[w(i'+j'+1)]$ if $r+r'=b-1$ and zero otherwise \cite[Lemma~2.1]{F2}. We have $D_n=\det N_n+\one^T\adj(N_n)\one$, and $G_n=\one^T\adj(N_{n+1})e_n$ by \eqref{jac} and Lemma~\ref{tools}(ii).
+
+The matrix $N_{bq}$ is $\Pi\otimes W_q$ with the anti-diagonal permutation matrix $\Pi$ of size $b$, so $\det N_{bq}=\operatorname{sg}(b)^qD_q^{\,b}$ and, for $D_q\ne0$, $\one^T\adj(N_{bq})\one=\det N_{bq}\cdot b\,\sigma_q$; this gives $D_{bq}$, the case $D_q=0$ following because both sides are polynomials in the entries of a matrix put in the place of $W_q$. Moreover $\adj(N_{bq})=\det N_{bq}\cdot\Pi\otimes W_q^{-1}$. Replacing $q$ by $q+1$ and taking for $e$ the unit vector of the index $bq+b-1$, which is the last element of class $b-1$, we get $G_{bq+b-1}=\operatorname{sg}(b)^{q+1}D_{q+1}^{\,b}\cdot e_q^TW_{q+1}^{-1}\one=\operatorname{sg}(b)^{q+1}D_{q+1}^{\,b-1}G_q$ for $D_{q+1}\ne0$, and in general by the same remark on polynomials.
+
+In $N_{bq+1}$ class $0$ has $q+1$ elements and the other classes have $q$. The classes $0$ and $b-1$ form the matrix $B$ of Lemma~\ref{pair}, the classes $1,\dots,b-2$ form $C=\Pi'\otimes W_q$ with the anti-diagonal permutation matrix $\Pi'$ of size $b-2$, and $N_{bq+1}=B\oplus C$ after a simultaneous permutation of rows and columns. Hence $\det N_{bq+1}=0$ and $\adj(N_{bq+1})=\det C\cdot(\adj(B)\oplus0)$ with $\det C=\operatorname{sg}(b-2)^qD_q^{\,b-2}$. The index $bq$ is the last element of class $0$. Lemma~\ref{pair} gives $D_{bq+1}=(-1)^q\det C\cdot G_q^2$ and $G_{bq}=(-1)^q\det C\cdot D_qG_q=\operatorname{sg}(b)^qD_q^{\,b-1}G_q$. In $N_{bq+b-1}$ the classes $0,\dots,b-2$ have $q+1$ elements and class $b-1$ has $q$; again $N_{bq+b-1}=B\oplus C$ with the same $B$ and with $C=\Pi'\otimes W_{q+1}$, which gives $D_{bq+b-1}$.
+
+The formulas for $g$ and $\delta$ follow by division, using $\operatorname{sg}(b)=-\operatorname{sg}(b-2)$ and $\delta_{bq+b-1}=D_{b(q+1)}/D_{bq+b-1}$. Every $n\in\cD$, $n\ge1$, is $bq$ or $bq+b-1$ with $q\in\cD$, and $\sigma_q\ge0$, $\sigma_{q+1}>0$; this gives the signs of $\delta_n$. The last formula is \eqref{jac} divided by $D_n^2$.
+\end{proof}
+
+\subsection{Removing the last digit}
+Write $i=bi'+r$, $j=bj'+r'$ with $0\le r,r'<b$. As in the proof of Proposition~\ref{step1},
+\begin{equation}\label{entry}
+s_b(i+j+1)=s_b(i'+j')+r+r'+1-c\,[r+r'\ge b-1]\,w(i'+j'+1).
+\end{equation}
+Let $n=bq+\rho$ with $0\le\rho<b$; class $r$ has $n_r=q+[r<\rho]$ elements among the indices $i<n$. Let $\Sigma_m=[s_b(i+j)]_{i,j<m}$, and for a parameter $t$ let
+\[ K_t=\begin{pmatrix}\Sigma_{n_0}+tU&c\,(U-W_{n_0\times n_{b-1}})\\ c\,(U-W_{n_{b-1}\times n_0})&c\,W_{n_{b-1}}\end{pmatrix},\qquad W_{k\times l}=[w(i+j+1)]_{i<k,\,j<l}. \]
+We index the rows and columns of $K_t$ by the elements of the classes $0$ and $b-1$, and let $\hat e$ be the indicator vector of class $0$. Let $Z$ be the matrix indexed by the elements of the classes $1,\dots,b-2$ whose block in row class $r$ and column class $r'$ is $-c\,W_{n_r\times n_{r'}}$ if $r+r'=b-1$ and zero otherwise, and let $v$ be the vector with the entry $r'$ at the elements of class $r'$, $1\le r'\le b-2$.
+\begin{lemma}\label{red}
+With this notation the following holds.
+\begin{enumerate}
+\item[\textup{(a)}] $h_n=\det K_1\,\det Z-\bigl(v^T\adj(Z)\one\bigr)\bigl(\hat e^T\adj(K_1)\hat e\bigr)$.
+\item[\textup{(b)}] $T_n=\det Z\cdot\hat e^T\adj(K_1)\hat e$.
+\item[\textup{(c)}] If $\rho\in\{0,1\}$ and $n\ge1$, then $\gamma_{n-1}=\det Z\cdot f^T\adj(K_1)\hat e$, where $f$ is the unit vector of the index $n-1$.
+\item[\textup{(d)}] $\det K_t=\det K_0+t\,\hat e^T\adj(K_0)\hat e$, and $\hat e^T\adj(K_t)\hat e$ and $f^T\adj(K_t)\hat e$ do not depend on $t$. If $Z$ is invertible, then $h_n=\det Z\cdot\det K_{1-\kappa}$ with $\kappa=v^TZ^{-1}\one$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Apply the following operations to $H^{(1)}_n$. First, for $r=b-1,\dots,1$ in this order subtract row $bi'+r-1$ from row $bi'+r$, for all $i'$ with $bi'+r<n$. By \eqref{entry}, a row of class $0$ keeps its entries $s_b(i'+j')+r'+1-c\,[r'=b-1]\,w(i'+j'+1)$, and a row of class $r\ge1$ gets the entries $1-c\,[r+r'=b-1]\,w(i'+j'+1)$. Second, for $r'\ge1$ subtract column $bj'$ from column $bj'+r'$. Third, add to each row $bi'+b-1$ the rows $bi'+r$, $1\le r\le b-2$. With $\varsigma=s_b(i'+j')$ and $w=w(i'+j'+1)$ the entries in row class $r$ and column class $r'$ are then
+\[ \begin{array}{c|ccc} & r'=0 & 1\le r'\le b-2 & r'=b-1\\ \hline r=0 & \varsigma+1 & r' & c-c\,w\\ 1\le r\le b-2 & 1 & -c\,[r+r'=b-1]\,w & 0\\ r=b-1 & c-c\,w & 0 & c\,w \end{array} \]
+Indeed, after the second step row class $b-1$ has the entries $1-cw$, $cw$, $cw$ in the three groups of columns, and the third step adds $b-2$ to the first, $-cw$ to the second (from $r=b-1-r'$) and nothing to the third. So, after a simultaneous permutation of rows and columns, $H^{(1)}_n$ has been transformed into $\begin{psmallmatrix}K_1&\hat e\,v^T\\ \one\,\hat e^T&Z\end{psmallmatrix}$ by operations of determinant $1$, and (a) is Lemma~\ref{tools}(i).
+
+The same operations applied to $\begin{psmallmatrix}H^{(1)}_n&\one\\ \one^T&0\end{psmallmatrix}$ turn the border column into the indicator vector of row class $0$ (first step) and the border row into the indicator vector of column class $0$ (second step). So $-T_n=\det\begin{psmallmatrix}\hat K&\hat a\,v^T\\ \one\,\hat a^T&Z\end{psmallmatrix}$ with $\hat K=\begin{psmallmatrix}K_1&\hat e\\ \hat e^T&0\end{psmallmatrix}$ and $\hat a=(\hat e,0)$. Since $\det\begin{psmallmatrix}K_1+x\,\hat e\hat e^T&\hat e\\ \hat e^T&0\end{psmallmatrix}$ does not depend on $x$, we have $\hat a^T\adj(\hat K)\hat a=0$ by Lemma~\ref{tools}(ii), and Lemma~\ref{tools}(i) gives $-T_n=\det\hat K\det Z=-\hat e^T\adj(K_1)\hat e\cdot\det Z$. This is (b).
+
+(c) By \eqref{jac} and Lemma~\ref{tools}(ii), $\gamma_{n-1}$ is the coefficient of $x$ in $\det(H^{(1)}_n+x\,\one e_{n-1}^T)$. The first step turns $\one e_{n-1}^T$ into the matrix with ones in column $n-1$ and the rows of class $0$. The index $n-1$ lies in class $0$ if $\rho=1$ and in class $b-1$ if $\rho=0$, and no column with a larger index exists. So in the second step column $n-1$ is not subtracted from any other column, and the column of class $0$ subtracted from it, if $\rho=0$, is zero in this matrix; hence the second step does not change it, and neither does the third. Hence $K_1$ is replaced by $K_1+x\,\hat ef^T$, and by (a) and Lemma~\ref{tools}(ii) the coefficient of $x$ is $\det Z\cdot f^T\adj(K_1)\hat e$.
+
+(d) $K_t=K_0+t\,\hat e\hat e^T$, so the first three claims are Lemma~\ref{tools}(ii). The last one follows from (a).
+\end{proof}
+The matrix $Z$ depends only on the class sizes $n_1,\dots,n_{b-2}$.
+\begin{lemma}\label{Zlem}
+\textup{(i)} If $n_1=\dots=n_{b-2}=p$, that is, $p=q$ for $\rho\in\{0,1\}$ and $p=q+1$ for $\rho=b-1$, then
+\[ \det Z=Z(p):=(-c)^{(b-2)p}\operatorname{sg}(b-2)^p\,D_p^{\,b-2}, \]
+and if $D_p\ne0$, then $v^TZ^{-1}\one=-\frac{b-2}2\,\sigma_p$.\\
+\textup{(ii)} If $b\ge4$ and $2\le\rho\le b-2$, then $\det Z=0$. If moreover $\rho\in\{2,b-2\}$, then $v^T\adj(Z)\one=\pm c^{N-1}D_p^{\,b-4}G_q^2$, where $N$ is the order of $Z$, and $p=q$ for $\rho=2$, $p=q+1$ for $\rho=b-2$.
+\end{lemma}
+\begin{proof}
+(i) Here $Z=-c\,\Pi'\otimes W_p$, and $v^TZ^{-1}\one=-\frac1c\sum_{r'=1}^{b-2}r'\,\sigma_p$. (ii) Class $1$ has $q+1$ elements and class $b-2$ has $q$, and these two classes are coupled only to each other, by the blocks $-c\,W_{(q+1)\times q}$ and its transpose. So after a simultaneous permutation $Z=-c\,(B\oplus C)$ with $B$ as in Lemma~\ref{pair}, class $1$ first, and $\det Z=0$. For $\rho\in\{2,b-2\}$ the classes $2,\dots,b-3$ all have $p$ elements, so $C=\Pi''\otimes W_p$ with a permutation matrix $\Pi''$ of size $b-4$, and $\adj(Z)=(-c)^{N-1}\det C\cdot(\adj(B)\oplus0)$. The vector $v$ equals $1$ on class $1$, and Lemma~\ref{pair} applies.
+\end{proof}
+The matrix $K_t$ depends only on $n_0$ and $n_{b-1}$. For $q\ge0$ and a parameter $t$ let
+\[ P_q(t)=D_qh_{q+1}+c\,D_{q+1}h_q+\bigl((t+b-2)D_q-c\,S_q\bigr)T_{q+1}+c\bigl((t+b-2)D_{q+1}-c\,S_{q+1}\bigr)T_q-2c\,G_q\gamma_q . \]
+Thus $P_q(t)=P_q(1)+(t-1)\Phi_q$, and $P_0(t)=t$.
+\begin{lemma}\label{corner}
+\textup{(A)} Let $n_0=q+1$ and $n_{b-1}=q$, and let $f$ be the unit vector of the last element of class $0$. Then
+\[ \det K_t=c^q\,P_q(t),\qquad \hat e^T\adj(K_t)\hat e=c^q\,\Phi_q,\qquad f^T\adj(K_t)\hat e=c^q\,(D_q\gamma_q+c\,G_qT_q). \]
+If $D_q\ne0$, then with $g=G_q/D_q$, $\delta=D_{q+1}/D_q$ and $\tau=t+b-2-c\,\sigma_q$,
+\begin{equation}\label{Sform}
+P_q(t)/D_q=h_{q+1}+\tau\,T_{q+1}+c\,\delta\,(h_q+\tau\,T_q)-2c\,g\,\gamma_q-c^2g^2\,T_q .
+\end{equation}
+\textup{(B)} Let $n_0=n_{b-1}=m$. Then
+\[ \det K_t=c^m\bigl(D_mh_m+((t+b-2)D_m-c\,S_m)T_m\bigr),\qquad \hat e^T\adj(K_t)\hat e=c^m D_mT_m, \]
+and for $m=q+1$ and the unit vector $f$ of the last element of class $b-1$,
+\[ f^T\adj(K_t)\hat e=c^{q+1}\,(D_{q+1}\gamma_q-G_qT_{q+1}). \]
+\end{lemma}
+\begin{proof}
+By $s_b(m+1)=s_b(m)+b-c\,w(m+1)$ we have $\Sigma_k=H^{(1)}_k-bU+c\,W_k$. Let $X$ and $Y$ be symmetric matrices of order $q+1$ with independent entries, put in the places of $W_{q+1}$ and $H^{(1)}_{q+1}$; accordingly $W_q$ and $H^{(1)}_q$ are replaced by their leading submatrices, $R=W_{(q+1)\times q}$ by the first $q$ columns of $X$, $\Sigma_{q+1}$ by $Y-bU+cX$, the lower left block of $K_t$ by the transpose of the upper right one, and $D$, $S$, $G$, $h$, $T$, $\gamma$ by the corresponding expressions, with $G$ and $\gamma$ as in \eqref{jac}. All the identities claimed are polynomial identities in the entries of $X$ and $Y$, the relations \eqref{jac} hold by Lemma~\ref{tools}(iii), and we may assume that $D_q$, $D_{q+1}$ and $h_{q+1}$ are not zero. We write $e=e_q$.
+
+(A) Here $K_t=\begin{psmallmatrix}\Sigma_{q+1}+tU&c(U-R)\\ c(U-R^T)&cW_q\end{psmallmatrix}$. The first $q$ rows of $R$ form $W_q$, and its last row $\ell^T$ satisfies $G_q=D_q(1-\ell^TW_q^{-1}\one)$. Hence $RW_q^{-1}\one=\one-g\,e$ and $RW_q^{-1}R^T=W_{q+1}-\delta\,ee^T$. The Schur complement of $cW_q$ in $K_t$ is therefore
+\[ M=\Sigma_{q+1}+tU-c\,(U-R)W_q^{-1}(U-R^T)=H^{(1)}_{q+1}+\tau\,U-c\,g\,(\one e^T+e\one^T)+c\,\delta\,ee^T, \]
+and $\det K_t=c^qD_q\det M$. Write $M=H^{(1)}_{q+1}+V\beta V^T$ with $V=[\one\ e]$ and $\beta=\begin{psmallmatrix}\tau&-cg\\ -cg&c\delta\end{psmallmatrix}$. Then $\det M=h_{q+1}\det(I+h_{q+1}^{-1}\beta\Gamma)$ with $\Gamma=V^T\adj(H^{(1)}_{q+1})V=\begin{psmallmatrix}T_{q+1}&\gamma_q\\ \gamma_q&h_q\end{psmallmatrix}$, and $\det\Gamma=h_{q+1}T_q$ by \eqref{jac}. So $\det M=h_{q+1}+\operatorname{tr}(\beta\Gamma)+\det\beta\cdot T_q$, which is the right-hand side of \eqref{Sform}. Multiplying by $D_q$ and using $D_qg^2=S_{q+1}-D_{q+1}\sigma_q$ from \eqref{jac}, we get $D_q(c\delta\tau-c^2g^2)=c((t+b-2)D_{q+1}-cS_{q+1})$, and $D_q\det M=P_q(t)$. The second formula is the derivative with respect to $t$, by Lemma~\ref{red}(d). For the third, $f^T\adj(K_t)\hat e$ is the determinant of $K_t$ with the column of $f$ replaced by $\hat e$. Its Schur complement with respect to $cW_q$ is $M$ with the last column replaced by $\one$. The first $q$ columns of $M$ are those of $H^{(1)}_{q+1}+\tau U-cg\,e\one^T$; subtracting $\tau$ times the last column we obtain $\det[\,A_{(q+1)\times q}-cg\,e\one^T\mid\one\,]=\gamma_q-cg\det\begin{psmallmatrix}H^{(1)}_q&\one\\ \one^T&0\end{psmallmatrix}=\gamma_q+cg\,T_q$.
+
+(B) The Schur complement of $cW_m$ in $K_t$ is $\Sigma_m+tU-c\,(U-W_m)W_m^{-1}(U-W_m)=H^{(1)}_m+(t+b-2-c\sigma_m)U$, which gives the first two formulas. Let $m=q+1$. The matrix $K_t$ with the column of $f$ replaced by $\hat e$ is $\begin{psmallmatrix}\Sigma_{q+1}+tU&c(U-R)&\one\\ c(U-W_{q+1})&cR&0\end{psmallmatrix}$. Adding the lower rows to the upper ones and then subtracting multiples of the last column gives $\begin{psmallmatrix}H^{(1)}_{q+1}&0&\one\\ c(U-W_{q+1})&cR&0\end{psmallmatrix}$. Its determinant is $h_{q+1}\det[\,cR\mid-c(U-W_{q+1})y\,]$ with $y=(H^{(1)}_{q+1})^{-1}\one$. For every vector $u$ we have $\det[\,R\mid u\,]=e^T\adj(W_{q+1})u$, and $e^T\adj(W_{q+1})(U-W_{q+1})y=G_q\,\one^Ty-D_{q+1}\,y_q$. Since $h_{q+1}\one^Ty=T_{q+1}$ and $h_{q+1}y_q=\gamma_q$, the determinant is $-c^{q+1}(G_qT_{q+1}-D_{q+1}\gamma_q)$.
+\end{proof}
+\begin{proposition}\label{rec}
+Let $q\ge0$, and let $t_p=1+\frac{b-2}2\sigma_p$ when $D_p\ne0$.
+\begin{enumerate}
+\item[\textup{(0)}] $T_{bq}=Z(q)\,c^q\,D_qT_q$, and if $D_q\ne0$ and $T_q\ne0$, then $\theta_{bq}=\theta_q+(b-1)-\frac b2\sigma_q$.
+\item[\textup{(1)}] $T_{bq+1}=Z(q)\,c^q\,\Phi_q$ and $\gamma_{bq}=Z(q)\,c^q\,(D_q\gamma_q+c\,G_qT_q)$; if $D_q\ne0$, then $h_{bq+1}=Z(q)\,c^q\,P_q(t_q)$.
+\item[\textup{(2)}] $T_{bq+b-1}=Z(q+1)\,c^q\,\Phi_q$ and $\gamma_{bq+b-1}=Z(q+1)\,c^{q+1}\,(D_{q+1}\gamma_q-G_qT_{q+1})$; if $D_{q+1}\ne0$, then $h_{bq+b-1}=Z(q+1)\,c^q\,P_q(t_{q+1})$.
+\item[\textup{(3)}] If $b\ge4$, then $T_{bq+\rho}=0$ for $2\le\rho\le b-2$, and, up to sign and a power of $c$, $h_{bq+2}=D_q^{\,b-4}G_q^2\,\Phi_q$ and $h_{bq+b-2}=D_{q+1}^{\,b-4}G_q^2\,\Phi_q$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(0) is Proposition~\ref{step1}; with the present notation it follows from Lemma~\ref{red}(b),(d), Lemma~\ref{Zlem}(i) and Lemma~\ref{corner}(B) with $m=p=q$, since $t_q+b-2-c\sigma_q=(b-1)-\frac b2\sigma_q$. (1) Here $\rho=1$, $p=q$, and the corner is that of Lemma~\ref{corner}(A); $\gamma_{bq}$ is given by Lemma~\ref{red}(c) for the order $bq+1$, whose last index $bq$ is the last element of class $0$. (2) For $T$ and $h$ we have $\rho=b-1$, $p=q+1$ and again the corner of Lemma~\ref{corner}(A). For $\gamma_{bq+b-1}$ we apply Lemma~\ref{red}(c) to the order $b(q+1)$, where all classes have $q+1$ elements, $\det Z=Z(q+1)$, the corner is that of Lemma~\ref{corner}(B) with $m=q+1$, and the last index is the last element of class $b-1$. (3) By Lemma~\ref{Zlem}(ii), $\det Z=0$, so $T_n=0$ by Lemma~\ref{red}(b), and $h_n=-(v^T\adj(Z)\one)\,c^q\Phi_q$ by Lemma~\ref{red}(a) and Lemma~\ref{corner}(A), since $n_0=q+1$ and $n_{b-1}=q$.
+\end{proof}
+
+\subsection{Invariants}\label{ss:inv}
+For $q\in\cD$ the numbers $D_q$, $D_{q+1}$, $G_q$ are not zero; let $g_q$ and $\delta_q$ be as in Lemma~\ref{valsign}, and $\Delta_q=\sigma_{q+1}-\sigma_q=g_q^2/\delta_q$. If $q\ge1$ and $b\nmid q$, then $\sigma_q=1$ and $\Delta_q=-(b^k-1)/(b^{k+1}-1)$ with $k=\nu_b(q+1)\ge1$; if $b\mid q$, then $\sigma_{q+1}=1$ and $\Delta_q=(b^k-1)/(b^{k+1}-1)$ with $k=\nu_b(q)\ge1$. In both cases
+\begin{equation}\label{Dbound}
+\frac1{b+1}\le|\Delta_q|<\frac1b,\qquad 1+b\,\sigma_q>b,\qquad 1+b\,\sigma_{q+1}>b .
+\end{equation}
+\begin{proposition}\label{inv}
+Let $q\in\cD$, $q\ge1$. Then $T_q\ne0$ and $T_{q+1}\ne0$, and the numbers
+\[ r_q=\frac{D_qT_{q+1}}{c\,D_{q+1}T_q},\qquad \omega_q=g_q\,\gamma_q\,T_q \]
+satisfy $\omega_q\ge0$, and $-\frac12\le r_q<0$ if $b\nmid q$, $r_q\le-2$ if $b\mid q$. In particular $\Phi_q=c\,D_{q+1}T_q\,(r_q+1)\ne0$, and $\delta_q(r_q+1)<0$.
+\end{proposition}
+\begin{proof}
+Induction along $\cD$: the elements of $\cD$ greater than $b-1$ are the numbers $bq$ and $bq+b-1$ with $q\in\cD$, $q\ge1$.
+
+Let $q=b-1$. By Proposition~\ref{rec}(2) with $q=0$ and (0) with $q=1$, $T_{b-1}=Z(1)\Phi_0=Z(1)$ and $T_b=Z(1)\,c\,D_1T_1=c\,Z(1)$, where $Z(1)=\pm c^{\,b-2}$. Hence $r_{b-1}=1/\delta_{b-1}=-1/(b+1)$ by Lemma~\ref{valsign}. Moreover $\gamma_{b-1}=Z(1)\,c\,(D_1\gamma_0-G_0T_1)=0$, so $\omega_{b-1}=0$.
+
+Now let the claims hold for $q$, and write $r=r_q$, $\omega=\omega_q$, $g=g_q$, $\delta=\delta_q$, $\Delta=\Delta_q$, so that $T_{q+1}=c\,\delta\,r\,T_q$ and $\Phi_q=c\,D_{q+1}T_q(r+1)\ne0$.
+
+\emph{The order $bq$.} By Proposition~\ref{rec}(0),(1), $T_{bq}=Z(q)c^qD_qT_q\ne0$ and $T_{bq+1}=Z(q)c^q\Phi_q\ne0$, and with Lemma~\ref{valsign}
+\[ r_{bq}=\frac1{c\,\delta_{bq}}\cdot\frac{\Phi_q}{D_qT_q}=\frac{1+b\sigma_q}{g^2}\,\delta\,(r+1)=\frac{(1+b\sigma_q)(r+1)}{\Delta}. \]
+If $b\nmid q$, then $\Delta<0$ and $\frac12\le r+1<1$; if $b\mid q$, then $\Delta>0$ and $r+1\le-1$. In both cases $r_{bq}<0$ and, by \eqref{Dbound}, $|r_{bq}|>b\cdot\frac12\cdot b>2$. Further
+\[ \omega_{bq}=\frac{g}{1+b\sigma_q}\,Z(q)^2c^{2q}\,(D_q\gamma_q+c\,G_qT_q)\,D_qT_q=\frac{Z(q)^2c^{2q}D_q^2}{1+b\sigma_q}\,\bigl(\omega+c\,g^2T_q^2\bigr)\ge0 . \]
+\emph{The order $n=bq+b-1$.} By Proposition~\ref{rec}(2),(0), $T_n=Z(q+1)c^q\Phi_q\ne0$ and $T_{n+1}=Z(q+1)c^{q+1}D_{q+1}T_{q+1}\ne0$, so
+\[ r_n=\frac1{\delta_n}\cdot\frac{D_{q+1}T_{q+1}}{\Phi_q}=-\frac{g^2}{\delta^2(1+b\sigma_{q+1})}\cdot\frac{\delta\,r}{r+1}=-\frac{\Delta\,r}{(1+b\sigma_{q+1})(r+1)} . \]
+If $b\nmid q$, then $\Delta<0$, $r<0$, $r+1\ge\frac12$ and $|r|\le\frac12$; if $b\mid q$, then $\Delta>0$, $r<0$, $r+1<0$ and $|r|/|r+1|\le2$. In both cases $r_n<0$ and $|r_n|<\frac1b\cdot2\cdot\frac1b<\frac12$ by \eqref{Dbound}. Finally, with $g_n=-D_{q+1}/G_q$ and $\gamma_qT_q/G_q=\omega/(g^2D_q)$,
+\begin{align*}
+\omega_n&=-\frac{D_{q+1}}{G_q}\,Z(q+1)^2c^{2q+1}\,(D_{q+1}\gamma_q-G_qT_{q+1})\,\Phi_q\\
+&=-Z(q+1)^2c^{2q+2}D_{q+1}^2\;\delta\,(r+1)\Bigl(\frac{\omega}{g^2}-c\,r\,T_q^2\Bigr),
+\end{align*}
+and this is non-negative because $\delta(r+1)<0$, $\omega\ge0$ and $r<0$.
+
+The sign of $\delta_q(r_q+1)$ follows from Lemma~\ref{valsign} and the bounds for $r_q$.
+\end{proof}
+\begin{proposition}\label{Tset}
+Let $n\ge1$. Then $T_n\ne0$ if and only if $n\in\cD\cup(\cD+1)$, and $\theta_n>0$ for these $n$. Moreover $\Phi_q=0$ for all $q\ge1$ with $q\notin\cD$.
+\end{proposition}
+\begin{proof}
+We prove the three statements together by induction on $n$: at step $n$ we prove the claims for $T_n$ and $\theta_n$, and before that the claim for $\Phi_q$ for those $q\ge1$ with $bq+1\le n$. The latter is used only for $T_{bq+1}$ and $T_{bq+b-1}$, and it involves only the orders $q$ and $q+1$, which are smaller than $bq+1$. Note that for $b\ge3$ two consecutive integers $m,m+1\ge1$ are never both in $\cD$, and that $m-1,m+1\in\cD$ implies $b=3$ and $m=3u+1$ with $u\in\cD$.
+
+\emph{The numbers $\Phi_q$, $q\ge1$, $q\notin\cD$.} If $q\notin\cD+1$, then $D_q=0$ and $T_q=0$ (by induction), so $\Phi_q=0$. Let $q\in\cD+1$. If $q+1\notin\cD$, then $q+1\notin\cD\cup(\cD+1)$, so $D_{q+1}=0$ and $T_{q+1}=0$, and $\Phi_q=0$. Otherwise $b=3$ and $q=3u+1$ with $u\in\cD$. Then $c=2$, $Z(p)=(-2)^pD_p$, and by Lemma~\ref{valsign} and Proposition~\ref{rec}(1),(2),
+\[ \Phi_{3u+1}=D_{3u+1}T_{3u+2}+2D_{3u+2}T_{3u+1}=(-1)^uG_u^2\,2^u\Phi_u\cdot D_uD_{u+1}\bigl((-2)^{u+1}+2\,(-2)^u\bigr)=0 . \]
+\emph{The numbers $T_n$.} Let $n=bq+\rho$. If $2\le\rho\le b-2$, then $n\notin\cD\cup(\cD+1)$ and $T_n=0$ by Proposition~\ref{rec}(3). If $\rho=0$, then $q\ge1$, $n\in\cD\cup(\cD+1)$ if and only if $q\in\cD\cup(\cD+1)$, and $T_n=Z(q)c^qD_qT_q$ is not zero exactly in this case, by induction. If $\rho\in\{1,b-1\}$, then $n\in\cD\cup(\cD+1)$ if and only if $q\in\cD$, and $T_n$ is a multiple of $\Phi_q$, which vanishes for $q\notin\cD$, $q\ge1$. For $q\in\cD$ we have $Z(q)\ne0$, $Z(q+1)\ne0$ and $\Phi_q\ne0$ (Proposition~\ref{inv}, and $\Phi_0=1$), so $T_n\ne0$.
+
+\emph{Positivity.} Let $n\in\cD\cup(\cD+1)$. If $n=bq$, then $\theta_n=\theta_q+(b-1)-\frac b2\sigma_q>\theta_q>0$ by Proposition~\ref{rec}(0), since $\sigma_q\le1$. Let $n=bq+\rho$ with $\rho\in\{1,b-1\}$, $q\in\cD$. By Proposition~\ref{rec}, $\theta_n=P_q(t)/\Phi_q$ with $t=t_q$ for $\rho=1$ and $t=t_{q+1}$ for $\rho=b-1$. For $q=0$ this gives $\theta_1=t_0=1$ and $\theta_{b-1}=t_1=\frac b2$. Let $q\ge1$ and use the notation of the proof of Proposition~\ref{inv}. Dividing \eqref{Sform} by $\Phi_q/D_q=c\,\delta\,T_q(r+1)$ and using $T_{q+1}=c\,\delta\,r\,T_q$, $g^2=\delta\Delta$ and $g\gamma_q/T_q=\omega/T_q^2$, we get
+\[ \theta_n=\tau+\theta_{q+1}+\frac1{r+1}\Bigl((\theta_q-\theta_{q+1})-c\,\Delta-\frac{2\,\omega}{\delta\,T_q^2}\Bigr),\qquad \tau=t+b-2-c\,\sigma_q . \]
+Let $\epsilon\in\{1,-1\}$ be the sign of $\delta$. Then $c\Delta=cg^2/\delta$ has the sign $\epsilon$, and $\omega/\delta$ has the sign $\epsilon$ or is zero. By \eqref{jac}, $0\le\gamma_q^2=T_qT_{q+1}(\theta_q-\theta_{q+1})=c\,\delta\,r\,T_q^2(\theta_q-\theta_{q+1})$, and $\delta r$ has the sign $-\epsilon$; so $\theta_q-\theta_{q+1}$ has the sign $-\epsilon$ or is zero. Thus the expression in the large brackets has the sign $-\epsilon$, which is also the sign of $r+1$ by Proposition~\ref{inv}, and $\theta_n>\tau+\theta_{q+1}$. Here $\theta_{q+1}>0$ by induction, because $q+1\in\cD+1$, and $\tau=(b-1)-\frac b2\sigma_q>0$ for $\rho=1$, $\tau=(b-1)(1-\sigma_q)+\frac{b-2}2\sigma_{q+1}>0$ for $\rho=b-1$.
+\end{proof}
+
+\begin{remark}\label{sizes}
+In \eqref{Sform}, with $t=t_q$ or $t=t_{q+1}$ as in the proof of Proposition~\ref{Tset}, the two leading terms $T_{q+1}(\theta_{q+1}+\tau)$ and $c\,\delta\,T_q(\theta_q+\tau)$ have opposite signs for every $q\in\cD$, $q\ge1$, because their ratio has the sign of $r_q<0$; the same is true of the two terms of $\Phi_q/D_q=T_{q+1}+c\,\delta\,T_q$. So neither $h_n$ nor $T_n$ is a sum of terms of one sign, and their signs depend on which term is larger. The proof above does not compare the terms of $h_n$. It uses the quotient: $\theta_n-\tau-\theta_{q+1}$ equals the bracket in the last display divided by $r_q+1$, the three terms of the bracket have one sign or vanish, the middle one being nonzero, and the only information on sizes that enters is the position of $r_q$ relative to $-1$, which Proposition~\ref{inv} controls. For instance, if $b\mid q$, then $\delta>0$, the three terms $\theta_q-\theta_{q+1}$, $-c\Delta$, $-2\omega/(\delta T_q^2)$ are $\le0$, $<0$, $\le0$, and $r_q+1\le-1$.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{one}}
+Let $\mathcal E=\cD\cup(\cD-1)\cup(\cD+1)\cup(\cD+2)$, intersected with the non-negative integers. For consecutive elements $d<e$ of $\cD$ the integers $n\ge0$ outside $\mathcal E$ between them are those with $d+3\le n\le e-2$, and $h_n=0$ there by Proposition~\ref{vanish1}. We show $h_n\ne0$ for $n\in\mathcal E$ by induction on $n$; then the statement on the corank follows from \cite[Lemma~2.3]{F2}, by which the corank of a Hankel matrix $[a_{i+j}]_{i,j<n}$ is the distance from $n$ to the nearest order with a nonzero determinant.
+
+If $n\in\cD\cup(\cD+1)$, then $h_n=\theta_nT_n\ne0$ by Proposition~\ref{Tset} ($h_0=1$). Let $n\in\mathcal E$, $n\notin\cD\cup(\cD+1)$. There are four cases, in which $q\in\cD$.
+
+\emph{Case 1: $n=bq+2$.} Then $b\ge4$, because $3q+2\in\cD_3$, and $h_n=\pm c^kD_q^{\,b-4}G_q^2\Phi_q\ne0$ by Proposition~\ref{rec}(3).
+
+\emph{Case 2: $n=bq+b-2$.} Then $b\ge4$, because $3q+1\in\cD_3+1$, and $h_n=\pm c^kD_{q+1}^{\,b-4}G_q^2\Phi_q\ne0$.
+
+\emph{Case 3: $n=(bq+b-1)+2=bQ+1$ with $Q=q+1$.} Here $Q\in\cD+1$ and $Q\notin\cD$, so $D_Q\ne0$, $G_Q=0$, $\Phi_Q=0$ (Proposition~\ref{Tset}), and $h_n=Z(Q)c^QP_Q(t_Q)$ with $Z(Q)\ne0$ and
+\begin{equation}\label{Pdeg}
+P_Q(t)=D_Qh_{Q+1}+c\,D_{Q+1}h_Q-c\,S_QT_{Q+1}-c^2S_{Q+1}T_Q,
+\end{equation}
+since the terms with $t+b-2$ add up to $(t+b-2)\Phi_Q$. If $Q+1\notin\cD$, then $D_{Q+1}=0$, $T_{Q+1}=0$, and $S_{Q+1}=0$ by \eqref{jac} ($0=G_Q^2=D_QS_{Q+1}$). So $P_Q(t)=D_Qh_{Q+1}$, and $h_{Q+1}\ne0$ by induction, because $Q+1=q+2\in\cD+2$. If $Q+1\in\cD$, then $b=3$ and $Q=3u+1$ with $u\in\cD$; this subcase is treated below.
+
+\emph{Case 4: $n=bq-1=bQ+b-1$ with $Q=q-1$, $q\ge1$.} Here $Q\ge1$ since $1\notin\cD$, $Q+1\in\cD$ and $Q\notin\cD$, so $D_{Q+1}\ne0$, $G_Q=0$, $\Phi_Q=0$, and $h_n=Z(Q+1)c^QP_Q(t_{Q+1})$ with $P_Q$ as in \eqref{Pdeg}. If $Q\notin\cD+1$, then $D_Q=0$, $T_Q=0$, and $S_Q=0$ by \eqref{jac} ($0=G_Q^2=-D_{Q+1}S_Q$). So $P_Q(t)=c\,D_{Q+1}h_Q$, and $h_Q\ne0$ by induction, because $Q=q-1\in\cD-1$. If $Q\in\cD+1$, then again $b=3$ and $Q=3u+1$ with $u\in\cD$.
+
+\emph{The remaining subcase: $b=3$, $Q=3u+1$, $u\in\cD$.} Then $Q\in\cD+1$, $Q+1=3u+2\in\cD$, and $b\nmid Q$, $b\nmid Q+1$, so $\sigma_Q=\sigma_{Q+1}=1$, that is, $S_Q=D_Q$ and $S_{Q+1}=D_{Q+1}$. With $c=2$ and $h_m=\theta_mT_m$ for $m\in\{Q,Q+1\}$, \eqref{Pdeg} becomes $P_Q(t)=D_QT_{Q+1}(\theta_{Q+1}-2)+2D_{Q+1}T_Q(\theta_Q-2)$, and since $\Phi_Q=0$ means $2D_{Q+1}T_Q=-D_QT_{Q+1}$,
+\begin{gather*}
+P_Q(t)=D_QT_{Q+1}\,(\theta_{3u+2}-\theta_{3u+1}),\\
+\theta_{3u+2}-\theta_{3u+1}=\frac{P_u(t_{u+1})-P_u(t_u)}{\Phi_u}=t_{u+1}-t_u=\tfrac12(\sigma_{u+1}-\sigma_u)
+\end{gather*}
+by Proposition~\ref{rec}(1),(2). This is not zero: $\sigma_1-\sigma_0=1$, and $\sigma_{u+1}\ne\sigma_u$ for $u\ge1$ by \eqref{Dbound}. Since $D_Q\ne0$ and $T_{Q+1}\ne0$, we get $h_n\ne0$ in Cases~3 and~4.
+
+In Cases~1 and~2 we used $D_q\ne0$, $D_{q+1}\ne0$, $G_q\ne0$ and $\Phi_q\ne0$ for $q\in\cD$. This completes the induction and the proof of Theorem~\ref{one}. \qed
+
+\subsection{Consequences for larger shifts}
+\begin{proposition}\label{two}
+Let $b\ge3$, $k\ge0$, and let $d<e$ be consecutive elements of $\cD$. Then $\det H^{(k)}_n=0$ for $d+3\le n\le e-k-1$. If $e-d\ge k+2$, then $\det H^{(k)}_{d+2}\ne0$ and $\det H^{(k)}_{e-k}\ne0$.
+\end{proposition}
+\begin{proof}
+Write $h^{(k)}_n=\det H^{(k)}_n$. The Desnanot--Jacobi identity for the matrix $H^{(k)}_{n+1}$ and its first and last rows and columns is
+\[ h^{(k)}_{n+1}\,h^{(k+2)}_{n-1}=h^{(k)}_n\,h^{(k+2)}_n-\bigl(h^{(k+1)}_n\bigr)^2\qquad(k\ge0,\ n\ge1). \]
+For the first claim we use induction on $k$. For $k=0$ it is \cite[Theorem~1.1]{F2}. If $k\ge1$ and $d+3\le n\le e-k-1$, then $h^{(k-1)}_n=h^{(k-1)}_{n+1}=0$ by the case $k-1$, and the identity with $k-1$ in the place of $k$ gives $h^{(k)}_n=0$.
+
+For the second claim we also use induction on $k$. For $k=0$ it holds by \cite[Theorem~1.1]{F2}, since $d+2\ge2$ and $e\ge2$, and for $k=1$ by Theorem~\ref{one}. Let $k\ge2$ and $e-d\ge k+2$. Then $d+3\le e-k+1$, so $h^{(k-2)}_{d+3}=h^{(k-2)}_{e-k+1}=0$ by the first claim. The identity with $k-2$ in the place of $k$ gives, for $n=d+2$ and for $n=e-k+1$,
+\[ h^{(k-2)}_{d+2}\,h^{(k)}_{d+2}=\bigl(h^{(k-1)}_{d+2}\bigr)^2,\qquad h^{(k-2)}_{e-k+2}\,h^{(k)}_{e-k}=-\bigl(h^{(k-1)}_{e-k+1}\bigr)^2, \]
+and the right-hand sides are not zero by the case $k-1$.
+\end{proof}
+For $k=2$ the remaining orders, those with one of $n-1$, $n$, $n+1$ in $\cD$, are treated in the next section, and for $k=3$ the orders with one of $n-1,\dots,n+2$ in $\cD$ in Section~\ref{sec:three}. For $k=4$ the orders with one of $n-1,\dots,n+3$ in $\cD$ are treated in Section~\ref{sec:four}. For $k=5$ and $b\ge4$ the remaining orders are treated in Section~\ref{sec:five}. For all $k<b$ the remaining orders are treated in Section~\ref{sec:small}. For $k=5$ and $b=3$ the remaining orders are treated in Section~\ref{sec:fivethree}, and for $6\le k\le12$ and $b=3$ in Section~\ref{sec:sixseven}. For $k\ge6$ with $k\ge b$, except $6\le k\le12$ for $b=3$, the nonvanishing predicted by Conjecture~\ref{rule} is open at all orders not covered by Proposition~\ref{two}; some of the determinants at the orders $e-k<n\le e+1$ vanish by Theorem~\ref{zerohalf}.
+
+\section{The Hankel determinants of \texorpdfstring{$s_b(m+2)$}{s\_b(m+2)}}\label{sec:two}
+In this section $b\ge3$, $c=b-1$, $H_n=H^{(0)}_n$, and $e_0$ is the first unit vector. If $H_n$ is nonsingular, the entry of $H_n^{-1}$ in the first row and column is
+\begin{equation}\label{chi}
+\chi_n:=e_0^TH_n^{-1}e_0=\frac{\det H^{(2)}_{n-1}}{\det H^{(0)}_n},
+\end{equation}
+because the cofactor of the entry $s_b(0)$ of $H_n$ is $\det[s_b(i+j+2)]_{0\le i,j<n-1}$. By \cite[Theorem~1.1]{F2}, for $n\ge2$ the matrix $H_n$ is nonsingular if and only if $n\in\cD\cup(\cD+1)\cup(\cD+2)$. We shall prove that $\chi_n<0$ for all these $n$ (Theorem~\ref{chineg}); with Proposition~\ref{two} this gives Theorem~\ref{twothm}. The number $\chi_n$ is computed by removing the last digit, as in~\cite{F2}. Besides $\chi_n$ this requires the two numbers
+\[ \phi_n=\one^TH_n^{-1}\one,\qquad \psi_n=e_0^TH_n^{-1}\one \]
+and the corresponding numbers for the valuation matrices,
+\[ \sigma_n=\one^TW_n^{-1}\one,\qquad \alpha_n=e_0^TW_n^{-1}\one,\qquad \beta_n=e_0^TW_n^{-1}e_0\qquad(n\in\cD\cup(\cD+1),\ n\ge1); \]
+we put $\sigma_0=\alpha_0=\beta_0=0$. Recall from Corollary~3.2 of~\cite{F2} that $W_n$ is nonsingular if and only if $n\in\cD\cup(\cD+1)$, that $G_q=\det[\,W_{(q+1)\times q}\mid\one\,]\ne0$ if and only if $q\in\cD$, and that
+\begin{equation}\label{sigval}
+\sigma_n=\frac{c\,b^{k}}{b^{k+1}-1},\quad k=\nu_b(n),\qquad\text{so that}\qquad \frac cb<\sigma_n\le1\qquad(n\in\cD\cup(\cD+1),\ n\ge1).
+\end{equation}
+By \cite[proof of Theorem~1.1]{F2}, $\phi_n>0$ for $n\in\cD+1$, $n\ge2$.
+
+\subsection{The valuation matrices}
+\begin{lemma}\label{Wgram}
+\textup{(i)} Let $q\in\cD\cup(\cD+1)$, $q\ge1$. Then
+\[ \sigma_{bq}=\frac{b\sigma_q}{1+b\sigma_q},\qquad \alpha_{bq}=\frac{\alpha_q}{1+b\sigma_q},\qquad \beta_{bq}=-\frac{\alpha_q^2}{1+b\sigma_q}. \]
+\textup{(ii)} Let $q\in\cD$. There is a unique vector $x=x^{(q)}$ with $q+1$ entries such that $x^TW_{(q+1)\times q}=0$ and $\one^Tx=1$; let $a_q$ be its first entry. Then $\sigma_{q+1}\ne\sigma_q$ and
+\begin{equation}\label{aform}
+a_q=\frac{\alpha_{q+1}-\alpha_q}{\sigma_{q+1}-\sigma_q}.
+\end{equation}
+\textup{(iii)} Let $q\in\cD$ and $n=bq+1$ or $n=bq+b-1$; put $\sigma_*=\sigma_q$ in the first case and $\sigma_*=\sigma_{q+1}$ in the second. Then
+\[ \sigma_n=1,\qquad \alpha_n=a_q,\qquad \beta_n=a_q^2\bigl(1+2\sigma_q+(b-2)\sigma_*\bigr)-2a_q\alpha_q. \]
+\textup{(iv)} We have $a_0=1$, and for $q\in\cD$
+\[ a_{bq}=(1+b\sigma_q)\,a_q-\alpha_q\quad(q\ge1),\qquad a_{bq+b-1}=(1+b\sigma_{q+1})\,a_q-\alpha_{q+1}. \]
+\textup{(v)} For $q\in\cD$ we have $a_q>0$, $a_q\ge c\,\alpha_q\ge0$ and $a_q\ge\alpha_{q+1}>0$; moreover $a_{bq}>c\,a_q$ if $q\ge1$, and $a_{bq+b-1}>c\,a_q$. In particular $\alpha_n>0$ for all $n\in\cD\cup(\cD+1)$, $n\ge1$.\\
+\textup{(vi)} If $q\in\cD$, $n\in\{bq+1,\,bq+b-1\}$ and $n\ne1$, then $\beta_n\ge c\,a_q^2$. Moreover $\sigma_1=\alpha_1=\beta_1=1$.\\
+\textup{(vii)} Let $m\in\cD\cup(\cD+1)$ with $b\nmid m$, and $j\ge0$. Then
+\[ \sigma_{b^jm}=\frac{c\,b^j}{b^{j+1}-1},\qquad \alpha_{b^jm}=\frac{c\,\alpha_m}{b^{j+1}-1},\qquad \beta_{b^jm}=-\frac{c^2\alpha_m^2}{(b^j-1)(b^{j+1}-1)}\quad(j\ge1). \]
+\end{lemma}
+\begin{proof}
+We sort the indices $i<n$ by $r=i\bmod b$ and then by $i'=\lfloor i/b\rfloor$, as in \cite[proof of Proposition~3.1]{F2}; class $r$ has $n_r=q+[r<\rho]$ elements if $n=bq+\rho$. Then $W_n=N_n+\one\one^T$, where the block of $N_n$ in row class $r$ and column class $r'$ is $W_{n_r\times n_{r'}}$ if $r+r'=b-1$ and zero otherwise. The index $0$ is the first index of class $0$.
+
+(i) Here $N_{bq}=\Pi\otimes W_q$ with the permutation matrix $\Pi$ of the involution $r\mapsto b-1-r$, and $M=\Pi\otimes W_q^{-1}$ is its inverse. We have $\one^TM\one=b\sigma_q$, $e_0^TM\one=\alpha_q$ and $e_0^TMe_0=0$, the last because $b-1\ne0$. Since $1+b\sigma_q\ne0$, $W_{bq}^{-1}=M-M\one\one^TM/(1+b\sigma_q)$, which gives the three formulas.
+
+(ii) Since $D_q\ne0$, the matrix $W_{(q+1)\times q}$ has rank $q$ and its left kernel is spanned by one vector $x\ne0$. If $\one^Tx=0$, then $x^T[\,W_{(q+1)\times q}\mid\one\,]=0$, contrary to $G_q\ne0$. So $x$ can be normalised by $\one^Tx=1$. Let $k_1=W_{q+1}^{-1}\one$ and let $k_0$ be the vector $W_q^{-1}\one$ extended by a last entry $0$ (for $q=0$, $k_0=0$). The first $q$ rows of $W_{q+1}$ are $(W_{(q+1)\times q})^T$, so $W_{q+1}k_0$ and $\one$ agree in the first $q$ entries, and $W_{q+1}(k_1-k_0)$ is a multiple of the last unit vector. Hence $(k_1-k_0)^TW_{(q+1)\times q}=0$, so $k_1-k_0=\lambda x$ with $\lambda=\one^T(k_1-k_0)=\sigma_{q+1}-\sigma_q$. If $\lambda=0$, then $k_1=k_0$ has last entry $0$; but the last entry of $k_1$ is $\one^T\adj(W_{q+1})e_q/D_{q+1}=G_q/D_{q+1}\ne0$ by Lemma~\ref{tools}(iii). So $\lambda\ne0$, and comparing first entries gives \eqref{aform}.
+
+(iii) Now class $0$ has $q+1$ elements, class $b-1$ has $q$ elements, and the classes $1,\dots,b-2$ all have $q_*$ elements, where $q_*=q$ if $n=bq+1$ and $q_*=q+1$ if $n=bq+b-1$. So, with the classes in the order $0$, $b-1$, $1,\dots,b-2$,
+\[ N_n=\begin{pmatrix}0&R&0\\ R^T&0&0\\ 0&0&C\end{pmatrix},\qquad R=W_{(q+1)\times q},\qquad C=\Pi'\otimes W_{q_*}, \]
+with a symmetric permutation matrix $\Pi'$ of size $b-2$; $C$ is nonsingular and $\one^TC^{-1}\one=(b-2)\sigma_*$. Let $k$ be the vector equal to $x=x^{(q)}$ on class $0$ and to $0$ elsewhere. Then $N_nk=0$ and $W_nk=\one$. Hence $W_n^{-1}\one=k$, $\sigma_n=1$ and $\alpha_n=a_q$. Let $y=W_n^{-1}e_0$, with parts $y_0$, $y_{b-1}$, $y_C$. From $k^TW_ny=k^Te_0$ and $k^TN_n=0$ we get $\one^Ty=a_q$, so $N_ny=e_0-a_q\one$. Write $a=a_q$. The three block rows say
+\[ R\,y_{b-1}=e_0-a\one,\qquad R^Ty_0=-a\one,\qquad Cy_C=-a\one. \]
+The first $q$ rows of $R$ form $W_q$, so $y_{b-1}=W_q^{-1}(e_0-a\one)$ and $\one^Ty_{b-1}=\alpha_q-a\sigma_q$. The vector $y^\circ$ equal to $-aW_q^{-1}\one$ in the first $q$ entries and with last entry $0$ satisfies $R^Ty^\circ=-a\one$, so $y_0=y^\circ+\tau x$ with a scalar $\tau$, and $\one^Ty_0=-a\sigma_q+\tau$. Finally $\one^Ty_C=-a(b-2)\sigma_*$. The condition $\one^Ty=a$ gives $\tau=a\bigl(1+2\sigma_q+(b-2)\sigma_*\bigr)-\alpha_q$, and $\beta_n$ is the first entry of $y_0$, that is, $-a\alpha_q+\tau a$. (For $q=0$ the class $b-1$ is empty and the formulas hold with $\sigma_0=\alpha_0=0$.)
+
+(iv) For $q=0$, $x=(1)$. By \eqref{aform}, (i) and (iii), $a_{bq}=\bigl(a_q-\frac{\alpha_q}{1+b\sigma_q}\bigr)\big/\bigl(1-\frac{b\sigma_q}{1+b\sigma_q}\bigr)$ and $a_{bq+b-1}=\bigl(\frac{\alpha_{q+1}}{1+b\sigma_{q+1}}-a_q\bigr)\big/\bigl(\frac{b\sigma_{q+1}}{1+b\sigma_{q+1}}-1\bigr)$.
+
+(v) Induction on $q\in\cD$. For $q=0$: $a_0=1$, $\alpha_0=0$, $\alpha_1=1$. Let $q=bp$ with $p\in\cD$, $p\ge1$. By (iv), \eqref{sigval} and the induction hypothesis, $a_q\ge b\sigma_pa_p>c\,a_p>0$; further $\alpha_q=\alpha_p/(1+b\sigma_p)\le a_p$ and $\alpha_{q+1}=a_p>0$ by (i), (iii). Let $q=bp+b-1$ with $p\in\cD$. Then $a_q\ge b\sigma_{p+1}a_p>c\,a_p$ since $\alpha_{p+1}\le a_p$; further $\alpha_q=a_p$ and $0<\alpha_{q+1}=\alpha_{p+1}/(1+b\sigma_{p+1})\le a_p$. In both cases the three claims follow. Every $n\in\cD\cup(\cD+1)$, $n\ge1$, is $q$ or $q+1$ for some $q\in\cD$, and $\alpha_q>0$ for $q\in\cD$, $q\ge1$, because then $\alpha_q$ is $a_p$ or $\alpha_p/(1+b\sigma_p)$ with $p\in\cD$, $p<q$.
+
+(vi) If $q=0$ then $n=b-1$, $a_0=1$ and $\beta_n=1+(b-2)\sigma_1=c$. If $q\ge1$, then $\sigma_q,\sigma_*>c/b$ by \eqref{sigval}, so $1+2\sigma_q+(b-2)\sigma_*>b$, and $\alpha_q\le a_q/c$ by (v); hence $\beta_n\ge a_q^2(b-2/c)\ge c\,a_q^2$. The values for $n=1$ are clear.
+
+(vii) By \eqref{sigval}, $\sigma_m=1$ and $1+b\sigma_{b^jm}=(b^{j+2}-1)/(b^{j+1}-1)$. Now use (i) and induction on $j$.
+\end{proof}
+
+\subsection{Removing the last digit}
+Let $n=bq+\rho\ge2$ with $0\le\rho<b$, and let $n_0=\lceil n/b\rceil$. We sort the indices as before. In the proof of Proposition~4.1 of~\cite{F2} row and column operations are applied to $H_n$: for $r=b-1,\dots,1$ row $bi'+r-1$ is subtracted from row $bi'+r$; the same is done with the columns; and then, for $r'=2,\dots,b-1$ in this order, column $bj'+r'-1$ is added to column $bj'+r'$. In matrix form, $L\,H_n\,K=\mathcal R$ with unimodular matrices $L$, $K$ and
+\begin{equation}\label{calR}
+\mathcal R=\begin{pmatrix}H_{n_0}&\one v^T\\ \one\one^T&Z\end{pmatrix},\qquad Z=-c\,Z_0,
+\end{equation}
+where the first block belongs to class $0$, $v$ has the entry $r'$ at the positions of class $r'$, and the block of $Z_0$ in row class $r$ and column class $r'$ ($1\le r,r'\le b-1$) is $W_{n_r\times n_{r'}}$ if $r+r'=b$ and zero otherwise. For $1\le r\le b-1$ with $n_r\ge1$ let $\varepsilon_r$ be the unit vector of the first index of class $r$, that is, of the index $r$. The only row operation that involves row $0$ subtracts it from row $1$, so $Le_0=e_0-\varepsilon_1$. Together the column operations replace each column $bj'+r'$, $r'\ge1$, by its difference with column $bj'$. Hence $e_0^TK=e_0^T-\sum_{r'}\varepsilon_{r'}^T$, the sum over all $r'\ge1$ with $n_{r'}\ge1$, and $\one^TK$ and $L\one$ are the indicator vector $\one_0$ of class $0$. Since $H_n^{-1}=K\mathcal R^{-1}L$ when $H_n$ is nonsingular, we get
+\begin{equation}\label{viaR}
+\phi_n=\one_0^T\mathcal R^{-1}\one_0,\qquad \psi_n=\one_0^T\mathcal R^{-1}(e_0-\varepsilon_1),\qquad \chi_n=\Bigl(e_0-\sum_{r'}\varepsilon_{r'}\Bigr)^T\mathcal R^{-1}(e_0-\varepsilon_1).
+\end{equation}
+Thus we have to solve $\mathcal R\binom{x}{y}=\binom{f}{f'}$ for $\binom{f}{f'}=\binom{\one}{0}$ and $\binom{f}{f'}=\binom{e_0}{-\varepsilon_1}$. With $s=v^Ty$ and $t=\one^Tx$ this system reads
+\begin{equation}\label{sys}
+H_{n_0}x+s\one=f,\qquad t\one+Zy=f'.
+\end{equation}
+\begin{proposition}\label{chirec}
+Let $n=bq+\rho\ge2$ be an element of $\cD\cup(\cD+1)\cup(\cD+2)$.
+
+\textup{(a)} Let $\rho\in\{0,1\}$ and $n_0=q+\rho\ge2$, and write $\phi,\psi,\chi$ for $\phi_{n_0},\psi_{n_0},\chi_{n_0}$ and $\varkappa=b\sigma_q/2$. Then
+\[ \phi_n=\frac{\phi}{1+\varkappa\phi},\qquad \psi_n=\frac{\psi-\alpha_q\phi}{1+\varkappa\phi},\qquad \chi_n=\chi-\frac{\beta_q}{c}+\frac{\alpha_q^2\phi-2\alpha_q\psi-\varkappa\psi^2}{1+\varkappa\phi}. \]
+\textup{(a$'$)} $\phi_b=2/b$, $\psi_b=0$ and $\chi_b=-1/c$.
+
+\textup{(b)} Let $q\in\cD$, $q\ge1$, and $\rho=b-1$ or $\rho=2\le b-2$; put $(\sigma_*,\alpha_*)=(\sigma_{q+1},\alpha_{q+1})$ in the first case and $(\sigma_*,\alpha_*)=(\sigma_q,\alpha_q)$ in the second. Write $\phi,\psi,\chi$ for $\phi_{q+1},\psi_{q+1},\chi_{q+1}$ and $a=a_q$. Then $\phi_n=0$, $\psi_n=-a$ and
+\[ \chi_n=\chi-\frac{(\psi+a)^2}{\phi}-\mathcal T,\qquad \mathcal T=\frac1c\Bigl(b\,\sigma_q\,a^2-(b+1)\,a\,\alpha_q+\beta_q\Bigr)+\frac{b-3}{c}\,a\Bigl(\frac b2\,\sigma_*\,a-\alpha_*\Bigr). \]
+\textup{(b$'$)} $\phi_{b-1}=0$, $\psi_{b-1}=-1$, $\chi_{b-1}=-2-\frac{(b-3)(b-2)}{2c}$; and if $b\ge4$ then $\phi_2=0$, $\psi_2=-1$, $\chi_2=-2$.
+\end{proposition}
+\begin{proof}
+All the matrices $H_n$, $H_{n_0}$ and $W_q$ that are inverted below are nonsingular by \cite[Theorems~1.1 and~1.3]{F2}: in (a) we have $q\in\cD\cup(\cD+1)$, $q\ge1$ and $n_0\in\cD\cup(\cD+1)\cup(\cD+2)$ by the memberships listed in \cite[proof of Theorem~1.1]{F2} (this includes the case $b=3$, $\rho=1$, $n\in\cD+2$, where $q\in\cD+1$), and $\phi_{n_0}\ge0$, since $\one^T\adj(H_{n_0})\one=0$ unless $n_0\in\cD+1$; in (b) $q+1\in\cD+1$, so that $\phi_{q+1}>0$. In particular $\mathcal R$ is nonsingular and \eqref{sys} has a unique solution.
+
+(a) Here $n_r=q$ for $1\le r\le b-1$, so $Z_0=\Pi''\otimes W_q$ with the permutation matrix $\Pi''$ of $r\mapsto b-r$, and $Z^{-1}=-c^{-1}\,\Pi''\otimes W_q^{-1}$. Therefore
+\begin{gather*} v^TZ^{-1}\one=-\frac1c\sum_{r'=1}^{b-1}r'\sigma_q=-\varkappa,\qquad v^TZ^{-1}\varepsilon_1=-\alpha_q,\\ \sum_{r'}\varepsilon_{r'}^TZ^{-1}\one=-\alpha_q,\qquad \sum_{r'}\varepsilon_{r'}^TZ^{-1}\varepsilon_1=-\frac{\beta_q}{c}; \end{gather*}
+in the second formula only class $b-1$ contributes, with $v=c$ there, and in the fourth only $r'=b-1$. From \eqref{sys}, $x=H_{n_0}^{-1}(f-s\one)$ and $y=Z^{-1}(f'-t\one)$, hence
+\[ t=\one^TH_{n_0}^{-1}f-s\phi,\qquad s=v^TZ^{-1}f'+\varkappa t. \]
+For $f=\one$, $f'=0$ this gives $t=\phi-\varkappa\phi\,t$, and $\phi_n=t$ by \eqref{viaR}. For $f=e_0$, $f'=-\varepsilon_1$ it gives $t=\psi-s\phi$ and $s=\alpha_q+\varkappa t$, so $t=(\psi-\alpha_q\phi)/(1+\varkappa\phi)=\psi_n$; here $1+\varkappa\phi>0$. Further, by \eqref{viaR},
+\[ \chi_n=e_0^Tx-\sum_{r'}\varepsilon_{r'}^TZ^{-1}(-\varepsilon_1-t\one)=\chi-s\psi-\frac{\beta_q}{c}-t\alpha_q, \]
+and inserting $s$ and $t$ gives the formula for $\chi_n$.
+
+(a$'$) Here $n=b$, $q=1$, $n_0=1$ and $H_1=(0)$, so the first equation of \eqref{sys} is $s=f$, and $x=t$ is a number. As in (a), $y=Z^{-1}(f'-t\one)$ and $s=v^TZ^{-1}f'+\varkappa t$ with $\varkappa=b\sigma_1/2=b/2$. For $f=1$, $f'=0$ we get $t=1/\varkappa$. For $f=1$, $f'=-\varepsilon_1$ we get $1=\alpha_1+\varkappa t$, so $t=0$ because $\alpha_1=1$; thus $\psi_b=0$ and $\chi_b=t+\sum_{r'}\varepsilon_{r'}^TZ^{-1}\varepsilon_1=-\beta_1/c=-1/c$.
+
+(b) Now class $1$ has $q+1$ elements, class $b-1$ has $q$ elements, and the classes $2,\dots,b-2$ all have $q_*$ elements, where $q_*=q+1$ if $\rho=b-1$ and $q_*=q$ if $\rho=2$. With the classes in the order $1$, $b-1$, $2,\dots,b-2$,
+\[ Z_0=\begin{pmatrix}0&R&0\\ R^T&0&0\\ 0&0&C\end{pmatrix},\qquad R=W_{(q+1)\times q},\qquad C=\Pi'''\otimes W_{q_*}, \]
+with a symmetric permutation matrix $\Pi'''$ of size $b-3$ (for $b=3$ there is no block $C$). Let $k$ be the vector equal to $x^{(q)}$ of Lemma~\ref{Wgram}(ii) on class $1$ and to $0$ on the other classes. Then $k^TZ=0$ and $k^T\one=1$, so the second equation of \eqref{sys} gives $t=k^Tf'$. For $f'=0$ this is $\phi_n=0$; for $f'=-\varepsilon_1$ it is $\psi_n=t=-a$. Let $f=e_0$, $f'=-\varepsilon_1$. As in (a), $t=\psi-s\phi$, so $s=(\psi+a)/\phi$ and $e_0^Tx=\chi-s\psi$. The second equation of \eqref{sys} becomes $Z_0y=(\varepsilon_1-a\one)/c$. This is the system solved in the proof of Lemma~\ref{Wgram}(iii), divided by $c$, with $C$ of size $(b-3)q_*$; its solutions are
+\[ y_{b-1}=\tfrac1c\,W_q^{-1}(e_0-a\one),\qquad y_1=-\tfrac ac\binom{W_q^{-1}\one}{0}+\tau\,x^{(q)},\qquad y_C=-\tfrac ac\,C^{-1}\one, \]
+with a scalar $\tau$, which is determined by $v^Ty=s$. Since $v$ equals $1$ on class $1$, $c$ on class $b-1$ and $r'$ on class $r'$, and $\sum_{r'=2}^{b-2}r'=b(b-3)/2$,
+\[ s=v^Ty=-\frac ac\,\sigma_q+\tau+\alpha_q-a\sigma_q-\frac ac\cdot\frac{b(b-3)}{2}\,\sigma_*. \]
+The first entries of the parts of $y$ are $-\frac ac\alpha_q+\tau a$ for class $1$, $\frac1c(\beta_q-a\alpha_q)$ for class $b-1$, and $-\frac ac\alpha_*$ for each of the $b-3$ classes of $C$. By \eqref{viaR}, $\chi_n=\chi-s\psi-\sum_{r'}\varepsilon_{r'}^Ty$, and with the value of $\tau$ this is
+\[ \chi-s\psi-sa-\frac bc\,\sigma_qa^2+\frac{b+1}{c}\,a\alpha_q-\frac{\beta_q}{c}-\frac{b(b-3)}{2c}\,\sigma_*a^2+\frac{b-3}{c}\,a\alpha_*; \]
+finally $s\psi+sa=(\psi+a)^2/\phi$.
+
+(b$'$) $H_2=\begin{psmallmatrix}0&1\\1&2\end{psmallmatrix}$ has the inverse $\begin{psmallmatrix}-2&1\\1&0\end{psmallmatrix}$, which gives the values for $n=2$ (for all $b\ge3$). Let $n=b-1\ge3$. Then $q=0$, $n_0=1$, each class $r\le b-2$ consists of the index $r$ alone, and class $b-1$ is empty. So $x=t$ is a number, $H_1=(0)$, and $Z_0$ has the entry $1$ at the positions $(r,b-r)$, $2\le r\le b-2$, and zeros elsewhere. The system \eqref{sys} reads $\sum_{r}r\,y_r=f$ and $t-c\,y_{b-r}=f'_r$ for $2\le r\le b-2$, $t=f'_1$. For $f=1$, $f'=0$: $t=0$, so $\phi_{b-1}=0$. For $f=1$, $f'=-\varepsilon_1$: $t=-1$, $y_r=-1/c$ for $2\le r\le b-2$ and $y_1=1+\frac{b(b-3)}{2c}$; so $\psi_{b-1}=-1$ and $\chi_{b-1}=t-\sum_ry_r=-2-\frac{b(b-3)}{2c}+\frac{b-3}{c}$.
+\end{proof}
+
+\subsection{The sign of \texorpdfstring{$\chi_n$}{chi\_n}}
+\begin{theorem}\label{chineg}
+Let $b\ge3$. For every $n\ge2$ with $n\in\cD\cup(\cD+1)\cup(\cD+2)$ we have $\chi_n<0$; that is, $\det H^{(2)}_{n-1}$ and $\det H^{(0)}_n$ are nonzero and have opposite signs.
+\end{theorem}
+The proof occupies the rest of this subsection. We first treat $\cD+1$.
+
+\begin{lemma}\label{Dplus1}
+For $n\in\cD+1$, $n\ge b$, put $\eta_n=1/\phi_n$, $\mu_n=\psi_n/\phi_n$ and $\xi_n=\chi_n-\psi_n^2/\phi_n$; put $(\eta_1,\mu_1,\xi_1)=(0,1,0)$. Let $n=bq+\rho\in\cD+1$, $n\ge b$. Then $\rho\in\{0,1\}$, $n_0=q+\rho\in\cD+1$, and
+\[ \eta_n=\eta_{n_0}+\frac b2\,\sigma_q,\qquad \mu_n=\mu_{n_0}-\alpha_q,\qquad \xi_n=\xi_{n_0}-\frac{\beta_q}{c}. \]
+\end{lemma}
+\begin{proof}
+An element of $\cD+1$ has the last digit $0$ or $1$; if $\rho=1$ then $q\in\cD$, and if $\rho=0$ then $q-1\in\cD$. For $n_0\ge2$ we have $n_0\ge b$ and $\phi=\phi_{n_0}>0$, and Proposition~\ref{chirec}(a) gives $\eta_n=(1+\varkappa\phi)/\phi$, $\mu_n=\psi/\phi-\alpha_q$ and
+\[ \xi_n=\chi-\frac{\beta_q}{c}+\frac{\alpha_q^2\phi^2-2\alpha_q\phi\psi-\varkappa\phi\psi^2-(\psi-\alpha_q\phi)^2}{\phi(1+\varkappa\phi)}=\chi-\frac{\beta_q}{c}-\frac{\psi^2}{\phi}. \]
+For $n_0=1$ we have $n=b$, $q=1$, and by Proposition~\ref{chirec}(a$'$) and Lemma~\ref{Wgram}(vi), $(\eta_b,\mu_b,\xi_b)=(b/2,\,0,\,-1/c)=(0+\frac b2\sigma_1,\ 1-\alpha_1,\ 0-\beta_1/c)$.
+\end{proof}
+\begin{proposition}\label{D1neg}
+$\chi_n<0$ for all $n\in\cD+1$, $n\ge b$.
+\end{proposition}
+\begin{proof}
+In this proof $n_0,n_1,\dots,n_k$ denotes the following chain: $n_k=n$ and $n_{i}=\lceil n_{i+1}/b\rceil$; then $n_{i+1}=bq_i+\rho_i$ with $\rho_i\in\{0,1\}$ and $n_i=q_i+\rho_i$, and we stop at $n_0=1$, so that $n_1=b$, $q_0=1$, $\rho_0=0$ and $k\ge1$. By Lemma~\ref{Dplus1},
+\begin{equation}\label{sums}
+\eta_n=\frac b2\sum_{i<k}\sigma_{q_i},\qquad \mu_n=1-\sum_{i<k}\alpha_{q_i},\qquad \xi_n=-\frac1c\sum_{i<k}\beta_{q_i},
+\end{equation}
+and $\chi_n=\xi_n+\mu_n^2/\eta_n$. So we have to show that
+\begin{equation}\label{CS}
+\Bigl(\sum_{i<k}\alpha_{q_i}-1\Bigr)^2<\frac{b}{2c}\,\Bigl(\sum_{i<k}\sigma_{q_i}\Bigr)\Bigl(\sum_{i<k}\beta_{q_i}\Bigr).
+\end{equation}
+Let $1\le i<k$. If $\rho_i=\rho_{i-1}$, then $q_i=bq_{i-1}$: indeed $q_i=n_i-\rho_i=bq_{i-1}+\rho_{i-1}-\rho_i$. If $\rho_i=0$ and $\rho_{i-1}=1$, then $q_i=bq_{i-1}+1$ with $q_{i-1}\in\cD$. If $\rho_i=1$ and $\rho_{i-1}=0$, then $q_i=b(q_{i-1}-1)+b-1$ with $q_{i-1}-1\in\cD$. In the last two cases $q_i=bp+1$ or $q_i=bp+b-1$ with $p\in\cD$, and $q_i\ne1$ since $q_{i-1}\ge1$. We divide the indices $0,\dots,k-1$ into the maximal intervals $I$ on which $\rho_i$ is constant. If $I=\{i_0,\dots,i_0+J\}$ and $m=q_{i_0}$, then $q_{i_0+j}=b^jm$ for $0\le j\le J$, $b\nmid m$, and by Lemma~\ref{Wgram}(vii) the sums over $I$ are, with $a=\alpha_m>0$,
+\begin{gather*} \Sigma_I:=\sum_{i\in I}\sigma_{q_i}=\sum_{j=0}^{J}\frac{c\,b^j}{b^{j+1}-1},\qquad A_I:=\sum_{i\in I}\alpha_{q_i}=a\sum_{j=0}^{J}\frac{c}{b^{j+1}-1},\\ B_I:=\sum_{i\in I}\beta_{q_i}=\beta_m-a^2E_J, \end{gather*}
+where $E_J=\sum_{j=1}^{J}c^2/((b^j-1)(b^{j+1}-1))$. Since $b^{j+1}-1>c\,b^j$ and $b^j-1\ge c\,b^{j-1}$ for $j\ge1$, for $J\ge1$ we have
+\begin{gather*} \sum_{j=1}^{J}\frac{c}{b^{j+1}-1}\le\frac1{b+1}+\sum_{j\ge2}b^{-j}=\frac1{b+1}+\frac1{bc}\le\frac5{12},\\ E_J\le\frac1{b+1}+\sum_{j\ge2}b^{1-2j}=\frac1{b+1}+\frac{1}{b(b^2-1)}\le\frac7{24}, \end{gather*}
+and $\Sigma_I\ge1+\frac{bc}{b^2-1}\ge\frac74$. We claim that for every interval $I$
+\begin{equation}\label{perrun}
+\frac{(A'_I)^2}{\Sigma_I}\le\frac{9}{10}\cdot\frac{b}{2c}\,B_I,\qquad B_I>0,
+\end{equation}
+where $A'_I=A_I$, except that $A'_I=A_I-1$ for the first interval, the one containing $i=0$.
+
+For the first interval $m=1$, $a=\beta_1=1$, and $A'_I=\sum_{j=1}^Jc/(b^{j+1}-1)$. If $J=0$ then $A'_I=0$ and $B_I=1$. If $J\ge1$ then $(A'_I)^2/\Sigma_I\le\frac{25}{144}\cdot\frac47<\frac1{10}$, while $B_I\ge\frac{17}{24}$ and $\frac{9}{10}\cdot\frac{b}{2c}\cdot\frac{17}{24}>\frac{3}{10}$.
+
+For every other interval $m=q_{i_0}\ne1$ is $bp+1$ or $bp+b-1$ with $p\in\cD$, so $\beta_m\ge c\,a^2$ by Lemma~\ref{Wgram}(iii),(vi). If $J=0$ then $(A'_I)^2/\Sigma_I=a^2$ and $\frac9{10}\cdot\frac b{2c}B_I\ge\frac{9b}{20}a^2\ge a^2$. If $J\ge1$ then $(A'_I)^2/\Sigma_I\le(\frac{17}{12})^2\cdot\frac47\,a^2<\frac{23}{20}a^2$, while $B_I\ge(c-\frac7{24})a^2$ and $\frac9{10}\cdot\frac{b}{2c}(c-\frac7{24})\ge\frac9{10}\cdot\frac32\cdot\frac{41}{48}>\frac{23}{20}$, because $\frac b{2c}(c-\frac7{24})=\frac b2(1-\frac7{24c})$. This proves \eqref{perrun}.
+
+By the Cauchy--Schwarz inequality and \eqref{perrun}
+\[ \Bigl(\sum_IA'_I\Bigr)^2\le\Bigl(\sum_I\Sigma_I\Bigr)\Bigl(\sum_I\frac{(A'_I)^2}{\Sigma_I}\Bigr)\le\frac9{10}\cdot\frac{b}{2c}\Bigl(\sum_I\Sigma_I\Bigr)\Bigl(\sum_IB_I\Bigr), \]
+and $\sum_IB_I>0$. This is \eqref{CS}.
+\end{proof}
+
+\begin{lemma}\label{psival}
+Let $p\in\cD$ and $j\ge0$. \textup{(i)} For $m=bp+b-1$ and $n=b^jm$ we have $\phi_n=0$ and $\psi_n=-a_p$. \textup{(ii)} For $m=bp+1$ and $n=b^jm+1$ we have $\phi_n=0$ and $\psi_n=-a_p$. Every $n\in\cD$, $n\ge2$, is of the form \textup{(i)}, and every $n\in\cD+2$ is of the form \textup{(ii)}.
+\end{lemma}
+\begin{proof}
+For $j=0$ the numbers are $bp+b-1$ and $bp+2$, and the claim is Proposition~\ref{chirec}(b),(b$'$) (if $b=3$, then $bp+2=bp+b-1$). For $j\ge1$ we use Proposition~\ref{chirec}(a): in case (i) with $q=n_0=b^{j-1}m$, $\rho=0$, and in case (ii) with $q=b^{j-1}m$, $\rho=1$, $n_0=b^{j-1}m+1$; in both cases $\phi_{n_0}=0$ by induction, hence $\phi_n=0$ and $\psi_n=\psi_{n_0}$. An element $n\ge2$ of $\cD$ is $b^jm$ where $m\in\cD$ has the last digit $b-1$. If $d\in\cD$, then $d+1=b^jm$ with $m=bp+1$, $p\in\cD$: this is clear if the last digit of $d$ is $0$, and otherwise $d+1=b(d'+1)$ with $d'\in\cD$, $d'<d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{chineg}]
+By \eqref{chi} and Proposition~\ref{D1neg} it remains to prove $\chi_n<0$ for $n\in\cD\cup(\cD+2)$, $n\ge2$. We use induction on $n$ and the forms of Lemma~\ref{psival}.
+
+\emph{Step 1: $n=bp+b-1$, or $n=bp+2$ and $b\ge4$, with $p\in\cD$.} For $p=0$ see Proposition~\ref{chirec}(b$'$). Let $p\ge1$; then $p+1\in\cD+1$, $p+1\ge b$, and by Proposition~\ref{chirec}(b) and Proposition~\ref{D1neg}, $\chi_n\le\chi_{p+1}-\mathcal T<-\mathcal T$. We show $\mathcal T\ge0$. Let $a=a_p$. By Lemma~\ref{Wgram}(v) and \eqref{sigval}, $\alpha_*\le a$ and $\frac b2\sigma_*>\frac c2\ge1$, so the second term of $\mathcal T$ is non-negative. For the first term, if $p=bp'+b-1$ then $\sigma_p=1$, $\beta_p>0$ by Lemma~\ref{Wgram}(vi), and $\alpha_p\le a/c$, so $b\,a^2-(b+1)a\alpha_p\ge a^2(b-\frac{b+1}{c})>0$. If $p=bp'$, $p'\ge1$, then $\alpha_p=\alpha_{p'}/(1+b\sigma_{p'})\le\alpha_{p'}/b$ and $\beta_p=-\alpha_{p'}^2/(1+b\sigma_{p'})\ge-\alpha_{p'}^2/b$ by Lemma~\ref{Wgram}(i) and \eqref{sigval}, and $\alpha_{p'}\le a_{p'}<a/c$ by Lemma~\ref{Wgram}(v); with $b\sigma_p>c$ we get $b\sigma_pa^2-(b+1)a\alpha_p+\beta_p>a^2\bigl(c-\frac{b+1}{bc}-\frac1{bc^2}\bigr)>0$.
+
+\emph{Step 2: $n=b^jm$ with $m=bp+b-1$, $j\ge1$, or $n=b^jm+1$ with $m=bp+1$, $j\ge1$; $p\in\cD$.} Put $q=b^{j-1}m$, and $n'=q$ in the first case, $n'=q+1$ in the second. By Proposition~\ref{chirec}(a) with $\phi_{n'}=0$, and by Lemma~\ref{psival} and Lemma~\ref{Wgram}(iii),(vii), with $a=a_p=\alpha_m$,
+\[ \chi_n-\chi_{n'}=-2\alpha_q\psi_{n'}-\frac b2\,\sigma_q\psi_{n'}^2-\frac{\beta_q}{c}=a^2\,\frac{c\,(4-b^j)}{2\,(b^j-1)}-\frac{\beta_q}{c}. \]
+If $j=1$, this is $a^2(4-b)/2-\beta_m/c$. For $m\ne1$, $\beta_m\ge c\,a^2$ and the difference is at most $a^2(2-b)/2<0$. For $m=1$ we have $a=\beta_1=1$ and the difference is $(4-b)/2-1/c\le0$. If $j\ge2$, then $\beta_q=-c^2a^2/((b^{j-1}-1)(b^j-1))$ and
+\[ \chi_n-\chi_{n'}=-\frac{c\,a^2}{b^j-1}\Bigl(\frac{b^j-4}{2}-\frac{1}{b^{j-1}-1}\Bigr)<0. \]
+In all cases $\chi_n\le\chi_{n'}$, and $\chi_{n'}<0$ by the induction hypothesis, since $n'\in\cD\cup(\cD+2)$ and $2\le n'<n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{twothm}]
+Let $n\ge1$. If one of $n-1$, $n$, $n+1$ lies in $\cD$, then $n+1\ge2$ lies in $\cD\cup(\cD+1)\cup(\cD+2)$, and $\det H^{(2)}_n=\chi_{n+1}\det H^{(0)}_{n+1}\ne0$ by Theorem~\ref{chineg}. Suppose that none of them lies in $\cD$. If $e=n-2\in\cD$, then the next element $e'$ of $\cD$ is at least $e+4$, and $\det H^{(2)}_{e+2}\ne0$ by Proposition~\ref{two} for the pair $e<e'$. If $e=n+2\in\cD$, then the preceding element $d$ of $\cD$ is at most $e-4$, and $\det H^{(2)}_{e-2}\ne0$ by Proposition~\ref{two}. If none of $n-2,\dots,n+2$ lies in $\cD$, let $d<e$ be the consecutive elements of $\cD$ with $d<n<e$; then $d+3\le n\le e-3$ and $\det H^{(2)}_n=0$ by Proposition~\ref{two}. The statement on the corank follows from \cite[Lemma~2.3]{F2}, and the last statement is Theorem~\ref{chineg}.
+\end{proof}
+
+\section{The Hankel determinants of \texorpdfstring{$s_b(m+3)$}{s\_b(m+3)}}\label{sec:three}
+In this section $b\ge3$, $c=b-1$, and we use the notation of Sections~\ref{sec:one} and~\ref{sec:two}: $h_n=\det H^{(1)}_n$, $T_n=\one^T\adj(H^{(1)}_n)\one$, $\theta_n=h_n/T_n$, and $\sigma_n,\alpha_n,a_q$ for the valuation matrices. Let $\mathcal E$ be the set of all $n\ge0$ such that one of $n-2$, $n-1$, $n$, $n+1$ lies in $\cD$; by Theorem~\ref{one}, $h_n\ne0$ if and only if $n\in\mathcal E$. For $n\in\mathcal E$, $n\ge1$, let
+\[ \bar\phi_n=\one^T(H^{(1)}_n)^{-1}\one,\qquad \bar\psi_n=e_0^T(H^{(1)}_n)^{-1}\one,\qquad \bar\chi_n=e_0^T(H^{(1)}_n)^{-1}e_0=\frac{\det H^{(3)}_{n-1}}{\det H^{(1)}_n}; \]
+the last equation holds because the cofactor of the entry $s_b(1)$ of $H^{(1)}_n$ is $\det[s_b(i+j+3)]_{0\le i,j<n-1}$. We have $\bar\phi_n=T_n/h_n$; so $\bar\phi_n=1/\theta_n>0$ if $n\in\cD\cup(\cD+1)$, and $\bar\phi_n=0$ for the other $n\in\mathcal E$ (Proposition~\ref{Tset}). We shall determine the sign of $\bar\chi_n$ (Theorem~\ref{chi3}); with Proposition~\ref{two} this gives Theorem~\ref{threethm}. The proof uses three explicit families of solutions of linear systems with the matrices $H^{(1)}_n$ (Lemmas~\ref{mult}, \ref{spread} and~\ref{mu3}) and the following relation between consecutive orders.
+\begin{lemma}\label{border}
+Let $n\ge1$ and $n,n+1\in\mathcal E$, and let $s=h_{n+1}/h_n$. Then there are real numbers $k_1,k_2$ such that
+\[ \bar\phi_{n+1}-\bar\phi_n=\frac{k_1^2}{s},\qquad \bar\psi_{n+1}-\bar\psi_n=\frac{k_1k_2}{s},\qquad \bar\chi_{n+1}-\bar\chi_n=\frac{k_2^2}{s}. \]
+In particular $(\bar\phi_{n+1}-\bar\phi_n)(\bar\chi_{n+1}-\bar\chi_n)=(\bar\psi_{n+1}-\bar\psi_n)^2$, and $\bar\phi_{n+1}-\bar\phi_n$ is $\ge0$ if $s>0$ and $\le0$ if $s<0$.
+\end{lemma}
+\begin{proof}
+Write $M=H^{(1)}_{n+1}=\begin{psmallmatrix}M_n&m\\ m^T&m_0\end{psmallmatrix}$ with $M_n=H^{(1)}_n$. The Schur complement of $M_n$ in $M$ is $m_0-m^TM_n^{-1}m=s$, and
+\[ M^{-1}=\begin{pmatrix}M_n^{-1}&0\\0&0\end{pmatrix}+\frac1s\,kk^T,\qquad k=\binom{-M_n^{-1}m}{1}. \]
+The vectors $\one$ and $e_0$ of length $n+1$ restrict to the vectors $\one$ and $e_0$ of length $n$. So the claims hold with $k_1=k^T\one$ and $k_2=k^Te_0$.
+\end{proof}
+\begin{lemma}\label{mult}
+Let $q\in\cD\cup(\cD+1)$, $q\ge1$, and $n=bq$. Then $\bar\psi_n=\frac{\alpha_q}{c}\,\bar\phi_n$ and $\bar\chi_n=\frac{\alpha_q}{c}\,\bar\psi_n$, and these three numbers are positive. Moreover $\bar\phi_1=\bar\psi_1=\bar\chi_1=1$.
+\end{lemma}
+\begin{proof}
+$H^{(1)}_1=(1)$. Let $n=bq$. Then $n\in\cD\cup(\cD+1)$, so $H^{(1)}_n$ is nonsingular and $\bar\phi_n>0$; $W_q$ is nonsingular, and $\alpha_q>0$ by Lemma~\ref{Wgram}(v). Let $\eta=-\frac1c W_q^{-1}e_0$, a vector with $q$ entries and $\one^T\eta=-\alpha_q/c$, and let $x$ be the vector of length $n$ with
+\[ x_{bj+b-2}=-\eta_j,\qquad x_{bj+b-1}=\eta_j\qquad(0\le j<q) \]
+and all other entries zero. For every $m\ge0$ we have $s_b(m+1)-s_b(m)=1-c\,\nu_b(m+1)=b-c\,w(m+1)$. Hence, for $i<n$,
+\[ \bigl(H^{(1)}_nx\bigr)_i=\sum_{j<q}\eta_j\bigl(s_b(i+bj+b)-s_b(i+bj+b-1)\bigr)=\sum_{j<q}\eta_j\bigl(b-c\,w(i+bj+b)\bigr). \]
+If $b\nmid i$, then $w(i+bj+b)=1$ and the sum is $\one^T\eta$. If $i=bi'$, then $w(i+bj+b)=1+w(i'+j+1)$ and the sum is $\one^T\eta-c\,(W_q\eta)_{i'}=\one^T\eta+[i'=0]$. So $H^{(1)}_nx=e_0-\frac{\alpha_q}{c}\one$. Since $b\ge3$, we have $x_0=0$, and $\one^Tx=0$. Multiplying $x=(H^{(1)}_n)^{-1}(e_0-\frac{\alpha_q}c\one)$ by $\one^T$ and by $e_0^T$ gives $0=\bar\psi_n-\frac{\alpha_q}c\bar\phi_n$ and $0=\bar\chi_n-\frac{\alpha_q}c\bar\psi_n$.
+\end{proof}
+For $m\ge1$ consider vectors $u$ with $m$ entries such that
+\begin{equation}\label{Pm}
+\one^Tu=0,\qquad H^{(0)}_mu=\one,\qquad \bigl(H^{(1)}_mu\bigr)_i=1\quad\text{for }0\le i<m-1 .
+\end{equation}
+We say that $u$ is \emph{of the first kind} if moreover $(H^{(1)}_mu)_{m-1}=1$, that is, $H^{(1)}_mu=\one$. If $m\in\mathcal E$ and $u$ is of the first kind, then $u=(H^{(1)}_m)^{-1}\one$, so that $\bar\phi_m=0$ and $\bar\psi_m=u_0$.
+\begin{lemma}\label{spread}
+\textup{(a)} Let $u$ satisfy \eqref{Pm} for some $m\ge1$, let $b(m-1)<n\le bm$, and let $\tilde u$ be the vector of length $n$ with $\tilde u_{bj}=u_j$ for $0\le j<m$ and all other entries zero. Then $\tilde u$ satisfies \eqref{Pm} with $n$ in the place of $m$, and $\tilde u_0=u_0$. If $n<bm$, or if $u$ is of the first kind, then $\tilde u$ is of the first kind.
+
+\textup{(b)} Let $q\in\cD$, let $x=x^{(q)}$ be the vector of Lemma~\ref{Wgram}(ii), and let $bq+2\le m\le bq+b-1$. Let $u$ be the vector of length $m$ with $u_{bj}=-x_j$ and $u_{bj+1}=x_j$ for $0\le j\le q$ and all other entries zero. Then $u$ satisfies \eqref{Pm}, $u_0=-a_q$, and $u$ is of the first kind if $m\le bq+b-2$.
+
+\textup{(c)} Let $m=2$ and $b\ge4$, or $m=bq-1$ with $q\in\cD$, $q\ge1$, or $m=b(q+1)+1$ with $q\in\cD$. Then $m\in\mathcal E$, and there is a vector of the first kind for $m$ whose first entry is $-a_p$ for some $p\in\cD$. In particular $\bar\phi_m=0$ and $\bar\psi_m<0$.
+\end{lemma}
+\begin{proof}
+(a) Let $i=bi'+r<n$ with $0\le r<b$; then $i'<m$. For $j<m$ we have $s_b(i+bj)=s_b(i'+j)+r$, and $s_b(i+bj+1)$ equals $s_b(i'+j)+r+1$ if $r\le b-2$ and $s_b(i'+j+1)$ if $r=b-1$. Since $\one^Tu=0$, this gives $(H^{(0)}_n\tilde u)_i=(H^{(0)}_mu)_{i'}=1$, and $(H^{(1)}_n\tilde u)_i=(H^{(0)}_mu)_{i'}=1$ if $r\le b-2$, $(H^{(1)}_n\tilde u)_i=(H^{(1)}_mu)_{i'}$ if $r=b-1$. In the last case $i'\le m-1$, and $i'=m-1$ only for $i=bm-1$, which is the last index when $n=bm$ and does not occur when $n<bm$.
+
+(b) The indices $bj+1\le bq+1$ are smaller than $m$, $\one^Tu=0$, and $u_0=-x_0=-a_q$. As in the proof of Lemma~\ref{mult}, for $i<m$,
+\[ \bigl(H^{(0)}_mu\bigr)_i=\sum_{j\le q}x_j\bigl(b-c\,w(i+bj+1)\bigr),\qquad \bigl(W_mu\bigr)_i=\sum_{j\le q}x_j\bigl(w(i+bj+2)-w(i+bj+1)\bigr). \]
+Here $w(i+bj+1)=1$ unless $i=bi'+b-1$, when it is $1+w(i'+j+1)$; and $w(i+bj+2)=1$ unless $i=bi'+b-2$, when it is $1+w(i'+j+1)$. An index $i=bi'+b-1<m$ has $i'<q$, and then $\sum_{j\le q}x_jw(i'+j+1)=(x^TW_{(q+1)\times q})_{i'}=0$. Since $\one^Tx=1$, we get $(H^{(0)}_mu)_i=b-c=1$ for all $i<m$, and $(W_mu)_i=0$ for all $i<m$ except possibly $i=bq+b-2$; this index is smaller than $m$ only if $m=bq+b-1$, and then it is the last one. Finally $H^{(1)}_m=H^{(0)}_m+b\,\one\one^T-c\,W_m$, so $(H^{(1)}_mu)_i=1-c\,(W_mu)_i$.
+
+(c) By Lemma~\ref{Wgram}(v), $a_p>0$ for $p\in\cD$. We first show that for every $q\in\cD$, $q\ge1$, there is a vector with \eqref{Pm} for $m=q$ whose first entry is $-a_p$ with some $p\in\cD$. If $q=bp+b-1$ with $p\in\cD$, this is (b) with $m=bp+b-1$; if $q=bq'$ with $q'\in\cD$, $q'\ge1$, it follows from the case $q'$ by (a) with $n=bq'$. Next, by induction on $e$, the same holds for $m=e+2$ for every $e\in\cD$: if $e=bp$ with $p\in\cD$ (this includes $e=0$), it is (b) with $m=bp+2$; if $e=bp+b-1$ with $p\in\cD$, then $e+2=b(p+1)+1$ and $b(p+1)<e+2<b(p+2)$, so (a), applied to a vector with \eqref{Pm} for $p+2$, which exists by the induction hypothesis for $p\in\cD$, $p<e$, gives a vector for $e+2$, and this vector is of the first kind.
+
+Now let $m$ be as in (c). For $m=2$ and $b\ge4$ the vector of (b) with $q=0$ is of the first kind, because $2\le b-2$; it is $(-1,1)$. For $m=bq-1$ with $q\in\cD$, $q\ge1$, we have $b(q-1)<m<bq$, and (a) applied to a vector with \eqref{Pm} for $q$ gives a vector of the first kind. For $m=b(q+1)+1$ with $q\in\cD$, the number $e=bq+b-1$ lies in $\cD$ and $m=e+2$, and we have just seen that there is a vector of the first kind. These $m$ lie in $\mathcal E$, because $m-2=0$, $m+1=bq$ and $m-2=bq+b-1$, respectively, lie in $\cD$; so $\bar\psi_m$ is the first entry of the vector.
+\end{proof}
+\begin{lemma}\label{mu3}
+Let $q\in\cD$, $q\ge1$, and let $r_q$ and $\omega_q$ be as in Proposition~\ref{inv}. Then
+\begin{gather*} r_q=-\frac{\alpha_{q+1}}{\alpha_q},\\ \theta_{bq+1}\,\bar\psi_{bq+1}=-\alpha_q\Bigl(\upsilon_q+\frac{b-2}{c}\Bigr),\qquad \theta_{bq+b-1}\,\bar\psi_{bq+b-1}=-\alpha_q\upsilon_q-\frac{b-2}{c}\,\alpha_{q+1}, \end{gather*}
+where $\upsilon_q=\omega_q/(c\,g_q^2\,T_q^2)\ge0$. In particular $\bar\psi_{bq+1}<0$ and $\bar\psi_{bq+b-1}<0$.
+\end{lemma}
+\begin{proof}
+\emph{The number $r_q$.} We use induction along $\cD$ and the recursions for $r$ in the proof of Proposition~\ref{inv}. First, $r_{b-1}=-1/(b+1)$, and $\alpha_{b-1}=a_0=1$, $\alpha_b=\alpha_1/(1+b\sigma_1)=1/(b+1)$ by Lemma~\ref{Wgram}(i),(iii). Let the formula hold for $q$. By \eqref{aform}, $r_q+1=(\alpha_q-\alpha_{q+1})/\alpha_q=-a_q\Delta_q/\alpha_q$. Hence
+\begin{gather*} r_{bq}=\frac{(1+b\sigma_q)(r_q+1)}{\Delta_q}=-\frac{(1+b\sigma_q)\,a_q}{\alpha_q}=-\frac{\alpha_{bq+1}}{\alpha_{bq}},\\ r_{bq+b-1}=-\frac{\Delta_q\,r_q}{(1+b\sigma_{q+1})(r_q+1)}=-\frac{\alpha_{q+1}}{(1+b\sigma_{q+1})\,a_q}=-\frac{\alpha_{b(q+1)}}{\alpha_{bq+b-1}}, \end{gather*}
+again by Lemma~\ref{Wgram}(i),(iii).
+
+\emph{The numbers $\bar\psi$.} Let $n=bq+\rho$ with $\rho\in\{1,b-1\}$; then $n\in\cD\cup(\cD+1)$ and $\bar\phi_n=1/\theta_n>0$. Let $\hat u=\theta_n(H^{(1)}_n)^{-1}\one$, so that $H^{(1)}_n\hat u=\theta_n\one$, $\one^T\hat u=1$ and $\hat u_0=\theta_n\bar\psi_n$. We sort the indices by classes as in Section~\ref{sec:one}: class $0$ has $q+1$ elements, class $b-1$ has $q$ elements, and the classes $1,\dots,b-2$ have $q_*$ elements each, where $q_*=q$ if $\rho=1$ and $q_*=q+1$ if $\rho=b-1$. Let $\xi^{(r)}$ be the part of $\hat u$ on class $r$, that is, $\xi^{(r)}_{j'}=\hat u_{bj'+r}$, and $N=\sum_{r'}r'\,\one^T\xi^{(r')}$. By \eqref{entry} and $\one^T\hat u=1$, the row $i=bi'+r$ of $H^{(1)}_n\hat u=\theta_n\one$ reads
+\begin{equation}\label{rowr}
+\sum_{r'}\sum_{j'}s_b(i'+j')\,\xi^{(r')}_{j'}+r+1+N-c\sum_{r'\ge b-1-r}\ \sum_{j'}w(i'+j'+1)\,\xi^{(r')}_{j'}=\theta_n .
+\end{equation}
+For $1\le r\le b-1$ and $i'<n_r$ we subtract the row $bi'+r-1$, which exists because $n_{r-1}\ge n_r$, from the row $bi'+r$ and get $\sum_{j'}w(i'+j'+1)\xi^{(b-1-r)}_{j'}=1/c$. For $1\le r\le b-2$ this says $W_{q_*}\xi^{(b-1-r)}=\frac1c\one$, and for $r=b-1$ it says $W_{q\times(q+1)}\xi^{(0)}=\frac1c\one$. Let $k_0$ and $k_1$ be as in the proof of Lemma~\ref{Wgram}(ii): $k_1=W_{q+1}^{-1}\one$, and $k_0$ is $W_q^{-1}\one$ extended by a last entry $0$; and let $k_*=k_0$ if $\rho=1$, $k_*=k_1$ if $\rho=b-1$. Let $z=x^{(q)}$ be the vector of Lemma~\ref{Wgram}(ii). The solutions $t$ of $W_{q\times(q+1)}t=\frac1c\one$ are the vectors $\frac1ck_*+\lambda z$, because $W_{q\times(q+1)}$ has rank $q$ and $W_{q\times(q+1)}z=0$. So
+\begin{equation}\label{parts}
+\xi^{(r')}=\tfrac1c\,W_{q_*}^{-1}\one\quad(1\le r'\le b-2),\qquad \xi^{(0)}=\tfrac1c\,k_*+\lambda z
+\end{equation}
+with a scalar $\lambda$, and, with $\alpha_*=\alpha_q$ for $\rho=1$ and $\alpha_*=\alpha_{q+1}$ for $\rho=b-1$,
+\begin{equation}\label{u0}
+\theta_n\bar\psi_n=\hat u_0=\frac{\alpha_*}{c}+\lambda\,a_q .
+\end{equation}
+It remains to find $\lambda$. Let $y$ be the vector $\xi^{(b-1)}$ extended by a last entry $0$, and let $X$ be the sum of all the vectors $\xi^{(r')}$, each extended by zeros to the length $q+1$. By \eqref{parts}, each of the $b-2$ middle parts, extended, equals $\frac1ck_*$, and $\frac{b-2}c+\frac1c=1$; so $X=k_*+\lambda z+y$, and $\one^TX=1$. The rows \eqref{rowr} with $r=0$, $i'\le q$, say $H^{(0)}_{q+1}X-c\,W_{q+1}y=(\theta_n-1-N)\one$. Since $H^{(0)}_{q+1}=H^{(1)}_{q+1}-b\,\one\one^T+c\,W_{q+1}$,
+\[ H^{(1)}_{q+1}X+c\,W_{q+1}(k_*+\lambda z)=(\theta_n-N+c)\one . \]
+In the proof of Lemma~\ref{Wgram}(ii) it was shown that $k_1-k_0=\Delta_qz$ and that the last entry of $k_1$ is $G_q/D_{q+1}=g_q/\delta_q$. Moreover $W_{q+1}k_1=\one$, and $W_{q+1}k_0=\one-g_qe_q$, where $e_q$ is the last unit vector: the first $q$ entries are clear, and the last one is $1-g_q$ because $G_q=\det[\,W_{(q+1)\times q}\mid\one\,]=D_q(1-w^TW_q^{-1}\one)$, where $w^T$ is the last row of $W_{(q+1)\times q}$. Hence
+\[ W_{q+1}z=\frac{g_q}{\Delta_q}\,e_q,\qquad z_q=\frac{g_q}{\delta_q\Delta_q}=\frac1{g_q}, \]
+the latter by $g_q^2=\delta_q\Delta_q$. Put $\kappa_*=g_q$, $\ell_*=0$ if $\rho=1$, and $\kappa_*=0$, $\ell_*=g_q/\delta_q$ if $\rho=b-1$; so $W_{q+1}k_*=\one-\kappa_*e_q$ and $\ell_*$ is the last entry of $k_*$. Then
+\[ H^{(1)}_{q+1}X=\vartheta\,\one-\kappa\,e_q,\qquad \vartheta=\theta_n-N,\qquad \kappa=c\Bigl(\frac{\lambda\,g_q}{\Delta_q}-\kappa_*\Bigr). \]
+Since $q+1\in\cD+1$, we have $h_{q+1}\ne0$ (Theorem~\ref{one}). By Lemma~\ref{tools}(ii) and \eqref{jac}, the vectors $v=(H^{(1)}_{q+1})^{-1}\one$ and $v'=(H^{(1)}_{q+1})^{-1}e_q$ satisfy $h_{q+1}\one^Tv=T_{q+1}$, $h_{q+1}v_q=h_{q+1}\one^Tv'=\gamma_q$ and $h_{q+1}v'_q=h_q$. Since $X=\vartheta v-\kappa v'$, the equation $\one^TX=1$ and the last entry $X_q=\lambda/g_q+\ell_*$ give
+\[ \vartheta\,T_{q+1}-\kappa\,\gamma_q=h_{q+1},\qquad \vartheta\,\gamma_q-\kappa\,h_q=h_{q+1}\Bigl(\frac{\lambda}{g_q}+\ell_*\Bigr). \]
+We eliminate $\vartheta$, using $h_qT_{q+1}-\gamma_q^2=h_{q+1}T_q$ from \eqref{jac}, and divide by $h_{q+1}$:
+\[ \kappa\,T_q=\gamma_q-T_{q+1}\Bigl(\frac{\lambda}{g_q}+\ell_*\Bigr). \]
+Write $g,\delta,\Delta,r$ for $g_q,\delta_q,\Delta_q,r_q$; $T_q$, $r$ and $1+r$ are not zero by Proposition~\ref{inv}, and $g$, $\delta$, $\Delta$ are not zero, as noted at the beginning of Section~\ref{ss:inv}. With $T_{q+1}=c\,\delta\,r\,T_q$ and $g/\Delta=\delta/g$ this becomes $\lambda\,c\,\delta\,T_q(1+r)/g=\gamma_q+c\,T_q(\kappa_*-\delta\,r\,\ell_*)$, that is,
+\[ \lambda=\frac{\Delta}{1+r}\,\bigl(\upsilon_q+1\bigr)\quad(\rho=1),\qquad \lambda=\frac{\Delta}{1+r}\,\bigl(\upsilon_q-r\bigr)\quad(\rho=b-1), \]
+where $\upsilon_q=g\gamma_q/(c\,\delta\Delta\,T_q)=\omega_q/(c\,g^2T_q^2)$; this number is $\ge0$ by Proposition~\ref{inv}. By the first part, $\Delta/(1+r)=-\alpha_q/a_q$ and $-\alpha_qr=\alpha_{q+1}$. So $\lambda a_q=-\alpha_q(\upsilon_q+1)$ for $\rho=1$ and $\lambda a_q=-\alpha_q\upsilon_q-\alpha_{q+1}$ for $\rho=b-1$, and \eqref{u0} gives the two formulas. Their right-hand sides are negative because $\alpha_q>0$, $\alpha_{q+1}>0$ (Lemma~\ref{Wgram}(v)) and $b\ge3$, and $\theta_n>0$.
+\end{proof}
+\begin{theorem}\label{chi3}
+Let $n\in\mathcal E$, $n\ge1$. Then $\bar\chi_n>0$ if $b\mid n$ or $n=1$, and $\bar\chi_n<0$ otherwise.
+\end{theorem}
+\begin{proof}
+If $n=1$, this is Lemma~\ref{mult}. Let $n=bq$. Since $b\ge3$, the numbers $bq-2$ and $bq+1$ are not in $\cD$, so $bq$ or $bq-1$ lies in $\cD$, that is, $q\in\cD$ or $q-1\in\cD$, and Lemma~\ref{mult} applies. Now let $n\ge2$ and $b\nmid n$.
+
+\emph{Case 1: $n=b-1$.} The entries of $H^{(1)}_{b-1}$ are $s_b(i+j+1)=i+j+1-c\,[i+j\ge b-1]$ for $0\le i,j\le b-2$. Let $x$ be the vector with $x_0=\frac{2-bc}{bc^2}$, $x_{b-2}=\frac{2+bc}{bc^2}$ and $x_j=\frac{2}{bc^2}$ for $1\le j\le b-3$. Then $\one^Tx=\frac2{bc}$ and $\sum_jj\,x_j=1-\frac2{bc}$, so the entry of $H^{(1)}_{b-1}x$ with index $i$ is $(i+1)\frac2{bc}+1-\frac2{bc}-c\sum_{j\ge b-1-i}x_j$, and $c\sum_{j\ge b-1-i}x_j=1+\frac{2i}{bc}$ for $1\le i\le b-2$. So $H^{(1)}_{b-1}x=e_0$ and $\bar\chi_{b-1}=x_0=(2-bc)/(bc^2)<0$.
+
+\emph{Case 2: $n=bq+1$ or $n=bq+b-1$ with $q\in\cD$, $q\ge1$.} Let $e=bq$ in the first case and $e=b(q+1)$ in the second; so $|n-e|=1$, and both $n$ and $e$ lie in $\cD\cup(\cD+1)$. Let $d$ be the smaller of $n$ and $e$. Then $d\in\cD$, and $h_{d+1}/h_d=(\theta_{d+1}/\theta_d)\,c\,\delta_dr_d$ by the definition of $r_d$; since $\theta_d,\theta_{d+1}>0$ and $r_d<0$ (Propositions~\ref{inv} and~\ref{Tset}), its sign is opposite to that of $\delta_d$. By Lemma~\ref{valsign}, $\delta_d>0$ if $b\mid d$, that is, if $d=e$, and $\delta_d<0$ if $d=n$. So Lemma~\ref{border} gives $\bar\phi_n\le\bar\phi_e$ in both cases. By Lemma~\ref{mult}, $\bar\psi_e>0$ and $\bar\chi_e=\bar\psi_e^{\,2}/\bar\phi_e$, and by Lemma~\ref{mu3}, $\bar\psi_n<0$. Hence $(\bar\phi_e-\bar\phi_n)(\bar\chi_e-\bar\chi_n)=(\bar\psi_e-\bar\psi_n)^2>\bar\psi_e^{\,2}>0$ by Lemma~\ref{border}; in particular $\bar\phi_e\ne\bar\phi_n$, so that $0<\bar\phi_e-\bar\phi_n<\bar\phi_e$ (recall $\bar\phi_n>0$) and
+\[ \bar\chi_n=\bar\chi_e-\frac{(\bar\psi_e-\bar\psi_n)^2}{\bar\phi_e-\bar\phi_n}<\bar\chi_e-\frac{\bar\psi_e^{\,2}}{\bar\phi_e}=0 . \]
+Cases 1 and 2 cover all $n\in\cD\cup(\cD+1)$ with $n\ge2$, $b\nmid n$.
+
+\emph{Case 3: $n\notin\cD\cup(\cD+1)$.} Then $\bar\phi_n=0$; since $n\in\mathcal E$ and neither $n$ nor $n-1$ lies in $\cD$, we have $n=e-1$ or $n=e+2$ for some $e\in\cD$ (if both occur, either choice will do). Let $n'=e$ in the first case and $n'=e+1$ in the second; so $n'\ge1$, $n'\in\cD\cup(\cD+1)$, $|n-n'|=1$ and $\bar\phi_{n'}>0$. By Lemma~\ref{border},
+\[ \bar\chi_n=\bar\chi_{n'}-\frac{(\bar\psi_n-\bar\psi_{n'})^2}{\bar\phi_{n'}}\le\bar\chi_{n'} . \]
+If $n'\ge2$ and $b\nmid n'$, then $\bar\chi_{n'}<0$ by Cases 1 and 2, and we are done. Otherwise $\bar\psi_{n'}>0$ and $\bar\chi_{n'}=\bar\psi_{n'}^{\,2}/\bar\phi_{n'}$ by Lemma~\ref{mult}, so that $\bar\chi_n=\bar\psi_n(2\bar\psi_{n'}-\bar\psi_n)/\bar\phi_{n'}$, which is negative if $\bar\psi_n<0$. There are three possibilities. If $n'=1$, then $e=0$, $n=2$ and $b\ge4$, since $2\in\cD_3$. If $n'=e$ is a multiple of $b$, then $n=bq-1$ with $q=e/b\in\cD$, $q\ge1$. If $n'=e+1$ is a multiple of $b$, then $e=bq+b-1$ with $q\in\cD$ and $n=b(q+1)+1$. In all three, $\bar\psi_n<0$ by Lemma~\ref{spread}(c).
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{threethm}]
+Let $\mathcal F$ be the set of all $n\ge0$ such that one of $n-2,\dots,n+3$ lies in $\cD$. If $n\notin\mathcal F$, then $d+3\le n\le e-4$ for the consecutive elements $d<e$ of $\cD$ around $n$, and $\det H^{(3)}_n=0$ by Proposition~\ref{two}. Let $n\in\mathcal F$. If $n+1\in\mathcal E$, then $\det H^{(3)}_n=\bar\chi_{n+1}h_{n+1}\ne0$ by Theorem~\ref{chi3}, and the sign of $\bar\chi_{n+1}$ gives the last statement of Theorem~\ref{threethm}. If $n+1\notin\mathcal E$, then none of $n-1$, $n$, $n+1$, $n+2$ lies in $\cD$, so $n-2\in\cD$ or $n+3\in\cD$. In the first case let $d=n-2$ and let $e$ be the next element of $\cD$; then $e\ge n+3=d+5$ and $\det H^{(3)}_{d+2}\ne0$ by Proposition~\ref{two}. In the second case let $e=n+3$ and let $d$ be the preceding element of $\cD$; it exists because $n\ge0$ and $0\in\cD$, and $d\le n-2=e-5$, so $\det H^{(3)}_{e-3}\ne0$ by Proposition~\ref{two}. The statement on the corank follows from \cite[Lemma~2.3]{F2} as in the proof of Theorem~\ref{one}.
+\end{proof}
+
+\section{The Hankel determinants of \texorpdfstring{$s_b(m+4)$}{s\_b(m+4)}}\label{sec:four}
+In this section $b\ge4$, except in Section~\ref{ss:three4}, where the changes for $b=3$ are described; the definitions, \eqref{jac4}, Lemma~\ref{border2} and Lemma~\ref{tilde}(a),(b) are used for all $b\ge3$. Further $c=b-1$, and we use the notation of Sections~\ref{sec:two} and~\ref{sec:three}: $H_N=H^{(0)}_N$, and $\phi_N,\psi_N,\chi_N$ are the numbers of Section~\ref{sec:two}. Let $\mathcal N$ be the set of all $N\ge2$ in $\cD\cup(\cD+1)\cup(\cD+2)$; these are the orders $N\ge2$ with $H_N$ nonsingular. For $N\in\mathcal N$ let $e_1$ be the second unit vector and
+\[ \psi'_N=e_1^TH_N^{-1}\one,\qquad \iota_N=e_0^TH_N^{-1}e_1,\qquad \chi'_N=e_1^TH_N^{-1}e_1,\qquad m_N=\chi_N\chi'_N-\iota_N^{\,2}. \]
+By Jacobi's theorem on the minors of the inverse matrix, $m_N\det H_N$ is the determinant of the matrix obtained from $H_N$ by deleting the first two rows and columns, and this matrix is $[s_b(i+j+4)]_{0\le i,j<N-2}$. So
+\begin{equation}\label{jac4}
+\det H^{(4)}_{N-2}=m_N\,\det H^{(0)}_N\qquad(N\in\mathcal N).
+\end{equation}
+We determine the sign of $m_N$ (Proposition~\ref{msign}); this gives $\det H^{(4)}_n\ne0$ when $n\ge1$ and one of $n$, $n+1$, $n+2$ lies in $\cD$. The orders $n$ with $n-1\in\cD$ or $n+3\in\cD$ are then reached from $H^{(2)}_{n+1}$, as the orders of Section~\ref{sec:three} were reached from $H^{(1)}_{n+1}$. We use the following form of Lemma~\ref{border}.
+\begin{lemma}\label{border2}
+Let $A$ be a real symmetric nonsingular matrix of order $N+1$ whose leading principal submatrix $A'$ of order $N$ is nonsingular, and let $s=\det A/\det A'$. For a vector $v$ of length $N+1$ let $v'$ be the vector of its first $N$ entries. Then there is a vector $k$ such that $u^TA^{-1}v=u'^TA'^{-1}v'+(k^Tu)(k^Tv)/s$ for all $u,v$.
+\end{lemma}
+\begin{proof}
+As in the proof of Lemma~\ref{border}: if $A=\begin{psmallmatrix}A'&m\\ m^T&m_0\end{psmallmatrix}$, then $s=m_0-m^TA'^{-1}m$ and $A^{-1}=\begin{psmallmatrix}A'^{-1}&0\\0&0\end{psmallmatrix}+\frac1s kk^T$ with $k=\binom{-A'^{-1}m}{1}$.
+\end{proof}
+\begin{lemma}\label{easy4}
+Let $q\ge1$ and let $N=bq$ or $N=bq+1$ lie in $\mathcal N$. Then $q\in\cD\cup(\cD+1)$, and with $\varkappa=\alpha_q/c>0$
+\[ \psi'_N=\varkappa\,\phi_N,\qquad \iota_N=\varkappa\,\psi_N,\qquad \chi'_N=\varkappa^2\phi_N,\qquad m_N=\varkappa^2\bigl(\phi_N\chi_N-\psi_N^{\,2}\bigr)<0 . \]
+\end{lemma}
+\begin{proof}
+A number with the last digit $1$ or $b-2$ is not in $\cD$. So $bq\in\mathcal N$ means that $bq$ or $bq-1$ lies in $\cD$, and $bq+1\in\mathcal N$ means the same; hence $q\in\cD$ or $q-1\in\cD$, $W_q$ is nonsingular, and $\alpha_q>0$ by Lemma~\ref{Wgram}(v). Let $\zeta=-\frac1cW_q^{-1}e_0$, so that $\one^T\zeta=-\varkappa$, and let $x$ be the vector of length $N$ with $x_{bj+b-2}=-\zeta_j$, $x_{bj+b-1}=\zeta_j$ for $0\le j<q$ and all other entries zero. As in the proof of Lemma~\ref{mult}, for $i<N$,
+\[ \bigl(H_Nx\bigr)_i=\sum_{j<q}\zeta_j\bigl(s_b(i+bj+b-1)-s_b(i+bj+b-2)\bigr)=\sum_{j<q}\zeta_j\bigl(b-c\,w(i+bj+b-1)\bigr). \]
+If $i\not\equiv1\pmod b$, then $w(i+bj+b-1)=1$ and the sum is $\one^T\zeta$. If $i=bi'+1$, then $i'<q$ because $i<N\le bq+1$, $w(i+bj+b-1)=1+w(i'+j+1)$, and the sum is $\one^T\zeta-c\,(W_q\zeta)_{i'}=\one^T\zeta+[i'=0]$. So $H_Nx=e_1-\varkappa\one$. Since $b-2\ge2$, we have $x_0=x_1=0$, and $\one^Tx=0$. Multiplying $x=H_N^{-1}(e_1-\varkappa\one)$ by $\one^T$, $e_0^T$ and $e_1^T$ gives $0=\psi'_N-\varkappa\phi_N$, $0=\iota_N-\varkappa\psi_N$ and $0=\chi'_N-\varkappa\psi'_N$. Hence $m_N=\varkappa^2(\phi_N\chi_N-\psi_N^2)$. Now $\chi_N<0$ by Theorem~\ref{chineg}. If $N\in\cD+1$, then $N\ge b$ and $\phi_N=1/\eta_N>0$ by \eqref{sums}; otherwise $\phi_N=0$ and $\psi_N=-a_p\ne0$ for some $p\in\cD$ (Lemma~\ref{psival}). In both cases $\phi_N\chi_N-\psi_N^2<0$.
+\end{proof}
+\begin{lemma}\label{hard4}
+Let $q\in\cD$, and let either $q\ge1$, $N=bq+2$, $M=bq+1$, $q_*=q$, or $N=bq+b-1$, $M=b(q+1)$, $q_*=q+1$. Let $a=a_q$, $\varkappa=\alpha_{q_*}/c$, and let $\eta=\eta_M$, $\mu=\mu_M$, $\xi=\xi_M$ be the numbers of Lemma~\ref{Dplus1}. Then
+\[ m_N=a\Bigl(\xi\,(2\varkappa-a\,\eta)-a\,(\mu+\varkappa)^2\Bigr)>0 . \]
+\end{lemma}
+\begin{proof}
+We have $M\in\cD+1$, $M\ge b$, $|M-N|=1$, and $M=bq_*$ or $M=bq_*+1$; so Lemma~\ref{easy4} applies to $M$, with the present $\varkappa$. Write $\phi,\psi,\chi$ for $\phi_M,\psi_M,\chi_M$; then $\phi=1/\eta>0$, $\psi=\mu/\eta$ and $\chi=\xi+\mu^2/\eta$. Next, $N\in\mathcal N$ (it is $bq+2\in\cD+2$ or $bq+b-1\in\cD$), $bq+2\le N\le bq+b-1$, and the vector $u$ of Lemma~\ref{spread}(b) with $m=N$ satisfies $H_Nu=\one$, $\one^Tu=0$, $u_0=-a$ and $u_1=a$. So $\phi_N=0$, $\psi_N=-a$, $\psi'_N=a$.
+
+Let $A$ be the larger and $A'$ the smaller of the matrices $H_M$, $H_N$; the smaller order is at least $b-1\ge3$, so $\one$, $e_0$, $e_1$ restrict to the corresponding vectors. By Lemma~\ref{border2} with the vectors $\one,e_0,e_1$ there are real numbers $k_1,k_2,k_3$ and $\varepsilon\ne0$ such that
+\begin{gather*} \phi_N=\phi+\varepsilon k_1^2,\qquad \psi_N=\psi+\varepsilon k_1k_2,\qquad \psi'_N=\varkappa\phi+\varepsilon k_1k_3,\\
+\begin{pmatrix}\chi_N&\iota_N\\ \iota_N&\chi'_N\end{pmatrix}=\begin{pmatrix}\chi&\varkappa\psi\\ \varkappa\psi&\varkappa^2\phi\end{pmatrix}+\varepsilon\binom{k_2}{k_3}\binom{k_2}{k_3}^{T}; \end{gather*}
+here $\varepsilon=1/s$ if $N>M$ and $\varepsilon=-1/s$ if $N<M$. Since $\phi_N=0$, we have $\varepsilon k_1^2=-\phi\ne0$, hence $\varepsilon k_ik_j=-\Delta_i\Delta_j/\phi$ for $i,j\in\{2,3\}$, where $\Delta_2=\psi_N-\psi=-a-\psi$ and $\Delta_3=\psi'_N-\varkappa\phi=a-\varkappa\phi$. For a $2\times2$ matrix $B$ and a vector $t$ we have $\det(B+\varepsilon\,tt^T)=\det B+\varepsilon\,t^T\adj(B)\,t$, so
+\[ m_N=\varkappa^2(\phi\chi-\psi^2)-\frac1\phi\Bigl(\Delta_2^2\,\varkappa^2\phi-2\Delta_2\Delta_3\,\varkappa\psi+\Delta_3^2\,\chi\Bigr). \]
+Substituting $\phi=1/\eta$, $\psi=\mu/\eta$, $\chi=\xi+\mu^2/\eta$ and expanding, one finds the formula of the lemma. Substituting $\xi=\chi-\mu^2/\eta$ in it gives
+\begin{equation}\label{mform}
+\frac{m_N}{a}=(-\chi)\,(a\eta-2\varkappa)+\varkappa\Bigl(a\,(-\mu-\varkappa)+\frac{-\mu}{\eta}\,(a\eta+2\mu)\Bigr).
+\end{equation}
+
+Let first $q=0$; then $N=b-1$, $M=b$, $a=a_0=1$, $\varkappa=\alpha_1/c=1/c$, and $\eta=b/2$, $\mu=0$, $\xi=-1/c$ by Proposition~\ref{chirec}(a$'$). So $m_{b-1}=-\frac1c(\frac2c-\frac b2)-\frac1{c^2}=\frac1c(\frac b2-\frac3c)>0$.
+
+Let now $q\ge1$. Then $\chi<0$ by Proposition~\ref{D1neg}, and $a>0$, $\varkappa>0$, $\eta>0$. By \eqref{mform} it is enough to show
+\begin{equation}\label{need4}
+-\mu>\varkappa\qquad\text{and}\qquad a\,\eta>-2\mu ;
+\end{equation}
+then also $a\eta>2\varkappa$, and all terms of \eqref{mform} are positive. We use the chain $n_0=1,n_1=b,\dots,n_k=M$ of the proof of Proposition~\ref{D1neg}, with $n_{i+1}=bq_i+\rho_i$, $\rho_i\in\{0,1\}$, $n_i=q_i+\rho_i$, and the formulas \eqref{sums}. All $n_i$ lie in $\cD+1$ (Lemma~\ref{Dplus1}); let $d_i=n_i-1\in\cD$. Then $q_i=d_i$ and $d_{i+1}=bd_i$ if $\rho_i=1$, and $q_i=d_i+1$ and $d_{i+1}=bd_i+b-1$ if $\rho_i=0$; and $d_i\ge1$ for $i\ge1$. In both cases of the lemma $M=bq_*+\rho$ with $q_*+\rho=q+1$; so $q_{k-1}=q_*$, $n_{k-1}=q+1$ and $d_{k-1}=q$. Moreover $k\ge2$, since $M>b$. By Lemma~\ref{Wgram}(v), $a_{d_{i+1}}>c\,a_{d_i}$ for $1\le i<k-1$, and $0<\alpha_{q_i}\le a_{d_i}$ for $1\le i\le k-1$ (if $q_i=d_i$, by $a_{d_i}\ge c\,\alpha_{d_i}$; if $q_i=d_i+1$, by $a_{d_i}\ge\alpha_{d_i+1}$). Since $q_0=1$ and $\alpha_1=1$, \eqref{sums} gives
+\[ -\mu=\sum_{i=1}^{k-1}\alpha_{q_i}\ \ge\ \alpha_{q_*}=c\,\varkappa>\varkappa,\qquad -\mu\le\sum_{i=1}^{k-1}a_{d_i}<a\sum_{j\ge0}c^{-j}=\frac{c}{c-1}\,a . \]
+Further, $k\ge2$, so the indices $0$ and $k-1$ are distinct; $\sigma_{q_0}=\sigma_1=1$ and $\sigma_{q_{k-1}}>c/b$ by \eqref{sigval}, and all $\sigma_{q_i}$ are positive, so $\eta\ge\frac b2(\sigma_{q_0}+\sigma_{q_{k-1}})>\frac{2b-1}2\ge\frac72$. Since $c\ge3$, $\frac{2c}{c-1}\le3<\eta$, which gives the second inequality of \eqref{need4}.
+\end{proof}
+\begin{proposition}\label{msign}
+Let $N\in\mathcal N$, $N\ge3$. Then $m_N>0$ if $N\equiv2$ or $N\equiv b-1\pmod b$, and $m_N<0$ otherwise.
+\end{proposition}
+\begin{proof}
+One of $N$, $N-1$, $N-2$ is an element $e$ of $\cD$. If $e=bq$ with $q\in\cD$, then $N\in\{bq,bq+1,bq+2\}$ and $q\ge1$ because $N\ge3$: the first two orders are covered by Lemma~\ref{easy4} and the third by Lemma~\ref{hard4}. If $e=bq+b-1$ with $q\in\cD$, then $N=bq+b-1$, which is covered by Lemma~\ref{hard4}, or $N\in\{b(q+1),b(q+1)+1\}$, covered by Lemma~\ref{easy4}. Since $b\ge4$, the residues $0,1,2,b-1$ are distinct.
+\end{proof}
+Now we turn to the matrices $H^{(2)}_n$. By Theorem~\ref{twothm}, $H^{(2)}_n$ is nonsingular if and only if one of $n-2,\dots,n+2$ lies in $\cD$; for these $n\ge1$ let
+\[ \tilde\phi_n=\one^T(H^{(2)}_n)^{-1}\one,\qquad \tilde\psi_n=e_0^T(H^{(2)}_n)^{-1}\one,\qquad \tilde\chi_n=e_0^T(H^{(2)}_n)^{-1}e_0=\frac{\det H^{(4)}_{n-1}}{\det H^{(2)}_n}. \]
+\begin{lemma}\label{tilde}
+\textup{(a)} If $n\ge1$ and $H^{(2)}_n$, $H^{(2)}_{n+1}$ are nonsingular, then $(\tilde\phi_{n+1}-\tilde\phi_n)(\tilde\chi_{n+1}-\tilde\chi_n)=(\tilde\psi_{n+1}-\tilde\psi_n)^2$.
+
+\textup{(b)} If $n\ge1$ and $n+1\in\mathcal N$, then $\tilde\phi_n=\phi_{n+1}-\psi_{n+1}^{\,2}/\chi_{n+1}$ and $\tilde\chi_n=m_{n+1}/\chi_{n+1}$. In particular $\tilde\phi_n>0$ if $n=e-1$ or $n=e+1$ with $e\in\cD$, $n\ge1$.
+
+\textup{(c)} Let $q\in\cD\cup(\cD+1)$, $q\ge1$, and $n=bq-1$ or $n=bq$. Then $\tilde\psi_n=\frac{\alpha_q}c\tilde\phi_n$ and $\tilde\chi_n=\frac{\alpha_q}c\tilde\psi_n$.
+
+\textup{(d)} Let $n=bq-2$ with $q\in\cD$, $q\ge1$, or $n=b(q+1)+1$ with $q\in\cD$, or $b\ge5$ and $n\in\{bq+2,\,bq+b-3\}$ with $q\in\cD$. Then $\tilde\phi_n=0$ and $\tilde\psi_n<0$.
+\end{lemma}
+\begin{proof}
+(a) By Lemma~\ref{border2} with $A=H^{(2)}_{n+1}$ and the vectors $\one$, $e_0$, the three differences are $k_1^2/s$, $k_1k_2/s$, $k_2^2/s$.
+
+(b) The matrix $H^{(2)}_n$ is obtained from $H=H_{n+1}$ by deleting the first row and column, and it is nonsingular because $\chi_{n+1}\ne0$ (Theorem~\ref{chineg}). Write $H^{-1}=\begin{psmallmatrix}\chi&r^T\\ r&R\end{psmallmatrix}$ with $\chi=\chi_{n+1}$; then $(H^{(2)}_n)^{-1}=R-rr^T/\chi$. Here $\one^Tr=\psi_{n+1}-\chi$ and $\one^TR\one=\phi_{n+1}-2\psi_{n+1}+\chi$, so $\tilde\phi_n=\phi_{n+1}-2\psi_{n+1}+\chi-(\psi_{n+1}-\chi)^2/\chi=\phi_{n+1}-\psi_{n+1}^2/\chi$. By \eqref{jac4} and \eqref{chi}, $\tilde\chi_n=m_{n+1}\det H_{n+1}/\det H^{(2)}_n=m_{n+1}/\chi_{n+1}$. If $n=e\pm1$, then $n+1\in\cD\cup(\cD+2)$ and $n+1\ge2$, so $\phi_{n+1}=0$, $\psi_{n+1}\ne0$ (Lemma~\ref{psival}) and $\chi_{n+1}<0$.
+
+(c) As in Lemma~\ref{easy4}, $bq$ or $bq-1$ lies in $\cD$, so $H^{(2)}_n$ is nonsingular. Let $\zeta=-\frac1cW_q^{-1}e_0$ and let $x$ be the vector of length $n$ with $x_{bj+b-3}=-\zeta_j$, $x_{bj+b-2}=\zeta_j$ for $0\le j<q$ and all other entries zero; the indices are at most $bq-2<n$. For $i<n$,
+\[ \bigl(H^{(2)}_nx\bigr)_i=\sum_{j<q}\zeta_j\bigl(s_b(i+bj+b)-s_b(i+bj+b-1)\bigr)=\sum_{j<q}\zeta_j\bigl(b-c\,w(i+bj+b)\bigr), \]
+and this was computed in the proof of Lemma~\ref{mult} (where the present $\zeta$ is called $\eta$): $H^{(2)}_nx=e_0-\frac{\alpha_q}c\one$. Since $b-3\ge1$, $x_0=0$, and $\one^Tx=0$. Multiplying $x=(H^{(2)}_n)^{-1}(e_0-\frac{\alpha_q}c\one)$ by $\one^T$ and $e_0^T$ gives the claim.
+
+(d) In each case $n-2$ or $n+2$ lies in $\cD$, so $H^{(2)}_n$ is nonsingular, and it is enough to find a vector $v$ with $H^{(2)}_nv=\one$, $\one^Tv=0$ and $v_0=-a_p$ for some $p\in\cD$; recall $a_p>0$. Let first $u$ satisfy \eqref{Pm} for some $m$, let $b(m-1)<n\le bm$, and let $\tilde u$ be as in Lemma~\ref{spread}(a). Let $i=bi'+r<n$, $0\le r<b$. For $j<m$, $s_b(i+bj+2)$ equals $s_b(i'+j)+r+2$ if $r\le b-3$ and $s_b(i'+j+1)+r+2-b$ if $r\ge b-2$. Since $\one^Tu=0$, we get $(H^{(2)}_n\tilde u)_i=(H^{(0)}_mu)_{i'}=1$ if $r\le b-3$, and $(H^{(2)}_n\tilde u)_i=(H^{(1)}_mu)_{i'}$ if $r\ge b-2$, which is $1$ if $i'<m-1$. For $n=bq-2$ we take $m=q$: in the proof of Lemma~\ref{spread}(c) it was shown that there is a vector $u$ with \eqref{Pm} for $m=q$ whose first entry is $-a_p$, $p\in\cD$; and an index $i=bi'+r<bq-2$ with $r\ge b-2$ has $i'\le q-2$. For $n=b(q+1)+1$ we take $m=q+2$: it was shown there that there is such a vector for $m=e+2$ with any $e\in\cD$; and an index $i<b(q+1)+1$ has $i'\le q$, or $i=b(q+1)$ and $r=0$. In both cases $v=\tilde u$ has the required properties. Finally let $b\ge5$, $q\in\cD$ and $bq+2\le n\le bq+b-3$ (we need only the two ends of this range), and let $v$ be the vector of Lemma~\ref{spread}(b) of length $n$: $v_{bj}=-x_j$, $v_{bj+1}=x_j$ for $j\le q$, with $x=x^{(q)}$. Then $v_0=-a_q$, $\one^Tv=0$ and, for $i<n$,
+\[ \bigl(H^{(2)}_nv\bigr)_i=\sum_{j\le q}x_j\bigl(s_b(i+bj+3)-s_b(i+bj+2)\bigr)=\sum_{j\le q}x_j\bigl(b-c\,w(i+bj+3)\bigr). \]
+Here $w(i+bj+3)=1$ unless $i=bi'+b-3$, when it is $1+w(i'+j+1)$; such an index $i<n\le bq+b-3$ has $i'<q$, and then $\sum_{j\le q}x_jw(i'+j+1)=0$. Since $\one^Tx=1$, we get $H^{(2)}_nv=\one$.
+\end{proof}
+\begin{proposition}\label{chit}
+$\tilde\chi_n<0$ in each of the following cases: \textup{(i)} $n=bq-2$, $q\in\cD$, $q\ge1$; \textup{(ii)} $n=b(q+1)+1$, $q\in\cD$; \textup{(iii)} $b\ge5$, $n=bq+2$, $q\in\cD$, $q\ge1$; \textup{(iv)} $b\ge5$, $n=bq+b-3$, $q\in\cD$.
+\end{proposition}
+\begin{proof}
+In all cases $\tilde\phi_n=0$ by Lemma~\ref{tilde}(d). Let $n'=bq-1$, $b(q+1)$, $bq+1$, $bq+b-2$ in the four cases. Then $|n-n'|=1$, and $n'=e-1$ or $n'=e+1$ for an element $e\ge2$ of $\cD$ ($e=bq$, $bq+b-1$, $bq$, $bq+b-1$, respectively), so that $H^{(2)}_{n'}$ is nonsingular and $\tilde\phi_{n'}>0$ by Lemma~\ref{tilde}(b). By Lemma~\ref{tilde}(a),
+\[ \tilde\chi_n=\tilde\chi_{n'}-\frac{(\tilde\psi_n-\tilde\psi_{n'})^2}{\tilde\phi_{n'}} . \]
+In the cases (iii) and (iv), $\tilde\chi_{n'}=m_{n'+1}/\chi_{n'+1}$ with $n'+1=bq+2$ or $n'+1=bq+b-1$; this is negative by Lemma~\ref{hard4} and Theorem~\ref{chineg}, so $\tilde\chi_n\le\tilde\chi_{n'}<0$. In the cases (i) and (ii), Lemma~\ref{tilde}(c) applies to $n'$ (with $q$ and with $q+1\in\cD+1$, respectively): $\tilde\psi_{n'}=\frac{\alpha}{c}\tilde\phi_{n'}>0$ and $\tilde\chi_{n'}=\tilde\psi_{n'}^{\,2}/\tilde\phi_{n'}$, where $\alpha>0$. Hence $\tilde\chi_n=\tilde\psi_n(2\tilde\psi_{n'}-\tilde\psi_n)/\tilde\phi_{n'}$, which is negative because $\tilde\psi_n<0$ by Lemma~\ref{tilde}(d).
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{fourthm} for $b\ge4$]
+Let $\mathcal F$ be the set of all $n\ge0$ such that one of $n-2,\dots,n+4$ lies in $\cD$. If $n\notin\mathcal F$, then $d+3\le n\le e-5$ for the consecutive elements $d<e$ of $\cD$ around $n$, and $\det H^{(4)}_n=0$ by Proposition~\ref{two}. Let $n\in\mathcal F$; we may assume $n\ge1$, the empty determinant being $1$.
+
+If one of $n$, $n+1$, $n+2$ lies in $\cD$, then $N=n+2\in\mathcal N$, $N\ge3$, and $\det H^{(4)}_n=m_N\det H^{(0)}_N\ne0$ by \eqref{jac4} and Proposition~\ref{msign}, which also gives the statement on the signs: $N\equiv2$ or $N\equiv b-1\pmod b$ means $n\equiv0$ or $n\equiv b-3\pmod b$.
+
+Suppose that none of $n$, $n+1$, $n+2$ lies in $\cD$, but $n-1$ or $n+3$ does. Then $H^{(2)}_{n+1}$ is nonsingular and $\det H^{(4)}_n=\tilde\chi_{n+1}\det H^{(2)}_{n+1}$; we show that $\tilde\chi_{n+1}\ne0$. Let $e=n-1\in\cD$. If $e=bq+b-1$, then $n+1=b(q+1)+1$ and Proposition~\ref{chit}(ii) applies. If $e=bq$, then $n+1=bq+2$, and $b\ge5$ because $bq+3=n+2\notin\cD$; for $q\ge1$ Proposition~\ref{chit}(iii) applies, and for $q=0$ we have $n=1$ and $\det H^{(4)}_1=s_b(4)\ne0$. Let $e=n+3\in\cD$. If $e=bq$, then $q\ge1$, $n+1=bq-2$, and Proposition~\ref{chit}(i) applies. If $e=bq+b-1$, then $n+1=bq+b-3$, and $b\ge5$ because for $b=4$ the number $n=bq$ would lie in $\cD$; Proposition~\ref{chit}(iv) applies.
+
+Finally suppose that none of $n-1,\dots,n+3$ lies in $\cD$. If $d=n-2\in\cD$, then the next element $e$ of $\cD$ is at least $d+6$, and $\det H^{(4)}_{d+2}\ne0$ by Proposition~\ref{two}. If $e=n+4\in\cD$, then the preceding element $d$ of $\cD$, which exists because $0\in\cD$, is at most $e-6$, and $\det H^{(4)}_{e-4}\ne0$ by Proposition~\ref{two}. The statement on the corank follows from \cite[Lemma~2.3]{F2} as in the proof of Theorem~\ref{one}.
+\end{proof}
+\subsection{The base \texorpdfstring{$3$}{3}}\label{ss:three4}
+In this subsection $b=3$ and $c=2$. For $b=3$ the vectors of Lemmas~\ref{easy4} and~\ref{tilde}(c) have one more nonzero entry among the first two, which adds a term with $\beta_q=e_0^TW_q^{-1}e_0$ to the formulas; the sign of this term depends on whether $3$ divides $q$.
+\begin{lemma}\label{easy3}
+Let $q\ge1$ and let $N=3q$ or $N=3q+1$ lie in $\mathcal N$. Then $q\in\cD\cup(\cD+1)$, and with $\varkappa=\alpha_q/2$
+\[ \psi'_N=\varkappa\,\phi_N,\qquad \iota_N=\varkappa\,\psi_N,\qquad \chi'_N=\varkappa^2\phi_N+\frac{\beta_q}2,\qquad m_N=\varkappa^2\bigl(\phi_N\chi_N-\psi_N^{\,2}\bigr)+\frac{\beta_q}2\,\chi_N . \]
+If $3\nmid q$, then $\beta_q>0$ and $m_N<0$; if $3\mid q$, then $\beta_q<0$ and $m_N>0$.
+\end{lemma}
+\begin{proof}
+The first part of the proof of Lemma~\ref{easy4}, up to $H_Nx=e_1-\varkappa\one$ and $\one^Tx=0$, holds for $b=3$. Now $x_0=0$ and $x_1=-\zeta_0=\beta_q/2$, so multiplying $x=H_N^{-1}(e_1-\varkappa\one)$ by $\one^T$, $e_0^T$, $e_1^T$ gives $0=\psi'_N-\varkappa\phi_N$, $0=\iota_N-\varkappa\psi_N$ and $\beta_q/2=\chi'_N-\varkappa\psi'_N$. Recall from the proof of Lemma~\ref{easy4} that $\chi_N<0$, $\phi_N\ge0$, and that $\psi_N\ne0$ if $\phi_N=0$.
+
+Let $3\nmid q$. Then $q=1$, or $q$ is $3p+1$ or $3p+2$ with $p\in\cD$, and $\beta_q>0$ by Lemma~\ref{Wgram}(vi). Both terms of $m_N$ are $\le0$ and the second is negative.
+
+Let $q=3q'$. Then $q'\in\cD\cup(\cD+1)$, $q'\ge1$, and by Lemma~\ref{Wgram}(i), $\alpha_q=\alpha_{q'}/R$ and $\beta_q=-\alpha_{q'}^2/R$ with $R=1+3\sigma_{q'}>3$, see \eqref{sigval}. So
+\[ m_N=\frac{\alpha_{q'}^2}{4R^2}\Bigl((-\chi_N)(2R-\phi_N)-\psi_N^{\,2}\Bigr), \]
+and we have to show $\psi_N^2<(-\chi_N)(2R-\phi_N)$. Suppose first that $\phi_N=0$, that is, $N\in\cD\cup(\cD+2)$. By Lemma~\ref{psival}, $N=3^jm$ or $N=3^jm+1$ with $3\nmid m$, and $j\ge2$ because $N$ is $9q'$ or $9q'+1$; moreover $\psi_N=-a$ with $a=a_p$. In Step~2 of the proof of Theorem~\ref{chineg} it was shown that, for $j\ge2$, $\chi_N=\chi_{n'}-\frac{2a^2}{3^j-1}\bigl(\frac{3^j-4}2-\frac1{3^{j-1}-1}\bigr)$ with $\chi_{n'}<0$. The factor of $a^2$ is $1-\frac3{3^j-1}-\frac2{(3^j-1)(3^{j-1}-1)}\ge\frac12$. Hence $-\chi_N>a^2/2$ and $(-\chi_N)\cdot2R>3a^2>\psi_N^2$. Suppose now that $\phi_N>0$, that is, $N\in\cD+1$, and let $\eta=\eta_N$, $\mu=\mu_N$, $\xi=\xi_N$. The last display of the proof of Proposition~\ref{D1neg} says, by \eqref{sums}, that $\mu^2\le\frac9{10}(-\xi\eta)$; hence $-\chi_N\eta=-\xi\eta-\mu^2\ge\mu^2/9$, that is, $\psi_N^2=\mu^2/\eta^2\le9(-\chi_N)/\eta$. The chain of $N$ has $k\ge2$ members because $N>3$, so $\eta\ge\frac32(\sigma_{q_0}+\sigma_{q_{k-1}})>\frac32(1+\frac23)=\frac52$ by \eqref{sums} and \eqref{sigval}. Therefore $\psi_N^2<\frac{18}5(-\chi_N)<(-\chi_N)(2R-\phi_N)$, since $\phi_N=1/\eta<\frac25$ and $2R>6$.
+\end{proof}
+\begin{lemma}\label{hard3}
+Let $q\in\cD$, $q\ge1$, and $N=3q+2$. Then $m_N>0$.
+\end{lemma}
+\begin{proof}
+Since $q\in\cD$, $q\equiv0$ or $2\pmod3$. If $3\mid q$, let $q_*=q$ and $M=3q+1$; otherwise let $q_*=q+1$ and $M=3(q+1)$. Both neighbours $3q+1$ and $3q+3$ of $N$ lie in $\cD+1$; we choose the one for which $3\mid q_*$. So $3\mid q_*$, $M\in\cD+1$, $M\ge9$ and $|M-N|=1$. Let $a=a_q$, $\varkappa=\alpha_{q_*}/2$, $\beta=\beta_{q_*}$, and let $\eta,\mu,\xi$ and $\phi,\psi,\chi$ belong to $M$ as in the proof of Lemma~\ref{hard4}. That proof applies (both orders are at least $8$, so $\one$, $e_0$, $e_1$ restrict) with one change: by Lemma~\ref{easy3} the entry $\chi'_M$ is now $\varkappa^2\phi+\beta/2$. As $N=3q+2\in\cD$ and $N=bq+b-1$, the vector of Lemma~\ref{spread}(b) again gives $\phi_N=0$, $\psi_N=-a$, $\psi'_N=a$, and with $\Delta_2=-a-\psi$, $\Delta_3=a-\varkappa\phi$,
+\[ m_N=m_M-\frac1\phi\Bigl(\Delta_2^2\bigl(\varkappa^2\phi+\tfrac\beta2\bigr)-2\Delta_2\Delta_3\,\varkappa\psi+\Delta_3^2\,\chi\Bigr)=F+\frac\beta2\Bigl(\chi-\frac{(a+\psi)^2}{\phi}\Bigr), \]
+where $F=a\bigl(\xi(2\varkappa-a\eta)-a(\mu+\varkappa)^2\bigr)$ is the expression of Lemma~\ref{hard4}. Since $3\mid q_*$, we have $\beta<0$ (Lemma~\ref{easy3}, applied to $M$), and $\chi<0<\phi$; so the last term is positive, and it remains to show $F\ge0$. By \eqref{mform},
+\[ \frac Fa=(-\chi)(a\eta-2\varkappa)+\varkappa\Bigl(2a\,(-\mu)-a\varkappa-\frac{2\mu^2}{\eta}\Bigr). \]
+We use the chain of $M$ and the numbers $d_i$ as in the proof of Lemma~\ref{hard4}; what was said there up to and including $0<\alpha_{q_i}\le a_{d_i}$ holds for $b=3$, with $c=2$. So $-\mu=\sum_{i=1}^{k-1}\alpha_{q_i}\ge\alpha_{q_*}=2\varkappa$ and
+\[ -\mu\le\sum_{i=1}^{k-2}a_{d_i}+\alpha_{q_*}<a\sum_{j\ge1}2^{-j}+\alpha_{q_*}=a+\alpha_{q_*} . \]
+If $q_*=q$, then $\alpha_{q_*}\le a/2$ by Lemma~\ref{Wgram}(v). If $q_*=q+1=3q''$, then $q=3(q''-1)+2$ with $q''-1\in\cD$, and by Lemma~\ref{Wgram}(i),(v), $\alpha_{q+1}<\alpha_{q''}/3\le a_{q''-1}/3<a/6$. So $-\mu<\frac32a$ in both cases. As in the proof of Lemma~\ref{easy3}, $\eta>\frac52$. Hence $a\eta>\frac52a>\frac43(-\mu)$; this gives $a\eta>2\varkappa$ and $2\mu^2/\eta\le\frac32a(-\mu)$, and with $\varkappa\le-\mu/2$ we get $2a(-\mu)-a\varkappa-2\mu^2/\eta\ge0$. All terms of $F/a$ are non-negative.
+\end{proof}
+\begin{proposition}\label{msign3}
+Let $N\in\mathcal N$, $N\ge3$. Then $m_N<0$ if $N\equiv3,4,6$ or $7\pmod9$, and $m_N>0$ otherwise.
+\end{proposition}
+\begin{proof}
+If $N=3q$ or $N=3q+1$, then $q\ge1$, and $3\nmid q$ means $N\equiv3,6$ or $N\equiv4,7\pmod 9$; see Lemma~\ref{easy3}. If $N=3q+2$, then $N-1\notin\cD$, so $N\in\cD$ or $N-2\in\cD$; both mean $q\in\cD$, and $q\ge1$; see Lemma~\ref{hard3}.
+\end{proof}
+\begin{lemma}\label{tilde3}
+\textup{(a)} Lemma~\ref{tilde}\textup{(a)} and~\textup{(b)} hold for $b=3$.
+
+\textup{(b)} Let $q\in\cD\cup(\cD+1)$, $q\ge1$, and $n=3q-1$ or $n=3q$. Then $\tilde\psi_n=\frac{\alpha_q}2\tilde\phi_n$ and $\tilde\chi_n=\frac{\alpha_q^2}4\tilde\phi_n+\frac{\beta_q}2$.
+
+\textup{(c)} Let $q\in\cD$. If $q\ge1$ and $n=3q-2$, or if $n=3(q+1)+1$, then $\tilde\phi_n=0$ and $\tilde\psi_n=-a_p$ for some $p\in\cD$. Here $p=(q-2)/3$ if $n=3q-2$ and $3\nmid q$, and $p=q/3$ if $n=3(q+1)+1$ and $3\mid q$.
+\end{lemma}
+\begin{proof}
+(a) The proofs do not use $b\ge4$. (b) The vector $x$ of the proof of Lemma~\ref{tilde}(c) now has the nonzero entries $x_{3j}=-\zeta_j$, $x_{3j+1}=\zeta_j$; again $H^{(2)}_nx=e_0-\frac{\alpha_q}2\one$ and $\one^Tx=0$, but $x_0=-\zeta_0=\beta_q/2$. (c) The first two constructions in the proof of Lemma~\ref{tilde}(d) do not use $b\ge4$. The vector with \eqref{Pm} used for $n=3q-2$ is, if $q=3p+2$, the vector of Lemma~\ref{spread}(b) with $m=3p+2$, whose first entry is $-a_p$; and the one used for $n=3(q+1)+1$ is, if $q=3p$, the vector of Lemma~\ref{spread}(b) with $m=3p+2=q+2$.
+\end{proof}
+\begin{proposition}\label{chit3}
+Let $q\in\cD$. Then $\tilde\chi_n<0$ for $n=3q-2$ if $q\ge1$, and for $n=3(q+1)+1$.
+\end{proposition}
+\begin{proof}
+Let $n'=3q-1$ in the first case and $n'=3(q+1)$ in the second, and $N=n'+1$; so $N=3q_\bullet$ with $q_\bullet=q$, or $N=3q_\bullet+1$ with $q_\bullet=q+1$. As in the proof of Proposition~\ref{chit}, $\tilde\phi_n=0$, $\tilde\phi_{n'}>0$ and $\tilde\chi_n=\tilde\chi_{n'}-(\tilde\psi_n-\tilde\psi_{n'})^2/\tilde\phi_{n'}$, and $\tilde\chi_{n'}=m_N/\chi_N$. If $3\mid q_\bullet$, then $m_N>0$ by Lemma~\ref{easy3}, so $\tilde\chi_n\le\tilde\chi_{n'}<0$. Let $3\nmid q_\bullet$. By Lemma~\ref{tilde3}(b) for $n'$, with $\alpha=\alpha_{q_\bullet}$ and $\beta=\beta_{q_\bullet}$,
+\[ \tilde\chi_n=\frac{\alpha^2}4\tilde\phi_{n'}+\frac\beta2-\frac{(\tilde\psi_n-\frac\alpha2\tilde\phi_{n'})^2}{\tilde\phi_{n'}}=\frac\beta2+\alpha\,\tilde\psi_n-\frac{\tilde\psi_n^{\,2}}{\tilde\phi_{n'}},\qquad \tilde\phi_{n'}=-\frac{\psi_N^{\,2}}{\chi_N}, \]
+the latter by Lemma~\ref{tilde}(b), since $\phi_N=0$.
+
+In the first case $q=3p+2$ with $p\in\cD$; put $a=a_p$. Then $\tilde\psi_n=-a$ (Lemma~\ref{tilde3}(c)), $\psi_N=\psi_{3q}=\psi_q=-a$ and $\phi_q=0$ (Lemma~\ref{psival}(i)), $\sigma_q=1$ and $\alpha_q=a$ (Lemma~\ref{Wgram}(iii)). Proposition~\ref{chirec}(a) for the order $3q$, with $n_0=q$ and with the number $b\sigma_q/2=\frac32$ called $\varkappa$ there, gives $\chi_{3q}=\chi_q-\frac{\beta_q}2+2a^2-\frac32a^2$. Hence $\tilde\chi_n=\frac{\beta_q}2-a^2+\chi_{3q}=\chi_q-\frac{a^2}2<0$.
+
+In the second case $q=3p$ with $p\in\cD$; put $a=a_p$. Then $\tilde\psi_n=-a$, $\psi_N=\psi_{q+2}=-a$ and $\phi_{q+2}=0$ (Lemma~\ref{psival}(ii) with $m=q+1=3p+1$), $\sigma_{q+1}=1$ and $\alpha_{q+1}=a$. Proposition~\ref{chirec}(a) for the order $N=3(q+1)+1$, with $q+1$ in the place of $q$, $\rho=1$ and $n_0=q+2$, gives $\chi_N=\chi_{q+2}-\frac{\beta_{q+1}}2+\frac{a^2}2$. Hence $\tilde\chi_n=\frac{\beta_{q+1}}2-a^2+\chi_N=\chi_{q+2}-\frac{a^2}2<0$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{fourthm} for $b=3$]
+The first and the last paragraph of the proof for $b\ge4$ hold for $b=3$. Let $n\ge1$. If one of $n$, $n+1$, $n+2$ lies in $\cD$, then $\det H^{(4)}_n=m_{n+2}\det H^{(0)}_{n+2}\ne0$ by \eqref{jac4} and Proposition~\ref{msign3}, which also gives the signs. Suppose that none of them lies in $\cD$, but $e=n-1$ or $e=n+3$ does; then $H^{(2)}_{n+1}$ is nonsingular by Theorem~\ref{twothm} and $\det H^{(4)}_n=\tilde\chi_{n+1}\det H^{(2)}_{n+1}$, and we show $\tilde\chi_{n+1}\ne0$. If $e=n-1$, then $e=3q+2$, because for $e=3q$ the number $n+1=3q+2$ would lie in $\cD$; so $n+1=3(q+1)+1$. If $e=n+3$, then $e=3q$ with $q\ge1$, because for $e=3q+2$ the number $n+1=3q$ would lie in $\cD$; so $n+1=3q-2$. In both cases Proposition~\ref{chit3} applies.
+\end{proof}
+
+\input{sec5}
+\input{sec5b4}
+\input{sec6}
+\input{sec7}
+\input{sec8}
+
+\section*{Computer verification}
+The proofs in this note do not depend on computation. The supplement contains twenty Python programs using python-flint (and SymPy in the first), with their logs. The program \texttt{check\_circulant.py} checks Theorem~\ref{circ}, including the sign, with exact integer determinants for all $2\le b\le7$, all $a$, and $q$ up to between $8$ and $30$. The program \texttt{check\_shifts.py} checks Proposition~\ref{W1sys} at every residue and the conclusions of Theorem~\ref{shiftW} for $b=3,\dots,7$ and $n$ up to between $90$ and $130$, and produces the data of Remark~\ref{data} and Observation~\ref{obs}. The program \texttt{check\_shift1\_step.py} checks Proposition~\ref{step1} for $b=3,\dots,7$ and $q$ up to between $15$ and $30$. The program \texttt{check\_shift1\_full.py} checks Section~\ref{sec:one} for $b=3,\dots,7$ and orders up to about $100$: the entries of the reduced matrix of Lemma~\ref{red} after the three steps, at every residue; the signed formulas of Lemma~\ref{valsign} and Proposition~\ref{rec}; the relations \eqref{jac}; the bounds and the sign of Proposition~\ref{inv}; the signs of the three terms in the proof of Proposition~\ref{Tset} and the formula for $\theta_n$ there; the identities used for $b=3$; and the conclusions of Proposition~\ref{Tset} and Theorem~\ref{one}, including the coranks for $n\le60$. The program \texttt{check\_shift1\_digit0.py} repeats the checks of Remark~\ref{sizes} at the orders $q$ divisible by $b$, namely $q=6,18,24,54$ for $b=3$, $q=12,48$ for $b=4$, $q=20$ for $b=5$ and $q=42$ for $b=7$. The program \texttt{check\_zero\_rule.py} compares Conjecture~\ref{rule} with exact determinants for $3\le b\le8$ and $n,k\le60$, and checks Lemma~\ref{intervals} for $k\le4$ and $n<10^5$. The program \texttt{check\_shift2.py} checks, with exact rational arithmetic for $3\le b\le7$ and orders up to between $50$ and $84$, all the formulas and inequalities of Lemma~\ref{Wgram}, Proposition~\ref{chirec}, Lemmas~\ref{Dplus1} and~\ref{psival}, the inequality \eqref{perrun} and Theorem~\ref{chineg}; \texttt{check\_shift2\_ratio.py} checks Theorem~\ref{chineg} and the Desnanot--Jacobi identity once more, directly from the determinants. The program \texttt{check\_shift3.py} checks, for $3\le b\le7$ and orders up to between $50$ and $84$, Theorem~\ref{threethm} with the coranks, Theorem~\ref{chi3}, the product identity that follows from Lemma~\ref{border}, Lemma~\ref{mult}, the conclusions of Lemma~\ref{spread} for the vector $(H^{(1)}_n)^{-1}\one$ at all orders $n\in\mathcal E$ with $\one^T\adj(H^{(1)}_n)\one=0$, and Lemma~\ref{mu3} together with several of the intermediate identities of its proof, the latter also at some larger orders (up to $504$ for $b=5$). The program \texttt{check\_shift4.py} checks, for $4\le b\le8$ and orders up to between $60$ and $132$, Theorem~\ref{fourthm} with the coranks (for $n\le60$) and the signs, the identity \eqref{jac4}, Lemma~\ref{easy4} with its explicit vector, the formula and the positivity of Lemma~\ref{hard4} and the three bounds from which \eqref{need4} is derived (at $q=3,12,15$ for $b=4$, $q=4,20,24$ for $b=5$ and $q=b-1$ for $b=6,7,8$), Proposition~\ref{msign}, parts (b), (c) and (d) of Lemma~\ref{tilde} (in (d), for the two orders obtained by extension, only the conclusions), and Proposition~\ref{chit}; and for $b=3$ and orders up to $124$: the vanishing pattern of Theorem~\ref{fourthm} (for $n\le121$) and its sign rule through the sign of $m_N$; the formulas of Lemma~\ref{easy3} and the inequalities used in its proof; the formula, the positivity and the bounds of Lemma~\ref{hard3} (at $q=2,6,8,18,20,24,26$); Proposition~\ref{msign3}; the conclusions of Lemma~\ref{tilde3} at the orders used in Proposition~\ref{chit3}; and Proposition~\ref{chit3} with its two final formulas. The program \texttt{check\_shift5.py} checks, for $5\le b\le9$, Theorem~\ref{fivethm} with the coranks and the signs and Corollary~\ref{fivecor} for $n$ up to between $140$ and $260$, and, at the orders up to between $140$ and $520$, the identity \eqref{jac5}, Lemma~\ref{mult5} with its two vectors, the decomposition \eqref{QM}, the values of $t$ and the signs in Lemma~\ref{neigh5}, the values $\bar\phi_N,\bar\psi_N,\bar\psi'_N$, the formula \eqref{mN5b}, the bound $L\ge c$, the inequality \eqref{need5} and the value at $N=b-2$ in Lemma~\ref{hard5}, Proposition~\ref{msign5}, parts (b), (c), (d) of Lemma~\ref{hat5} at the orders used, and Proposition~\ref{chihat5}. The program \texttt{check\_shift5\_b4.py} checks, for $b=4$, Theorem~\ref{fivefour} with the sign rule for $n<230$, and, at the orders up to $260$, Lemma~\ref{mult54}, the inequality \eqref{gambig}, the formula and the signs of Lemma~\ref{neigh54}, the decomposition and the bounds of Lemma~\ref{hard54}, and Proposition~\ref{chihat54} with its two bounds. The program \texttt{check\_small\_shifts.py} checks, for $3\le b\le12$, Lemma~\ref{G1} (recursions and zero set, $n<130$); for $4\le b\le12$ and $3\le k<b$, the block form and the determinant formula of Lemma~\ref{smallred} at all orders $n<6b$, the six formulas of Proposition~\ref{smallform} with exact powers of $c$, up to sign, for $q$ up to between $11$ and $49$ (and thereby Lemmas~\ref{chain}, \ref{Kmu} and~\ref{cycle} in the cases used), the inequality \eqref{lampos} and the signs and the formula behind \eqref{Pmpos} for $q\in\cD$; and Theorem~\ref{smallk}, in both forms, against exact determinants for all $k<b$ and $n<110$ to $n<130$ (depending on $b$). The program \texttt{check\_shift5\_b3.py} checks, for $3\le b\le9$, Proposition~\ref{Wt} (all formulas, up to sign, and the zero set, for $n<60$ to $n<90$); and for $b=3$: the formulas \eqref{r530}--\eqref{r531} up to signs and powers of $2$ for $n<130$, the formulas of Lemma~\ref{hat2}(b), Proposition~\ref{q532}, all statements of Proposition~\ref{q530} with $q<82$, and Theorem~\ref{fivethree} for $n<400$ (determinants modulo the prime $2^{61}-1$; the vanishing is Theorem~\ref{zerohalf}). The program \texttt{check\_shift67\_b3.py} checks, for $b=3$: Lemma~\ref{tri} with exact signs and powers of $2$ for $j=1,2$ and $n<120$, Lemma~\ref{G2} for $n<150$, Lemma~\ref{red7} up to signs and powers of $2$ for $n<100$, Lemma~\ref{last3} for $u<30$, the closed forms of Propositions~\ref{q71} and~\ref{q70} (with the signs used there) and the three remaining cases of the proof of Theorem~\ref{sixseven} for all needed $q<150$, and Theorem~\ref{sixseven} for $n<400$ (determinants modulo $2^{61}-1$). The program \texttt{check\_shift89\_b3.py} checks, for $b=3$: Lemma~\ref{W3} (up to sign, $n<150$), the formulas of Lemma~\ref{red8} up to signs and powers of $2$ for $n<100$, the closed forms for $P^{(3,1)}$ and the cases (i)--(iii) for all needed $q<150$, the case $k=8$ of Theorem~\ref{sixseven} and Theorem~\ref{nine} for $n<400$ (determinants modulo $2^{61}-1$), and the identity of the set of Theorem~\ref{nine} with the complement of the set of Conjecture~\ref{rule} for $n<3000$. The program \texttt{check\_shift10\_b3.py} checks, for $b=3$: Lemma~\ref{H4} (the exact relations (a), the formulas (b), the zero sets and the positivity (c), and (d)) for $u<27$, Lemma~\ref{W3last} for $u<40$, the reduction formula of the proof of Theorem~\ref{ten} up to signs and powers of $2$ for $n<100$, the vanishing of $\Phi^{(4)}_{3u+1}$ and the formula for $P^{(4)}_{3u+1}$, the two closed forms for $u=3p+2$ and the lower bounds in the other cases for $u<27$, Theorem~\ref{ten} for $n<400$ (determinants modulo $2^{61}-1$), and the case lists of its proof for $n<300{,}000$. The program \texttt{check\_shift1112\_b3.py} checks, for $b=3$: Lemma~\ref{W4} for $q<45$ (determinants $n<135$), the reduction formulas of the proof of Theorem~\ref{eleventwelve} up to signs and powers of $2$ for $n<90$, the vanishing of $\Phi^{(4)}_{3u+1}$ for $\mu=1$, the closed form for $u=3p+2$ and the lower bounds in the other cases, Theorem~\ref{eleventwelve} for $n<400$ (determinants modulo $2^{61}-1$), and the case lists of its proof, including the comparison for $k=12$, for $n<300{,}000$. The program \texttt{check\_zero\_half.py} constructs the kernel vector of the proof of Theorem~\ref{zerohalf} and checks it, for $b=3,\dots,7$, $n$ up to between $70$ and $100$, $k\le40$ ($k\le30$ for $b=7$) and $l\le3$. The program \texttt{check\_digit\_counts.py} produces the data of Remark~\ref{base4}, including the signs of that ratio.
+
+\section*{Use of AI tools}
+This work was carried out with substantial assistance from an AI system: Claude Mythos 5.2 (Anthropic; model identifier \texttt{claude-mythos-5-2}), used through Claude Code version 2.1.348. The AI system found the statements experimentally, devised the proofs, wrote and ran the programs, and drafted this text. Its search for prior work consisted of four web searches; the first three were one on shifted Hankel determinants of digit sums, one on Hankel determinants of digit-counting sequences and, after Theorem~\ref{one} was proved, one on Hankel determinants of the shifted base-$b$ sum of digits, which returned no result on this question; of the paper~\cite{HY} found in this way the abstract and, through a web-reading tool, the statements of its Sections~1 and~2 were read. A reviewer model provided by the same tool, which saw the whole working session, commented on the plan and on a draft; its remarks led to changes in Section~\ref{sec:shift} and in this statement. Finally a separate instance of the same system, which had not seen the working session, read the draft as a referee and re-ran the programs; it found no error in any theorem, lemma or corollary, and its remarks led to changes of wording, to the added sentence on the integrality of $F_{b,a}$, and to corrections in Remark~\ref{data} and Observation~\ref{obs}. After that reading, Theorem~\ref{shiftW} was extended from the orders in $\cD$ to the full classification, and Proposition~\ref{W1sys} and the present proof in Section~3 were written; a second separate instance read this part as a referee and found no error. Propositions~\ref{vanish1} and~\ref{step1} and Corollary~\ref{powers} were added afterwards and read by a third separate instance, which found no error and whose remarks led to changes of wording. Theorem~\ref{one} and Section~\ref{sec:one} were added next; the reviewer model commented on the plan of the proof, and a fourth separate instance read them as a referee, with its own exact computations; it found no error or gap, and its remarks led to changes of wording. Remark~\ref{sizes}, Conjecture~\ref{rule} in its present form and Proposition~\ref{two} for $k=2$ were added after that reading and read by a fifth separate instance, which found the proposition correct, corrected one sentence of the introduction, and supplied the proof of Lemma~\ref{intervals} and the extension of Proposition~\ref{two} to all $k$. A sixth separate instance then read Lemma~\ref{intervals} and Proposition~\ref{two} as they stand, with its own exact computations, and found them correct; its remarks led to changes of wording. Theorem~\ref{twothm} and Section~\ref{sec:two} were added next; a seventh separate instance read them as a referee, with its own exact computations in bases up to $40$, and found no error or gap; its remarks led to added justifications and to changes of wording. The fourth web search, on the vanishing pattern of Hankel determinants of the shifted base-$b$ sum of digits for the shift by two and for general shifts, was made after Theorem~\ref{twothm} was proved; it returned no result on this question, and only the titles and summaries of the results were read. Theorem~\ref{threethm} and Section~\ref{sec:three} were added next; the reviewer model commented on the plan of the proof and on its write-up, and an eighth separate instance read them as a referee, with its own exact computations in bases $3$ to $12$ and $16$, and found no error or gap in the proofs; it corrected one sentence of the introduction, and its remarks led to added justifications and to changes in the description of the program \texttt{check\_shift3.py}. Theorem~\ref{fourthm} and Section~\ref{sec:four} were added last; the reviewer model had suggested computing $\det H^{(4)}_n$ as a $2\times2$ minor of the inverse of $H^{(0)}_{n+2}$, and a ninth separate instance read them as a referee, with its own exact computations in bases $4$ to $13$ and $16$; it found no error or gap in the proofs, and its remarks led to added justifications, to changes of wording and to a more precise description of the program \texttt{check\_shift4.py}. The case $b=3$ of Theorem~\ref{fourthm} (Section~\ref{ss:three4}) was added after that, following a suggestion of the reviewer model to keep the same vectors and to compute the additional term; a tenth separate instance read it as a referee, with its own exact computations for $b=3$ up to the order $734$ and, through the recursions, far beyond; it found no error or gap, and its remarks led to added justifications and to changes of wording. Theorem~\ref{zerohalf} was found next, by the same system, while examining why the determinants vanish inside the windows for $k\ge5$; an eleventh separate instance read its proof as a referee, with its own exact determinants in bases $3$ to $10$ ($n\le160$, $k\le80$) and a step-by-step check of the construction; it found no error or gap, and its remarks led to the justification of $K\ge1$, to the use of one system for both values of $t$, and to changes of wording. During these last revisions the working session was switched by the tool to Claude Opus 5.5 (model identifier \texttt{claude-opus-5-5}); the revisions that followed the eleventh reading, and the final checks, were made with that model. Section~\ref{sec:five} (the shift by five) was found and proved afterwards, on 23 December 2026, with Claude Opus 5.6 and Claude Opus 5.5 (model identifiers \texttt{claude-opus-5-6}, \texttt{claude-opus-5-5}; the tool switches between them), used through Claude Code version 2.1.354, together with the program \texttt{check\_shift5.py}; a twelfth separate instance read the part for $b\ge5$ as a referee, with its own symbolic and exact computations in bases $5$ to $13$; it found no error in any statement, one wrong formula in a parenthetical remark, which was corrected, and two gaps in justifications, which were filled, and its remarks led to changes of wording. The subsection on the base $4$ and the program \texttt{check\_shift5\_b4.py} were added after that reading, and a thirteenth separate instance read the subsection as a referee, with its own symbolic and exact computations up to the order $262$; it found no error, and its remarks led to added citations and justifications, to a change of notation, to the treatment of the order $5$, and to an extension of the ranges of \texttt{check\_shift5\_b4.py}. Section~\ref{sec:small} (shifts smaller than the base), with Lemma~\ref{G1} and the program \texttt{check\_small\_shifts.py}, was found and proved afterwards, on 23 December 2026, with the same models and the same version of the tool; a fourteenth separate instance read it as a referee, with its own exact computations in bases $4$ to $11$ and $13$ (orders up to $330$); it found no false statement and no invalid step, and its remarks led to added justifications in Lemmas~\ref{smallequiv}, \ref{G1} and~\ref{Kmu}, in the second step before Lemma~\ref{cycle} and in the proof of Theorem~\ref{smallk}, to the rewriting of Remark~\ref{smallrem}, and to changes of wording. Section~\ref{sec:fivethree} (the shift by five in base $3$), with Proposition~\ref{Wt} and the program \texttt{check\_shift5\_b3.py}, was found and proved afterwards, on 23 December 2026, with the same models and the same version of the tool; a fifteenth separate instance read it as a referee, with its own exact computations (Proposition~\ref{Wt} in bases $3$ to $8$; for $b=3$ orders up to $245$, and ranks up to the order $800$); it found no error affecting a statement or a conclusion, four misprints in intermediate formulas, which were corrected, and three places where the justification was too brief, which were expanded, and its remarks led to changes of wording. Section~\ref{sec:sixseven} (the shifts by six to twelve in base $3$), with the programs \texttt{check\_shift67\_b3.py}, \texttt{check\_shift89\_b3.py}, \texttt{check\_shift10\_b3.py} and \texttt{check\_shift1112\_b3.py}, was found and proved afterwards, on 23 December 2026, with the same models and the same version of the tool. A sixteenth separate instance read the part on the shifts by six and seven as a referee, with its own exact computations (orders up to $500$, coranks up to $260$); it found one statement that was false in an edge case ($u=0$), which was restricted, and five places where the justification was incomplete, which were completed, and its remarks led to changes of wording. A seventeenth separate instance read the part on the shifts by eight and nine as a referee, with its own exact computations (orders up to $750$ for the determinants and up to $300{,}000$ for the combinatorial comparison); it found no error, and its remarks led to two expanded justifications, a change of notation and changes of wording. An eighteenth separate instance read the part on the shift by ten as a referee, with its own exact computations (orders up to $258$ for Lemma~\ref{H4} and up to $450$ for Theorem~\ref{ten}); it found two statements of Lemma~\ref{H4} that were false for $u=0$, which were restricted (the proof of Theorem~\ref{ten} does not use $u=0$), and five places where the justification was incomplete, which were completed. Lemma~\ref{W4} and Theorem~\ref{eleventwelve}, with the program \texttt{check\_shift1112\_b3.py}, were added after that reading; a nineteenth separate instance read them as a referee, with its own exact computations (orders up to $500$ for the theorem and up to $300{,}000$ for the case lists); it found no error, one gap (the formulas for general $\mu$, whose derivation was then written out in the proof of Theorem~\ref{ten}) and one sentence whose scope was too wide, which was restricted, and its remarks led to added justifications and to changes of wording. The note has not been read by a human referee. No other AI system was used for this note. The author directed the project and is responsible for the content.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{F2} Y.~Fu, \emph{The vanishing pattern of Hankel determinants of the base-$b$ sum of digits}, manuscript, 2026.
+\bibitem{HY} G.-N. Han and L.~Yang, \emph{Shifted Hankel determinants via Hankel continued fractions}, preprint, arXiv:2611.21968, 2026.
+\bibitem{HH} Y.~Hu and G.-N. Han, \emph{On the automaticity of the Hankel determinants of a family of automatic sequences}, preprint, arXiv:1806.05864, 2018.
+\bibitem{SU} B.~Sobolewski and M.~Ulas, \emph{Hankel determinants of weighted binary sums of digits}, preprint, arXiv:2607.09376v1, 2026.
+\end{thebibliography}
+\end{document}

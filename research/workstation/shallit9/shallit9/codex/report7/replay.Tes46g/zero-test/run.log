@@ -1,0 +1,2 @@
+QD fallback trail=constant n=2
+zero-test: exact integer zero correctly rejected

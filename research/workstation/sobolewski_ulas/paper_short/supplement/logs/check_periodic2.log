@@ -1,0 +1,12 @@
+H(5,t) = t**4*(t - 2)**3*(t**3 + 3*t**2 + 2*t + 2)
+H(7,t) = -t**9*(t - 2)**5*(t + 1)*(t**2 + t + 2)
+H(13,t) = t**28*(t - 2)**11*(t + 2)*(t**2 + 1)*(t**2 + 2*t + 2)
+p=30011 u=110 f=t**2 + t + 2 root=8458 zeros at n=[7, 55, 439] (controls n+1 nonzero)
+p=30011 u=100 f=t**3 + 3*t**2 + 2*t + 2 root=6767 zeros at n=[5, 37, 293] (controls n+1 nonzero)
+p=30013 u=110 f=t**2 + t + 2 root=5191 zeros at n=[7, 55, 439] (controls n+1 nonzero)
+p=30013 u=100 f=t**3 + 3*t**2 + 2*t + 2 root=3666 zeros at n=[5, 37, 293] (controls n+1 nonzero)
+p=30013 u=1100 f=t**2 + 2*t + 2 root=244 zeros at n=[13, 205] (controls n+1 nonzero)
+p=30013 u=1100+11 f=t**2 + 2*t + 2 root=244 zeros at n=[4, 52, 820] (controls n+1 nonzero)
+p=1000003 u=110 f=t**2 + t + 2 root=177251 zeros at n=[7, 55, 439] (controls n+1 nonzero)
+p=1000003 u=100 f=t**3 + 3*t**2 + 2*t + 2 root=58748 zeros at n=[5, 37, 293] (controls n+1 nonzero)
+all checks passed

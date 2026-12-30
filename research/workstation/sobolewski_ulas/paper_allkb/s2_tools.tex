@@ -1,0 +1,69 @@
+\section{Notation and three lemmas on determinants}\label{sec:tools}
+Let $w(m)=1+\nu_b(m)$ for $m\ge1$. For integers $t,k\ge0$ and sizes $r,s$ let
+\[ W^{(t)}_{r\times s}=\bigl[w(i+j+t+1)\bigr]_{i<r,\ j<s},\qquad H^{(k)}_{r\times s}=\bigl[s_b(i+j+k)\bigr]_{i<r,\ j<s}, \]
+$W^{(t)}_n=W^{(t)}_{n\times n}$, $H^{(k)}_n=H^{(k)}_{n\times n}$, and
+\begin{gather*}
+D^{(t)}_n=\det W^{(t)}_n,\quad S^{(t)}_n=\one^T\adj(W^{(t)}_n)\one,\quad G^{(t)}_n=\det\bigl[\,W^{(t)}_{(n+1)\times n}\mid\one\,\bigr],\\
+h^{(k)}_n=\det H^{(k)}_n,\quad T^{(k)}_n=\one^T\adj(H^{(k)}_n)\one,\quad \gamma^{(k)}_n=\det\bigl[\,H^{(k)}_{(n+1)\times n}\mid\one\,\bigr],
+\end{gather*}
+so that $D_0=h_0=1$, $S_0=T_0=0$ and $G_0=\gamma_0=1$. When the denominators are not zero we write $\sigma^{(t)}_n=S^{(t)}_n/D^{(t)}_n$ and $\theta^{(k)}_n=h^{(k)}_n/T^{(k)}_n$; note $\sigma^{(t)}_0=0$. We write $X\doteq Y$ if $X=\pm c^eY$ for an integer $e$ which depends only on $b$ and on the sizes of the matrices involved. Since $s_b(z+1)=s_b(z)+1-c\,\nu_b(z+1)=s_b(z)+b-c\,w(z+1)$,
+\begin{equation}\label{HtoH}
+H^{(k)}_{r\times s}=H^{(k+1)}_{r\times s}-bU+c\,W^{(k)}_{r\times s}.
+\end{equation}
+\begin{lemma}\label{rk1}
+For a square matrix $A$ and a scalar $y$, $\det(A+yU)=\det A+y\,\one^T\adj(A)\one$, and $\one^T\adj(A+yU)\one=\one^T\adj(A)\one$.
+\end{lemma}
+\begin{proof}
+For invertible $A$ the first claim is the matrix determinant lemma; both sides are polynomials in the entries of $A$. The second follows by applying the first to $A+(y+y')U$ and comparing the coefficients of $y'$.
+\end{proof}
+\begin{lemma}\label{tools}
+\textup{(i)} Let $A$, $Z$ be square matrices, $a,a'$ vectors of the size of $A$ and $u,v$ vectors of the size of $Z$. Then
+\[ \det\begin{pmatrix}A&a\,v^T\\ u\,a'^T&Z\end{pmatrix}=\det A\,\det Z-\bigl(a'^T\adj(A)\,a\bigr)\bigl(v^T\adj(Z)\,u\bigr). \]
+\textup{(ii)} Let $A$ be a square matrix and $a,f$ vectors. Then $\det(A+y\,af^T)=\det A+y\,f^T\adj(A)a$; in particular $\det(A+y\,af^T)$ is a polynomial of degree at most one in $y$ with leading coefficient $f^T\adj(A)a$.\\
+\textup{(iii)} Let $M$ be a symmetric matrix of order $m+1$ with leading principal submatrix $M_m$, let $e=e_m$ be the last unit vector, and $M'$ the matrix $M$ without its last column. Then $\one^T\adj(M)\,e=\det[\,M'\mid\one\,]$ and
+\[ \bigl(\one^T\adj(M)\,e\bigr)^2=\det M_m\cdot\one^T\adj(M)\one-\det M\cdot\one^T\adj(M_m)\one. \]
+\end{lemma}
+\begin{proof}
+(i) Both sides are polynomials in the entries, so we may assume that $Z$ is invertible. The Schur complement of $Z$ is $A-\kappa\,aa'^T$ with $\kappa=v^TZ^{-1}u$, and $\det(A-\kappa\,aa'^T)=\det A-\kappa\,a'^T\adj(A)a$ by (ii). (ii) For invertible $A$ this is the matrix determinant lemma; both sides are polynomials. (iii) The first claim is the expansion of $\det[\,M'\mid\one\,]$ along its last column, together with the symmetry of $\adj(M)$. Let $B=\begin{psmallmatrix}M&\one\\ \one^T&0\end{psmallmatrix}$, of order $m+2$. The Desnanot--Jacobi identity for the last two rows and columns of $B$ reads $\det B\cdot\det M_m=\det\begin{psmallmatrix}M_m&\one\\ \one^T&0\end{psmallmatrix}\det M-\beta^2$, where $\beta$ is the determinant of $B$ without its row $m$ and its last column (by symmetry the other minor has the same value); this matrix is the transpose of $[\,M'\mid\one\,]$. Since $\det B=-\one^T\adj(M)\one$ and likewise for $M_m$, the identity follows.
+\end{proof}
+For $M=W^{(t)}_{n+1}$ and $M=H^{(k)}_{n+1}$ Lemma~\ref{tools}(iii) gives, for all $t,k,n\ge0$,
+\begin{equation}\label{jacall}
+(G^{(t)}_n)^2=D^{(t)}_nS^{(t)}_{n+1}-D^{(t)}_{n+1}S^{(t)}_n,\qquad (\gamma^{(k)}_n)^2=h^{(k)}_nT^{(k)}_{n+1}-h^{(k)}_{n+1}T^{(k)}_n .
+\end{equation}
+We shall also use the following consequence of Lemma~\ref{tools}(ii),(iii): if $Y$ is a symmetric matrix of order $p+1$, $V=[\one\ e]$ with $e=e_p$, and $\beta$ a $2\times2$ matrix, then
+\begin{equation}\label{rank2}
+\det(Y+V\beta V^T)=\det Y+\operatorname{tr}(\beta\,\Gamma)+\det\beta\cdot\one^T\adj(Y_p)\one,\qquad \Gamma=\begin{pmatrix}\one^T\adj(Y)\one&\one^T\adj(Y)e\\ e^T\adj(Y)\one&\det Y_p\end{pmatrix},
+\end{equation}
+where $Y_p$ is the leading principal submatrix of order $p$. Indeed, for invertible $Y$, $\det(Y+V\beta V^T)=\det Y\det(I+\beta V^TY^{-1}V)$, $V^TY^{-1}V=\Gamma/\det Y$, and $\det\Gamma=\det Y\cdot\one^T\adj(Y_p)\one$ by Lemma~\ref{tools}(iii) (since $e^T\adj(Y)e=\det Y_p$); both sides of \eqref{rank2} are polynomials in the entries of $Y$ and $\beta$.
+\begin{lemma}\label{pair}
+Let $V$ be a symmetric matrix of order $p+1$, $R$ its first $p$ columns, and $B=\begin{psmallmatrix}0&R\\ R^T&0\end{psmallmatrix}$, of order $2p+1$. Then $\det B=0$ and $\one^T\adj(B)\one=\pm\det[\,R\mid\one\,]^2$. If $B'=\begin{psmallmatrix}0&V'\\ V'&0\end{psmallmatrix}$ with $V'$ symmetric of order $p$, then $\det B'=(-1)^p(\det V')^2$ and $\one^T\adj(B')\one=2(-1)^p\det V'\cdot\one^T\adj(V')\one$.
+\end{lemma}
+\begin{proof}
+The first $p+1$ rows of $B$ are supported on $p$ columns, so $\det B=0$. We have $\one^T\adj(B)\one=-\det\begin{psmallmatrix}0&R&\one\\ R^T&0&\one\\ \one^T&\one^T&0\end{psmallmatrix}$, and the first $p+1$ rows of this matrix vanish in the first $p+1$ columns, so its determinant is $\pm\det[\,R\mid\one\,]\cdot\det\begin{psmallmatrix}R^T\\ \one^T\end{psmallmatrix}=\pm\det[\,R\mid\one\,]^2$. For $B'$, $\det B'=(-1)^p(\det V')^2$, and for invertible $V'$, $B'^{-1}=\begin{psmallmatrix}0&V'^{-1}\\ V'^{-1}&0\end{psmallmatrix}$, so $\one^TB'^{-1}\one=2\,\one^TV'^{-1}\one$; the general case follows by continuity in the entries.
+\end{proof}
+
+\section{The vanishing determinants}\label{sec:if}
+The implication ``if'' of Theorem~\ref{main} is~\cite[Theorem~1.8]{F3}; we repeat the proof.
+\begin{proposition}\label{zerohalf}
+Let $k\ge0$, $n\ge1$ and $l\ge1$. If $n\in\mathcal G_l$ and $n+k\in\mathcal G_l$, then $h^{(k)}_n=0$.
+\end{proposition}
+\begin{proof}
+Let $B=b^{l-1}$, $P=b^l$, $n=PQ+r$ and $n+k=PQ'+r'$ with $0\le r,r'<P$; by assumption $r,r'\in[B+2,\,P-B-1]$. For $m\ge0$ write $m=Bu+v$ with $0\le v<B$; then $s_b(m)=s_b(u)+s_b(v)$ and $s_b(m+B)=s_b(u+1)+s_b(v)$, so
+\begin{equation}\tag{$\ast$}\label{stepB}
+s_b(m+B)-s_b(m)=b-c\,w\bigl(\lfloor m/B\rfloor+1\bigr).
+\end{equation}
+Here $w(\lfloor m/B\rfloor+1)=1$ unless the remainder of $m$ modulo $P$ is at least $P-B$, and in that case $\lfloor m/B\rfloor+1=b(\lfloor m/P\rfloor+1)$ and $w(\lfloor m/B\rfloor+1)=1+w(\lfloor m/P\rfloor+1)$.
+
+Let $0\le t\le r-B-1$, and let $L$ be the remainder of $r-r'-t-B$ modulo $P$. We call $t$ \emph{admissible} if $r\le L\le P-B$. Let $t$ be admissible. The number $r-r'-t-B$ lies in $(-P,r)$, because $t\le r-B-1$ and $r'\le P-B-1$; since $r\le L$, this gives $L=P+r-r'-t-B$. As $k=P(Q'-Q)+r'-r$ and $Q'\ge Q$, we get $L+t+k=PK-B$ with $K=Q'-Q+1\ge1$, independent of $t$. The indices $Pj+t$ and $Pj+t+B$ with $0\le j\le Q$ are pairwise distinct and smaller than $n$, because $t<t+B<r<P$. Choose rational numbers $\zeta_0,\dots,\zeta_Q$, not all zero, with
+\begin{equation}\tag{$\ast\ast$}\label{zetasys}
+\sum_{j=0}^{Q}\zeta_j\,w(i'+j+K)=0\qquad(0\le i'<Q);
+\end{equation}
+these are $Q$ homogeneous equations in $Q+1$ unknowns, independent of $t$. Let $y$ be the vector of length $n$ with $y_{Pj+t}=-\zeta_j$, $y_{Pj+t+B}=\zeta_j$ ($0\le j\le Q$) and all other entries zero. By \eqref{stepB}, for $0\le i<n$,
+\[ \bigl(H^{(k)}_ny\bigr)_i=\sum_{j=0}^{Q}\zeta_j\Bigl(b-c\,w\bigl(\lfloor(i+Pj+t+k)/B\rfloor+1\bigr)\Bigr). \]
+Write $i=Pi'+\rho$ with $0\le\rho<P$. The remainder of $i+Pj+t+k$ modulo $P$ is that of $\rho+t+k$, and it is at least $P-B$ if and only if $L\le\rho\le L+B-1$, because $\rho+t+k\equiv\rho-L-B\pmod P$ and $L+B-1\le P-1$. For the other $i$ we get $(H^{(k)}_ny)_i=(b-c)\sum_j\zeta_j=\sum_j\zeta_j$. Let $L\le\rho\le L+B-1$. Then $\rho\ge r$, so $i<n$ forces $i'<Q$; and $\rho+t+k=PK-B+(\rho-L)$ with $0\le\rho-L<B$, so $\lfloor(i+Pj+t+k)/P\rfloor+1=i'+j+K$. By \eqref{zetasys}, $(H^{(k)}_ny)_i=(b-c)\sum_j\zeta_j-c\sum_j\zeta_jw(i'+j+K)=\sum_j\zeta_j$ again. So $H^{(k)}_ny=\bigl(\sum_{j}\zeta_j\bigr)\one$ and $y\ne0$.
+
+There are at least two admissible values $t_1<t_2$: as $t$ runs through $0,\dots,r-B-1$, the number $P+r-r'-t-B$ runs through the interval $J=[\,P-r'+1,\ P-r'+r-B\,]$ and is congruent to $r-r'-t-B$ modulo $P$, so each element of $J\cap[r,P-B]$, which lies in $[0,P-1]$, is the remainder $L$ of the corresponding $t$, and this $t$ is admissible. If $r\ge r'$, then $J\cap[r,P-B]=[\max(r,P-r'+1),\,P-B]$, and $\max(r,P-r'+1)\le P-B-1$ because $r\le P-B-1$ and $r'\ge B+2$. If $r<r'$, then $J\cap[r,P-B]=[\max(r,P-r'+1),\,P-r'+r-B]$, which contains at least two integers because $P-r'-B\ge1$ and $r-B-1\ge1$.
+
+Let $y^{(1)}$, $y^{(2)}$ be the vectors for $t_1$, $t_2$ with the same $\zeta_j$. Then $y^{(1)}-y^{(2)}$ lies in the kernel of $H^{(k)}_n$, and it is not zero: $y^{(1)}$ has a nonzero entry in the residue class $t_1$ modulo $P$, and $y^{(2)}$ vanishes on this class, which is neither $t_2$ nor $t_2+B$ because $t_1<t_2<t_2+B<P$.
+\end{proof}
+

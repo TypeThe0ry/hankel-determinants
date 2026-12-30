@@ -1,0 +1,36 @@
+theorem part done 2.9769325256347656
+q=4 case1 N=22: L=4.0000 a/lam=24.0000 mbar=140.6
+q=4 case2 N=23: L=4.0000 a/lam=136.5000 mbar=23.44
+q=20 case1 N=102: L=28.0000 a/lam=175.0714 mbar=6167
+q=20 case2 N=103: L=4.8000 a/lam=35.2500 mbar=2.094e+05
+q=24 case1 N=122: L=4.1333 a/lam=34.1882 mbar=1.387e+05
+q=24 case2 N=123: L=24.6667 a/lam=850.5090 mbar=876.7
+b=5 NT=250 NM=260: failures=0 hatcases=7 []
+theorem part done 5.188051462173462
+q=5 case1 N=32: L=5.0000 a/lam=35.0000 mbar=236.2
+q=5 case2 N=34: L=5.0000 a/lam=233.0000 mbar=33.91
+q=30 case1 N=182: L=40.0000 a/lam=306.5000 mbar=1.484e+04
+q=30 case2 N=184: L=5.8333 a/lam=51.7143 mbar=6.898e+05
+q=35 case1 N=212: L=5.1190 a/lam=50.2292 mbar=4.763e+05
+q=35 case2 N=214: L=35.7143 a/lam=1785.5171 mbar=1826
+b=6 NT=220 NM=230: failures=0 hatcases=14 []
+theorem part done 0.6135444641113281
+q=7 case1 N=58: L=7.0000 a/lam=63.0000 mbar=540.7
+q=7 case2 N=62: L=7.0000 a/lam=543.0000 mbar=60.86
+b=8 NT=150 NM=150: failures=0 hatcases=6 []
+theorem part done 0.6627202033996582
+q=9 case1 N=92: L=9.0000 a/lam=99.0000 mbar=1037
+q=9 case2 N=98: L=9.0000 a/lam=1049.0000 mbar=95.81
+b=10 NT=150 NM=160: failures=0 hatcases=6 []
+theorem part done 1.1026062965393066
+q=10 case1 N=112: L=10.0000 a/lam=120.0000 mbar=1372
+q=10 case2 N=119: L=10.0000 a/lam=1390.5000 mbar=116.3
+b=11 NT=160 NM=160: failures=0 hatcases=6 []
+theorem part done 1.289456844329834
+q=11 case1 N=134: L=11.0000 a/lam=143.0000 mbar=1773
+q=11 case2 N=142: L=11.0000 a/lam=1799.0000 mbar=138.8
+b=12 NT=160 NM=175: failures=0 hatcases=6 []
+theorem part done 1.8170087337493896
+q=12 case1 N=158: L=12.0000 a/lam=168.0000 mbar=2246
+q=12 case2 N=167: L=12.0000 a/lam=2280.5000 mbar=163.3
+b=13 NT=175 NM=175: failures=0 hatcases=6 []

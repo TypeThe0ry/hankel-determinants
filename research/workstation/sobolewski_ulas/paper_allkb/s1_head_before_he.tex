@@ -1,0 +1,42 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\emergencystretch=4em
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\XY}[2]{\mathcal{#1}\!\mathcal{#2}}
+\title[Singular Hankel matrices of the shifted sum of digits]{The singular Hankel matrices\\ of the shifted sum of digits in every base}
+\author{Yutian Fu}
+\address{UWCSEA Dover, Singapore}
+\date{24 December 2026 (draft)}
+\subjclass[2020]{Primary 11A63; Secondary 11C20, 15A15, 11B85}
+\keywords{sum of digits, Hankel determinant, $b$-adic valuation}
+\begin{document}
+\begin{abstract}
+Let $b\ge3$ and let $s_b(m)$ be the sum of the base-$b$ digits of $m$. For every shift $k\ge0$ we determine the orders $n$ at which the Hankel matrix $[s_b(i+j+k)]_{0\le i,j<n}$ is singular: apart from $(n,k)=(1,0)$, this happens if and only if, for some $l\ge1$, the remainders of $n$ and of $n+k$ modulo $b^l$ both lie in the interval $[b^{l-1}+2,\,b^l-b^{l-1}-1]$. This proves a conjecture of the author made on the basis of computations in bases $3$ to $8$, and answers, for the sum of digits in every base $b\ge3$, the question of Sobolewski and Ulas on the Hankel determinants of shifted digital sequences. The proof removes the last digit and treats all shifts at once. Three exact identities relate the bordered Hankel determinants of $s_b$ to those of the shifted valuation sequence $1+\nu_b(m)$; they reduce the nonvanishing to the positivity of an explicit rational function of a few ratios, which is proved by following the $b$-adic structure of the valuation matrices.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Sobolewski and Ulas~\cite{SU} studied the Hankel determinants of weighted binary sums of digits and asked for the Hankel determinants of the shifted sequences \cite[Problem~6.8]{SU}, for analogues in other bases \cite[Problem~6.7]{SU}, and for other digital sequences \cite[Problem~6.9]{SU}. For the base-$b$ sum of digits $s_b$ and $b\ge3$ the determinants $\det[s_b(i+j+k)]_{0\le i,j<n}$ vanish at many orders, and the question is to describe these orders. In this paper we do this for every base $b\ge3$ and every shift $k\ge0$.
+
+Throughout, $b\ge3$ is fixed, $c=b-1$, $\one$ is an all-ones vector, $U=\one\one^T$ an all-ones matrix of the appropriate size (not necessarily square), $\adj$ the adjugate, $[P]$ equals $1$ if the statement $P$ holds and $0$ otherwise, and empty determinants are $1$. Let
+\[ H^{(k)}_n=\bigl[s_b(i+j+k)\bigr]_{0\le i,j<n}\qquad(k\ge0,\ n\ge0). \]
+\begin{theorem}\label{main}
+Let $b\ge3$, $k\ge0$, $n\ge1$ and $(n,k)\ne(1,0)$. For $l\ge1$ let $\mathcal G_l$ be the set of integers $m\ge0$ whose remainder modulo $b^l$ lies in $[\,b^{l-1}+2,\ b^l-b^{l-1}-1\,]$. Then $\det H^{(k)}_n=0$ if and only if there is an $l\ge1$ such that $n\in\mathcal G_l$ and $n+k\in\mathcal G_l$.
+\end{theorem}
+For example, for $b=4$ the set $\mathcal G_1$ is empty, $\mathcal G_2$ is the set of $m\equiv6,7,8,9,10,11\pmod{16}$, and $\det H^{(16)}_{n}=0$ for these $n$, although $n+16$ lies in the next block of length $16$; for $b=5$, $\mathcal G_1$ is the set of $m\equiv3\pmod5$, so $\det H^{(5k')}_n=0$ for all $n\equiv3\pmod 5$.
+
+\subsection*{What was known}
+Theorem~\ref{main} was conjectured by the author in a companion manuscript~\cite{F3}, on the basis of exact computations in bases $3$ to $8$. There, the implication ``if'' was proved for all $b\ge3$ and $k\ge0$; the conjecture was proved for $k=0$ in~\cite{F2}, and in~\cite{F3} for $1\le k\le4$ and all $b\ge3$, for $k=5$ and $b\ge4$, for all $k<b$, and for $5\le k\le18$ and $b=3$, each by its own argument. In a further manuscript~\cite{F4} the case $b=3$ was settled for all $k$; the present paper extends the method of~\cite{F4} to every base and supersedes it. All three manuscripts are unpublished. We know of no other work on these determinants: a search on 24 December 2026 (arXiv, Zenodo, and works citing~\cite{SU}) found results on the binary case only (for instance~\cite{Sch1,Sch2}). The new result here is Theorem~\ref{main} for all $b\ge4$ and all $k\ge b$. The paper is self-contained; the result of Section~\ref{sec:if} is taken from~\cite{F3}, and we include its proof.
+
+\subsection*{Method}
+We remove the last base-$b$ digit, as in~\cite{F2,F3}, but we keep the shift as a variable, as in~\cite{F4}. Besides $H^{(k)}$ we use the shifted valuation matrices $W^{(t)}_n=[1+\nu_b(i+j+t+1)]_{0\le i,j<n}$ and the bordered determinants of both. For $W$, removing the last digit splits $W^{(t)}_n-U$ into blocks indexed by an involution of the residues modulo $b$; this gives the exact zero sets of all the determinants involved (Section~\ref{sec:W}). For $H$, removing the last digit expresses the determinants of level $k=bj+\tau$ and order $n=bq+\rho$ through those of the levels $j$, $j+1$ and the orders $q$, $q+1$ (Section~\ref{sec:red}); most of the work is in the case of two residues $\rho$, where the determinant becomes an explicit expression $P$ in the data of level $j+1$. Three identities (Lemma~\ref{borderall}) express the bordered determinants of $H^{(k)}$ through those of $W^{(k)}$; with them $P$ becomes an explicit rational function of a few ratios $\sigma=\one^TW^{-1}\one$ and $\theta=\det H/\one^T\adj(H)\one$ (Lemma~\ref{Fform}), whose positivity follows from the possible values of $\sigma$ and from a recursion along powers of $b$ (Proposition~\ref{posall}). The proof of Theorem~\ref{main} is then an induction on $n$ for all $k$ at once (Section~\ref{sec:proof}); its bookkeeping is a statement about base-$b$ digits (Lemma~\ref{book}).
+

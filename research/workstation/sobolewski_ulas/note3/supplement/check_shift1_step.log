@@ -1,0 +1,5 @@
+b=3 q<=30 failures: []
+b=4 q<=25 failures: []
+b=5 q<=22 failures: []
+b=6 q<=18 failures: []
+b=7 q<=15 failures: []

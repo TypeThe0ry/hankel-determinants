@@ -1,0 +1,20 @@
+ranges: KMAX 62 NMAX 125 pair m<= 62 q<= 123
+  Phi!=0 3375
+  Phi=0 4313
+  Phi=0 & d,e,D',T0!=0 481
+  case2 1441
+  main full 7874
+  main k<=40,n<=90 3689
+  pair identities 7688
+  red7 3q 532
+  red7 3q+1 553
+  red7 3q+2 541
+  red8 3p 516
+  red8 3q+1 572
+  red8 3q+2 525
+  sigvals 4326
+  theta>0 3441
+  tri(a) exact sign 1660
+  tri(b) 840
+min P/Phi margins {'mu2s0': 1.0, 'mu2s1': 1.5, 'mu1': 2.0}
+ERRORS 0

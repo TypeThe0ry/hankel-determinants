@@ -1,0 +1,21 @@
+#!/bin/bash
+# wait for the running (old) chain to finish round 73 and stop at its next loop top, then relaunch the new chain.sh
+cd /data/projects/shallit9_ideas || exit 1
+OLD=$(cat CHAIN_PID)
+touch CHAIN_STOP
+echo "$(date -Is) handoff: CHAIN_STOP set, waiting for old chain $OLD" >> handoff.log
+while kill -0 "$OLD" 2>/dev/null; do sleep 10; done
+echo "$(date -Is) old chain gone" >> handoff.log
+# nothing may run under any round dir
+for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+  busy=0; for p in /proc/[0-9]*; do c=$(readlink "$p/cwd" 2>/dev/null); case "$c" in /data/scratch/s9codex_*) busy=1;; esac; done
+  [ $busy = 0 ] && break; sleep 10
+done
+[ $busy = 1 ] && { echo "$(date -Is) round dir still busy, abort relaunch" >> handoff.log; exit 1; }
+for r in 68 72; do ./archive_round.sh /data/scratch/s9codex_r$r delete >> handoff.log 2>&1; done
+# archive the finished round 73 (keep local as PREV)
+./archive_round.sh /data/scratch/s9codex_r73 keep >> handoff.log 2>&1
+rm -f CHAIN_STOP CHAIN_STALLED CHAIN_STALLED_DISK CHAIN_STOPPED_BY_ROUND
+setsid nohup ./chain.sh > chain.stdout 2>&1 < /dev/null &
+sleep 15
+echo "$(date -Is) new chain PID $(cat CHAIN_PID 2>/dev/null)" >> handoff.log

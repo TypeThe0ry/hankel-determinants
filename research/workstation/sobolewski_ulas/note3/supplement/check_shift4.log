@@ -1,0 +1,7 @@
+b=4: orders up to 132: (T),(J),(A) ok; (B) at 6 pairs; (C) ok, 7 explicit orders
+b=5: orders up to 130: (T),(J),(A) ok; (B) at 6 pairs; (C) ok, 11 explicit orders
+b=6: orders up to 80: (T),(J),(A) ok; (B) at 2 pairs; (C) ok, 7 explicit orders
+b=7: orders up to 60: (T),(J),(A) ok; (B) at 2 pairs; (C) ok, 7 explicit orders
+b=8: orders up to 70: (T),(J),(A) ok; (B) at 2 pairs; (C) ok, 7 explicit orders
+b=3: orders up to 124: Lemma 8.7 at 30 orders, Lemma 8.8 at 7 orders, Proposition 8.11 at 15 orders, theorem ok
+ALL CHECKS PASSED

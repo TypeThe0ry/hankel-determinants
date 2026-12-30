@@ -1,0 +1,193 @@
+\appendix
+\section{Enclosure estimates and the bounded scalar-germ search}\label{app:enclosure}
+\subsection{Fixed-data Mahler enclosure}
+Let $F$ be a fixed $d$-component analytic germ at zero with a fixed
+backward system $F(z)=B(z)F(z^k)$, where $k\ge2$ and $B$ is a rational
+matrix over a fixed number field $K$. Let $\alpha\in K$, $0<|\alpha|<1$, and assume
+$B$ has no poles on $x_j=\alpha^{k^j}$ for $j\ge0$. The backward
+steps require defined matrix entries at the orbit points. Given a fixed
+algebraic Taylor jet and certified local bounds as specified below, one
+can enclose $F_i(\alpha)$ to absolute error $2^{-P}$ in $O(M(P))$ bit
+operations. The field (including the jet coefficients and the chosen
+embedding), system, point, and certified bounds are fixed as $P$ grows.
+For the integer multiplication bound $M$, assume $M(n)/n$ is
+nondecreasing up to a constant and
+$M(cn)=O_c(M(n))$ for each fixed $c>0$. For a forward system take
+$B=A^{-1}$; absence of poles of $A$ alone is not sufficient. The
+ordered product, geometric height bound and Liouville estimate are established ingredients
+\cite[\S 2.2, eq.~(2), and \S 2.3, Step (LB)]{afnishioka};
+we use them to derive the certified precision-dependent bit bound.
+Formal series and solution algorithms address the separate problem of
+computing Taylor truncations \cite[\S\S 1.1 and 2]{cddm2018}.
+
+\begin{proof}[Proof of the enclosure estimates]
+On each compact subdisk of the unit disk, choose $m$ so that
+$z^{k^m}$ lies in the disk of the prescribed germ. The meromorphic
+function $B(z)\cdots B(z^{k^{m-1}})F(z^{k^m})$ agrees with the germ
+near zero by its backward identity. The identity theorem makes these
+functions agree on overlaps. At $\alpha$ each backward factor is
+analytic at its corresponding orbit point, so the product gives the
+continuation value of that germ.
+
+Write $\rho=|\alpha|$ and let $s\ge0$ bound the pole orders of $B$ at
+zero. Supply the exact Taylor polynomial $T$ through degree $J-1$
+with $J>s/(k-1)$. A certified bound $M_R$ for $\|F\|$ on a larger
+circle $|z|=R$ gives $K_0=2M_R/R^J$ on $|z|\le R/2$ by Cauchy's
+estimate. Alternatively, choose a rational $0<r<1$ inside the germ disk
+with $z^sB(z)$ analytic on $|z|\le r$. Use the maximum norm and its
+induced row-sum matrix norm. Certify a bound
+\[
+ q_r=\sup_{|z|\le r}\|z^s B(z)\|\,r^{(k-1)J-s}<1.
+\]
+Verify algebraically that $D(z)=B(z)T(z^k)-T(z)$ vanishes to order at
+least $J$. The strict inequality on $J$ gives this order for the true
+jet. Bound $\|D(z)/z^J\|$ by $D_r$ on the disk. These rational bounds
+can be certified by coefficient majorants on a sufficiently small
+disk, using a lower bound from the nonzero constant term of each
+denominator after cancellation. In the norm $\sup\|E(z)/z^J\|$ the map
+$E\mapsto B(z)E(z^k)$ has norm at most $q_r$. Since $E=F-T$ satisfies
+$E=D+B(z)E(z^k)$, any positive $K_0\ge D_r/(1-q_r)$ certifies
+$\|F(z)-T(z)\|\le K_0|z|^J$. The input includes the prescribed jet.
+
+Bound $\|z^sB(z)\|$ near zero and certify the finitely many earlier
+values of $\|x_j^sB(x_j)\|$ separately. Take $C\ge1$ to dominate all
+these bounds. Then $\|B(x_j)\|\le C\rho^{-s k^j}$ for all $j$. For
+$a\in\mathbb Q$ with $0<a\le -\log_2\rho$, set
+$a_{\mathrm{eff}}=a(J-s/(k-1))>0$. With the factors in the indicated order,
+\[
+\begin{aligned}
+  \widehat F &= B(x_0)\cdots B(x_{m-1})T(x_m),\\
+  \|F(\alpha)-\widehat F\|
+     &\le K_0 C^m\rho^{Jk^m-s(k^m-1)/(k-1)}\\
+     &\le 2^{u+vm-a_{\mathrm{eff}}k^m},
+\end{aligned}
+\]
+where $u,v\ge0$ are fixed certified rational upper bounds on the binary
+logarithms of $K_0,C$. Fix an index $m_0$ beyond which the orbit is in
+the disk, using $|x_m|\le 2^{-a k^m}$. Choose the first $m\ge m_0$
+with $a_{\mathrm{eff}}k^m\ge P+2+u+vm$. The cutoff uses only
+polylogarithmic work in $P$ and gives $k^m=\Theta(P)$.
+
+For exact arithmetic choose an integral primitive element $\theta$ of
+$K$, using integer coordinates in $\mathbb Z[\theta]$. Write
+$x_j=u_j/v_j$ with $u_j\in\mathbb Z[\theta]$ and $v_j\in\mathbb Z$;
+power both by $k$ at each step without cancelling. Their coordinate
+heights (binary logarithms of the maximum absolute coefficient, with
+zero height below one) are $O(k^j)$: multiplication in the fixed basis
+adds heights up to a fixed constant. First reduce each rational entry
+over $K[z]$, then take the least common multiple of the reduced
+denominators. It is nonzero on the orbit by the pole hypothesis.
+Clear fixed field-coefficient denominators of the resulting numerator
+matrix and common denominator to work in $\mathbb Z[\theta]$.
+Homogeneous
+evaluation at $(u_j,v_j)$ gives a cleared numerator and denominator
+of height at most $Hk^j+O(1)$ for a fixed $H$. The preceding ordered
+prefix has height at most $H(k^j-1)/(k-1)+O(j)$, by adding the
+leaf heights and a fixed matrix-product overhead per update. Thus
+orbit powering, leaf construction, and prefix updates cost $O(M(k^j))$
+per stage. The terminal jet and its multiplication by the prefix cost
+$O(M(k^m))$. Since $M(k^j)=O(k^{j-m}M(k^m))$ for $j\le m$, summing the
+stage costs gives $O(M(P))$.
+
+The resulting coordinate is an exact ratio $a_*/b_*$ of algebraic
+integers of coordinate height $O(P)$. Choose $c$ such that all conjugate
+moduli of $b_*$ are at most $2^{cP}$. Its nonzero integer norm gives
+$|\sigma(b_*)|\ge 2^{-(g-1)cP}$, where $g=[K:\mathbb Q]$ and $\sigma$
+is the selected embedding. Refine the isolating region of $\sigma(\theta)$
+and evaluate $a_*$ and $b_*$ with outward bounds. If $a',b'$ approximate
+the embedded numerator and denominator $a_0,b_0$, choose the guard
+precision so the denominator ball excludes zero and
+\[
+ \left|\frac{a'}{b'}-\frac{a_0}{b_0}\right|
+ \le \frac{|a'-a_0|}{|b'|}
+      +\frac{|a_0|\,|b'-b_0|}{|b'|\,|b_0|}
+\]
+and division rounding together cost at most $2^{-P-2}$ in error.
+The fixed-degree polynomial bounds and Lipschitz constants are
+$2^{O(P)}$, so linear working precision suffices. Certified precision
+doubling in a fixed isolating region, interval evaluation and fast
+division cost $O(M(P))$. Add the terminal jet error to the embedding
+and division error, using modulus bounds for a complex embedding. The
+complexity is for fixed-data absolute enclosures. Exact decimal
+rounding additionally requires separation from the relevant radix
+boundary, and writing a decimal string has its own cost.
+\end{proof}
+
+\subsection{Bounded scalar-germ search}\label{cl:mah-bounded-exclusion}
+The census tested \numdata{mah-equations}{499,404} normalized equations,
+representing \numdata{mah-distinct-germs}{498,770} distinct nonconstant
+Taylor germs. It used the scalar box
+\[
+  f(z)=B(z)f(z^k)+C(z)f(z^{k^2})+R(z),\qquad k\in\{2,3\},
+\]
+where $B,C\in\mathbb Z[z]$ have degree at most two and coefficient
+height at most three, $(B,C)\ne(0,0)$, and
+$R\in\{0,z,z/(1-z)\}$. The initial value is $f(0)=0$ when $R\ne0$;
+the homogeneous tier keeps only the nonzero normalized branch
+$B(0)+C(0)=1$, $f(0)=1$.
+
+The \numdata{mah-single-tests}{5,493,444} single-value tests use the
+points $\pm 1/2,\pm 1/3,\pm 2/3,\pm 1/4,\sqrt{2}-1$,
+$(\sqrt{5}-1)/2,\sqrt{3}/3$. The
+\numdata{mah-vector-tests}{499,404} orbit-vector tests use $\alpha=1/2$
+and the next iterate if $C=0$, or the next two iterates otherwise
+(including the skipped-middle-shift tier).
+These test counts retain repeated germs and constant germs. Each test
+appends $1$ and the targets
+$\pi,\pi^{-1},\pi^2,\pi^{-2},\sqrt{\pi},\log 2,e$. All tests are
+\emph{target-negative}: every integer relation of height at most
+$L=\numdata{mah-search-height}{1,000,000}$ has zero coefficients on
+all seven targets. The height is the maximum absolute coefficient over
+the entire vector, including the coefficient on $1$.
+\numdata{mah-single-zero-relations}{5,484,801} singles have no nonzero
+bounded relation. The remaining singles and all orbit-vector tests
+retain target-free spans. The conclusion is confined to the tested box.
+
+For the enclosure, subtract $f(0)$ and use the norm weighted by
+$|z|^{-1}$ on $|z|\le 1/16$. The operator has norm bounded by
+$3(1+r+r^2)(r+r^3)<1/4$ at $r=1/16$. The inhomogeneous term has
+weighted norm at most $6(1+r)+1/(1-r)$, so
+$|f(z)-f(0)|\le128|z|$ is a valid terminal bound. Propagate both
+terminal balls backward with the defining equation, without division
+by either shift coefficient. Arb enclosures certify $|Sv_i-r_i|<1$
+for each rounded entry at scale $S=10^{\numdata{mah-search-scale-exponent}{510}}$.
+An exact relation $a\cdot v=0$ with $\|a\|_\infty\le L$ yields a
+graph-lattice vector $(a,a\cdot r)$ of squared norm at most $L^2n(n+1)$
+for $n$ entries. LLL proposes a basis. Check graph membership and
+determinant $\pm1$ of the coefficient block exactly. Ratios of
+successive Gram determinants give the squared orthogonal lengths. A
+short vector's last nonzero basis index must have squared orthogonal
+length at most the norm bound. The prefix through the last eligible
+index therefore spans every bounded relation. A target-negative
+certificate requires every row in that prefix to have zero target
+coefficients.
+
+The faster dual test uses an LLL proposal $q>0$ and computes exact
+centered residues for the shared constant entries. If their absolute
+sum is $E_0$, $s$ germ columns remain, and the coefficient cap is $K$,
+a projected relation must have residual of magnitude less than
+$KW$, modulo $S$, for $W=(8+s)q+E_0$. For $s=1$, the test checks
+$2K^2W<S$ and exhausts the continued-fraction convergents including
+denominator-one endpoints. For $s=2$, weighted graph membership and
+determinant $W^sS$ certify the basis, then the Gram bound rules out a
+nonzero projected vector. It checks the constant-only case separately
+at the same cap. In orbit tests, eliminate the first germ coefficient
+using the exact recurrence row. Enlarge the cap by the sum of the
+absolute pivot and the maximum absolute remaining entry in that row,
+including the constant column. An inconclusive dual test falls back to
+the full lattice certificate.
+
+Exact row replay uses orbit algebra, rational substitution, and
+symbolic row-space checks. In the rational projection, write
+$\mathcal T f(z)=f(z^k)$ and factor
+$1-B\mathcal T-C\mathcal T^2=(1-p\mathcal T)(1-q\mathcal T)$ using
+$B=p+q$ and $C=-p(z)q(z^k)$. Then $h=(1-q\mathcal T)f$ satisfies
+$h(z)=p(z)h(z^k)+R(z)$. Verify that the proposed rational expression
+is analytic at zero, satisfies this equation by substitution, and has
+constant term $(1-q(0))f(0)$. Since $p$ is polynomial and $k\ge2$, an
+analytic solution is unique for this constant term. Otherwise the
+nonzero difference $u$ of two solutions would have some vanishing order
+$r\ge1$, while $u(z)=p(z)u(z^k)$ forces vanishing order at least $kr>r$.
+This identifies the rational expression with $h$. Verify the specialized
+row by exact backward substitution. A numerical residual enclosing zero
+is insufficient to certify an identity.

@@ -1,0 +1,13 @@
+=== Lemma H6: T, theta, zero sets, h_{3u+2}, last entries; u < 27 ===
+ok 0.5 s
+=== Lemma W6 (exact signs, q<45; zero sets n<135) and last entries of W5 (q<40) ===
+ok 2.4 s
+=== reduction formulas for k=16,17,18, n<75 ===
+ok 2.8 s
+=== the cases of P^(6,mu)_q/Phi^(6)_q, q=3u+rho', u < 27 ===
+ok 90 cases 2.8 s
+=== Theorems for k=16,17,18, n<400 (mod 2^61-1), and the set of k=18 against Conjecture rule ===
+ok 57.5 s
+=== case lists, n<300000 ===
+ok 77.1 s
+all checks passed

@@ -1,0 +1,78 @@
+\section{Removing the last digit}\label{sec:red}
+Let $n\ge1$, $n=3q+\rho$ with $\rho\in\{0,1,2\}$. We sort the indices $i<n$ by $r=i\bmod3$ and then by $i'=\lfloor i/3\rfloor$; class $r$ has $n_r=q+[r<\rho]$ elements, so $(n_0,n_1,n_2)=(q,q,q)$, $(q+1,q,q)$, $(q+1,q+1,q)$ for $\rho=0,1,2$. Let $F=I-E$, where $E$ has the entry $1$ in the position (index $3i'+r$, index $3i'+r-1$) for $r=1,2$ and $3i'+r<n$. Then $\det F=1$, and $F\one=\hat e$ is the indicator vector of class $0$. Multiplying by $F$ on the left subtracts from each row of class $r\in\{1,2\}$ the row of class $r-1$ with the same $i'$ (this row exists, as $n_{r-1}\ge n_r$), using the original rows.
+\begin{lemma}\label{ops}
+Let $k=3j+\tau$ with $j\ge0$, $\tau\in\{0,1,2\}$. In the sorted order, $FH^{(k)}_nF^T$ is the matrix $X_\tau$ whose block in row class $r$ and column class $r'$ is, with $W=W^{(j)}$ and $a=\tau+r+r'$,
+\[ H^{(j)}_{n_0}+\tau U\ \ (r=r'=0),\qquad U-c\,[a=3]\,W\ \ (r=0<r'\text{ or }r'=0<r), \]
+\[ -c\bigl([a=3]-[a=4]\bigr)W-c\bigl([a=6]-[a=7]\bigr)W^{(j+1)}\qquad(r,r'\ge1), \]
+each of the size $n_r\times n_{r'}$. Moreover $F(H^{(k)}_n+yU)F^T=X_\tau+y\,\hat e\hat e^T$, so $h^{(k)}_n=\det X_\tau$ and $T^{(k)}_n=\hat e^T\adj(X_\tau)\hat e$ is the coefficient of $y$ in $\det(X_\tau+y\hat e\hat e^T)$.
+\end{lemma}
+\begin{proof}
+For $i=3i'+r$, $j''=3j'+r'$ and $z=i'+j'+j$ we have $s_3(i+j''+k)=s_3(3z+\tau+r+r')$, and $s_3(z)$ is the entry of $H^{(j)}$ in the position $(i',j')$, while $w(z+1)$ and $w(z+2)$ are those of $W^{(j)}$ and $W^{(j+1)}$. For $1\le a\le6$ we have $s_3(3z+a)=s_3(z+\lfloor a/3\rfloor)+(a\bmod3)$, and $s_3(z+1)=s_3(z)+3-c\,w(z+1)$ gives
+\[ s_3(3z+a)-s_3(3z+a-1)=1-c\,[a=3]\,w(z+1)-c\,[a=6]\,w(z+2)\qquad(1\le a\le6). \]
+The block $(0,0)$ is $[s_3(3z+\tau)]=H^{(j)}+\tau U$. The block $(0,r')$ with $r'\ge1$ becomes the difference of the last display at $a=\tau+r'\in[1,4]$, and symmetrically. The block $(r,r')$ with $r,r'\ge1$ becomes the difference of the last display at $a$ and at $a-1$, where $2\le a\le6$. The last claims hold because $F\one=\hat e$, and by Lemma~\ref{tools}(ii).
+\end{proof}
+Explicitly, with $W=W^{(j)}$ and $W'=W^{(j+1)}$ and the classes in the order $0,1,2$,
+\[ X_0=\begin{pmatrix}H^{(j)}+0U&U&U\\ U&0&-cW\\ U&-cW&cW\end{pmatrix},\quad X_1=\begin{pmatrix}H^{(j)}+U&U&U-cW\\ U&-cW&cW\\ U-cW&cW&0\end{pmatrix},\quad X_2=\begin{pmatrix}H^{(j)}+2U&U-cW&U\\ U-cW&cW&0\\ U&0&-cW'\end{pmatrix}. \]
+
+\subsection{Two classes}
+For $j\ge0$, $\mu\in\{1,2\}$, a number $t$, and $n'\le n_0\le n'+1$ let
+\[ K^{\mu}_t(n_0,n')=\begin{pmatrix}H^{(j)}_{n_0}+tU&\mu U-c\,W^{(j)}_{n_0\times n'}\\ \mu U-c\,W^{(j)}_{n'\times n_0}&c\,W^{(j)}_{n'}\end{pmatrix}. \]
+For $m\ge1$ and $q\ge0$ we use the abbreviations of Section~\ref{sec:pair}: $d=D^{(m-1)}_q$, $e=D^{(m-1)}_{q+1}$, $G=G^{(m-1)}_q$, $h_i=h^{(m)}_{q+i}$, $T_i=T^{(m)}_{q+i}$, $\gamma=\gamma^{(m)}_q$, and
+\begin{gather*}
+\Phi^{(m)}_q=d\,T_1+c\,e\,T_0,\\
+P^{(m,\mu)}_q(x)=d\,h_1+c\,e\,h_0+\bigl((x+2\mu-3)d-\tfrac{\mu^2}cS^{(m-1)}_q\bigr)T_1+c\bigl((x+2\mu-3)e-\tfrac{\mu^2}cS^{(m-1)}_{q+1}\bigr)T_0-2\mu\,G\gamma,
+\end{gather*}
+so that $P^{(m,\mu)}_q(x)=P^{(m,\mu)}_q(0)+x\,\Phi^{(m)}_q$.
+\begin{lemma}\label{Kmu}
+Let $j\ge0$ and $m=j+1$. \textup{(A)} For $q\ge0$, $\det K^\mu_t(q+1,q)=c^q\,P^{(m,\mu)}_q(t)$.
+\textup{(B)} For $p\ge0$, $\det K^\mu_t(p,p)=c^p\bigl(D^{(j)}_p\,h^{(m)}_p+\bigl((t+2\mu-3)D^{(j)}_p-\frac{\mu^2}c\,S^{(j)}_p\bigr)T^{(m)}_p\bigr)$; if $D^{(j)}_p\ne0$, this is $c^pD^{(j)}_p\bigl(h^{(m)}_p+\lambda T^{(m)}_p\bigr)$ with $\lambda=t+2\mu-3-\frac{\mu^2}c\sigma^{(j)}_p$.\\
+In both cases the coefficient of $t$ is $c^q\Phi^{(m)}_q$ resp.\ $c^pD^{(j)}_pT^{(m)}_p$.
+\end{lemma}
+\begin{proof}
+Let $X$ and $Y$ be symmetric matrices of order $q+1$ (resp.\ $p$) with independent entries, put in the places of $W^{(j)}_{q+1}$ and $H^{(m)}_{q+1}$; accordingly $W^{(j)}$ and $H^{(m)}$ of smaller order are replaced by leading submatrices, $H^{(j)}$ by $Y-3U+cX$ (see \eqref{HtoH}), and $D,S,G,h,T,\gamma$ by the corresponding expressions. The claims are polynomial identities in the entries of $X$ and $Y$, the relations \eqref{jacall} hold by Lemma~\ref{tools}(iii), and we may assume that $D^{(j)}_q$ (resp.\ $D^{(j)}_p$) and $h^{(m)}_{q+1}$ are not zero. Write $W=W^{(j)}$, $D_r=D^{(j)}_r$, $\sigma=\sigma^{(j)}_q$.
+
+(A) Let $R=W_{(q+1)\times q}$ and $e=e_q$. The first $q$ rows of $R$ form $W_q$; with its last row $\ell^T$ we have $G=\det\begin{psmallmatrix}W_q&\one\\ \ell^T&1\end{psmallmatrix}=D_q(1-\ell^TW_q^{-1}\one)$, hence, with $g=G/D_q$ and $\delta=D_{q+1}/D_q$, $RW_q^{-1}\one=\one-g\,e$ and $RW_q^{-1}R^T=W_{q+1}-\delta\,ee^T$. The Schur complement of $cW_q$ in $K^\mu_t(q+1,q)$ is
+\[ H^{(j)}_{q+1}+tU-\tfrac1c(\mu U-cR)W_q^{-1}(\mu U-cR^T)=H^{(m)}_{q+1}+\lambda U-\mu g\,(\one e^T+e\one^T)+c\,\delta\,ee^T, \]
+with $\lambda=t+2\mu-3-\frac{\mu^2}c\sigma$, by \eqref{HtoH} and $UW_q^{-1}U=\sigma U$, $UW_q^{-1}R^T=U-g\,\one e^T$. Write it as $H^{(m)}_{q+1}+V\beta V^T$ with $V=[\one\ e]$ and $\beta=\begin{psmallmatrix}\lambda&-\mu g\\ -\mu g&c\delta\end{psmallmatrix}$. With $\Gamma=V^T\adj(H^{(m)}_{q+1})V=\begin{psmallmatrix}T_1&\gamma\\ \gamma&h_0\end{psmallmatrix}$ (Lemma~\ref{tools}(iii)) and $\det\Gamma=h_1T_0$ (by \eqref{jacall}), its determinant is $h_1\det(I+h_1^{-1}\beta\Gamma)=h_1+\operatorname{tr}(\beta\Gamma)+\det\beta\cdot T_0$, that is,
+\[ h_1+\lambda T_1+c\delta(h_0+\lambda T_0)-2\mu g\gamma-\mu^2g^2T_0 . \]
+Multiply by $\det(cW_q)=c^qD_q$. Since $D_qg^2=S^{(j)}_{q+1}-D_{q+1}\sigma$ by \eqref{jacall}, $D_q(c\delta\lambda-\mu^2g^2)=c\bigl((t+2\mu-3)D_{q+1}-\frac{\mu^2}cS^{(j)}_{q+1}\bigr)$, and $D_q\lambda=(t+2\mu-3)D_q-\frac{\mu^2}cS^{(j)}_q$; this gives $c^qP^{(m,\mu)}_q(t)$.
+
+(B) The Schur complement of $cW_p$ is $H^{(j)}_p+tU-\frac1c(\mu U-cW_p)W_p^{-1}(\mu U-cW_p)=H^{(m)}_p+\lambda U$ with $\lambda=t+2\mu-3-\frac{\mu^2}c\sigma^{(j)}_p$, by \eqref{HtoH}; Lemma~\ref{rk1} gives the claim.
+\end{proof}
+
+\subsection{The three levels}
+\begin{proposition}\label{levels}
+Let $j\ge0$, $m=j+1$, $n=3q+\rho\ge1$, and write $D=D^{(j)}$, $S=S^{(j)}$, $\sigma=\sigma^{(j)}$, $D'=D^{(j+1)}$, $\sigma'=\sigma^{(j+1)}$, $G=G^{(j)}$.\\
+\textup{(a) Level $3j$.} With $\epsilon=(-1)^q$,
+\begin{gather*}
+h^{(3j)}_{3q}=\epsilon c^{2q}\bigl(D_q^2h^{(j)}_q+\tfrac3cD_qS_qT^{(j)}_q\bigr),\quad T^{(3j)}_{3q}=\epsilon c^{2q}D_q^2T^{(j)}_q,\\
+h^{(3j)}_{3q+1}=\epsilon c^{2q}\bigl(D_q^2h^{(j)}_{q+1}+\tfrac3cD_qS_qT^{(j)}_{q+1}\bigr),\quad T^{(3j)}_{3q+1}=\epsilon c^{2q}D_q^2T^{(j)}_{q+1},\\
+h^{(3j)}_{3q+2}=\pm c^{2q}\,T^{(j)}_{q+1}G_q^2,\qquad T^{(3j)}_{3q+2}=0.
+\end{gather*}
+\textup{(b) Level $3j+1$.} If the factor $D$ shown is not zero, then, with the same sign in $h$ and $T$ on each line,
+\begin{gather*}
+h^{(3j+1)}_{3q}=\pm c^{2q}D_q^2\bigl(h^{(m)}_q+(2-\tfrac32\sigma_q)T^{(m)}_q\bigr),\qquad T^{(3j+1)}_{3q}=\pm c^{2q}D_q^2T^{(m)}_q,\\
+h^{(3j+1)}_{3q+1}=\pm c^{2q}D_qP^{(m,2)}_q(1+\tfrac12\sigma_q),\qquad T^{(3j+1)}_{3q+1}=\pm c^{2q}D_q\Phi^{(m)}_q,\\
+h^{(3j+1)}_{3q+2}=\pm c^{2q+1}D_{q+1}P^{(m,2)}_q(1+\tfrac12\sigma_{q+1}),\qquad T^{(3j+1)}_{3q+2}=\pm c^{2q+1}D_{q+1}\Phi^{(m)}_q.
+\end{gather*}
+\textup{(c) Level $3j+2$.} If the factors $D$, $D'$ shown are not zero, then, with the same sign in $h$ and $T$ on each line,
+\begin{gather*}
+h^{(3j+2)}_{3q}=\pm c^{2q}D'_qD_q\bigl(h^{(m)}_q+\lambda T^{(m)}_q\bigr),\ \ \lambda=1+\tfrac12(\sigma'_q-\sigma_q),\qquad T^{(3j+2)}_{3q}=\pm c^{2q}D'_qD_qT^{(m)}_q,\\
+h^{(3j+2)}_{3q+1}=\pm c^{2q}D'_qP^{(m,1)}_q(2+\tfrac12\sigma'_q),\qquad T^{(3j+2)}_{3q+1}=\pm c^{2q}D'_q\Phi^{(m)}_q,\\
+h^{(3j+2)}_{3q+2}=\pm c^{2q+1}D'_qD_{q+1}\bigl(h^{(m)}_{q+1}+\lambda'T^{(m)}_{q+1}\bigr),\ \ \lambda'=1+\tfrac12(\sigma'_q-\sigma_{q+1}),\qquad T^{(3j+2)}_{3q+2}=\pm c^{2q+1}D'_qD_{q+1}T^{(m)}_{q+1}.
+\end{gather*}
+In particular, in (a), if $D_q\ne0$ and $T^{(j)}_{n_0}\ne0$ ($n_0=q$ resp.\ $q+1$), then $\theta^{(3j)}_{3q+\rho}=\theta^{(j)}_{n_0}+\frac3c\sigma_q$ for $\rho=0,1$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{ops} it suffices to compute $\det(X_\tau+y\hat e\hat e^T)$; the matrix $X_\tau+y\hat e\hat e^T$ is $X_\tau$ with $H^{(j)}_{n_0}+yU$ in place of $H^{(j)}_{n_0}$, and $T$ is the coefficient of $y$. So in each case the sign and the power of $c$ in front of $T$ are those in front of $h$.
+
+(a) Let $C=\begin{psmallmatrix}0&-cW_{n_1\times n_2}\\ -cW_{n_2\times n_1}&cW_{n_2}\end{psmallmatrix}$ be the lower right part of $X_0$, $W=W^{(j)}$. If $n_1=n_2=q$ ($\rho=0,1$), both sides are polynomials in the entries of independent symmetric matrices put in the places of $W_q$ and $H^{(j)}_{n_0}$, so we may assume $D_q\ne0$. Then $\det C=(-1)^qc^{2q}D_q^2$ and $C^{-1}=-\frac1c\begin{psmallmatrix}W_q^{-1}&W_q^{-1}\\ W_q^{-1}&0\end{psmallmatrix}$; the off-diagonal blocks of $X_0$ in row class $0$ are $\one\one^T$, and the three nonzero blocks of $C^{-1}$ give $-\frac1c\sigma_q$ each, so the Schur complement of $C$ in $X_0+y\hat e\hat e^T$ is $H^{(j)}_{n_0}+(y+\frac3c\sigma_q)U$. Lemma~\ref{rk1} gives the formulas. If $\rho=2$, then $n_0=n_1=q+1$, $n_2=q$, and Lemma~\ref{tools}(i) gives $\det(X_0+y\hat e\hat e^T)=\det(H^{(j)}_{q+1}+yU)\det C-\one^T\adj(H^{(j)}_{q+1}+yU)\one\cdot\one^T\adj(C)\one$. The first $q+1$ rows of $C$ are supported on $q$ columns, so $\det C=0$, and the second term does not depend on $y$ (Lemma~\ref{rk1}); so $T^{(3j)}_{3q+2}=0$. Finally $-\one^T\adj(C)\one=\det\begin{psmallmatrix}C&\one\\ \one^T&0\end{psmallmatrix}$; its first $q+1$ rows are supported on the $q$ columns of class $2$ and the border column, so it is $\pm\det[\,-cW_{(q+1)\times q}\mid\one\,]\cdot\det\begin{psmallmatrix}-cW_{q\times(q+1)}\\ \one^T\end{psmallmatrix}=\pm c^{2q}G_q^2$.
+
+(b) The block of $X_1$ in the classes $(1,1)$ is $-cW_{n_1}$, with determinant $(-c)^{n_1}D_{n_1}\ne0$. Ordering the classes as $1,0,2$ (a simultaneous permutation of rows and columns) and taking the Schur complement of this block in $X_1+y\hat e\hat e^T$, we must add $\frac1c\begin{psmallmatrix}U\\ cR^T\end{psmallmatrix}W_{n_1}^{-1}\begin{pmatrix}U&cR\end{pmatrix}$ to the blocks of the classes $0,2$, where $R=W_{n_1\times n_2}$ is the first $n_2$ columns of $W_{n_1}$. Since $UW_{n_1}^{-1}U=\sigma_{n_1}U$, $W_{n_1}^{-1}R$ consists of the first $n_2$ columns of the identity, and $R^TW_{n_1}^{-1}R=W_{n_2}$, we add $\frac1c\sigma_{n_1}U$, $U$, $U$ and $cW_{n_2}$ to the blocks $(0,0)$, $(0,2)$, $(2,0)$, $(2,2)$ (the block $(0,0)$ has $n_0$ rows and the blocks $U$ have the appropriate sizes). The result is $K^2_{1+y+\frac1c\sigma_{n_1}}(n_0,n_2)$. For $\rho=0$ ($n_1=q$, $(n_0,n_2)=(q,q)$) Lemma~\ref{Kmu}(B) with $\mu=2$, $t=1+\frac12\sigma_q$ gives $\lambda=2-\frac32\sigma_q$; for $\rho=1$ ($n_1=q$, $(n_0,n_2)=(q+1,q)$) and $\rho=2$ ($n_1=q+1$, $(n_0,n_2)=(q+1,q)$) Lemma~\ref{Kmu}(A) with $\mu=2$ gives $c^qP^{(m,2)}_q(1+\frac12\sigma_{n_1}+y)$. The powers of $c$ are $c^{n_1}\cdot c^{n_2}$.
+
+(c) In $X_2$, the class $2$ meets the other classes only through the block $U=\hat e\one^T$ of row class $0$ (and its transpose). With $M(x)=K^1_x(n_0,n_1)$, which is the matrix of the classes $0,1$ of $X_2$ for $x=2$, Lemma~\ref{tools}(i) and Lemma~\ref{rk1} give
+\[ \det(X_2+y\hat e\hat e^T)=(-c)^{n_2}\Bigl(D'_{n_2}\det M(2+y)+\tfrac1cS^{(j+1)}_{n_2}E\Bigr),\qquad E=\hat e^T\adj(M(x))\hat e, \]
+since $\det(-cW'_{n_2})=(-c)^{n_2}D'_{n_2}$ and $\one^T\adj(-cW'_{n_2})\one=(-c)^{n_2-1}S^{(j+1)}_{n_2}$. By Lemma~\ref{tools}(ii), $\det M(x)$ is a polynomial of degree at most one in $x$ with leading coefficient $E$, so for $D'_{n_2}\ne0$ this is $(-c)^{n_2}D'_{n_2}\det M(2+\frac12\sigma'_{n_2}+y)$. The class sizes are $(n_0,n_1)=(q,q)$, $(q+1,q)$, $(q+1,q+1)$ and $n_2=q,q,q$ for $\rho=0,1,2$, and Lemma~\ref{Kmu} with $\mu=1$ gives the three lines: (B) with $p=q$ and $\lambda=2+\frac12\sigma'_q+2-3-\frac12\sigma_q$; (A) with $q$; (B) with $p=q+1$. The powers of $c$ are $c^{n_2}\cdot c^{n_1}$.
+
+The formula for $\theta^{(3j)}$ follows from (a).
+\end{proof}

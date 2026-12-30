@@ -1,0 +1,4 @@
+R 100 tail<= 1.0721261933235734e-15 M<= 0.22360679774998005 C<= 0.7634413615167995
+states 14 unresolved 0
+acyclic True elementary paths (bottom-first) [(2,)]
+CERTIFIED

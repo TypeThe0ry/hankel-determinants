@@ -1,0 +1,42 @@
+================ b = 6
+  factor list check done (tau, C), (d,t) side check done
+   x**2 - x + 1 : real roots []  rational: []  in I: []
+   x**2 + 3*x + 3 : real roots []  rational: []  in I: []
+   x**4 + 9*x**2 - 2*x - 9 : real roots [-0.8638, 1.048]  rational: []  in I: []
+   x**2 + 4*x + 10 : real roots []  rational: []  in I: []
+   3*x**2 + 1 : real roots []  rational: []  in I: []
+   2 - x : real roots [2.000]  rational: [2]  in I: []
+   4 - x : real roots [4.000]  rational: [4]  in I: []
+   map x/6  poles in I: []  crit in I: []  image [-1/12, 1/36] = [-0.0833,0.0278] inside I: True
+   map (2*x**3 - 2*x + 1)/(x**4 + 9*x**2 - 2*x - 9)  poles in I: []  crit in I: []  image [-4/13, -876/11771] = [-0.3077,-0.0744] inside I: True
+   map (2*x - 1)/(x**2 + 4*x + 10)  poles in I: []  crit in I: []  image [-8/33, -24/385] = [-0.2424,-0.0623] inside I: True
+   pair eq numerator: (x - 2)*(x**2 - x + 1)*(x**2 + 3*x + 3)  roots in I: []
+   pair eq numerator: (3*x**2 + 1)**2  roots in I: []
+   pair eq numerator: -(x - 4)**2  roots in I: []
+   C_0(Pi_0) = 1;   C_1(Pi_0) = 1;   C_2(Pi_0) = 0;   C_3(Pi_0) = -1;   C_4(Pi_0) = 4;   C_5(Pi_0) = 1;
+   C_0 at (d0,t0)=(0,1): -6
+   c* = (1/6, -24/385)
+   Delta(b=6) = -22642271/880517924  claimed -22642271/880517924: True -0.025714719011216858
+================ b = 8
+  factor list check done (tau, C), (d,t) side check done
+   x**2 + 2*x + 2 : real roots []  rational: []  in I: []
+   x**4 + 2*x**2 - 4*x + 2 : real roots []  rational: []  in I: []
+   x**6 + 16*x**3 - 2*x**2 + 8*x - 20 : real roots [-2.665, 0.9452]  rational: []  in I: []
+   4*x**3 + 5*x**2 - 8*x + 21 : real roots [-2.706]  rational: []  in I: []
+   x**3 + 3*x**2 - 3*x + 1 : real roots [-3.847]  rational: []  in I: []
+   2 - x : real roots [2.000]  rational: [2]  in I: []
+   15 - 4*x : real roots [3.750]  rational: [15/4]  in I: []
+   1 - x : real roots [1.000]  rational: [1]  in I: []
+   x + 1 : real roots [-1.000]  rational: [-1]  in I: []
+   map x/8  poles in I: []  crit in I: []  image [-1/80, 1/80] = [-0.0125,0.0125] inside I: True
+   map (3*x**4 + x**2 - 4*x + 1)/(x**6 + 16*x**3 - 2*x**2 + 8*x - 20)  poles in I: []  crit in I: []  image [-156700/2315111, -35900/1129647] = [-0.0677,-0.0318] inside I: True
+   map (-x**2 + 4*x - 1)/(4*x**3 + 5*x**2 - 8*x + 21)  poles in I: []  crit in I: []  image [-235/3641, -305/10127] = [-0.0645,-0.0301] inside I: True
+   map -1/(4*x - 15)  poles in I: []  crit in I: []  image [5/77, 5/73] = [0.0649,0.0685] inside I: True
+   pair eq numerator: (x - 2)*(x**2 + 2*x + 2)*(x**4 + 2*x**2 - 4*x + 2)  roots in I: []
+   pair eq numerator: (x + 1)**2*(x**3 + 3*x**2 - 3*x + 1)**2  roots in I: []
+   pair eq numerator: 36*(x - 1)**2  roots in I: []
+   pair eq numerator: -1  roots in I: const
+   C_0(Pi_0) = -1;   C_1(Pi_0) = -1;   C_2(Pi_0) = 0;   C_3(Pi_0) = 0;   C_4(Pi_0) = 0;   C_5(Pi_0) = -1;   C_6(Pi_0) = 6;   C_7(Pi_0) = 1;
+   C_0 at (d0,t0)=(0,1): 8
+   c* = (0, 1/15)
+   Delta(b=8) = -1/6

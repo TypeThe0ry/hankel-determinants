@@ -1,0 +1,4 @@
+parity_fixed_at_length=4 even=9 odd=13
+endpoint_injectivity_on_length_5=28/28 each map
+factor_counts_length_1_to_9=4,9,15,22,28,35,42,49,56
+exhaustive_count_table_rows=2047 sum_of_odd_length_counts=7332869

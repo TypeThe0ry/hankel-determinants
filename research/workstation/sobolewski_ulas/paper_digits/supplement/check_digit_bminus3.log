@@ -1,0 +1,7 @@
+b=6 a=3 n<=400000: 176055 zeros, 0 disagreements with the conjecture; theta<0 for 8797 n; min|theta|=7.05e-06
+b=7 a=4 n<=400000: 274533 zeros, 0 disagreements with the conjecture; theta<0 for 2623 n; min|theta|=7.06e-05
+b=8 a=5 n<=400000: 250651 zeros, 0 disagreements with the conjecture; theta<0 for 2604 n; min|theta|=6.12e-06
+b=9 a=6 n<=19683: 17402 zeros, 0 disagreements with the conjecture; theta<0 for 64 n; min|theta|=0.00846
+b=10 a=7 n<=30000: 27719 zeros, 0 disagreements with the conjecture; theta<0 for 60 n; min|theta|=0.00634
+b=11 a=8 n<=43923: 41642 zeros, 0 disagreements with the conjecture; theta<0 for 60 n; min|theta|=0.00438
+b=12 a=9 n<=62208: 59927 zeros, 0 disagreements with the conjecture; theta<0 for 60 n; min|theta|=0.00315

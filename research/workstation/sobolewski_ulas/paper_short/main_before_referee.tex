@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[a4paper,left=30mm,right=30mm,top=30mm,bottom=30mm]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cG}{\widetilde{\mathcal{G}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\w}{\mathbf{w}}
+
+\title[The zero set of $\cH(n,-1)$]{The zero set of the Hankel determinants\\ of the alternating binary sum of digits}
+\author{Yutian Fu}
+\address{UWCSEA Dover, Singapore}
+\date{23 December 2026 (draft)}
+\subjclass[2020]{Primary 11B85; Secondary 15B05, 68Q45}
+\keywords{sum of digits, Hankel determinant, automatic sequence, regular language}
+
+\emergencystretch=4em
+\begin{document}
+
+\begin{abstract}
+Let $\cH(n,t)=\det[s_t(i+j)]_{0\le i,j<n}$, where $s_t(m)=\sum_j\varepsilon_jt^j$ is the weighted sum of the binary digits $\varepsilon_j$ of $m$. Sobolewski and Ulas asked for the structure of the zero sets $\{n:\cH(n,t)=0\}$ and whether they are automatic. We show that $\cH(n,-1)=0$ if and only if a signed sum over the runs of the binary expansion of $n-1$ vanishes, and deduce that the zero set at $t=-1$ is not $2$-automatic. For other algebraic numbers $t$, such as $(-1\pm\sqrt{-7})/2$, $-1\pm i$ and the roots of $t^3+3t^2+2t+2$, we exhibit infinite periodic families of zeros.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For complex weights $\w=(w_j)_{j\ge0}$ and $m=\sum_j\varepsilon_j2^j$ with $\varepsilon_j\in\{0,1\}$ let $s_\w(m)=\sum_j\varepsilon_jw_j$, and let
+\[
+\cH_\w(n)=\det\bigl[s_\w(i+j)\bigr]_{0\le i,j<n}.
+\]
+For $w_j=t^j$ we write $\cH(n,t)\in\Z[t]$; $t=1$ gives the binary sum of digits. Sobolewski and Ulas \cite{SU} proved a recursion for $\cH_\w(n)$ (recalled as Theorem~\ref{thm:SU} below) and stated a number of conjectures and problems. Their Problem~6.1 asks for the structure of the zero set $Z_t=\{n\ge1:\cH(n,t)=0\}$ for fixed $t$, and whether it is $2$-automatic, with the examples $t=\zeta$ and $t=2\zeta$, $\zeta$ a root of unity. For $t=2\zeta$ the zero set is described by \cite[Conjecture~5.7]{SU}, which has been proved and formalised in Lean~4 \cite{TR} (see also \cite{L4H}). We consider the root of unity $t=-1$, for which $s_{-1}(m)$ is the alternating sum of the binary digits of $m$.
+
+For $N\ge1$ with binary digits $b_K\dots b_0$, $b_K=1$, and $0\le k\le K$, let $r_k=r_k(N)\ge1$ be the position of the bit $b_k$ inside its run of equal bits, counted from the top of the run: $r_k$ is the largest $r$ with $k+r-1\le K$ and $b_k=b_{k+1}=\dots=b_{k+r-1}$. Put
+\[
+\gamma_r=\frac1{(-1/2)^r-1}\quad(r\ge1),\qquad \gamma_1=-\frac23,\quad\gamma_2=-\frac43,\quad\gamma_3=-\frac89 .
+\]
+
+\begin{theorem}\label{thm:char}
+Let $n\ge2$ and $N=n-1$. Then $\cH(n,-1)=0$ if and only if
+\[
+S(N)=\sum_{k=0}^K(-1)^k\gamma_{r_k(N)}=0 .
+\]
+Equivalently, if the runs of $N$ have lengths $L_1,\dots,L_s$ and lowest positions $p_1,\dots,p_s$, then $\cH(n,-1)=0$ if and only if $\sum_{i=1}^s(-1)^{p_i}g_{L_i}=0$, where $g_L=\sum_{j=0}^{L-1}(-1)^j\gamma_{L-j}$; thus $g_1=g_2=-\frac23$, $g_3=-\frac29$, $g_4=-\frac{38}{45}$.
+\end{theorem}
+
+For $2\le n\le300$ the zeros are 3, 7, 11, 23, 27, 37, 43, 55, 57, 87, 91, 101, 107, 143, 147, 149, 165, 171, 183, 185, 215, 219, 227, 233, 281, 295.
+
+\begin{theorem}\label{thm:auto}
+The set $Z_{-1}=\{n\ge1:\cH(n,-1)=0\}$ is not $2$-automatic.
+\end{theorem}
+
+For other algebraic $t$ the same method gives infinite periodic families of zeros (Proposition~\ref{prop:periodic}); for instance $\cH(n,t)=0$ for $t=(-1\pm\sqrt{-7})/2$ and $n-1=(110)^j$ in binary, for the roots of $t^3+3t^2+2t+2$ and $n-1=(100)^j$, and for $t=-1\pm i$ and $n-1=(1100)^j$ or $n-1=(1100)^j11$, $j\ge1$.
+
+All results follow from a formula for $\cH_\w(n)$ in terms of the runs of $n-1$ (Proposition~\ref{prop:run}), obtained by unrolling the recursion of \cite{SU}.
+
+\subsection*{Relation to earlier work}
+The recursion is due to Sobolewski and Ulas \cite[Theorem~4.2]{SU}; its two cases have been machine-checked in Lean~4 in the trureturing project \cite{TR} (theorems \texttt{weighted\_reflection} and \texttt{weighted\_deletion}). A run-length formula of the kind of Proposition~\ref{prop:run} was, according to the public record \cite{TR29614}, written down on 12~November 2026 in work of that project in correspondence with B.~Sobolewski, where it is used for Question~4.15 of \cite{SU}. I have not seen that manuscript and claim no priority for Proposition~\ref{prop:run}; its proof is included to keep the note self-contained. S.~Schubr \cite{Sch} answered Questions~6.2--6.4 of \cite{SU} (multiple roots, a sharp bound for the roots, and finiteness of roots of bounded degree) and refuted Conjectures~4.6 and~4.7; in particular he determines the multiplicity of the zero $t=-1$ of $\cH(55,t)$ and along an infinite family of orders whose zero occurrence he attributes to \cite[Corollary~5.12]{SU}. As far as I could find, the structure of the zero set $Z_{-1}$ and the question whether it is automatic have not been treated: \cite{Sch} does not consider them, and the Lean4Human repository on Problem~6.1 of \cite{SU} records the problem as open (checked on 23~December 2026). This note is extracted from a longer draft of the author whose other results were obtained earlier, by other methods, in \cite{Sch}.
+
+\section{The run formula}\label{sec:run}
+
+Let $d_\w(m)=s_\w(m+1)-s_\w(m)$ and let $\cG_\w(n)$ be the determinant of the $n\times n$ matrix whose $(i,j)$ entry is $d_\w(i+j)$ for $j<n-1$ and $1$ for $j=n-1$.
+
+\begin{theorem}[{\cite[Theorem 4.2]{SU}}]\label{thm:SU}
+Let $n\ge5$, let $2^K<n\le2^{K+1}$, and put $u=w_{K+1}-2w_K$.
+\begin{itemize}
+\item[(a)] If $n\le3\cdot2^{K-1}$, let $m=2^{K+1}-n+1$ and $e=2n-2^{K+1}-1$. Then
+\[
+\cH_\w(n)=(-1)^{n+1}u^{e}\,\cH_\w(m)+w_K^2u^{e-1}\,\cG_\w(m),\qquad \cG_\w(n)=(-1)^nu^{e}\,\cG_\w(m).
+\]
+\item[(b)] If $n>3\cdot2^{K-1}$, let $m=n-2^K$, $b=2n-3\cdot2^K-1$, and let $\w'$ be obtained from $\w$ by replacing $w_K$ with $w_{K+1}/2$. Then
+\[
+\cH_\w(n)=2^{b}u^{2^K}\cH_{\w'}(m)+(-1)^n2^{b}w_K^2u^{2^K-1}\cG_{\w'}(m),\qquad \cG_\w(n)=2^{b}u^{2^K}\cG_{\w'}(m).
+\]
+\end{itemize}
+\end{theorem}
+
+Only $w_0,\dots,w_{K+1}$ enter $\cH_\w(n)$ and $\cG_\w(n)$, and in both cases $2^{K-1}<m\le2^K$.
+
+\begin{definition}\label{def:data}
+Let $n\ge2$ and $N=n-1=\sum_{k=0}^Kb_k2^k$ with $b_K=1$, and let $r_k=r_k(N)$. For $0\le k\le K$:
+\begin{itemize}
+\item level $k$ is of \emph{type} (b) if $k=0$ or $b_{k-1}=b_k$, and of type (a) otherwise;
+\item $n_K=n$, and $n_{k-1}=n_k-2^k$ if level $k$ is of type (b), $n_{k-1}=2^{k+1}-n_k+1$ if it is of type (a);
+\item $E_k=2^k$ for type (b) and $E_k=2n_k-2^{k+1}-1$ for type (a);
+\item $c_k=\epsilon\,2^{2n_k-3\cdot2^k-1}$ for type (b), where $\epsilon=-1$ if $n_k\in\{2,4\}$ and $\epsilon=1$ otherwise, and $c_k=(-1)^{n_k}$ for type (a);
+\item $u_k=\bigl(w_{k+r_k}-2^{r_k}w_k\bigr)/2^{r_k-1}$.
+\end{itemize}
+\end{definition}
+
+By induction on $K-k$, $2^k<n_k\le2^{k+1}$, and $n_k-1$ has the binary digits $b_k\dots b_0$ if $b_k=1$ and the complementary digits if $b_k=0$; hence level $k$ is of type (a) exactly when $n_k\le3\cdot2^{k-1}$, $E_k\ge1$ for all $k$, and $n_0=2$.
+
+\begin{proposition}[Run formula]\label{prop:run}
+For all $n\ge2$, as identities of polynomials in $w_0,\dots,w_{K+1}$,
+\[
+\cG_\w(n)=\prod_{k=0}^Kc_ku_k^{E_k},\qquad
+\cH_\w(n)=(-1)^n\Bigl(\prod_{k=0}^Kc_k\Bigr)\sum_{k=0}^Kw_k^2\,u_k^{E_k-1}\prod_{i\ne k}u_i^{E_i}.
+\]
+In particular $\cH_\w(n)=(-1)^n\,\cG_\w(n)\sum_{k}w_k^2/u_k$ whenever all $u_k\ne0$.
+\end{proposition}
+
+\begin{proof}
+It suffices to prove the identities for indeterminate weights, in the rational form $\cH_\w(n)/\cG_\w(n)=(-1)^n\sum_kw_k^2/u_k$ together with the product formula for $\cG_\w(n)$. The induction hypothesis will be applied to the weights $\w'$ of Theorem~\ref{thm:SU}(b); the weights $w'_0,\dots,w'_K$, the only ones that enter for the index $m$, are again algebraically independent, so the rational form remains legitimate for them. For $n\in\{2,3,4\}$ the identities are verified by expanding the determinants (script \texttt{check\_base\_symbolic.py}). Let $n\ge5$, so $K\ge2$, and assume the statement for all smaller indices and all weights. Note that $r_K=1$ and $u=u_K$.
+
+\emph{Case} (a). Here $b_{K-1}=0$, $m=n_{K-1}$, and $m-1$ has the digits complementary to $b_{K-1}\dots b_0$. Complementation preserves runs, so the data $r_k,E_k,c_k,u_k$ ($k<K$) for $(m,\w)$ coincide with those for $(n,\w)$. The formula for $\cG_\w(n)$ follows from $c_K=(-1)^n$, $E_K=e$. Dividing the two relations of Theorem~\ref{thm:SU}(a) gives $\cH_\w(n)/\cG_\w(n)=-\cH_\w(m)/\cG_\w(m)+(-1)^nw_K^2/u_K$; since $n+m$ is odd, the induction hypothesis turns the right-hand side into $(-1)^n\sum_{k\le K}w_k^2/u_k$.
+
+\emph{Case} (b). Here $b_{K-1}=1$, $m=n_{K-1}$ and $m-1=N-2^K$. The top run of $N$ has some length $\ell\ge2$ and loses its top bit; so for $(m,\w')$ the run positions are $r_k'=r_k-1$ for $K-\ell<k<K$ and $r'_k=r_k$ otherwise. For $k$ in the top run, $k+r'_k=K$ and $w'_K=w_{K+1}/2$, so
+\[
+u'_k=\frac{w_{K+1}/2-2^{r_k-1}w_k}{2^{r_k-2}}=\frac{w_{K+1}-2^{r_k}w_k}{2^{r_k-1}}=u_k ,
+\]
+and for the other $k<K$, $k+r_k\le K-1$, so $u'_k=u_k$ as well. The quantities $n_k,E_k,c_k$ for $k<K$ agree by definition. With $c_K=2^b$ and $E_K=2^K$ the formula for $\cG_\w(n)$ follows, and $\cH_\w(n)/\cG_\w(n)=\cH_{\w'}(m)/\cG_{\w'}(m)+(-1)^nw_K^2/u_K$ with $n-m$ even gives the formula for $\cH_\w(n)$.
+\end{proof}
+
+Both identities were also compared with directly computed determinants, for random weights modulo the prime $2^{61}-1$ and every $2\le n\le1030$ (script \texttt{check\_run\_formula\_modp.py}).
+
+\section{The zero set at \texorpdfstring{$t=-1$}{t=-1}}\label{sec:auto}
+
+\begin{proof}[Proof of Theorem~\ref{thm:char}]
+For $w_j=t^j$ we have $u_k=t^k(t^{r_k}-2^{r_k})/2^{r_k-1}$. At $t=-1$ every $u_k$ is nonzero, since $|(-1)^r|\ne2^r$ for $r\ge1$, and every $c_k$ is nonzero; so $\cG_\w(n)\ne0$, and by Proposition~\ref{prop:run} $\cH(n,-1)=0$ if and only if $\sum_kw_k^2/u_k=0$. Here $w_k^2=1$ and
+\[
+\frac1{u_k}=\frac{(-1)^k2^{r_k-1}}{(-1)^{r_k}-2^{r_k}}=\frac{(-1)^k}2\cdot\frac1{(-1/2)^{r_k}-1}=\frac{(-1)^k}2\,\gamma_{r_k},
+\]
+so $\sum_kw_k^2/u_k=S(N)/2$. For the second form, a run of length $L$ with lowest position $p$ consists of the bits at the positions $p+j$, $0\le j<L$, and $r_{p+j}=L-j$; so it contributes $\sum_{j<L}(-1)^{p+j}\gamma_{L-j}=(-1)^pg_L$ to $S(N)$.
+\end{proof}
+
+For $a,b\ge0$ let $N(a,b)$ be the integer whose runs, from the least significant bit upward, have the lengths $2,\dots,2$ ($a$ times), $1$, $2,\dots,2$ ($b$ times), the top run consisting of ones. The lowest positions of these runs are $0,2,\dots,2a-2$, then $2a$, then $2a+1,2a+3,\dots,2a+2b-1$. Since $g_1=g_2=-\frac23$, Theorem~\ref{thm:char} gives
+\[
+S(N(a,b))=-\tfrac23\Bigl(\sum_{i=0}^{a-1}(-1)^{2i}+(-1)^{2a}+\sum_{i=0}^{b-1}(-1)^{2a+2i+1}\Bigr)=-\tfrac23\,(a+1-b),
+\]
+so $\cH(N(a,b)+1,-1)=0$ if and only if $b=a+1$. For example, $N(0,1)=6=110_2$ and $N(1,2)=54=110110_2$ give the zeros $7$ and $55$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:auto}]
+Suppose that $Z_{-1}$ is $2$-automatic. Then so is $Z_{-1}-1$, and the set of binary expansions (most significant digit first, without leading zeros) of its elements is a regular language \cite[Chapter~5]{AS}. Let $\mathcal L$ be the set of binary words that begin with $1$ and whose sequence of run lengths, read from the left, is $2,\dots,2,1,2,\dots,2$, with $b\ge0$ twos before the $1$ and $a\ge0$ twos after it. The language $\mathcal L$ is regular: a finite automaton reading a word from the left can keep track of the current letter, of the length ($1$, $2$, or more) of the current run, and of whether a run of length one has already been completed. Its elements are exactly the expansions of the numbers $N(a,b)$. Hence the intersection $\mathcal L'$ of $\mathcal L$ with the set of expansions of the elements of $Z_{-1}-1$ is regular, and by the computation above $\mathcal L'$ consists of the words of $\mathcal L$ with $b=a+1$.
+
+Let $p$ be a pumping length for $\mathcal L'$, and let $w\in\mathcal L'$ be the word with $a=p$ and $b=p+1$. Its first $2b=2p+2$ letters form the runs of length two before the run of length one. Write $w=xyz$ with $|xy|\le p$ and $|y|\ge1$, so that $xy^2z\in\mathcal L'$. The word $z$ contains the last two letters of the leading block, the run of length one and the $2a$ letters after it. If $xy^2z\in\mathcal L$, then, reading its runs from the right, the last $a$ runs have length two and are followed (to the left) by a run of length one, exactly as in $w$, because these runs and the letter to their left lie in $z$; so $xy^2z$ has the same $a$ as $w$, and its number of leading twos is $b+|y|/2\ne a+1$. In every case $xy^2z\notin\mathcal L'$, a contradiction.
+\end{proof}
+
+The identity $\cH(N(a,b)+1,-1)=0\iff b=a+1$ was confirmed with exact rational arithmetic for $0\le a\le12$, $0\le b\le14$, and directly from the polynomials $\cH(n,t)$ for $n=7,101,1645$ (zero) and $n=26,28,404,412$ (nonzero) (script \texttt{check\_nonautomatic.py}); Theorem~\ref{thm:char} was compared with exact integer determinants for $2\le n\le520$ (script \texttt{check\_zero\_set.py}).
+
+\begin{remark}
+For rational $t$ the zero sets are known: the roots of $\cH(n,t)$, $n\ge2$, are algebraic integers of modulus less than $(3+\sqrt5)/2$ \cite[Theorem~1.4]{Sch}, and $\cH(n,1)\ne0$ for $n\ge2$, because at $t=1$ all $u_k=(1-2^{r_k})/2^{r_k-1}$ are negative and Proposition~\ref{prop:run} gives $\cH(n,1)=(-1)^n\cG_\w(n)\sum_k1/u_k\ne0$. So a rational $t$ with $Z_t\cap\{n\ge2\}\ne\emptyset$ lies in $\{-2,-1,0,2\}$ (note that $1\in Z_t$ for every $t$, since $\cH(1,t)=s_t(0)=0$). For $t=0$ and $t=2$ the sequence $s_t(m)$ is $m\bmod2$, respectively $m$, so the Hankel matrices have rank at most $2$ and $Z_t\cap\{n\ge2\}=\{n\ge3\}$. For $t=-2$ the zero set is the complement in $\{n\ge2\}$ of $\{n_k-1,n_k,n_k+1:k\ge0\}$ with $n_k=\lceil2^{k+2}/3\rceil$; this is the case $d=2$ of \cite[Conjecture~5.7]{SU}, proved in \cite{TR}, and the set is $2$-automatic because the binary expansions of the $n_k$, $k\ge1$, are the words $(10)^j11$ and $(10)^j110$. So among rational $t$ the zero set fails to be $2$-automatic exactly for $t=-1$.
+\end{remark}
+
+\section{Periodic families for algebraic \texorpdfstring{$t$}{t}}\label{sec:periodic}
+
+If $t\ne0$ and $z=t/2$ is not a root of unity, then all $u_k\ne0$ and, as in the proof of Theorem~\ref{thm:char}, $\cH(n,t)=0$ if and only if
+\[
+R_n(z)=\sum_{k=0}^K\frac{2^{k-1}z^k}{z^{r_k}-1}=0 .
+\]
+
+\begin{proposition}\label{prop:periodic}
+Let $u=u_0u_1\cdots u_{L-1}$ be a binary word with $u_0=1$ and $u_{L-1}=0$. Put $\rho_0=1$ and, for $1\le i<L$, $\rho_i=\rho_{i-1}+1$ if $u_i=u_{i-1}$ and $\rho_i=1$ otherwise, and let
+\[
+B_u(t)=\sum_{i=0}^{L-1}\frac{2^{\rho_i}\,t^{-i}}{t^{\rho_i}-2^{\rho_i}} .
+\]
+Let $t\ne0$ be such that $t/2$ is not a root of unity and $B_u(t)=0$. Then $\cH(n,t)=0$ for every $n$ such that the binary expansion of $n-1$ is $u^j$, $j\ge1$. In particular $Z_t$ is infinite.
+\end{proposition}
+
+\begin{proof}
+Here $K=Lj-1$, and the bit of $n-1$ at position $K-mL-i$ is $u_i$ ($0\le m<j$, $0\le i<L$). Because $u_{L-1}\ne u_0$, no run crosses the boundary between two copies of $u$, and $r_k$ counts the equal bits at the positions $k,k+1,\dots$, that is, the equal letters $u_i,u_{i-1},\dots$ of $u$; so $r_{K-mL-i}=\rho_i$. With $z=t/2$ we have $2^{k-1}z^k/(z^r-1)=\frac12t^k2^r/(t^r-2^r)$, hence
+\[
+R_n(z)=\frac12\sum_{m=0}^{j-1}\sum_{i=0}^{L-1}\frac{2^{\rho_i}\,t^{K-mL-i}}{t^{\rho_i}-2^{\rho_i}}=\frac{t^K}{2}\,B_u(t)\sum_{m=0}^{j-1}t^{-mL}=0. \qedhere
+\]
+\end{proof}
+
+Over its least common denominator, $B_u$ has as numerator a nonzero constant times a polynomial $Q_u\in\Z[t]$; for example
+\[
+Q_{110}=(t+1)(t^2+t+2),\qquad Q_{100}=t^3+3t^2+2t+2,\qquad Q_{1100}=(t^2+1)(t^2+2t+2).
+\]
+So $\cH(n,t)=0$ for $t=(-1\pm\sqrt{-7})/2$ and $n-1=(110)^j$, for the three roots of $t^3+3t^2+2t+2$ and $n-1=(100)^j$, and for $t=-1\pm i$ and $n-1=(1100)^j$. In each case $t/2$ is not a root of unity: $|t|=\sqrt2$ for the two quadratic factors, and the cubic is irreducible (already modulo $3$) with constant term $2$, whereas for a root $2\zeta$ the product of the conjugates would have modulus $8$. The remaining factors give $t=-1$ for $n-1=(110)^j$, and the roots of unity $t=\pm i$, for which the proposition does not apply. For $t=-1\pm i$ also $n-1=(1100)^j11$, $j\ge0$, gives zeros: all runs of these words have length two, and a run occupying the positions $k,k-1$ has $r_k=1$, $r_{k-1}=2$ and contributes $t^k\bigl(2/(t-2)+4/(t(t^2-4))\bigr)$ to $2R_n$, which vanishes when $t^2+2t+2=0$. The word $u=10$ gives $Q_{10}$ with the single root $t=-1$ and the zeros $n-1=(10)^j$ of Section~\ref{sec:auto}. These vanishings were confirmed by evaluating the determinants modulo a prime, without the run formula (script \texttt{check\_periodic.py}).
+
+\begin{remark}\label{rem:census}
+A computation of all irreducible factors of degree at most $3$ of the numerators of $R_n$, $2\le n\le4096$ (script \texttt{census\_low\_degree.py}), shows that the numbers $t\ne0$ of degree at most $3$ over $\Q$, with $t/2$ not a root of unity, which are roots of some $\cH(n,t)$ with $2\le n\le4096$, are exactly $t=-1$, the roots of unity $\pm i$ and $(\pm1\pm\sqrt{-3})/2$, and $-1\pm i$, $(-1\pm\sqrt{-7})/2$ and the roots of $t^3+3t^2+2t+2$. For the last three, the zeros in this range are exactly those listed above. We do not know whether this list is complete for all $n$, nor whether these zero sets consist exactly of the periodic families; if they do, these zero sets are $2$-automatic, in contrast with $Z_{-1}$.
+\end{remark}
+
+\section*{Computations}\sloppy
+The supplement contains the programs named above, with logs: \texttt{check\_base\_symbolic.py} (base cases of Proposition~\ref{prop:run}, SymPy), \texttt{check\_run\_formula\_modp.py}, \texttt{check\_zero\_set.py}, \texttt{check\_nonautomatic.py}, \texttt{check\_periodic.py} and \texttt{census\_low\_degree.py}, with the library modules \texttt{closed.py}, \texttt{roots.py} and \texttt{su.py}. Software: Python~3.12.16, python-flint~0.9.0, SymPy~1.14.0. The proofs do not depend on computation.
+
+\section*{Use of AI tools}
+This work was carried out with substantial assistance from AI systems. The run formula, Theorem~\ref{thm:auto}, Proposition~\ref{prop:periodic} and the census were obtained in December 2026, as part of a longer draft, with Claude Mythos~5.2 (Anthropic; model identifier \texttt{claude-mythos-5-2}), used through Claude Code version 2.1.348, which proposed the proofs, wrote and ran the programs, searched for prior work and drafted the text; OpenAI Codex (codex-cli 0.177.4, model \texttt{gpt-6.1-sol}) was used once as a referee of the periodic families, and a separate instance of the first system read the longer draft as a referee. On 23~December 2026, after the preprint \cite{Sch} came to our attention, the present note was extracted from that draft, Theorem~\ref{thm:char} was stated and proved in its present form, the program \texttt{check\_zero\_set.py} was written, and the text was revised, with Claude Opus~5.6 and Claude Opus~5.5 (model identifiers \texttt{claude-opus-5-6}, \texttt{claude-opus-5-5}; the tool switches between them), used through Claude Code version 2.1.354. The note has not been read by a human referee. The author directed the project and is responsible for the content.
+
+\begin{thebibliography}{9}\raggedright\sloppy
+\bibitem{AS} J.-P. Allouche and J. Shallit, \emph{Automatic Sequences: Theory, Applications, Generalizations}, Cambridge University Press, 2003.
+\bibitem{L4H} Lean4Human, repositories \texttt{L4H-20261209-112326-82B3} (Conjecture 5.7) and others, \url{https://github.com/lean4human}, accessed 23 December 2026.
+\bibitem{Sch} S.~Schubr, \emph{Binary digit Hankel determinants: formulas, zeros, and automaticity}, Zenodo, first edition 9 December 2026, doi:10.5281/zenodo.25029102; second edition 17 December 2026, doi:10.5281/zenodo.25336111.
+\bibitem{SU} B.~Sobolewski and M.~Ulas, \emph{Hankel determinants of weighted binary sums of digits}, preprint, arXiv:2607.09376v1, 2026.
+\bibitem{TR} The trureturing project, Lean~4 development \texttt{D5/S3/Combinatorics/DigitHankel}, \url{https://github.com/the-omega-institute/trureturing}, accessed 19 December 2026.
+\bibitem{TR29614} The trureturing project, issue 29614, \emph{Research return: Sobolewski periodic odd-weight Hankel determinant automaticity}, 12 November 2026, \url{https://github.com/the-omega-institute/trureturing/issues/29614}, accessed 19 December 2026.
+\end{thebibliography}
+
+\end{document}

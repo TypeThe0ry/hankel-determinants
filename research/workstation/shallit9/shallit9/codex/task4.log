@@ -1,0 +1,2296 @@
+OpenAI Codex v0.173.0
+--------
+workdir: /data/projects/shallit9/shallit9
+model: gpt-6.2-sol
+provider: custom
+approval: never
+sandbox: danger-full-access
+reasoning effort: high
+reasoning summaries: none
+session id: 01a23c7f-f243-7ae2-8e5c-62b3f27df751
+--------
+user
+工作目录 /data/projects/shallit9/shallit9，只在 codex/ 下写文件，不改 tools/，不联网发布。先读 REPORT2.md、REPORT3.md。
+任务：奇素数 p=3,5,7 的 p 进赋值结构。
+1. 在 REPORT2 的数据上（hankel_*.tsv.gz）按 (n,k) 的 2 进展开，找 v_p(H_n(k)) 的峰值位置规律（是否只出现在 n、k 靠近 2^m 的位置），并对 n≤65 全起点（窗口闭包）给出 v_p 的精确最大值表。
+2. 试验"模 p^2、p^3 的数字墙是否有 2 进块结构"：对 p=3，算 H mod 3^j (j=1..4) 的数字墙并比较二维 2-核计数（与 REPORT1 的 mod p 对照）。
+3. 如实写 REPORT4.md（复现命令、哈希、未验证项）。
+
+warning: Under-development features enabled: local_thread_store_compression. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /root/.codex/config.toml.
+codex
+[RB仙人❤] 当前：`shallit9` / 已确定三项计算范围 / 先读 `REPORT2.md` 和 `REPORT3.md`，核对数据口径与窗口闭包。
+exec
+/bin/bash -lc "python3 - <<'PY'
+from pathlib import Path
+for name in ('REPORT2.md','REPORT3.md'):
+    paths=[p for p in (Path(name), Path('codex')/name) if p.is_file()]
+    if not paths:
+        print(f'{name}: not found at root or codex/')
+    for p in paths:
+        print(f'### {p.resolve()}\\n{p.read_text()}')
+PY" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+### /data/projects/shallit9/shallit9/codex/REPORT2.md
+# Shallit 第 9 题：Hankel 行列式的 2、3、5、7 进赋值
+
+2026 年 12 月 3 日
+
+**不存在固定常数 \(c\) 使所有格子都满足 \(v_2(H_n(k))\le c\log_2(n+k)\)。** 对 \(M=2^m\)、\(m\ge4\)，可以证明 \(2^{M/16}\) 同时整除 \(H_M(M)\) 和 \(H_{M+1}(M-1)\)。实验中这个下界还有余量。到 \(M=2048\) 时，两格的 2 进赋值都是 993。
+
+计算覆盖 **2,374,667 个不同坐标**。每格都用精确整数计算，再经独立算法逐格复核带符号的整数，所有格均非零。\(p=3,5,7\) 的对数上界候选在已算坐标上成立。主矩形 \(1\le n\le513,0\le k\le4096\) 里有 1,718 格满足 \(|H|=1\)。在 \(1\le n\le65\) 内，全部起点都已覆盖，\(|H|=1\) 恰好出现在阶数 1、2、3、5、7。
+
+## 1. 计算范围与逐格复核
+
+序列从 \(a_0=1\) 开始，态射为 \(1\mapsto12,2\mapsto23,3\mapsto14,4\mapsto32\)。使用 \(H_n(k)=\det(a_{k+i+j})_{0\le i,j<n}\) 和 \(H_0(k)=1\)。下表区间均含端点，六批有重叠。
+
+| 阶数上限 \(N\) | 起点区间 | 整数格数 | 每格核对的素数个数 | 最大 \((v_2,v_3,v_5,v_7)\) |
+|---:|---:|---:|---:|---:|
+| 64 | 0–512 | 32,832 | 11 | (34, 9, 7, 6) |
+| 257 | 0–4096 | 1,052,929 | 50 | (129, 12, 8, 7) |
+| 513 | 0–4096 | 2,101,761 | 108 | (252, 12, 9, 7) |
+| 1025 | 0–512 | 525,825 | 232 | (252, 11, 8, 7) |
+| 1026 | 1022–1026 | 5,130 | 232 | (496, 10, 6, 4) |
+| 2050 | 2046–2050 | 10,250 | 497 | (993, 9, 6, 4) |
+
+- **整数计算。** 从态射展开前缀，用 Desnanot–Jacobi 恒等式递推 \(H_n(k)H_{n-2}(k+2)=H_{n-1}(k)H_{n-1}(k+2)-H_{n-1}(k+1)^2\)。GMP 检查每次除法都整除。分母为零时可以退回带行交换的 Bareiss。本次六批均未触发。
+- **独立复核。** 另一条路径按下标的二进制位逐项生成序列。在每个大素数域，对固定 \(k\) 令 \(L(x^i)=a_{k+i}\)，以 \(\langle f,g\rangle=L(fg)\) 构造首一正交多项式 \(P_j\)。令 \(d_j=L(x^jP_j)=L(P_j^2)\)。从单项式基到 \(P_j\) 的变换是单位三角矩阵，所以 \(H_n(k)=\prod_{j=0}^{n-1}d_j\) 在该域成立。用三项递推更新 \(P_{j+1}\)，其中 \(P_j\) 的系数为 \(-L(xP_j^2)/d_j\)，\(P_{j-1}\) 的系数为 \(-d_j/d_{j-1}\)（\(j=0\) 时省去后一项）。这条路径直接用矩检验，不读取整数数字墙的递推中间值。若 \(d_j=0\)，当前阶的行列式为零，更高阶退回带选主元的模高斯消元。本次均未触发模消元回退。
+- **复核到整数。** 每批选用两两不同的试除验素模数。由 Hadamard 不等式，\(|H_n(k)|\le B_n=(4\sqrt n)^n\)。程序用整数检查候选值也在该区间内，模数积 \(P\) 满足 \(P^2>4(16n)^n\)。因此各模余数相同的两整数之差既被 \(P\) 整除又小于 \(P\)，两者必相等。逐格复验赋值时检查 \(p^{v_p}\) 整除而 \(p^{v_p+1}\) 不整除。
+- **额外对照。** 原工具自检通过。用 `tools/exact_check.py` 对 140 格直接做整数 Bareiss。用 `REPORT1.md` 保存的四面模素数数字墙再比对 8,390,656 个余数。六批数据间的 1,354,060 条重复记录逐条一致。详见 [verification2.log](verification2.log) 和 [主矩形统计](stats_n513_k4096.json)。
+
+## 2. 2 进峰值与线性下界
+
+下表每格是该行在 \(0\le k\le4096\) 的最大 \(v_2\)，方括号为第一次达到该值的起点。
+
+| \(M=2^m\) | \(n=M-1\) | \(n=M\) | \(n=M+1\) |
+|---:|---:|---:|---:|
+| 4 | 4 [8] | 4 [4] | 6 [6] |
+| 8 | 7 [40] | 6 [88] | 7 [38] |
+| 16 | 9 [81] | 8 [4] | 14 [53] |
+| 32 | 12 [765] | 19 [32] | 20 [479] |
+| 64 | 24 [64] | 34 [64] | 35 [63] |
+| 128 | 51 [128] | 63 [128] | 63 [127] |
+| 256 | 114 [256] | 128 [256] | 129 [3839] |
+| 512 | 235 [512] | 251 [512] | 252 [511] |
+
+\(n=M+1\) 并非每次都有独立峰值。\(M=128\) 时它与 \(n=M\) 持平，\(M=8\) 时下一行 \(n=10\) 的 9 已超过 \(n=9\) 的 7。奇素数没有显示相同的放大。在 \(n=M+1\)、\(M=16,32,64,128,256,512\) 时，\(v_3\) 行最大值依次是 7、6、6、10、8、7。\(v_5\)、\(v_7\) 的对应值分别是 4、3、4、7、4、4 和 2、3、3、4、4、4。
+
+起点对齐也有明显差别。以 \(v_2\ge M/4\) 作为高值，统计主矩形中 \(|n-M|\le M/4\) 的格子。右两列只统计 \(|n-M|\le1\) 的三行。对齐定义为 \(k\equiv-1,0,1\pmod M\)。\(M=512\) 的阶数区间在 513 截断。
+
+| \(M\) | \(|n-M|\le1\) 的高值格／总格 | 其余行的高值格／总格 | 起点对齐的高值格／总格 | 起点其余的高值格／总格 |
+|---:|---:|---:|---:|---:|
+| 32 | 303/12,291 | 782/53,261 | 96/1,155 | 207/11,136 |
+| 64 | 112/12,291 | 117/118,813 | 54/579 | 58/11,712 |
+| 128 | 72/12,291 | 120/249,917 | 27/291 | 45/12,000 |
+| 256 | 87/12,291 | 357/512,125 | 18/147 | 69/12,144 |
+| 512 | 85/12,291 | 308/516,222 | 9/75 | 76/12,216 |
+
+### 可证明的重复块族
+
+取 \(M=2^m\)。因为 \(a_1=a_2=2\)，从下标 \(M\) 到 \(3M-1\) 是两份相同的长度 \(M\) 的块 \(w=\sigma^m(2)\)。于是 \(H_M(M)\) 的矩阵元素为 \(w_{(i+j)\bmod M}\)。令 \(q=M/16\)（\(m\ge4\)），\(F(x)=\sum_{j=0}^{M-1}(w_j\bmod 2)x^j\)。\(\sigma^4(2)=2314123212231423\) 中四个字母的出现次数是 4、6、4、2。进一步展开，每个字母 \(b\) 对应一个长度 \(q\) 的子块 \(\sigma^{m-4}(b)\)。对 \(x^q-1\) 取模，相同子块的贡献出现偶数次，因此 \(F(x)\equiv0\pmod{x^q-1}\) 在 \(\mathbb F_2[x]\) 中成立。
+
+在 \(\mathbb F_2[x]/(x^M-1)\) 中，\(H_M(M)\) 的矩阵经列置换后就是乘以 \(F\) 的线性映射。像空间包含在 \((x^q-1)\) 生成的理想中，维数至多 \(M-q\)。把模 2 的行消元提升为整数行交换和行相加，可以得到至少 \(q\) 个全偶数行，因此 \(2^q\mid H_M(M)\)。按 \(v_2(0)=+\infty\) 约定，这足以否定所有固定 \(c\) 的全域对数上界，因为 \(q/\log_2(2M)=2^{m-4}/(m+1)\) 无界。
+
+相同重复块还给出以下带符号恒等式，对 \(m\ge1\) 成立：
+
+\[
+H_M(M+1)=-H_M(M),\quad
+H_{M+1}(M)=-H_M(M),\quad
+H_{M+1}(M-1)=-\delta_m H_M(M),
+\qquad \delta_m=\begin{cases}2&3\mid m,\\-1&3\nmid m.\end{cases}
+\]
+
+第一式将长度为偶数 \(M\) 的行循环移动一位。第二式从末行减首行，只留下最后一项 \(a_{3M}-a_{2M}=-1\)。第三式从首行减末行，只留下第一项 \(a_{M-1}-a_{2M-1}=\delta_m\)，余子式为 \(H_M(M+1)\)。差值来自态射的末字母转移 \(1\mapsto2\mapsto3\mapsto4\mapsto2\)。因此在 \(k=M-1,n=M+1\) 上，\(m\) 为 3 的倍数时正好多出一个 2 因子，其余时候赋值相等（两格非零时）。
+
+| \(M\) | \(v_2(H_M(M))\) | \(v_2(H_{M+1}(M-1))\) | \(v_2(H_{M+1}(M))\) |
+|---:|---:|---:|---:|
+| 16 | 6 | 6 | 6 |
+| 32 | 19 | 19 | 19 |
+| 64 | 34 | 35 | 34 |
+| 128 | 63 | 63 | 63 |
+| 256 | 128 | 128 | 128 |
+| 512 | 251 | 252 | 251 |
+| 1024 | 496 | 496 | 496 |
+| 2048 | 993 | 993 | 993 |
+
+从实验提出一个全域上界候选 \(v_2(H_n(k))\le n/2+2\log_2(n+k)\)。在所有已算格子上用整数幂不等式检验通过。样本中 \((v_2-n/2)/\log_2(n+k)\) 的最大值约为 1.011727，出现在 \((5,6)\)。\(v_2(H_M(M))\le M/2\) 这个更简单的上界已有反例 \((32,32)\) 和 \((64,64)\)。
+
+## 3. 奇素数的对数上界候选
+
+拟合量为强制过原点的上包络系数 \(\max_{n+k>1} v_p/\log_2(n+k)\)。\((1,0)\) 单独检查，四种赋值都为零。候选系数由最初的 \(n\le64,k\le512\) 数据向上取整。其余格子作范围外检查，令系数为 \(u/w\)，用整数比较 \(2^{wv_p}\le(n+k)^u\)。
+
+| \(p\) | 全样本最大 \(v_p\) 与一个坐标 | 最初矩形拟合系数 | 新增坐标最大系数 | 全域候选系数 | 更紧系数的反例 |
+|---:|---|---:|---:|---:|---|
+| 3 | 12，\((100,1420)\) | 1.800000 | 1.230079 | 2 | \(c=1.5\)，\(v_3=8\) 于 \((26,4)\) |
+| 5 | 9，\((299,579)\) | 0.996815 | 0.931862 | 1 | \(c=0.9\)，\(v_5=5\) 于 \((13,28)\) |
+| 7 | 7，\((234,0)\) | 0.813555 | 0.889412 | 1 | \(c=0.8\)，\(v_7=6\) 于 \((56,110)\) |
+
+三个候选在全部样本上通过。对 \(p=7\)，若直接使用最初矩形的拟合系数，新增坐标 \((234,0)\) 已经超过它。对 \(p=2\)，同样的拟合从最初矩形的 \(34/7\) 增到主矩形的 \(252/10\)，再到扩展区的 \(993/12=82.75\)。
+
+## 4. 除去 2、3 后的奇素因子与小值
+
+令 \(R=|H_n(k)|/(2^{v_2}3^{v_3})\)。因子统计采用主矩形的 2,101,761 格，按坐标计数。对每格试除至 97 的所有素数，表中同一个素数在一格只计一次。
+
+| 素数 | 5 | 7 | 11 | 13 | 17 | 19 | 23 | 29 | 97 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 整除 \(R\) 的格数 | 422,172 | 299,964 | 190,724 | 161,313 | 123,795 | 110,553 | 91,371 | 71,985 | 21,228 |
+
+- 36,808 格的 \(R\) 可全部分解为不超过 97 的素因子，其中 10,917 格的 \(R=1\)，只出现在 \(1\le n\le12\)。
+- 试除至 97 后，对剩余部分不超过 \(10^{12}\) 的格子做完整分解。逐个检查因子乘积，并用试除到平方根独立验素。共完整分解 117,829 格（5.6062%），其中发现 4,992 个不同的、大于 97 的素因子，最大为 999,637,894,883。在这批完整分解中，107、101、113 分别出现在 1,225、1,028、923 格。各小素数的精确计数、重数和完整分解子集的频数见 [stats_n513_k4096.json](stats_n513_k4096.json)。
+
+| \(n\) | \(H_n(k)\) | 第一个 \(k\) | 主矩形中的格数 |
+|---:|---:|---:|---:|
+| 1 | 1 | 0 | 1024 |
+| 2 | −1 | 12 | 402 |
+| 3 | 1 | 23 | 146 |
+| 5 | −1 | 21 | 128 |
+| 7 | −1 | 184 | 18 |
+
+主矩形中 \(n\ge8\) 的最小绝对值是 3，例如 \(H_{10}(56)=-3\)。扩展区也没有新的 \(|H|=1\)。
+
+**固定阶数可覆盖所有起点。** 相邻字母对从 `12` 开始闭包。对可出现的 \(ab\)，加入 \(\sigma(a),\sigma(b)\) 各自的内部字母对，以及两块交界处的字母对。迭代稳定于 `12,14,21,22,23,31,32,41,42`。闭包中的每一对都来自有限次展开，而不动点的所有相邻对都出自这些展开。给定 \(n\)，取不小于 \(2n-1\) 的最小二次幂 \(B\)。每个长度 \(2n-1\) 的窗口都由某个相邻字母对的两个长度 \(B\) 的展开块以及块内偏移确定。对 \(1\le n\le65\)，程序逐阶枚举窗口，确认与 \(0\le k\le4096\) 看到的窗口集合完全相同。这把这些阶数的非零、\(|H|=1\)、\(R=1\) 以及上述上界候选的检验推广到所有 \(k\)。对于超出 4096 的起点，重现窗口的样本坐标更小，故含 \(\log_2(n+k)\) 的右端只会增大。
+
+## 5. 复现、哈希与未验证项
+
+在项目根目录运行。实测使用 g++ 15.2.0、GMP、OpenMP、Python 3.14.4、`gzip` 和 `factor`（uutils coreutils 0.10.0）。脚本在 `codex/` 内生成数据，读取现有模素数数字墙并运行原工具自检。
+
+```bash
+bash codex/run_report2.sh
+sha256sum -c codex/REPORT2.sha256
+```
+
+数据文件是按 `(n,k)` 排序、带头行的 gzip TSV。列为 `n k H v2 v3 v5 v7`，`H` 为带符号十进制整数。`peaks_*.tsv` 每行保存四个素数的最大值、首次达到的起点和达到次数。`valuation_*.log` 记录各批的素数、比较次数和回退计数。完整输入、源代码和输出的 SHA-256 见 [REPORT2.sha256](REPORT2.sha256)。主数据的哈希如下。
+
+| 文件 | SHA-256 |
+|---|---|
+| `hankel_n64_k512.tsv.gz` | `c280dacd8479d483680e549e8c686224d20502443040573b0eeb040e079468f9` |
+| `hankel_n513_k4096.tsv.gz` | `74ba2b74d201eab10d4be709bd1422a2da02ae2f9df06a198cac0b2a820452a0` |
+| `hankel_n1025_k512.tsv.gz` | `e17f3b1cb99b914a236e8062cd8cdbfcc8f36bb4bfb6af1d8940c92f2cbf00a6` |
+| `hankel_n1026_k1022-1026.tsv.gz` | `24c75e3de2f3d6a6165fea520c6fc3700ff28c5be4243b9245e2e5dea3e7e6ef` |
+| `hankel_n2050_k2046-2050.tsv.gz` | `27a8e597aece99f7553d308889086cbf1d8144c6760d85328224c63f335b47b6` |
+
+**未验证项。** 对数上界的三个奇素数候选、2 进的线性上界候选以及 \(n>65\) 的全起点小值分类仍待证明。\(M=1024,2048\) 的两行峰值只在已算起点内确定，其中 \(M=1024\) 另有 \(k\le512\) 的数据。重复块证明给出整除性，\(H_M(M)\) 的全尺度非零与精确赋值公式仍待证明。主矩形里另外 1,983,932 格在试除后留下的余因子超过分解阈值，完整的奇素因子分布未确定。本次仅使用项目已有文献背景，不据此更新第 9 题的外部进展状态。
+
+### /data/projects/shallit9/shallit9/codex/REPORT3.md
+# REPORT3 · Shallit 序列的 Hankel 秩一分解
+
+在 \(1\le n\le48,\ 0\le k\le300\) 的 **14,448 格**中，直接计算的 \(H_n(k)\) 全部非零，且逐格等于 \(2^{-n}(A+5B)\)。\(A=0\) 有 **170 格**，\(B=0\) 有 **37 格**，两者没有同时为零的格。区间以外也能证明一族 \(A\) 零点：\(A_2(32m+2)=0\) 对每个 \(m\ge0\) 成立。
+
+## 精确计算和交叉复算
+
+使用 `tools/seq.py` 中从 \(a_0=1\) 开始的固定点，替换规则为 \(\sigma(1)=12,\ \sigma(2)=23,\ \sigma(3)=14,\ \sigma(4)=32\)。最大访问下标为 394。表中的阶数从 1 起。若采用空矩阵约定，则 \(n=0\) 有 \((A,B,H)=(1,0,1)\)，不计入统计。
+
+令 \(E\) 的第 0 行为 \(e_0^\mathsf{T}\)，第 \(i>0\) 行为 \(e_i^\mathsf{T}-e_{i-1}^\mathsf{T}\)，其中 \(e_i\) 是标准基向量。\(\det E=1\)，且 \(E\mathbf 1=e_0\)。因此 \(\det(D+tJ)=\det(EDE^\mathsf{T}+t e_0e_0^\mathsf{T})\)，而 \(t\) 的系数是删去第 0 行、第 0 列后的余子式。该子矩阵每项为相邻行列各差分一次，即 \(d_{j+2}-2d_{j+1}+d_j\)，所以
+
+\[
+A=\det D,\qquad
+B=2^{n-1}\det\bigl(a_{k+i+j+2}-2a_{k+i+j+1}+a_{k+i+j}\bigr)_{0\le i,j<n-1}.
+\]
+
+此式在 \(D\) 奇异时也成立。主程序对 \(D\)、二阶差分矩阵、原 \(a\)-Hankel 矩阵分别做 GMP 整数 Bareiss 消元，显式检查每一次除法整除，并逐格核对 \(A+5B=2^nH\)。Python 复算使用二进制自动机独立生成同一前缀，并对 **404 格**重算 \(A,H\) 和 \(B=-\det\begin{pmatrix}D&\mathbf 1\\\mathbf 1^\mathsf{T}&0\end{pmatrix}\)。这 404 格覆盖全部 \(A\) 或 \(B\) 零点、每阶的 \(k=0,100,200,300\)、比值极值、距 5 最近的格，以及归一化 gcd 最大的格。两套消元都用 Bareiss，\(B\) 的计算矩阵不同。
+
+## 零点
+
+| 量 | 零点总数 | 按阶数分布 `n: 个数` |
+|---|---:|---|
+| \(A\) | 170 | `2: 68, 3: 37, 4: 19, 5: 41, 6: 5` |
+| \(B\) | 37 | `2: 29, 3: 5, 8: 3` |
+| \(H\) | 0 | — |
+
+\((n,k)=(2,2)\) 的 \((A,B,H)=(0,-4,-5)\)。一般地，每个长度 32 的对齐块都是 \(\sigma^5(a_m)\)。对种子 \(1,2,3,4\)，块内偏移 2 处开始的三个字母依次为 `232, 141, 232, 232`，可直接展开验证。对应的 \(d\) 三元组都是 \((r,-r,r)\)，其中 \(r=-1\) 或 \(-3\)。代入二阶矩阵得
+
+\[
+A_2(32m+2)=0,\qquad B_2(32m+2)=4r,\qquad H_2(32m+2)=5r.
+\]
+
+因而这个中心化差值序列的全部平移 Hankel 行列式非零这一命题为假。与 `prior_art.md` 中所述 Cavalcante 路线相同的是 \(\det(D+tJ)=A+tB\) 对参数至多一次。对无理参数，非零有理系数一次式的根不会命中，仍须排除 \(A=B=0\)。这里的参数是 5，需排除命中有理根 5 或恒等为零两种情况。本报告只核对了该代数类比，未独立复核所引文献的证书与序列。
+
+## 比值 \(q=-A/B\)
+
+在 \(A\ne0\) 的格里有 37 格 \(B=0\)。例如 \((2,12)\) 有 \((A,B,H)=(-4,0,-1)\)，此时行列式关于 \(t\) 为非零常数。除去这些格以及 170 个 \(A=0\) 格后，有 **14,241 个比值，9,112 个不同的既约有理数**。正值 13,660 个，负值 581 个，两个符号在 \(n=1\) 就都出现。中位数约为 0.492889，最常见的是 \(1\)（260 次）、\(1/2\)（134 次）、\(-1\)（101 次）、\(3\)（95 次）、\(1/3\)（82 次）。最小值约为 \(-19.462610\)，在 \((29,231)\) 取得。最大值约为 \(326.819608\)，在 \((33,213)\) 取得。
+
+| \(q\) 区间 | 格数 | \(q\) 区间 | 格数 |
+|---|---:|---|---:|
+| \(({-\infty},-5)\) | 15 | \([2,4)\) | 183 |
+| \([-5,0)\) | 566 | \([4,5)\) | 8 |
+| \([0,1)\) | 12,848 | \([5,6)\) | 4 |
+| \([1,2)\) | 586 | \([6,10)\) | 24 |
+| | | \([10,+\infty)\) | 7 |
+
+**最小距离**为 \(91047/40339939\approx0.002256994\)，在 \((21,152)\) 和 \((21,280)\) 同时取得。两格的 \(q=201790742/40339939\)，\(H=-91047\)。样本里 \(q\) 在 5 两侧均出现，恰等于 5 的格数为 0。
+
+令 \(\alpha=A/2^{n-1}\)、\(\beta=B/2^{n-1}\)。由上式 \(\beta\) 为整数，而 \(\alpha=2H-5\beta\) 也是整数。当 \(\beta\ne0\) 时，
+
+\[
+|q-5|=\frac{2|H|}{|\beta|}.
+\]
+
+在 \(H\ne0\) 的条件下，这给出 \(|q-5|\ge2/|\beta|\)。再由二阶差分的绝对值至多为 6 和 Hadamard 界，对 \(n\ge2\) 得 \(|q-5|\ge 2/(6\sqrt{n-1})^{n-1}\)。这个界随阶数升高趋于 0，且以 \(H\ne0\) 为前提。
+
+## gcd、同余和赋值
+
+设 \(g=\gcd(\alpha,\beta)\) 取非负值，\(\gcd(0,0)=0\)。欧几里得算法给出任意阶数和起点都成立的等式
+
+\[
+\gcd(A,B)=2^{n-1}g,\qquad
+ g=\gcd(\beta,2H),\qquad \alpha\equiv\beta\pmod 2,
+ \qquad \alpha\equiv 2H\pmod 5.
+\]
+
+因此当 \(H\ne0\) 时，归一化 gcd 是 \(2|H|\) 的因子。样本中 \(g=1,2,4,8,16\) 分别出现 4,491、4,117、1,353、909、512 次。包含 1 在内，11,918 格的 \(g\) 是 2 的幂，另有 2,530 格带奇素因子。\(v_2(g)\) 的众数是 0（5,392 格）与次多值 1（5,078 格），最大值 20 出现 4 次。\(g\) 最大为 33,103,317,245,624,320，在 \((32,32),(32,33),(33,31),(33,32)\) 取得，四格的 \(q\) 都是 \(1/2\)。
+
+对 \(\beta\ne0\) 且 \(H\ne0\) 的格，有 \(v_p(q-5)=v_p(2H)-v_p(\beta)\)。特别地，\(\beta\) 为奇数时，\(\alpha\) 也为奇数，\(q\equiv1\pmod 2\)，且 \(v_2(q-5)=1+v_2(H)\)。对奇素数，\(v_p(g)\le v_p(H)\)。统计同余时用既约分子分母，分母被 \(p\) 整除记为极点。下表的比值列统计 14,241 个比值，公因子列统计全部 14,448 格。
+
+| \(p\) | \(q\equiv5\pmod p\) | 极点 | \(v_p(q-5)\) 最小至最大 | \(p\mid g\) |
+|---:|---:|---:|:---:|---:|
+| 2 | 6,396 | 3,962 | \([-12,15]\) | 9,056 |
+| 3 | 3,634 | 3,355 | \([-7,8]\) | 1,397 |
+| 5 | 2,252 | 2,388 | \([-5,6]\) | 591 |
+| 7 | 1,700 | 1,825 | \([-5,4]\) | 242 |
+| 11 | 1,128 | 1,158 | \([-3,4]\) | 155 |
+| 13 | 1,010 | 1,008 | \([-4,3]\) | 81 |
+
+这些素数的每一个都出现了全部剩余类，也各有格命中 \(5\bmod p\)。当某格的既约分母被 \(p\) 整除，或 \(q\) 与 5 的剩余类不同时，单个素数仍可排除该格的 \(q=5\)。
+
+## 文件和复现命令
+
+从 `/data/projects/shallit9/shallit9` 执行。实测使用 Python 3.14.4、g++ 15.2.0、GMP 6.3.0。`-B` 避免在 `tools/` 生成 Python 字节码，编译临时文件放在 `codex/`。
+
+```sh
+set -eu
+export TMPDIR="$PWD/codex"
+python3 -B tools/seq.py 395 > codex/rank1_prefix.txt
+g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic codex/rank1_scan.cpp -lgmpxx -lgmp -o codex/rank1_scan
+./codex/rank1_scan < codex/rank1_prefix.txt > codex/rank1_ab.csv
+python3 -B codex/rank1_analyze.py > codex/rank1_stats.json
+sha256sum -c codex/rank1_sha256.txt
+sha256sum -c codex/rank1_tools.sha256
+```
+
+- `rank1_ab.csv` 为完整逐格表，列为 `n,k,A,B,H,gcd`，按 \(n\) 再按 \(k\) 排序。SHA-256 `cee3feac6cb5ff3f3f8b7c6554481a0217f3cbea351b2efb976322fab521454e`。
+- `rank1_ratio_frequency.csv` 的列为 `numerator,denominator,count`，分母取正，按比值排序。SHA-256 `b088cdf0740ebeee456d4e2337b33b284459cdc6e0df1f0db13f32e78e091319`。
+- `rank1_stats.json` 包含精确极值、坐标、同余分布和赋值统计。SHA-256 `f37f6d2720a59f6758e32a7fc61d72d161106518d684ace732b6d0c4113e21b5`。
+- `rank1_sha256.txt` 记录源码、前缀和输出文件的哈希。`rank1_tools.sha256` 在计算前记录 `tools/` 的全部常规文件哈希，计算后逐个校验通过。
+
+## 未验证项
+
+- 矩形以外未作本路线的逐格精确扫描。对所有 \(n,k\) 的 \(H\ne0\)、\(A,B\) 无共同零点，以及无条件且与阶数无关的 \(|q-5|\) 正下界，均未得到证明。
+- \(A\) 的无限零点族只给出一类二阶零点。更高阶是否还有零点、gcd 的奇数部分及额外 2 进因子是否有普遍规律，也未得到证明。
+
+
+exec
+/bin/bash -lc "sed -n '62,190p' codex/REPORT2.md
+sed -n '1,77p' codex/REPORT3.md
+rg --files --hidden -g '"'!'"\\.git' -g '"'!**/.git/**'"' | sort
+git --no-optional-locks status --short
+ls -lh codex" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+\[
+H_M(M+1)=-H_M(M),\quad
+H_{M+1}(M)=-H_M(M),\quad
+H_{M+1}(M-1)=-\delta_m H_M(M),
+\qquad \delta_m=\begin{cases}2&3\mid m,\\-1&3\nmid m.\end{cases}
+\]
+
+第一式将长度为偶数 \(M\) 的行循环移动一位。第二式从末行减首行，只留下最后一项 \(a_{3M}-a_{2M}=-1\)。第三式从首行减末行，只留下第一项 \(a_{M-1}-a_{2M-1}=\delta_m\)，余子式为 \(H_M(M+1)\)。差值来自态射的末字母转移 \(1\mapsto2\mapsto3\mapsto4\mapsto2\)。因此在 \(k=M-1,n=M+1\) 上，\(m\) 为 3 的倍数时正好多出一个 2 因子，其余时候赋值相等（两格非零时）。
+
+| \(M\) | \(v_2(H_M(M))\) | \(v_2(H_{M+1}(M-1))\) | \(v_2(H_{M+1}(M))\) |
+|---:|---:|---:|---:|
+| 16 | 6 | 6 | 6 |
+| 32 | 19 | 19 | 19 |
+| 64 | 34 | 35 | 34 |
+| 128 | 63 | 63 | 63 |
+| 256 | 128 | 128 | 128 |
+| 512 | 251 | 252 | 251 |
+| 1024 | 496 | 496 | 496 |
+| 2048 | 993 | 993 | 993 |
+
+从实验提出一个全域上界候选 \(v_2(H_n(k))\le n/2+2\log_2(n+k)\)。在所有已算格子上用整数幂不等式检验通过。样本中 \((v_2-n/2)/\log_2(n+k)\) 的最大值约为 1.011727，出现在 \((5,6)\)。\(v_2(H_M(M))\le M/2\) 这个更简单的上界已有反例 \((32,32)\) 和 \((64,64)\)。
+
+## 3. 奇素数的对数上界候选
+
+拟合量为强制过原点的上包络系数 \(\max_{n+k>1} v_p/\log_2(n+k)\)。\((1,0)\) 单独检查，四种赋值都为零。候选系数由最初的 \(n\le64,k\le512\) 数据向上取整。其余格子作范围外检查，令系数为 \(u/w\)，用整数比较 \(2^{wv_p}\le(n+k)^u\)。
+
+| \(p\) | 全样本最大 \(v_p\) 与一个坐标 | 最初矩形拟合系数 | 新增坐标最大系数 | 全域候选系数 | 更紧系数的反例 |
+|---:|---|---:|---:|---:|---|
+| 3 | 12，\((100,1420)\) | 1.800000 | 1.230079 | 2 | \(c=1.5\)，\(v_3=8\) 于 \((26,4)\) |
+| 5 | 9，\((299,579)\) | 0.996815 | 0.931862 | 1 | \(c=0.9\)，\(v_5=5\) 于 \((13,28)\) |
+| 7 | 7，\((234,0)\) | 0.813555 | 0.889412 | 1 | \(c=0.8\)，\(v_7=6\) 于 \((56,110)\) |
+
+三个候选在全部样本上通过。对 \(p=7\)，若直接使用最初矩形的拟合系数，新增坐标 \((234,0)\) 已经超过它。对 \(p=2\)，同样的拟合从最初矩形的 \(34/7\) 增到主矩形的 \(252/10\)，再到扩展区的 \(993/12=82.75\)。
+
+## 4. 除去 2、3 后的奇素因子与小值
+
+令 \(R=|H_n(k)|/(2^{v_2}3^{v_3})\)。因子统计采用主矩形的 2,101,761 格，按坐标计数。对每格试除至 97 的所有素数，表中同一个素数在一格只计一次。
+
+| 素数 | 5 | 7 | 11 | 13 | 17 | 19 | 23 | 29 | 97 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 整除 \(R\) 的格数 | 422,172 | 299,964 | 190,724 | 161,313 | 123,795 | 110,553 | 91,371 | 71,985 | 21,228 |
+
+- 36,808 格的 \(R\) 可全部分解为不超过 97 的素因子，其中 10,917 格的 \(R=1\)，只出现在 \(1\le n\le12\)。
+- 试除至 97 后，对剩余部分不超过 \(10^{12}\) 的格子做完整分解。逐个检查因子乘积，并用试除到平方根独立验素。共完整分解 117,829 格（5.6062%），其中发现 4,992 个不同的、大于 97 的素因子，最大为 999,637,894,883。在这批完整分解中，107、101、113 分别出现在 1,225、1,028、923 格。各小素数的精确计数、重数和完整分解子集的频数见 [stats_n513_k4096.json](stats_n513_k4096.json)。
+
+| \(n\) | \(H_n(k)\) | 第一个 \(k\) | 主矩形中的格数 |
+|---:|---:|---:|---:|
+| 1 | 1 | 0 | 1024 |
+| 2 | −1 | 12 | 402 |
+| 3 | 1 | 23 | 146 |
+| 5 | −1 | 21 | 128 |
+| 7 | −1 | 184 | 18 |
+
+主矩形中 \(n\ge8\) 的最小绝对值是 3，例如 \(H_{10}(56)=-3\)。扩展区也没有新的 \(|H|=1\)。
+
+**固定阶数可覆盖所有起点。** 相邻字母对从 `12` 开始闭包。对可出现的 \(ab\)，加入 \(\sigma(a),\sigma(b)\) 各自的内部字母对，以及两块交界处的字母对。迭代稳定于 `12,14,21,22,23,31,32,41,42`。闭包中的每一对都来自有限次展开，而不动点的所有相邻对都出自这些展开。给定 \(n\)，取不小于 \(2n-1\) 的最小二次幂 \(B\)。每个长度 \(2n-1\) 的窗口都由某个相邻字母对的两个长度 \(B\) 的展开块以及块内偏移确定。对 \(1\le n\le65\)，程序逐阶枚举窗口，确认与 \(0\le k\le4096\) 看到的窗口集合完全相同。这把这些阶数的非零、\(|H|=1\)、\(R=1\) 以及上述上界候选的检验推广到所有 \(k\)。对于超出 4096 的起点，重现窗口的样本坐标更小，故含 \(\log_2(n+k)\) 的右端只会增大。
+
+## 5. 复现、哈希与未验证项
+
+在项目根目录运行。实测使用 g++ 15.2.0、GMP、OpenMP、Python 3.14.4、`gzip` 和 `factor`（uutils coreutils 0.10.0）。脚本在 `codex/` 内生成数据，读取现有模素数数字墙并运行原工具自检。
+
+```bash
+bash codex/run_report2.sh
+sha256sum -c codex/REPORT2.sha256
+```
+
+数据文件是按 `(n,k)` 排序、带头行的 gzip TSV。列为 `n k H v2 v3 v5 v7`，`H` 为带符号十进制整数。`peaks_*.tsv` 每行保存四个素数的最大值、首次达到的起点和达到次数。`valuation_*.log` 记录各批的素数、比较次数和回退计数。完整输入、源代码和输出的 SHA-256 见 [REPORT2.sha256](REPORT2.sha256)。主数据的哈希如下。
+
+| 文件 | SHA-256 |
+|---|---|
+| `hankel_n64_k512.tsv.gz` | `c280dacd8479d483680e549e8c686224d20502443040573b0eeb040e079468f9` |
+| `hankel_n513_k4096.tsv.gz` | `74ba2b74d201eab10d4be709bd1422a2da02ae2f9df06a198cac0b2a820452a0` |
+| `hankel_n1025_k512.tsv.gz` | `e17f3b1cb99b914a236e8062cd8cdbfcc8f36bb4bfb6af1d8940c92f2cbf00a6` |
+| `hankel_n1026_k1022-1026.tsv.gz` | `24c75e3de2f3d6a6165fea520c6fc3700ff28c5be4243b9245e2e5dea3e7e6ef` |
+| `hankel_n2050_k2046-2050.tsv.gz` | `27a8e597aece99f7553d308889086cbf1d8144c6760d85328224c63f335b47b6` |
+
+**未验证项。** 对数上界的三个奇素数候选、2 进的线性上界候选以及 \(n>65\) 的全起点小值分类仍待证明。\(M=1024,2048\) 的两行峰值只在已算起点内确定，其中 \(M=1024\) 另有 \(k\le512\) 的数据。重复块证明给出整除性，\(H_M(M)\) 的全尺度非零与精确赋值公式仍待证明。主矩形里另外 1,983,932 格在试除后留下的余因子超过分解阈值，完整的奇素因子分布未确定。本次仅使用项目已有文献背景，不据此更新第 9 题的外部进展状态。
+# REPORT3 · Shallit 序列的 Hankel 秩一分解
+
+在 \(1\le n\le48,\ 0\le k\le300\) 的 **14,448 格**中，直接计算的 \(H_n(k)\) 全部非零，且逐格等于 \(2^{-n}(A+5B)\)。\(A=0\) 有 **170 格**，\(B=0\) 有 **37 格**，两者没有同时为零的格。区间以外也能证明一族 \(A\) 零点：\(A_2(32m+2)=0\) 对每个 \(m\ge0\) 成立。
+
+## 精确计算和交叉复算
+
+使用 `tools/seq.py` 中从 \(a_0=1\) 开始的固定点，替换规则为 \(\sigma(1)=12,\ \sigma(2)=23,\ \sigma(3)=14,\ \sigma(4)=32\)。最大访问下标为 394。表中的阶数从 1 起。若采用空矩阵约定，则 \(n=0\) 有 \((A,B,H)=(1,0,1)\)，不计入统计。
+
+令 \(E\) 的第 0 行为 \(e_0^\mathsf{T}\)，第 \(i>0\) 行为 \(e_i^\mathsf{T}-e_{i-1}^\mathsf{T}\)，其中 \(e_i\) 是标准基向量。\(\det E=1\)，且 \(E\mathbf 1=e_0\)。因此 \(\det(D+tJ)=\det(EDE^\mathsf{T}+t e_0e_0^\mathsf{T})\)，而 \(t\) 的系数是删去第 0 行、第 0 列后的余子式。该子矩阵每项为相邻行列各差分一次，即 \(d_{j+2}-2d_{j+1}+d_j\)，所以
+
+\[
+A=\det D,\qquad
+B=2^{n-1}\det\bigl(a_{k+i+j+2}-2a_{k+i+j+1}+a_{k+i+j}\bigr)_{0\le i,j<n-1}.
+\]
+
+此式在 \(D\) 奇异时也成立。主程序对 \(D\)、二阶差分矩阵、原 \(a\)-Hankel 矩阵分别做 GMP 整数 Bareiss 消元，显式检查每一次除法整除，并逐格核对 \(A+5B=2^nH\)。Python 复算使用二进制自动机独立生成同一前缀，并对 **404 格**重算 \(A,H\) 和 \(B=-\det\begin{pmatrix}D&\mathbf 1\\\mathbf 1^\mathsf{T}&0\end{pmatrix}\)。这 404 格覆盖全部 \(A\) 或 \(B\) 零点、每阶的 \(k=0,100,200,300\)、比值极值、距 5 最近的格，以及归一化 gcd 最大的格。两套消元都用 Bareiss，\(B\) 的计算矩阵不同。
+
+## 零点
+
+| 量 | 零点总数 | 按阶数分布 `n: 个数` |
+|---|---:|---|
+| \(A\) | 170 | `2: 68, 3: 37, 4: 19, 5: 41, 6: 5` |
+| \(B\) | 37 | `2: 29, 3: 5, 8: 3` |
+| \(H\) | 0 | — |
+
+\((n,k)=(2,2)\) 的 \((A,B,H)=(0,-4,-5)\)。一般地，每个长度 32 的对齐块都是 \(\sigma^5(a_m)\)。对种子 \(1,2,3,4\)，块内偏移 2 处开始的三个字母依次为 `232, 141, 232, 232`，可直接展开验证。对应的 \(d\) 三元组都是 \((r,-r,r)\)，其中 \(r=-1\) 或 \(-3\)。代入二阶矩阵得
+
+\[
+A_2(32m+2)=0,\qquad B_2(32m+2)=4r,\qquad H_2(32m+2)=5r.
+\]
+
+因而这个中心化差值序列的全部平移 Hankel 行列式非零这一命题为假。与 `prior_art.md` 中所述 Cavalcante 路线相同的是 \(\det(D+tJ)=A+tB\) 对参数至多一次。对无理参数，非零有理系数一次式的根不会命中，仍须排除 \(A=B=0\)。这里的参数是 5，需排除命中有理根 5 或恒等为零两种情况。本报告只核对了该代数类比，未独立复核所引文献的证书与序列。
+
+## 比值 \(q=-A/B\)
+
+在 \(A\ne0\) 的格里有 37 格 \(B=0\)。例如 \((2,12)\) 有 \((A,B,H)=(-4,0,-1)\)，此时行列式关于 \(t\) 为非零常数。除去这些格以及 170 个 \(A=0\) 格后，有 **14,241 个比值，9,112 个不同的既约有理数**。正值 13,660 个，负值 581 个，两个符号在 \(n=1\) 就都出现。中位数约为 0.492889，最常见的是 \(1\)（260 次）、\(1/2\)（134 次）、\(-1\)（101 次）、\(3\)（95 次）、\(1/3\)（82 次）。最小值约为 \(-19.462610\)，在 \((29,231)\) 取得。最大值约为 \(326.819608\)，在 \((33,213)\) 取得。
+
+| \(q\) 区间 | 格数 | \(q\) 区间 | 格数 |
+|---|---:|---|---:|
+| \(({-\infty},-5)\) | 15 | \([2,4)\) | 183 |
+| \([-5,0)\) | 566 | \([4,5)\) | 8 |
+| \([0,1)\) | 12,848 | \([5,6)\) | 4 |
+| \([1,2)\) | 586 | \([6,10)\) | 24 |
+| | | \([10,+\infty)\) | 7 |
+
+**最小距离**为 \(91047/40339939\approx0.002256994\)，在 \((21,152)\) 和 \((21,280)\) 同时取得。两格的 \(q=201790742/40339939\)，\(H=-91047\)。样本里 \(q\) 在 5 两侧均出现，恰等于 5 的格数为 0。
+
+令 \(\alpha=A/2^{n-1}\)、\(\beta=B/2^{n-1}\)。由上式 \(\beta\) 为整数，而 \(\alpha=2H-5\beta\) 也是整数。当 \(\beta\ne0\) 时，
+
+\[
+|q-5|=\frac{2|H|}{|\beta|}.
+\]
+
+在 \(H\ne0\) 的条件下，这给出 \(|q-5|\ge2/|\beta|\)。再由二阶差分的绝对值至多为 6 和 Hadamard 界，对 \(n\ge2\) 得 \(|q-5|\ge 2/(6\sqrt{n-1})^{n-1}\)。这个界随阶数升高趋于 0，且以 \(H\ne0\) 为前提。
+
+## gcd、同余和赋值
+
+设 \(g=\gcd(\alpha,\beta)\) 取非负值，\(\gcd(0,0)=0\)。欧几里得算法给出任意阶数和起点都成立的等式
+
+\[
+\gcd(A,B)=2^{n-1}g,\qquad
+ g=\gcd(\beta,2H),\qquad \alpha\equiv\beta\pmod 2,
+ \qquad \alpha\equiv 2H\pmod 5.
+\]
+
+因此当 \(H\ne0\) 时，归一化 gcd 是 \(2|H|\) 的因子。样本中 \(g=1,2,4,8,16\) 分别出现 4,491、4,117、1,353、909、512 次。包含 1 在内，11,918 格的 \(g\) 是 2 的幂，另有 2,530 格带奇素因子。\(v_2(g)\) 的众数是 0（5,392 格）与次多值 1（5,078 格），最大值 20 出现 4 次。\(g\) 最大为 33,103,317,245,624,320，在 \((32,32),(32,33),(33,31),(33,32)\) 取得，四格的 \(q\) 都是 \(1/2\)。
+
+对 \(\beta\ne0\) 且 \(H\ne0\) 的格，有 \(v_p(q-5)=v_p(2H)-v_p(\beta)\)。特别地，\(\beta\) 为奇数时，\(\alpha\) 也为奇数，\(q\equiv1\pmod 2\)，且 \(v_2(q-5)=1+v_2(H)\)。对奇素数，\(v_p(g)\le v_p(H)\)。统计同余时用既约分子分母，分母被 \(p\) 整除记为极点。下表的比值列统计 14,241 个比值，公因子列统计全部 14,448 格。
+
+| \(p\) | \(q\equiv5\pmod p\) | 极点 | \(v_p(q-5)\) 最小至最大 | \(p\mid g\) |
+|---:|---:|---:|:---:|---:|
+| 2 | 6,396 | 3,962 | \([-12,15]\) | 9,056 |
+| 3 | 3,634 | 3,355 | \([-7,8]\) | 1,397 |
+| 5 | 2,252 | 2,388 | \([-5,6]\) | 591 |
+| 7 | 1,700 | 1,825 | \([-5,4]\) | 242 |
+| 11 | 1,128 | 1,158 | \([-3,4]\) | 155 |
+| 13 | 1,010 | 1,008 | \([-4,3]\) | 81 |
+CLAIM.md
+CLAUDE.md
+README.md
+codex/REPORT1.md
+codex/REPORT2.md
+codex/REPORT2.sha256
+codex/REPORT3.md
+codex/analysis_n1025_k512.log
+codex/analysis_n1026_k1022-1026.log
+codex/analysis_n2050_k2046-2050.log
+codex/analysis_n257_k4096.log
+codex/analysis_n513_k4096.log
+codex/analysis_n64_k512.log
+codex/analyze_valuations.py
+codex/check_frame_wall.py
+codex/check_valuation_wall.py
+codex/frame_wall
+codex/frame_wall.c
+codex/hankel_n1025_k512.tsv.gz
+codex/hankel_n1026_k1022-1026.tsv.gz
+codex/hankel_n2050_k2046-2050.tsv.gz
+codex/hankel_n257_k4096.tsv.gz
+codex/hankel_n513_k4096.tsv.gz
+codex/hankel_n64_k512.tsv.gz
+codex/hashcheck2.log
+codex/heartbeat.log
+codex/kernel1.log
+codex/peaks_n1025_k512.tsv
+codex/peaks_n1026_k1022-1026.tsv
+codex/peaks_n2050_k2046-2050.tsv
+codex/peaks_n257_k4096.tsv
+codex/peaks_n513_k4096.tsv
+codex/peaks_n64_k512.tsv
+codex/probe_kernel.py
+codex/rank1_ab.csv
+codex/rank1_analyze.py
+codex/rank1_prefix.txt
+codex/rank1_ratio_frequency.csv
+codex/rank1_scan
+codex/rank1_scan.cpp
+codex/rank1_sha256.txt
+codex/rank1_stats.json
+codex/rank1_tools.sha256
+codex/reproduction2.log
+codex/run_report2.sh
+codex/stats_n1025_k512.json
+codex/stats_n1026_k1022-1026.json
+codex/stats_n2050_k2046-2050.json
+codex/stats_n257_k4096.json
+codex/stats_n513_k4096.json
+codex/stats_n64_k512.json
+codex/task1.log
+codex/task1.md
+codex/task2.log
+codex/task2.md
+codex/task3.log
+codex/task3.md
+codex/task4.log
+codex/task4.md
+codex/task5.log
+codex/task5.md
+codex/timing_n1025_k512.log
+codex/timing_n1026_k1022-1026.log
+codex/timing_n2050_k2046-2050.log
+codex/timing_n257_k4096.log
+codex/timing_n513_k4096.log
+codex/timing_n64_k512.log
+codex/tools_test2.log
+codex/valuation_n1025_k512.log
+codex/valuation_n1026_k1022-1026.log
+codex/valuation_n2050_k2046-2050.log
+codex/valuation_n257_k4096.log
+codex/valuation_n513_k4096.log
+codex/valuation_n64_k512.log
+codex/valuation_smoke.log
+codex/valuation_wall
+codex/valuation_wall.cpp
+codex/verification1.log
+codex/verification2.log
+codex/wall_p2_n512_k4096.u8
+codex/wall_p3_n512_k4096.u8
+codex/wall_p5_n512_k4096.u8
+codex/wall_p7_n512_k4096.u8
+data/INITIAL_RESULTS.md
+data/big_prime_check_n1000_k2000.txt
+data/big_prime_check_n120_k3000.txt
+data/big_prime_check_n300_k10000.txt
+data/max_valuations_n24_k200.txt
+data/run_small_primes.txt
+data/scan_A_n3000_k2e6.txt
+data/scan_B_n500_k2e7.txt
+data/scan_C_n1500_k5e6.txt
+data/scans_finished
+data/zeros_small_primes_n30_k600.csv
+decision_log.md
+keepalive.sh
+prior_art.md
+progress_log.md
+tools/exact_check.py
+tools/kernel_probe.py
+tools/maxval.py
+tools/seq.py
+tools/test_tools.py
+tools/valuations.py
+tools/wall.py
+tools/wallscan
+tools/wallscan.c
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+total 387M
+-rw-r--r-- 1 root root 7.5K Dec  3 12:25 REPORT1.md
+-rw-r--r-- 1 root root  13K Dec  3 20:00 REPORT2.md
+-rw-r--r-- 1 root root 4.4K Dec  3 20:00 REPORT2.sha256
+-rw-r--r-- 1 root root 7.6K Dec  3 19:53 REPORT3.md
+-rw-r--r-- 1 root root  205 Dec  3 19:59 analysis_n1025_k512.log
+-rw-r--r-- 1 root root  260 Dec  3 19:59 analysis_n1026_k1022-1026.log
+-rw-r--r-- 1 root root  246 Dec  3 19:59 analysis_n2050_k2046-2050.log
+-rw-r--r-- 1 root root  221 Dec  3 19:57 analysis_n257_k4096.log
+-rw-r--r-- 1 root root  206 Dec  3 19:58 analysis_n513_k4096.log
+-rw-r--r-- 1 root root  207 Dec  3 19:57 analysis_n64_k512.log
+-rw-r--r-- 1 root root  11K Dec  3 19:55 analyze_valuations.py
+-rw-r--r-- 1 root root 1.5K Dec  3 12:22 check_frame_wall.py
+-rw-r--r-- 1 root root 2.8K Dec  3 19:56 check_valuation_wall.py
+-rwxr-xr-x 1 root root  21K Dec  3 12:22 frame_wall
+-rw-r--r-- 1 root root 8.3K Dec  3 12:22 frame_wall.c
+-rw-r--r-- 1 root root 114M Dec  3 19:59 hankel_n1025_k512.tsv.gz
+-rw-r--r-- 1 root root 1.2M Dec  3 19:59 hankel_n1026_k1022-1026.tsv.gz
+-rw-r--r-- 1 root root 4.8M Dec  3 19:59 hankel_n2050_k2046-2050.tsv.gz
+-rw-r--r-- 1 root root  49M Dec  3 19:57 hankel_n257_k4096.tsv.gz
+-rw-r--r-- 1 root root 208M Dec  3 19:58 hankel_n513_k4096.tsv.gz
+-rw-r--r-- 1 root root 409K Dec  3 19:57 hankel_n64_k512.tsv.gz
+-rw-r--r-- 1 root root 1.5K Dec  3 20:00 hashcheck2.log
+-rw-r--r-- 1 root root   21 Dec  3 23:22 heartbeat.log
+-rw-r--r-- 1 root root 5.3K Dec  3 12:23 kernel1.log
+-rw-r--r-- 1 root root  36K Dec  3 19:59 peaks_n1025_k512.tsv
+-rw-r--r-- 1 root root  41K Dec  3 19:59 peaks_n1026_k1022-1026.tsv
+-rw-r--r-- 1 root root  82K Dec  3 19:59 peaks_n2050_k2046-2050.tsv
+-rw-r--r-- 1 root root 9.6K Dec  3 19:57 peaks_n257_k4096.tsv
+-rw-r--r-- 1 root root  20K Dec  3 19:58 peaks_n513_k4096.tsv
+-rw-r--r-- 1 root root 2.2K Dec  3 19:57 peaks_n64_k512.tsv
+-rw-r--r-- 1 root root 4.2K Dec  3 12:23 probe_kernel.py
+-rw-r--r-- 1 root root 984K Dec  3 19:52 rank1_ab.csv
+-rw-r--r-- 1 root root 6.9K Dec  3 19:52 rank1_analyze.py
+-rw-r--r-- 1 root root  790 Dec  3 19:52 rank1_prefix.txt
+-rw-r--r-- 1 root root 285K Dec  3 19:52 rank1_ratio_frequency.csv
+-rwxr-xr-x 1 root root  32K Dec  3 19:52 rank1_scan
+-rw-r--r-- 1 root root 3.4K Dec  3 19:52 rank1_scan.cpp
+-rw-r--r-- 1 root root  628 Dec  3 19:52 rank1_sha256.txt
+-rw-r--r-- 1 root root 5.7K Dec  3 19:52 rank1_stats.json
+-rw-r--r-- 1 root root  752 Dec  3 19:47 rank1_tools.sha256
+-rw-r--r-- 1 root root 2.0K Dec  3 19:59 reproduction2.log
+-rwxr-xr-x 1 root root 1.2K Dec  3 19:57 run_report2.sh
+-rw-r--r-- 1 root root  33K Dec  3 19:59 stats_n1025_k512.json
+-rw-r--r-- 1 root root  30K Dec  3 19:59 stats_n1026_k1022-1026.json
+-rw-r--r-- 1 root root  59K Dec  3 19:59 stats_n2050_k2046-2050.json
+-rw-r--r-- 1 root root  24K Dec  3 19:57 stats_n257_k4096.json
+-rw-r--r-- 1 root root 217K Dec  3 19:58 stats_n513_k4096.json
+-rw-r--r-- 1 root root  13K Dec  3 19:57 stats_n64_k512.json
+-rw-r--r-- 1 root root  62K Dec  3 12:26 task1.log
+-rw-r--r-- 1 root root  862 Dec  3 12:17 task1.md
+-rw-r--r-- 1 root root 144K Dec  3 20:00 task2.log
+-rw-r--r-- 1 root root  814 Dec  3 19:45 task2.md
+-rw-r--r-- 1 root root  73K Dec  3 19:53 task3.log
+-rw-r--r-- 1 root root  901 Dec  3 19:45 task3.md
+-rw-r--r-- 1 root root  22K Dec  3 23:24 task4.log
+-rw-r--r-- 1 root root  684 Dec  3 23:22 task4.md
+-rw-r--r-- 1 root root 1.3K Dec  3 23:24 task5.log
+-rw-r--r-- 1 root root  790 Dec  3 23:22 task5.md
+-rw-r--r-- 1 root root   44 Dec  3 19:59 timing_n1025_k512.log
+-rw-r--r-- 1 root root   42 Dec  3 19:59 timing_n1026_k1022-1026.log
+-rw-r--r-- 1 root root   42 Dec  3 19:59 timing_n2050_k2046-2050.log
+-rw-r--r-- 1 root root   43 Dec  3 19:57 timing_n257_k4096.log
+-rw-r--r-- 1 root root   44 Dec  3 19:58 timing_n513_k4096.log
+-rw-r--r-- 1 root root   42 Dec  3 19:57 timing_n64_k512.log
+-rw-r--r-- 1 root root   17 Dec  3 19:57 tools_test2.log
+-rw-r--r-- 1 root root  24K Dec  3 19:59 valuation_n1025_k512.log
+-rw-r--r-- 1 root root  24K Dec  3 19:59 valuation_n1026_k1022-1026.log
+-rw-r--r-- 1 root root  50K Dec  3 19:59 valuation_n2050_k2046-2050.log
+-rw-r--r-- 1 root root 5.1K Dec  3 19:57 valuation_n257_k4096.log
+-rw-r--r-- 1 root root  11K Dec  3 19:58 valuation_n513_k4096.log
+-rw-r--r-- 1 root root 1.3K Dec  3 19:57 valuation_n64_k512.log
+-rw-r--r-- 1 root root 1.3K Dec  3 19:49 valuation_smoke.log
+-rwxr-xr-x 1 root root  45K Dec  3 19:57 valuation_wall
+-rw-r--r-- 1 root root  11K Dec  3 19:52 valuation_wall.cpp
+-rw-r--r-- 1 root root 1.0K Dec  3 12:23 verification1.log
+-rw-r--r-- 1 root root  622 Dec  3 19:59 verification2.log
+-rw-r--r-- 1 root root 2.1M Dec  3 12:23 wall_p2_n512_k4096.u8
+-rw-r--r-- 1 root root 2.1M Dec  3 12:23 wall_p3_n512_k4096.u8
+-rw-r--r-- 1 root root 2.1M Dec  3 12:23 wall_p5_n512_k4096.u8
+-rw-r--r-- 1 root root 2.1M Dec  3 12:23 wall_p7_n512_k4096.u8
+
+exec
+/bin/bash -lc "cat codex/REPORT1.md
+cat codex/probe_kernel.py
+sed -n '145,230p' codex/REPORT2.md
+sed -n '1,74p' codex/REPORT3.md
+rg --files tools | sort" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+# Shallit 第 9 题：模素数数字墙与二维 2-核
+
+对 `p=2,3,5,7`，C 实现与 `tools/wall.py` 在 `0≤n≤60, 0≤k≤400` 上共 **97,844 格全部一致**。在大墙上，四个素数的二维 2-核采样计数到 `e=8` 都没有出现平台。`p=5,7` 时，深度 0 至 8 的 **87,381** 个候选核元素在同一 `2×16` 取样域上已经全部可区分。
+
+## 数字墙算法
+
+[frame_wall.c](frame_wall.c) 按行计算 Toeplitz 数字墙。记 `W(n,c)=det(a[c+j−i])_{0≤i,j<n}`，其中 `n` 是行列式阶数，`c` 是中心下标。翻转 Hankel 矩阵的行可得 `Hₙ(k)=(-1)^{n(n−1)/2} W(n,k+n−1)`。程序在输出时还原因子，所以奇素数下也保留 Hankel 符号。第 0 阶按 `H₀(k)=1` 处理。
+
+- 若 `W(n−2,c)≠0`，使用 Desnanot–Jacobi 交叉式，分子为 `W(n−1,c)²−W(n−1,c−1)W(n−1,c+1)`。
+- 若 `W(n−2,c)=0`，行扫描留下的两个横向距离给出零窗口左右边界，记录的首个零行给出顶边。由 Lunnon 的零窗口正方形性质，横向零段长度也就是窗口高度。若当前格仍在窗口内，直接填 0。若落在下内框，用 `Dⱼ=(-1)^(g·j)BⱼCⱼ/Aⱼ`，其中 `g` 为窗口边长。若落在下外框，用 `(Dⱼ/R)[Q Eⱼ/Aⱼ + (-1)^j(P Fⱼ/Bⱼ − S Gⱼ/Cⱼ)]`。`A` 至 `H` 及 `P,Q,R,S` 的朝向采用文献 [2] 图 1，以右内框列减当前列得到 `j`。各比率由相邻内框元素算出，所有分母均为非零内框元素。
+- 每行从一个非零格出发各扫描一遍左右方向，同时沿列继承窗口顶行。每个内部墙格的计算和索引只做固定数量的操作，窗口边长不会增加单格开销。素数固定，乘法求逆使用小表。墙递推没有直接求行列式的回退。
+
+设 `N,K` 是请求的最大阶数和起点，周期 `T` 取不小于 `K+2N−1` 的最小 2 的幂（`N=0` 时取 1）。将态射的不动点前 `T` 项双向周期延拓，窗口边界可以跨过第 0 列。目标区每个行列式的原始序列下标都在 `0…K+2N−2` 内，因此延拓不会改变目标区的值。时间与存储均为 `O((N+1)T)`，其中窗口索引额外占 `O(T)`。本次大墙的内部周期为 8192。若内部出现首个整行全零，其上一行由交叉式可知处处非零。上一阶的相邻可逆 Hankel 系统由这个全零行给出一致的线性递推，因此更高阶的行列式均为零。该终止分支在本次两种尺寸和加倍周期的运行中都未触发。
+
+## 对照验证
+
+[check_frame_wall.py](check_frame_wall.py) 导入现有 `tools/wall.py`。参考程序在递推分母为零时直接做模素数高斯消元。每个素数比较 `61×401=24,461` 格。参考回退数包含其内部补宽区的调用。
+
+| p | 一致格数 | 目标区零格 | 参考程序回退数 |
+|---:|---:|---:|---:|
+| 2 | 24,461 | 11,474 | 12,573 |
+| 3 | 24,461 | 7,852 | 8,642 |
+| 5 | 24,461 | 4,888 | 5,386 |
+| 7 | 24,461 | 3,253 | 3,586 |
+
+[probe_kernel.py](probe_kernel.py) 为每个素数保存 `0≤n≤512, 0≤k≤4096` 的完整数字墙，每墙 `513×4097=2,101,761` 格。把内部周期从 8192 加倍到 16384，四面墙各自逐字节一致。该检查使用同一递推，主要检验周期边界。另用 NumPy 模高斯消元独立核对每个素数的 12 个大墙坐标，共 48 格，全部一致。坐标包括 `(512,0)`、`(512,2048)` 和 `(512,4096)`。其余大墙格未用独立算法逐格复算。
+
+| p | 大墙零格 | 主运行使用过的最大窗口边长 | 大墙文件 SHA-256 |
+|---:|---:|---:|:---|
+| 2 | 1,046,966 | 76 | `718bd1b7af130abd05afc1ad840b8d914158ef6e340d555d9cc1720455a64796` |
+| 3 | 695,335 | 12 | `aebfa060a25541789e218fcf85c107f7b392d8eed9be06e77c6362c3d9c97c45` |
+| 5 | 421,312 | 8 | `89d8a41b21c807ffe31d6501aea35df17cdc54ecfd286c5e43fd7abbc90f0035` |
+| 7 | 299,414 | 7 | `421d6c6a6360c1ff55524805f8f07caec0f4824c5b385d9755cd10ae139e573f` |
+
+这里的窗口边长属于内部周期墙，且只统计递推已使用到的窗口。它们不提供原无限序列的窗口边长上界。
+
+## 二维 2-核计数
+
+在 **Hankel 坐标 `(n,k)`** 中同时以 `q=2^e` 沿两个方向抽取。统计选用 `0≤n<512, 0≤k<4096` 的 2 次幂矩形。最后一行 `n=512` 和最后一列 `k=4096` 保存在完整数字墙中，在取样时裁掉，使每一层的 `q²` 个余数类拥有相同形状。对每个 `0≤r,s<q`，子数组为 `(i,j)↦H_{qi+r}(qj+s) mod p`。
+
+第一张表按层用整个子数组的字节串去重。子数组形状随 `e` 改变，因此跨层累计使用下一张表的统一取样域。
+
+| e | 候选数 | 子数组形状 | p=2 | p=3 | p=5 | p=7 |
+|---:|---:|:---|---:|---:|---:|---:|
+| 0 | 1 | 512×4096 | 1 | 1 | 1 | 1 |
+| 1 | 4 | 256×2048 | 4 | 4 | 4 | 4 |
+| 2 | 16 | 128×1024 | 16 | 16 | 16 | 16 |
+| 3 | 64 | 64×512 | 64 | 64 | 64 | 64 |
+| 4 | 256 | 32×256 | 256 | 256 | 256 | 256 |
+| 5 | 1,024 | 16×128 | 1,024 | 1,024 | 1,024 | 1,024 |
+| 6 | 4,096 | 8×64 | 4,096 | 4,096 | 4,096 | 4,096 |
+| 7 | 16,384 | 4×32 | 16,384 | 16,384 | 16,384 | 16,384 |
+| 8 | 65,536 | 2×16 | 62,723 | 65,527 | 65,536 | 65,536 |
+
+第二张表固定 `0≤i<2, 0≤j<16`，这是所有层共有的最大起始矩形。每格两个数字分别是本层去重数与从深度 0 累计到本层的去重数。
+
+| e | p=2 本层 / 累计 | p=3 本层 / 累计 | p=5 本层 / 累计 | p=7 本层 / 累计 |
+|---:|---:|---:|---:|---:|
+| 0 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 |
+| 1 | 3 / 4 | 4 / 5 | 4 / 5 | 4 / 5 |
+| 2 | 16 / 20 | 16 / 21 | 16 / 21 | 16 / 21 |
+| 3 | 64 / 84 | 64 / 85 | 64 / 85 | 64 / 85 |
+| 4 | 254 / 338 | 256 / 341 | 256 / 341 | 256 / 341 |
+| 5 | 1,019 / 1,357 | 1,024 / 1,365 | 1,024 / 1,365 | 1,024 / 1,365 |
+| 6 | 4,071 / 5,415 | 4,095 / 5,460 | 4,096 / 5,461 | 4,096 / 5,461 |
+| 7 | 16,155 / 21,409 | 16,382 / 21,842 | 16,384 / 21,845 | 16,384 / 21,845 |
+| 8 | 62,723 / 82,542 | 65,527 / 87,364 | 65,536 / 87,381 | 65,536 / 87,381 |
+
+固定取样域上不同的子数组对应不同的无限核元素，所以累计数给出对应无限 2-核大小的下界。样本相同的核元素在取样域之外仍可能不同。例如把 `p=2,e=8` 的取样从 `2×16` 缩到 `2×8`，本层去重数会从 62,723 降到 30,180。四个素数在测试范围内都未给出平台型的自动性证据。`e>8`、无限 2-核是否有限、整数 Hankel 行列式是否全部非零，均未在本次验证中判定。
+
+## 复现与文件
+
+从仓库根目录运行。实测编译器为 GCC 15.2.0，NumPy 为 2.3.5。
+
+```bash
+set -o pipefail
+cc -O3 -std=c11 -Wall -Wextra -Wpedantic -Werror -o codex/frame_wall codex/frame_wall.c
+python3 -B codex/check_frame_wall.py | tee codex/verification1.log
+python3 -B codex/probe_kernel.py | tee codex/kernel1.log
+sha256sum codex/wall_p*_n512_k4096.u8
+```
+
+[verification1.log](verification1.log) 保存逐格对照结果和小墙哈希。[kernel1.log](kernel1.log) 保存递推分支计数、抽查坐标与余数、各层的 `2×8` 灵敏度对照以及大墙哈希。四份原始墙数据为 [p=2](wall_p2_n512_k4096.u8)、[p=3](wall_p3_n512_k4096.u8)、[p=5](wall_p5_n512_k4096.u8)、[p=7](wall_p7_n512_k4096.u8)，格式均为无文件头、按行存储的 `uint8`。可用 `np.fromfile(path, dtype=np.uint8).reshape(513, 4097)` 读入。
+
+文献
+
+1. W. F. Lunnon, *The Number-Wall Algorithm: an LFSR Cookbook*, Journal of Integer Sequences 4 (2001), Article 01.1.1，§§3–5、§7。
+2. F. Adiceam、E. Nesharim、F. Lunnon, *On the t-adic Littlewood Conjecture*, Duke Mathematical Journal 170 (2021), 2371–2419。本文的公式编号和图号来自 `arXiv:1806.04478v2` §3.1，图 1、推论 3.6。
+#!/usr/bin/env python3
+"""Compute the inclusive wall and probe exact finite samples of its 2-kernel."""
+from hashlib import sha256
+from pathlib import Path
+from subprocess import run
+import sys
+from time import perf_counter
+
+import numpy as np
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "tools"))
+from seq import prefix  # noqa: E402
+
+NMAX, KMAX, EMAX = 512, 4096, 8
+PRIMES = (2, 3, 5, 7)
+
+
+def compute_wall(p, multiplier):
+    result = run([HERE / "frame_wall", str(p), str(NMAX), str(KMAX), str(multiplier)],
+                 capture_output=True, check=True)
+    print(result.stderr.decode().strip(), flush=True)
+    return result.stdout
+
+
+def direct_det(a, n, k, p):
+    """Independent finite-field Gaussian elimination on one Hankel matrix."""
+    indices = np.arange(n)
+    matrix = a[k + indices[:, None] + indices[None, :]].copy()
+    determinant = 1
+    for col in range(n):
+        candidates = np.flatnonzero(matrix[col:, col])
+        if not candidates.size:
+            return 0
+        pivot_row = col + int(candidates[0])
+        if pivot_row != col:
+            matrix[[col, pivot_row], col:] = matrix[[pivot_row, col], col:]
+            determinant = -determinant
+        pivot = int(matrix[col, col])
+        determinant = determinant * pivot % p
+        tail = matrix[col + 1:, col:]
+        factors = tail[:, 0] * pow(pivot, -1, p) % p
+        tail[:] = (tail - factors[:, None] * matrix[col, col:]) % p
+    return determinant
+
+
+def probe(wall):
+    # 512x4096 means that every residue class has the same shape at a
+    # given level. Use a fixed 2x16 prefix to compare across all levels.
+    dyadic = wall[:NMAX, :KMAX]
+    height, width = NMAX >> EMAX, KMAX >> EMAX
+    seen = set()
+    print("e candidates full_shape full_distinct common_2x16 cumulative_2x16 common_2x8", flush=True)
+    for e in range(EMAX + 1):
+        stride = 1 << e
+        full, common, half = set(), set(), set()
+        for r in range(stride):
+            for s in range(stride):
+                sample = dyadic[r::stride, s::stride]
+                full.add(sample.tobytes())
+                common.add(sample[:height, :width].tobytes())
+                half.add(sample[:height, :width // 2].tobytes())
+        seen.update(common)
+        print(f"{e:1d} {stride**2:10d} {NMAX//stride}x{KMAX//stride} {len(full):13d} "
+              f"{len(common):11d} {len(seen):15d} {len(half):10d}", flush=True)
+
+
+def main():
+    points = ((61, 400), (64, 4096), (127, 0), (128, 1024), (256, 4096),
+              (257, 1357), (384, 1701), (509, 1), (511, 4095), (512, 0),
+              (512, 2048), (512, 4096))
+    a = np.array(prefix(KMAX + 2 * NMAX - 1), dtype=np.int16)
+    for p in PRIMES:
+        start = perf_counter()
+        data = compute_wall(p, 1)
+        expected_size = (NMAX + 1) * (KMAX + 1)
+        if len(data) != expected_size:
+            raise RuntimeError(f"p={p}: expected {expected_size} bytes, got {len(data)}")
+        if data != compute_wall(p, 2):
+            raise RuntimeError(f"p={p}: wall changed when doubling the period")
+        wall = np.frombuffer(data, dtype=np.uint8).reshape(NMAX + 1, KMAX + 1)
+        if np.any(wall >= p) or np.any(wall[0] != 1):
+            raise RuntimeError(f"p={p}: invalid residues or order-zero row")
+        orig = a % p
+        direct = []
+        for n, k in points:
+            expected = direct_det(orig, n, k, p)
+            if wall[n, k] != expected:
+                raise RuntimeError(f"p={p}, n={n}, k={k}: C={wall[n, k]}, direct={expected}")
+            direct.append(expected)
+        artifact = HERE / f"wall_p{p}_n512_k4096.u8"
+        artifact.write_bytes(data)
+        if artifact.read_bytes() != data:
+            raise RuntimeError(f"{artifact}: saved bytes differ")
+        print(f"p={p} MATCH doubled_period_cells={len(data)} direct_det_cells={len(direct)} "
+              f"zeros={data.count(0)} sha256={sha256(data).hexdigest()}", flush=True)
+        print(f"p={p} direct (n,k,H_mod_p): {list(zip((n for n, k in points), (k for n, k in points), direct))}",
+              flush=True)
+        probe(wall)
+        print(f"p={p} elapsed_s={perf_counter() - start:.3f}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
+# REPORT3 · Shallit 序列的 Hankel 秩一分解
+
+在 \(1\le n\le48,\ 0\le k\le300\) 的 **14,448 格**中，直接计算的 \(H_n(k)\) 全部非零，且逐格等于 \(2^{-n}(A+5B)\)。\(A=0\) 有 **170 格**，\(B=0\) 有 **37 格**，两者没有同时为零的格。区间以外也能证明一族 \(A\) 零点：\(A_2(32m+2)=0\) 对每个 \(m\ge0\) 成立。
+
+## 精确计算和交叉复算
+
+使用 `tools/seq.py` 中从 \(a_0=1\) 开始的固定点，替换规则为 \(\sigma(1)=12,\ \sigma(2)=23,\ \sigma(3)=14,\ \sigma(4)=32\)。最大访问下标为 394。表中的阶数从 1 起。若采用空矩阵约定，则 \(n=0\) 有 \((A,B,H)=(1,0,1)\)，不计入统计。
+
+令 \(E\) 的第 0 行为 \(e_0^\mathsf{T}\)，第 \(i>0\) 行为 \(e_i^\mathsf{T}-e_{i-1}^\mathsf{T}\)，其中 \(e_i\) 是标准基向量。\(\det E=1\)，且 \(E\mathbf 1=e_0\)。因此 \(\det(D+tJ)=\det(EDE^\mathsf{T}+t e_0e_0^\mathsf{T})\)，而 \(t\) 的系数是删去第 0 行、第 0 列后的余子式。该子矩阵每项为相邻行列各差分一次，即 \(d_{j+2}-2d_{j+1}+d_j\)，所以
+
+\[
+A=\det D,\qquad
+B=2^{n-1}\det\bigl(a_{k+i+j+2}-2a_{k+i+j+1}+a_{k+i+j}\bigr)_{0\le i,j<n-1}.
+\]
+
+此式在 \(D\) 奇异时也成立。主程序对 \(D\)、二阶差分矩阵、原 \(a\)-Hankel 矩阵分别做 GMP 整数 Bareiss 消元，显式检查每一次除法整除，并逐格核对 \(A+5B=2^nH\)。Python 复算使用二进制自动机独立生成同一前缀，并对 **404 格**重算 \(A,H\) 和 \(B=-\det\begin{pmatrix}D&\mathbf 1\\\mathbf 1^\mathsf{T}&0\end{pmatrix}\)。这 404 格覆盖全部 \(A\) 或 \(B\) 零点、每阶的 \(k=0,100,200,300\)、比值极值、距 5 最近的格，以及归一化 gcd 最大的格。两套消元都用 Bareiss，\(B\) 的计算矩阵不同。
+
+## 零点
+
+| 量 | 零点总数 | 按阶数分布 `n: 个数` |
+|---|---:|---|
+| \(A\) | 170 | `2: 68, 3: 37, 4: 19, 5: 41, 6: 5` |
+| \(B\) | 37 | `2: 29, 3: 5, 8: 3` |
+| \(H\) | 0 | — |
+
+\((n,k)=(2,2)\) 的 \((A,B,H)=(0,-4,-5)\)。一般地，每个长度 32 的对齐块都是 \(\sigma^5(a_m)\)。对种子 \(1,2,3,4\)，块内偏移 2 处开始的三个字母依次为 `232, 141, 232, 232`，可直接展开验证。对应的 \(d\) 三元组都是 \((r,-r,r)\)，其中 \(r=-1\) 或 \(-3\)。代入二阶矩阵得
+
+\[
+A_2(32m+2)=0,\qquad B_2(32m+2)=4r,\qquad H_2(32m+2)=5r.
+\]
+
+因而这个中心化差值序列的全部平移 Hankel 行列式非零这一命题为假。与 `prior_art.md` 中所述 Cavalcante 路线相同的是 \(\det(D+tJ)=A+tB\) 对参数至多一次。对无理参数，非零有理系数一次式的根不会命中，仍须排除 \(A=B=0\)。这里的参数是 5，需排除命中有理根 5 或恒等为零两种情况。本报告只核对了该代数类比，未独立复核所引文献的证书与序列。
+
+## 比值 \(q=-A/B\)
+
+在 \(A\ne0\) 的格里有 37 格 \(B=0\)。例如 \((2,12)\) 有 \((A,B,H)=(-4,0,-1)\)，此时行列式关于 \(t\) 为非零常数。除去这些格以及 170 个 \(A=0\) 格后，有 **14,241 个比值，9,112 个不同的既约有理数**。正值 13,660 个，负值 581 个，两个符号在 \(n=1\) 就都出现。中位数约为 0.492889，最常见的是 \(1\)（260 次）、\(1/2\)（134 次）、\(-1\)（101 次）、\(3\)（95 次）、\(1/3\)（82 次）。最小值约为 \(-19.462610\)，在 \((29,231)\) 取得。最大值约为 \(326.819608\)，在 \((33,213)\) 取得。
+
+| \(q\) 区间 | 格数 | \(q\) 区间 | 格数 |
+|---|---:|---|---:|
+| \(({-\infty},-5)\) | 15 | \([2,4)\) | 183 |
+| \([-5,0)\) | 566 | \([4,5)\) | 8 |
+| \([0,1)\) | 12,848 | \([5,6)\) | 4 |
+| \([1,2)\) | 586 | \([6,10)\) | 24 |
+| | | \([10,+\infty)\) | 7 |
+
+**最小距离**为 \(91047/40339939\approx0.002256994\)，在 \((21,152)\) 和 \((21,280)\) 同时取得。两格的 \(q=201790742/40339939\)，\(H=-91047\)。样本里 \(q\) 在 5 两侧均出现，恰等于 5 的格数为 0。
+
+令 \(\alpha=A/2^{n-1}\)、\(\beta=B/2^{n-1}\)。由上式 \(\beta\) 为整数，而 \(\alpha=2H-5\beta\) 也是整数。当 \(\beta\ne0\) 时，
+
+\[
+|q-5|=\frac{2|H|}{|\beta|}.
+\]
+
+在 \(H\ne0\) 的条件下，这给出 \(|q-5|\ge2/|\beta|\)。再由二阶差分的绝对值至多为 6 和 Hadamard 界，对 \(n\ge2\) 得 \(|q-5|\ge 2/(6\sqrt{n-1})^{n-1}\)。这个界随阶数升高趋于 0，且以 \(H\ne0\) 为前提。
+
+## gcd、同余和赋值
+
+设 \(g=\gcd(\alpha,\beta)\) 取非负值，\(\gcd(0,0)=0\)。欧几里得算法给出任意阶数和起点都成立的等式
+
+\[
+\gcd(A,B)=2^{n-1}g,\qquad
+ g=\gcd(\beta,2H),\qquad \alpha\equiv\beta\pmod 2,
+ \qquad \alpha\equiv 2H\pmod 5.
+\]
+
+因此当 \(H\ne0\) 时，归一化 gcd 是 \(2|H|\) 的因子。样本中 \(g=1,2,4,8,16\) 分别出现 4,491、4,117、1,353、909、512 次。包含 1 在内，11,918 格的 \(g\) 是 2 的幂，另有 2,530 格带奇素因子。\(v_2(g)\) 的众数是 0（5,392 格）与次多值 1（5,078 格），最大值 20 出现 4 次。\(g\) 最大为 33,103,317,245,624,320，在 \((32,32),(32,33),(33,31),(33,32)\) 取得，四格的 \(q\) 都是 \(1/2\)。
+
+对 \(\beta\ne0\) 且 \(H\ne0\) 的格，有 \(v_p(q-5)=v_p(2H)-v_p(\beta)\)。特别地，\(\beta\) 为奇数时，\(\alpha\) 也为奇数，\(q\equiv1\pmod 2\)，且 \(v_2(q-5)=1+v_2(H)\)。对奇素数，\(v_p(g)\le v_p(H)\)。统计同余时用既约分子分母，分母被 \(p\) 整除记为极点。下表的比值列统计 14,241 个比值，公因子列统计全部 14,448 格。
+
+| \(p\) | \(q\equiv5\pmod p\) | 极点 | \(v_p(q-5)\) 最小至最大 | \(p\mid g\) |
+|---:|---:|---:|:---:|---:|
+| 2 | 6,396 | 3,962 | \([-12,15]\) | 9,056 |
+| 3 | 3,634 | 3,355 | \([-7,8]\) | 1,397 |
+| 5 | 2,252 | 2,388 | \([-5,6]\) | 591 |
+tools/exact_check.py
+tools/kernel_probe.py
+tools/maxval.py
+tools/seq.py
+tools/test_tools.py
+tools/valuations.py
+tools/wall.py
+tools/wallscan
+tools/wallscan.c
+
+exec
+/bin/bash -lc "cat codex/probe_kernel.py
+sed -n '58,109p' codex/REPORT1.md
+sed -n '1,28p' codex/REPORT3.md
+sed -n '142,220p' codex/REPORT2.md
+cat tools/seq.py
+python3 -B -c 'import numpy; print(numpy.__version__)'
+ls -ad .git ../.git" in /data/projects/shallit9/shallit9
+ exited 2 in 52ms:
+#!/usr/bin/env python3
+"""Compute the inclusive wall and probe exact finite samples of its 2-kernel."""
+from hashlib import sha256
+from pathlib import Path
+from subprocess import run
+import sys
+from time import perf_counter
+
+import numpy as np
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "tools"))
+from seq import prefix  # noqa: E402
+
+NMAX, KMAX, EMAX = 512, 4096, 8
+PRIMES = (2, 3, 5, 7)
+
+
+def compute_wall(p, multiplier):
+    result = run([HERE / "frame_wall", str(p), str(NMAX), str(KMAX), str(multiplier)],
+                 capture_output=True, check=True)
+    print(result.stderr.decode().strip(), flush=True)
+    return result.stdout
+
+
+def direct_det(a, n, k, p):
+    """Independent finite-field Gaussian elimination on one Hankel matrix."""
+    indices = np.arange(n)
+    matrix = a[k + indices[:, None] + indices[None, :]].copy()
+    determinant = 1
+    for col in range(n):
+        candidates = np.flatnonzero(matrix[col:, col])
+        if not candidates.size:
+            return 0
+        pivot_row = col + int(candidates[0])
+        if pivot_row != col:
+            matrix[[col, pivot_row], col:] = matrix[[pivot_row, col], col:]
+            determinant = -determinant
+        pivot = int(matrix[col, col])
+        determinant = determinant * pivot % p
+        tail = matrix[col + 1:, col:]
+        factors = tail[:, 0] * pow(pivot, -1, p) % p
+        tail[:] = (tail - factors[:, None] * matrix[col, col:]) % p
+    return determinant
+
+
+def probe(wall):
+    # 512x4096 means that every residue class has the same shape at a
+    # given level. Use a fixed 2x16 prefix to compare across all levels.
+    dyadic = wall[:NMAX, :KMAX]
+    height, width = NMAX >> EMAX, KMAX >> EMAX
+    seen = set()
+    print("e candidates full_shape full_distinct common_2x16 cumulative_2x16 common_2x8", flush=True)
+    for e in range(EMAX + 1):
+        stride = 1 << e
+        full, common, half = set(), set(), set()
+        for r in range(stride):
+            for s in range(stride):
+                sample = dyadic[r::stride, s::stride]
+                full.add(sample.tobytes())
+                common.add(sample[:height, :width].tobytes())
+                half.add(sample[:height, :width // 2].tobytes())
+        seen.update(common)
+        print(f"{e:1d} {stride**2:10d} {NMAX//stride}x{KMAX//stride} {len(full):13d} "
+              f"{len(common):11d} {len(seen):15d} {len(half):10d}", flush=True)
+
+
+def main():
+    points = ((61, 400), (64, 4096), (127, 0), (128, 1024), (256, 4096),
+              (257, 1357), (384, 1701), (509, 1), (511, 4095), (512, 0),
+              (512, 2048), (512, 4096))
+    a = np.array(prefix(KMAX + 2 * NMAX - 1), dtype=np.int16)
+    for p in PRIMES:
+        start = perf_counter()
+        data = compute_wall(p, 1)
+        expected_size = (NMAX + 1) * (KMAX + 1)
+        if len(data) != expected_size:
+            raise RuntimeError(f"p={p}: expected {expected_size} bytes, got {len(data)}")
+        if data != compute_wall(p, 2):
+            raise RuntimeError(f"p={p}: wall changed when doubling the period")
+        wall = np.frombuffer(data, dtype=np.uint8).reshape(NMAX + 1, KMAX + 1)
+        if np.any(wall >= p) or np.any(wall[0] != 1):
+            raise RuntimeError(f"p={p}: invalid residues or order-zero row")
+        orig = a % p
+        direct = []
+        for n, k in points:
+            expected = direct_det(orig, n, k, p)
+            if wall[n, k] != expected:
+                raise RuntimeError(f"p={p}, n={n}, k={k}: C={wall[n, k]}, direct={expected}")
+            direct.append(expected)
+        artifact = HERE / f"wall_p{p}_n512_k4096.u8"
+        artifact.write_bytes(data)
+        if artifact.read_bytes() != data:
+            raise RuntimeError(f"{artifact}: saved bytes differ")
+        print(f"p={p} MATCH doubled_period_cells={len(data)} direct_det_cells={len(direct)} "
+              f"zeros={data.count(0)} sha256={sha256(data).hexdigest()}", flush=True)
+        print(f"p={p} direct (n,k,H_mod_p): {list(zip((n for n, k in points), (k for n, k in points), direct))}",
+              flush=True)
+        probe(wall)
+        print(f"p={p} elapsed_s={perf_counter() - start:.3f}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
+|---:|---:|---:|---:|---:|
+| 0 | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 |
+| 1 | 3 / 4 | 4 / 5 | 4 / 5 | 4 / 5 |
+| 2 | 16 / 20 | 16 / 21 | 16 / 21 | 16 / 21 |
+| 3 | 64 / 84 | 64 / 85 | 64 / 85 | 64 / 85 |
+| 4 | 254 / 338 | 256 / 341 | 256 / 341 | 256 / 341 |
+| 5 | 1,019 / 1,357 | 1,024 / 1,365 | 1,024 / 1,365 | 1,024 / 1,365 |
+| 6 | 4,071 / 5,415 | 4,095 / 5,460 | 4,096 / 5,461 | 4,096 / 5,461 |
+| 7 | 16,155 / 21,409 | 16,382 / 21,842 | 16,384 / 21,845 | 16,384 / 21,845 |
+| 8 | 62,723 / 82,542 | 65,527 / 87,364 | 65,536 / 87,381 | 65,536 / 87,381 |
+
+固定取样域上不同的子数组对应不同的无限核元素，所以累计数给出对应无限 2-核大小的下界。样本相同的核元素在取样域之外仍可能不同。例如把 `p=2,e=8` 的取样从 `2×16` 缩到 `2×8`，本层去重数会从 62,723 降到 30,180。四个素数在测试范围内都未给出平台型的自动性证据。`e>8`、无限 2-核是否有限、整数 Hankel 行列式是否全部非零，均未在本次验证中判定。
+
+## 复现与文件
+
+从仓库根目录运行。实测编译器为 GCC 15.2.0，NumPy 为 2.3.5。
+
+```bash
+set -o pipefail
+cc -O3 -std=c11 -Wall -Wextra -Wpedantic -Werror -o codex/frame_wall codex/frame_wall.c
+python3 -B codex/check_frame_wall.py | tee codex/verification1.log
+python3 -B codex/probe_kernel.py | tee codex/kernel1.log
+sha256sum codex/wall_p*_n512_k4096.u8
+```
+
+[verification1.log](verification1.log) 保存逐格对照结果和小墙哈希。[kernel1.log](kernel1.log) 保存递推分支计数、抽查坐标与余数、各层的 `2×8` 灵敏度对照以及大墙哈希。四份原始墙数据为 [p=2](wall_p2_n512_k4096.u8)、[p=3](wall_p3_n512_k4096.u8)、[p=5](wall_p5_n512_k4096.u8)、[p=7](wall_p7_n512_k4096.u8)，格式均为无文件头、按行存储的 `uint8`。可用 `np.fromfile(path, dtype=np.uint8).reshape(513, 4097)` 读入。
+
+文献
+
+1. W. F. Lunnon, *The Number-Wall Algorithm: an LFSR Cookbook*, Journal of Integer Sequences 4 (2001), Article 01.1.1，§§3–5、§7。
+2. F. Adiceam、E. Nesharim、F. Lunnon, *On the t-adic Littlewood Conjecture*, Duke Mathematical Journal 170 (2021), 2371–2419。本文的公式编号和图号来自 `arXiv:1806.04478v2` §3.1，图 1、推论 3.6。
+# REPORT3 · Shallit 序列的 Hankel 秩一分解
+
+在 \(1\le n\le48,\ 0\le k\le300\) 的 **14,448 格**中，直接计算的 \(H_n(k)\) 全部非零，且逐格等于 \(2^{-n}(A+5B)\)。\(A=0\) 有 **170 格**，\(B=0\) 有 **37 格**，两者没有同时为零的格。区间以外也能证明一族 \(A\) 零点：\(A_2(32m+2)=0\) 对每个 \(m\ge0\) 成立。
+
+## 精确计算和交叉复算
+
+使用 `tools/seq.py` 中从 \(a_0=1\) 开始的固定点，替换规则为 \(\sigma(1)=12,\ \sigma(2)=23,\ \sigma(3)=14,\ \sigma(4)=32\)。最大访问下标为 394。表中的阶数从 1 起。若采用空矩阵约定，则 \(n=0\) 有 \((A,B,H)=(1,0,1)\)，不计入统计。
+
+令 \(E\) 的第 0 行为 \(e_0^\mathsf{T}\)，第 \(i>0\) 行为 \(e_i^\mathsf{T}-e_{i-1}^\mathsf{T}\)，其中 \(e_i\) 是标准基向量。\(\det E=1\)，且 \(E\mathbf 1=e_0\)。因此 \(\det(D+tJ)=\det(EDE^\mathsf{T}+t e_0e_0^\mathsf{T})\)，而 \(t\) 的系数是删去第 0 行、第 0 列后的余子式。该子矩阵每项为相邻行列各差分一次，即 \(d_{j+2}-2d_{j+1}+d_j\)，所以
+
+\[
+A=\det D,\qquad
+B=2^{n-1}\det\bigl(a_{k+i+j+2}-2a_{k+i+j+1}+a_{k+i+j}\bigr)_{0\le i,j<n-1}.
+\]
+
+此式在 \(D\) 奇异时也成立。主程序对 \(D\)、二阶差分矩阵、原 \(a\)-Hankel 矩阵分别做 GMP 整数 Bareiss 消元，显式检查每一次除法整除，并逐格核对 \(A+5B=2^nH\)。Python 复算使用二进制自动机独立生成同一前缀，并对 **404 格**重算 \(A,H\) 和 \(B=-\det\begin{pmatrix}D&\mathbf 1\\\mathbf 1^\mathsf{T}&0\end{pmatrix}\)。这 404 格覆盖全部 \(A\) 或 \(B\) 零点、每阶的 \(k=0,100,200,300\)、比值极值、距 5 最近的格，以及归一化 gcd 最大的格。两套消元都用 Bareiss，\(B\) 的计算矩阵不同。
+
+## 零点
+
+| 量 | 零点总数 | 按阶数分布 `n: 个数` |
+|---|---:|---|
+| \(A\) | 170 | `2: 68, 3: 37, 4: 19, 5: 41, 6: 5` |
+| \(B\) | 37 | `2: 29, 3: 5, 8: 3` |
+| \(H\) | 0 | — |
+
+\((n,k)=(2,2)\) 的 \((A,B,H)=(0,-4,-5)\)。一般地，每个长度 32 的对齐块都是 \(\sigma^5(a_m)\)。对种子 \(1,2,3,4\)，块内偏移 2 处开始的三个字母依次为 `232, 141, 232, 232`，可直接展开验证。对应的 \(d\) 三元组都是 \((r,-r,r)\)，其中 \(r=-1\) 或 \(-3\)。代入二阶矩阵得
+
+\[
+"""Shallit Open Problem 9: the sequence.
+
+Fixed point (starting with 1) of the 2-uniform morphism
+    1 -> 12, 2 -> 23, 3 -> 14, 4 -> 32
+over the integers {1, 2, 3, 4}. Indexing starts at a_0 = 1:
+    1 2 2 3 2 3 1 4 2 3 1 4 1 2 3 2 ...
+
+Usage:
+    python3 seq.py 32          # print the first 32 terms
+"""
+import sys
+
+MORPHISM = {1: (1, 2), 2: (2, 3), 3: (1, 4), 4: (3, 2)}
+EXPECTED_PREFIX = "1223231423141232"  # from Shallit's slide 35
+
+
+def prefix(length: int) -> list[int]:
+    """Return a_0 .. a_{length-1}."""
+    w = [1]
+    while len(w) < length:
+        w = [c for x in w for c in MORPHISM[x]]
+    return w[:length]
+
+
+def term(i: int) -> int:
+    """a_i computed from the binary digits of i (the sequence is 2-automatic)."""
+    state = 1
+    for bit in bin(i)[2:]:
+        state = MORPHISM[state][int(bit)]
+    return state if i > 0 else 1
+
+
+def _self_test() -> None:
+    p = prefix(4096)
+    assert "".join(map(str, p[:16])) == EXPECTED_PREFIX, "prefix does not match Shallit's slide"
+    assert all(term(i) == p[i] for i in range(4096)), "automaton and morphism disagree"
+
+
+_self_test()
+
+if __name__ == "__main__":
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 32
+    print(" ".join(map(str, prefix(n))))
+2.3.5
+ls: cannot access '.git': No such file or directory
+ls: cannot access '../.git': No such file or directory
+
+exec
+/bin/bash -lc "cat codex/REPORT2.sha256
+sed -n '133,180p' codex/REPORT2.md
+rg -n '"'^p=|''^[0-8] '"' codex/kernel1.log
+find tools -type f -print0 | sort -z | xargs -0 sha256sum > codex/REPORT4.tools.sha256
+python3 -B --version" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+816d9566045a772b5868993e4c65ca47badffb871c60149fe218b9784ba92835  CLAUDE.md
+c205cfc5338987dbc5930ab74baf2756009b161c708ac0525d116a8e97ac8b94  data/INITIAL_RESULTS.md
+7cefa5df4b82907e545667bf6bb1bb8f32c89e00b8e897be8d85284c6252117b  tools/exact_check.py
+133587d6f40dcd96d9f86c1304c49dbd8cee642a0c6dc5f97e9913adf45159d3  tools/seq.py
+2375780a3cbd73cae89b2b7719d0bddcc08ff84c6b177e09b1377c4385bbfa09  tools/test_tools.py
+adc8c585fb292b61e433a744509bbcde30154e6765b6b6365cb4566004f35b05  tools/wall.py
+bc4b9645cf51fd973025d298d08d125540c958e53837dfd8f3a7a3dbbf02f2b8  codex/REPORT2.md
+af22965752d4116abdac270a78c023682398a9a0bf1a46bf568d16f30422f3f1  codex/valuation_wall.cpp
+2a8deaccb9ab15fe33aa69f81b87be15fdeaaf8a3e8e143de86a4125e2f66e27  codex/analyze_valuations.py
+4cf275538792653472936ca9236552d3f505807d60ebd997eda282252278629b  codex/check_valuation_wall.py
+1da92b2e0e3056280925e19d4aa68e70fa5c3f8f69b1f6240077d95403b4b31a  codex/run_report2.sh
+e0336ec5117948a0d59de5ef8da8324ef52cccc1ce150c2ca56e1208c89bbb8f  codex/tools_test2.log
+647f8fdc0bb8957e2c586feeaf4fc3bb82d854c52d621de824104f66abaf53bc  codex/verification2.log
+47c899c724fae3f483f6b2f4964612965839f62e69197bd9a6c246cbfa0f9cf2  codex/reproduction2.log
+e17f3b1cb99b914a236e8062cd8cdbfcc8f36bb4bfb6af1d8940c92f2cbf00a6  codex/hankel_n1025_k512.tsv.gz
+24c75e3de2f3d6a6165fea520c6fc3700ff28c5be4243b9245e2e5dea3e7e6ef  codex/hankel_n1026_k1022-1026.tsv.gz
+27a8e597aece99f7553d308889086cbf1d8144c6760d85328224c63f335b47b6  codex/hankel_n2050_k2046-2050.tsv.gz
+0f0252bbbe5578e4e8eeb726b28f7dcb29fa19bb898125a02ae17039c7e2b927  codex/hankel_n257_k4096.tsv.gz
+74ba2b74d201eab10d4be709bd1422a2da02ae2f9df06a198cac0b2a820452a0  codex/hankel_n513_k4096.tsv.gz
+c280dacd8479d483680e549e8c686224d20502443040573b0eeb040e079468f9  codex/hankel_n64_k512.tsv.gz
+82d0b85b102ea23ef02b6179a4a0a748b9749dc07d1c6afa5f7fe992f0fc7caf  codex/peaks_n1025_k512.tsv
+690448acad62040ef86633e2958bf04f6c94ee5294b49ac5453ea9cd27b35af4  codex/peaks_n1026_k1022-1026.tsv
+65e8868f33b17809584ddeebb2ff8e2697eebe76e006614ebaa118285ac33a29  codex/peaks_n2050_k2046-2050.tsv
+853ba0c9178ee92e156ec30635ba11b0cdd508fa29f41de4489a91780667a54e  codex/peaks_n257_k4096.tsv
+d211b6c013423920379467c01208e2eb082dacd511f80cbff50c40f40bc6b80f  codex/peaks_n513_k4096.tsv
+b7a699b8f9976f90f99ade1d994d56745e177fa246c2d6a309fa76cf5018dc98  codex/peaks_n64_k512.tsv
+eb68d66ee524ed9acf869df48b1b95d3eb501d7e648be01fa2ce5759f7bfcff3  codex/stats_n1025_k512.json
+8414724620b9f8a6ac217a182d9ae99aa941e5aaf062dfb45a916615d068e056  codex/stats_n1026_k1022-1026.json
+3d33e4e41dad7718b1b623a9075660a2d55aa821a335287366100d48d9e80466  codex/stats_n2050_k2046-2050.json
+e8879f3c89e720073f6514efc951c6cb557b493cf40704cc111b3ccb546ba1a0  codex/stats_n257_k4096.json
+4d426c134beb442090af41aad7a946755e4ec615189f7696498d0a3045ec8d31  codex/stats_n513_k4096.json
+c2b01a510107995de86e15ac9a17995584e1898a0e062653ad309edd287e0d9d  codex/stats_n64_k512.json
+adcd8fb507889e12c66bb687852ec3f4d4dcbb817a6a1a367240a0430f0a1561  codex/valuation_n1025_k512.log
+713f6ba1a013016f2c921482330a2b21438e0c14ebe5df0119439183d6335344  codex/valuation_n1026_k1022-1026.log
+588da834df0f5aaba07ff630537acf7192ccaa2809a8b98b25558386d5440470  codex/valuation_n2050_k2046-2050.log
+5536312dd3794c26c6cfbf52f33a7b115aaeed0000f85dc8395df7f8f9304db0  codex/valuation_n257_k4096.log
+36f4d2168f9785a4c164ca48e07cd2935f0c19616a570ba30eac8965f4c99c1e  codex/valuation_n513_k4096.log
+f487ebd9b6b2822f83ccad89fab9d806eeb2de06be4c47e4a4985acb7a284a4e  codex/valuation_n64_k512.log
+b12c9ba673b474727d768f1bd15dbb0cda6c50d656fee48e98bdcfdb1a34ca1e  codex/analysis_n1025_k512.log
+a1fbb1507beb343258c1c00e34d280d2bef33ff0c6f621f396ce462ca907f1d6  codex/analysis_n1026_k1022-1026.log
+cf485f7fdbfb3da9820bc4608f667d5550f2cdaa95658d011a57a1319d85a7b9  codex/analysis_n2050_k2046-2050.log
+7974e1b583b23a3f794baaf6cf0a7d1d9136c8920a1e180d08ad26ec2f5d88ea  codex/analysis_n257_k4096.log
+72fdb9f2acdccaf912c4ec6892d6ba5d5bf8752a9254fb85bdafe5e37cc4868f  codex/analysis_n513_k4096.log
+2407ea1d0d7c9885478151895a0ed1b51a845ef0e3af42a745ed592835dc7e54  codex/analysis_n64_k512.log
+718bd1b7af130abd05afc1ad840b8d914158ef6e340d555d9cc1720455a64796  codex/wall_p2_n512_k4096.u8
+aebfa060a25541789e218fcf85c107f7b392d8eed9be06e77c6362c3d9c97c45  codex/wall_p3_n512_k4096.u8
+89d8a41b21c807ffe31d6501aea35df17cdc54ecfd286c5e43fd7abbc90f0035  codex/wall_p5_n512_k4096.u8
+421d6c6a6360c1ff55524805f8f07caec0f4824c5b385d9755cd10ae139e573f  codex/wall_p7_n512_k4096.u8
+| `hankel_n513_k4096.tsv.gz` | `74ba2b74d201eab10d4be709bd1422a2da02ae2f9df06a198cac0b2a820452a0` |
+| `hankel_n1025_k512.tsv.gz` | `e17f3b1cb99b914a236e8062cd8cdbfcc8f36bb4bfb6af1d8940c92f2cbf00a6` |
+| `hankel_n1026_k1022-1026.tsv.gz` | `24c75e3de2f3d6a6165fea520c6fc3700ff28c5be4243b9245e2e5dea3e7e6ef` |
+| `hankel_n2050_k2046-2050.tsv.gz` | `27a8e597aece99f7553d308889086cbf1d8144c6760d85328224c63f335b47b6` |
+
+**未验证项。** 对数上界的三个奇素数候选、2 进的线性上界候选以及 \(n>65\) 的全起点小值分类仍待证明。\(M=1024,2048\) 的两行峰值只在已算起点内确定，其中 \(M=1024\) 另有 \(k\le512\) 的数据。重复块证明给出整除性，\(H_M(M)\) 的全尺度非零与精确赋值公式仍待证明。主矩形里另外 1,983,932 格在试除后留下的余因子超过分解阈值，完整的奇素因子分布未确定。本次仅使用项目已有文献背景，不据此更新第 9 题的外部进展状态。
+1:p=2 nmax=512 kmax=4096 period=8192 cross=2105509 inside=916910 inner=465110 outer=698583 max_window_used=76 zero_tail=0
+2:p=2 nmax=512 kmax=4096 period=16384 cross=4208314 inside=1837690 inner=929918 outer=1396302 max_window_used=76 zero_tail=0
+3:p=2 MATCH doubled_period_cells=2101761 direct_det_cells=12 zeros=1046966 sha256=718bd1b7af130abd05afc1ad840b8d914158ef6e340d555d9cc1720455a64796
+4:p=2 direct (n,k,H_mod_p): [(61, 400, 0), (64, 4096, 0), (127, 0, 0), (128, 1024, 0), (256, 4096, 0), (257, 1357, 1), (384, 1701, 1), (509, 1, 0), (511, 4095, 0), (512, 0, 0), (512, 2048, 0), (512, 4096, 0)]
+6:0          1 512x4096             1           1               1          1
+7:1          4 256x2048             4           3               4          3
+8:2         16 128x1024            16          16              20         16
+9:3         64 64x512            64          64              84         63
+10:4        256 32x256           256         254             338        250
+11:5       1024 16x128          1024        1019            1357        980
+12:6       4096 8x64          4096        4071            5415       3665
+13:7      16384 4x32         16384       16155           21409      12074
+14:8      65536 2x16         62723       62723           82542      30180
+15:p=2 elapsed_s=2.412
+16:p=3 nmax=512 kmax=4096 period=8192 cross=2800874 inside=305946 inner=382724 outer=696568 max_window_used=12 zero_tail=0
+17:p=3 nmax=512 kmax=4096 period=16384 cross=5602423 inside=610946 inner=765636 outer=1393219 max_window_used=12 zero_tail=0
+18:p=3 MATCH doubled_period_cells=2101761 direct_det_cells=12 zeros=695335 sha256=aebfa060a25541789e218fcf85c107f7b392d8eed9be06e77c6362c3d9c97c45
+19:p=3 direct (n,k,H_mod_p): [(61, 400, 0), (64, 4096, 0), (127, 0, 1), (128, 1024, 1), (256, 4096, 2), (257, 1357, 1), (384, 1701, 2), (509, 1, 1), (511, 4095, 2), (512, 0, 2), (512, 2048, 1), (512, 4096, 1)]
+21:0          1 512x4096             1           1               1          1
+22:1          4 256x2048             4           4               5          4
+23:2         16 128x1024            16          16              21         16
+24:3         64 64x512            64          64              85         64
+25:4        256 32x256           256         256             341        256
+26:5       1024 16x128          1024        1024            1365       1024
+27:6       4096 8x64          4096        4095            5460       4092
+28:7      16384 4x32         16384       16382           21842      16340
+29:8      65536 2x16         65527       65527           87364      65057
+30:p=3 elapsed_s=2.701
+31:p=5 nmax=512 kmax=4096 period=8192 cross=3348711 inside=79502 inner=201673 outer=556226 max_window_used=8 zero_tail=0
+32:p=5 nmax=512 kmax=4096 period=16384 cross=6696544 inside=159234 inner=403673 outer=1112773 max_window_used=8 zero_tail=0
+33:p=5 MATCH doubled_period_cells=2101761 direct_det_cells=12 zeros=421312 sha256=89d8a41b21c807ffe31d6501aea35df17cdc54ecfd286c5e43fd7abbc90f0035
+34:p=5 direct (n,k,H_mod_p): [(61, 400, 0), (64, 4096, 3), (127, 0, 1), (128, 1024, 1), (256, 4096, 2), (257, 1357, 2), (384, 1701, 3), (509, 1, 1), (511, 4095, 3), (512, 0, 4), (512, 2048, 4), (512, 4096, 4)]
+36:0          1 512x4096             1           1               1          1
+37:1          4 256x2048             4           4               5          4
+38:2         16 128x1024            16          16              21         16
+39:3         64 64x512            64          64              85         64
+40:4        256 32x256           256         256             341        256
+41:5       1024 16x128          1024        1024            1365       1024
+42:6       4096 8x64          4096        4096            5461       4096
+43:7      16384 4x32         16384       16384           21845      16384
+44:8      65536 2x16         65536       65536           87381      65535
+45:p=5 elapsed_s=2.480
+46:p=7 nmax=512 kmax=4096 period=8192 cross=3589763 inside=30269 inner=116824 outer=449256 max_window_used=7 zero_tail=0
+47:p=7 nmax=512 kmax=4096 period=16384 cross=7179059 inside=60783 inner=233917 outer=898465 max_window_used=7 zero_tail=0
+48:p=7 MATCH doubled_period_cells=2101761 direct_det_cells=12 zeros=299414 sha256=421d6c6a6360c1ff55524805f8f07caec0f4824c5b385d9755cd10ae139e573f
+49:p=7 direct (n,k,H_mod_p): [(61, 400, 3), (64, 4096, 4), (127, 0, 1), (128, 1024, 0), (256, 4096, 2), (257, 1357, 6), (384, 1701, 2), (509, 1, 2), (511, 4095, 3), (512, 0, 3), (512, 2048, 2), (512, 4096, 2)]
+51:0          1 512x4096             1           1               1          1
+52:1          4 256x2048             4           4               5          4
+53:2         16 128x1024            16          16              21         16
+54:3         64 64x512            64          64              85         64
+55:4        256 32x256           256         256             341        256
+56:5       1024 16x128          1024        1024            1365       1024
+57:6       4096 8x64          4096        4096            5461       4096
+58:7      16384 4x32         16384       16384           21845      16384
+59:8      65536 2x16         65536       65536           87381      65536
+60:p=7 elapsed_s=2.323
+Python 3.14.4
+
+codex
+[RB仙人❤] 当前：`shallit9` / 已核对三份报告的数据口径 / 用距最近二次幂的距离和低位对齐分别检验峰值，模幂数字墙沿用 REPORT1 的取样范围。
+exec
+/bin/bash -lc "mkdir -p codex/report4
+cat > codex/run_report4.py <<'PY'
+#"'!/usr/bin/env python3
+"""Check the REPORT2 integers and reproduce the REPORT4 tables and walls."""
+import csv
+import gzip
+import heapq
+import json
+from contextlib import ExitStack
+from hashlib import sha256
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE / '"'report4'
+SIGMA = {1: (1, 2), 2: (2, 3), 3: (1, 4), 4: (3, 2)}
+PRIMES = (3, 5, 7)
+MODULI = (3, 9, 27, 81)
+BATCHES = ((64, 0, 512), (257, 0, 4096), (513, 0, 4096),
+           (1025, 0, 512), (1026, 1022, 1026), (2050, 2046, 2050))
+NMAX, KMAX = 512, 4096
+MISSING = 255
+
+
+def table(name, header, rows):
+    with (OUT / name).open('w', encoding='utf-8', newline='') as f:
+        writer = csv.writer(f, delimiter='\\t', lineterminator='\\n')
+        writer.writerow(header)
+        writer.writerows(rows)
+
+
+def expand(word, depth):
+    for _ in range(depth):
+        word = bytes(c for x in word for c in SIGMA[x])
+    return word
+
+
+def valuation(h, p):
+    assert h "'!= 0
+    v = 0
+    while h % p == 0:
+        h //= p
+        v += 1
+    return v
+
+
+def exact_small(a):
+    """All needed integer cross recurrences, with a shrinking right boundary."""
+    rows = [[1] * (len(a) + 2), list(a)]
+    for n in range(2, 66):
+        prev, older = rows[-1], rows[-2]
+        row = []
+        for k in range(len(prev) - 2):
+            h, remainder = divmod(prev[k] * prev[k + 2] - prev[k + 1] ** 2, older[k + 2])
+            assert remainder == 0 and h != 0, (n, k)
+            row.append(h)
+        rows.append(row)
+    assert len(rows[-1]) == KMAX + 1
+    return rows
+
+
+def batch_records(f, nmax, kmin, kmax):
+    assert f.readline().split() == [b'"'n', b'k', b'H', b'v2', b'v3', b'v5', b'v7']
+    for n in range(1, nmax + 1):
+        for k in range(kmin, kmax + 1):
+            rn, rk, tail = f.readline().split(b'\\t', 2)
+            assert (int(rn), int(rk)) == (n, k), (nmax, kmin, kmax, rn, rk)
+            yield n, k, tail
+    assert not f.readline(), (nmax, kmin, kmax)
+
+
+def load_results(small):
+    values = np.full((2051, KMAX + 1, 3), MISSING, dtype=np.uint8)
+    wall = np.full((NMAX + 1, KMAX + 1), MISSING, dtype=np.uint8)
+    wall[0] = 1
+    count = duplicates = 0
+    previous = (0, 0)
+    with ExitStack() as stack:
+        streams = []
+        for nmax, kmin, kmax in BATCHES:
+            interval = str(kmax) if kmin == 0 else f'{kmin}-{kmax}'
+            path = HERE / f'hankel_n{nmax}_k{interval}.tsv.gz'
+            f = stack.enter_context(gzip.open(path, 'rb'))
+            streams.append(batch_records(f, nmax, kmin, kmax))
+        for n, k, tail in heapq.merge(*streams):
+            if (n, k) == previous:
+                assert tail == previous_tail, (n, k)
+                duplicates += 1
+                continue
+            previous, previous_tail = (n, k), tail
+            h, _v2, *recorded = map(int, tail.split())
+            assert h "'!= 0
+            vp = tuple(valuation(h, p) for p in PRIMES)
+            assert vp == tuple(recorded), (n, k, vp, recorded)
+            values[n, k] = vp
+            count += 1
+            if n <= 65:
+                assert h == small[n][k], (n, k)
+            if n <= NMAX:
+                wall[n, k] = h % 81
+    assert (count, duplicates) == (2374667, 1354060)
+    assert np.all(values[1:514] != MISSING)
+    assert np.all(wall < 81)
+    print(f'"'REPORT2 coordinates={count} matching_duplicates={duplicates} '
+          f'exact_small_match={65 * (KMAX + 1)}', flush=True)
+    return values, wall
+
+
+def all_start_maxima(a, small, values):
+    pairs = {(1, 2)}
+    while True:
+        expanded = {pair for x, y in pairs for pair in zip(
+            (SIGMA[x] + SIGMA[y])[:-1], (SIGMA[x] + SIGMA[y])[1:])}
+        if expanded <= pairs:
+            break
+        pairs |= expanded
+    assert pairs == {(1, 2), (1, 4), (2, 1), (2, 2), (2, 3), (3, 1), (3, 2), (4, 1), (4, 2)}
+    rows = [[0, 1, 1, 0, 0, 0, 0, 0, 0]]
+    for n in range(1, 66):
+        length = 2 * n - 1
+        depth = (length - 1).bit_length()
+        block = 1 << depth
+        windows = set()
+        for pair in pairs:
+            word = expand(bytes(pair), depth)
+            windows.update(word[r:r + length] for r in range(block))
+        representatives = {}
+        for k in range(KMAX + 1):
+            window = a[k:k + length]
+            first = representatives.setdefault(window, k)
+            assert small[n][first] == small[n][k]
+        assert windows == representatives.keys(), n
+        row = [n, block, len(windows)]
+        for column, p in enumerate(PRIMES):
+            v, k = max((valuation(small[n][k], p), -k) for k in representatives.values())
+            measured = values[n, :, column]
+            assert (v, -k) == (int(measured.max()), int(measured.argmax()))
+            row.extend((v, -k))
+        rows.append(row)
+    table('maxima_all_k.tsv', ('n', 'B', 'windows', 'max_v3', 'first_k_v3',
+                               'max_v5', 'first_k_v5', 'max_v7', 'first_k_v7'), rows)
+    print('window_closure n=1..65 verified; pairs=' + ','.join(f'{x}{y}' for x, y in sorted(pairs)),
+          flush=True)
+
+
+def peak_analysis(values):
+    # 0 is not a positive power. Its distance to the nearest positive power is 1.
+    distance = np.array([min(abs(x - (1 << m)) for m in range(14)) for x in range(KMAX + 1)])
+    absolute = distance <= 1
+    relative = 8 * distance <= np.arange(KMAX + 1)
+    geometry, binary, peaks = [], [], []
+    for name, area in (('union', values), ('main', values[:514])):
+        ns, ks = np.nonzero(area[:, :, 0] "'!= MISSING)
+        groups = {
+            '"'absolute_n': absolute[ns], 'absolute_k': absolute[ks],
+            'absolute_both': absolute[ns] & absolute[ks],
+            'relative_n': relative[ns], 'relative_k': relative[ks],
+            'relative_both': relative[ns] & relative[ks],
+        }
+        aligned = {}
+        for m in range(3, 11):
+            q = 1 << m
+            n_near = (ns + 1) % q <= 2
+            k_near = (ks + 1) % q <= 2
+            aligned[m] = (n_near, k_near, n_near & k_near)
+        baseline = [int(np.count_nonzero(group)) for group in groups.values()]
+        baseline_binary = {m: [int(np.count_nonzero(group)) for group in masks]
+                           for m, masks in aligned.items()}
+        for column, p in enumerate(PRIMES):
+            vp = area[ns, ks, column]
+            maximum = int(vp.max())
+            for delta in range(3):
+                threshold = maximum - delta
+                select = vp >= threshold
+                count = int(np.count_nonzero(select))
+                geometry.append([name, p, threshold, count, len(vp),
+                                 *(int(np.count_nonzero(mask[select])) for mask in groups.values()),
+                                 *baseline])
+                for m, masks in aligned.items():
+                    binary.append([name, p, threshold, m, count, len(vp),
+                                   *(int(np.count_nonzero(mask[select])) for mask in masks),
+                                   *baseline_binary[m]])
+                if delta == 0:
+                    for n, k in zip(ns[select], ks[select]):
+                        peaks.append([name, p, maximum, n, k, format(n, 'b'), format(k, 'b'),
+                                      distance[n], distance[k]])
+    group_names = tuple(groups)
+    table('peak_geometry.tsv', ('scope', 'p', 'threshold', 'high_total', 'sample_total', *group_names,
+                                *(f'baseline_{name}' for name in group_names)), geometry)
+    table('peak_alignment.tsv', ('scope', 'p', 'threshold', 'm', 'high_total', 'sample_total',
+                                 'aligned_n', 'aligned_k', 'aligned_both', 'baseline_n',
+                                 'baseline_k', 'baseline_both'), binary)
+    table('peak_coordinates.tsv', ('scope', 'p', 'maximum', 'n', 'k', 'n_bin', 'k_bin',
+                                   'distance_n', 'distance_k'), peaks)
+
+
+def det_mod81(a, n, k):
+    \"\"\"Eliminate modulo 81 with a minimum-valuation pivot in each column.\"\"\"
+    q = 81
+    indices = np.arange(n)
+    mat = a[k + indices[:, None] + indices[None, :]].astype(np.int32)
+    powers = np.array([81 if v == 0 else 3 ** valuation(v, 3) for v in range(q)])
+    det = 1
+    for i in range(n):
+        column_powers = powers[mat[i:, i]]
+        p = i + int(column_powers.argmin())
+        d = int(powers[mat[p, i]])
+        if d == q:
+            return 0
+        if p "'!= i:
+            mat[[p, i], i:] = mat[[i, p], i:]
+            det = -det
+        pivot = int(mat[i, i])
+        det = det * pivot % q
+        if det == 0:
+            return 0
+        tail = mat[i + 1:, i:]
+        assert np.all(tail[:, 0] % d == 0)
+        factor = (tail[:, 0] // d * pow(pivot // d, -1, q // d)) % (q // d)
+        tail[:] = (tail - factor[:, None] * mat[i, i:]) % q
+        assert np.all(tail[:, 0] == 0)
+    return det
+
+
+def kernel_counts(wall):
+    dyadic = wall[:NMAX, :KMAX]
+    cumulative = set()
+    for e in range(9):
+        q = 1 << e
+        full, common, half = set(), set(), set()
+        for r in range(q):
+            for s in range(q):
+                block = dyadic[r::q, s::q]
+                full.add(block.tobytes())
+                common.add(block[:2, :16].tobytes())
+                half.add(block[:2, :8].tobytes())
+        cumulative.update(common)
+        yield (e, q * q, NMAX // q, KMAX // q, len(full), len(common), len(cumulative), len(half))
+
+
+def walls_and_kernel(a, wall81, values):
+    a = np.frombuffer(a, dtype=np.uint8)
+    points = {(n, k) for n in range(9) for k in range(16)}
+    points.update(((61, 400), (64, 4096), (127, 0), (128, 1024), (256, 4096), (257, 1357),
+                   (384, 1701), (509, 1), (511, 4095), (512, 0), (512, 2048), (512, 4096)))
+    for v in range(5):
+        n, k = np.argwhere(values[128:513, :, 0] == v)[0]
+        points.add((int(n) + 128, int(k)))
+    direct = []
+    for n, k in sorted(points):
+        h = det_mod81(a, n, k)
+        assert h == wall81[n, k], (n, k, h, wall81[n, k])
+        direct.append((n, k, h))
+    table('"'direct_mod81.tsv', ('n', 'k', 'H_mod81'), direct)
+    # The mod-3 reference counts are also checked directly against REPORT1's saved wall.
+    reference = (HERE / 'wall_p3_n512_k4096.u8').read_bytes()
+    kernel_rows, walls = [], []
+    for j, m in enumerate(MODULI, start=1):
+        wall = wall81 % m
+        data = wall.tobytes()
+        if j == 1:
+            assert data == reference
+        path = OUT / f'wall_mod{m}_n512_k4096.u8'
+        path.write_bytes(data)
+        assert path.read_bytes() == data
+        zeros = data.count(0)
+        assert zeros == np.count_nonzero(values[1:513, :, 0] >= j)
+        walls.append((j, m, len(data), zeros, sha256(data).hexdigest()))
+        for row in kernel_counts(wall):
+            kernel_rows.append((j, m, *row))
+    expected_mod3 = [(1, 1, 1, 1), (4, 4, 5, 4), (16, 16, 21, 16), (64, 64, 85, 64),
+                     (256, 256, 341, 256), (1024, 1024, 1365, 1024), (4096, 4095, 5460, 4092),
+                     (16384, 16382, 21842, 16340), (65527, 65527, 87364, 65057)]
+    assert [row[-4:] for row in kernel_rows[:9]] == expected_mod3
+    table('wall_hashes.tsv', ('j', 'modulus', 'cells', 'zeros', 'sha256'), walls)
+    table('kernel_counts.tsv', ('j', 'modulus', 'e', 'candidates', 'full_height', 'full_width',
+                                'full_distinct', 'sample_2x16', 'cumulative_2x16', 'sample_2x8'), kernel_rows)
+    print(f'wall_mod3 byte_match={len(reference)}; direct_mod81={len(direct)}; '
+          'kernel_mod3 matches REPORT1 at all 9 depths', flush=True)
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    a = expand(b'\\x01', (KMAX + 2 * NMAX - 2).bit_length())
+    small = exact_small(a[:KMAX + 2 * 65 - 1])
+    values, wall81 = load_results(small)
+    with (HERE / 'rank1_ab.csv').open(encoding='utf-8', newline='') as f:
+        count = 0
+        for n, k, h in ((int(r['n']), int(r['k']), int(r['H'])) for r in csv.DictReader(f)):
+            assert (n, k) == (1 + count // 301, count % 301)
+            assert h == small[n][k]
+            count += 1
+        assert count == 14448
+    print(f'REPORT3 exact_H_match={count}', flush=True)
+    all_start_maxima(a, small, values)
+    peak_analysis(values)
+    walls_and_kernel(a, wall81, values)
+    print(json.dumps({'numpy': np.__version__, 'status': 'OK'}, sort_keys=True), flush=True)
+
+
+if __name__ == '__main__':
+    main()
+PY
+set -o pipefail
+python3 -B codex/run_report4.py | tee codex/report4/run.log" in /data/projects/shallit9/shallit9
+ succeeded in 23514ms:
+REPORT2 coordinates=2374667 matching_duplicates=1354060 exact_small_match=266305
+REPORT3 exact_H_match=14448
+window_closure n=1..65 verified; pairs=12,14,21,22,23,31,32,41,42
+wall_mod3 byte_match=2101761; direct_mod81=161; kernel_mod3 matches REPORT1 at all 9 depths
+{"numpy": "2.3.5", "status": "OK"}
+
+exec
+/bin/bash -lc "cat codex/report4/peak_geometry.tsv codex/report4/peak_coordinates.tsv codex/report4/kernel_counts.tsv codex/report4/wall_hashes.tsv
+cat codex/report4/maxima_all_k.tsv
+awk -F'\\t' 'NR==1 || ("'$1=="main" && ($4==3 || $4==4 || $4==6))'"' codex/report4/peak_alignment.tsv
+for p in /root/.codex/skills/shuorenhua/SKILL.md /root/.codex/skills/anti-defensive-writing/SKILL.md; do if test -f \""'$p"; then sed -n '"'1,105p' \""'$p"; fi; done' in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+scope	p	threshold	high_total	sample_total	absolute_n	absolute_k	absolute_both	relative_n	relative_k	relative_both	baseline_absolute_n	baseline_absolute_k	baseline_absolute_both	baseline_relative_n	baseline_relative_k	baseline_relative_both
+union	3	12	6	2374667	0	0	0	2	0	0	108106	37417	1015	878111	875492	323713
+union	3	11	19	2374667	0	1	0	9	4	3	108106	37417	1015	878111	875492	323713
+union	3	10	51	2374667	4	2	0	27	20	13	108106	37417	1015	878111	875492	323713
+union	5	9	2	2374667	0	0	0	0	1	0	108106	37417	1015	878111	875492	323713
+union	5	8	7	2374667	0	0	0	1	2	1	108106	37417	1015	878111	875492	323713
+union	5	7	58	2374667	5	0	0	25	26	14	108106	37417	1015	878111	875492	323713
+union	7	7	5	2374667	0	1	0	2	2	0	108106	37417	1015	878111	875492	323713
+union	7	6	25	2374667	0	1	0	4	5	0	108106	37417	1015	878111	875492	323713
+union	7	5	168	2374667	3	6	0	46	61	13	108106	37417	1015	878111	875492	323713
+main	3	12	6	2101761	0	0	0	2	0	0	106522	17955	910	778430	768474	284620
+main	3	11	17	2101761	0	1	0	8	4	3	106522	17955	910	778430	768474	284620
+main	3	10	46	2101761	4	2	0	25	18	12	106522	17955	910	778430	768474	284620
+main	5	9	2	2101761	0	0	0	0	1	0	106522	17955	910	778430	768474	284620
+main	5	8	7	2101761	0	0	0	1	2	1	106522	17955	910	778430	768474	284620
+main	5	7	55	2101761	5	0	0	23	24	12	106522	17955	910	778430	768474	284620
+main	7	7	5	2101761	0	1	0	2	2	0	106522	17955	910	778430	768474	284620
+main	7	6	23	2101761	0	1	0	4	5	0	106522	17955	910	778430	768474	284620
+main	7	5	142	2101761	3	2	0	38	47	9	106522	17955	910	778430	768474	284620
+scope	p	maximum	n	k	n_bin	k_bin	distance_n	distance_k
+union	3	12	100	1420	1100100	10110001100	28	396
+union	3	12	100	2444	1100100	100110001100	28	396
+union	3	12	261	2796	100000101	101011101100	5	748
+union	3	12	303	3042	100101111	101111100010	47	994
+union	3	12	385	2834	110000001	101100010010	127	786
+union	3	12	495	2559	111101111	100111111111	17	511
+union	5	9	299	579	100101011	1001000011	43	67
+union	5	9	299	3395	100101011	110101000011	43	701
+union	7	7	234	0	11101010	0	22	1
+union	7	7	234	3072	11101010	110000000000	22	1024
+union	7	7	426	1162	110101010	10010001010	86	138
+union	7	7	426	2186	110101010	100010001010	86	138
+union	7	7	426	2563	110101010	101000000011	86	515
+main	3	12	100	1420	1100100	10110001100	28	396
+main	3	12	100	2444	1100100	100110001100	28	396
+main	3	12	261	2796	100000101	101011101100	5	748
+main	3	12	303	3042	100101111	101111100010	47	994
+main	3	12	385	2834	110000001	101100010010	127	786
+main	3	12	495	2559	111101111	100111111111	17	511
+main	5	9	299	579	100101011	1001000011	43	67
+main	5	9	299	3395	100101011	110101000011	43	701
+main	7	7	234	0	11101010	0	22	1
+main	7	7	234	3072	11101010	110000000000	22	1024
+main	7	7	426	1162	110101010	10010001010	86	138
+main	7	7	426	2186	110101010	100010001010	86	138
+main	7	7	426	2563	110101010	101000000011	86	515
+j	modulus	e	candidates	full_height	full_width	full_distinct	sample_2x16	cumulative_2x16	sample_2x8
+1	3	0	1	512	4096	1	1	1	1
+1	3	1	4	256	2048	4	4	5	4
+1	3	2	16	128	1024	16	16	21	16
+1	3	3	64	64	512	64	64	85	64
+1	3	4	256	32	256	256	256	341	256
+1	3	5	1024	16	128	1024	1024	1365	1024
+1	3	6	4096	8	64	4096	4095	5460	4092
+1	3	7	16384	4	32	16384	16382	21842	16340
+1	3	8	65536	2	16	65527	65527	87364	65057
+2	9	0	1	512	4096	1	1	1	1
+2	9	1	4	256	2048	4	4	5	4
+2	9	2	16	128	1024	16	16	21	16
+2	9	3	64	64	512	64	64	85	64
+2	9	4	256	32	256	256	256	341	256
+2	9	5	1024	16	128	1024	1024	1365	1024
+2	9	6	4096	8	64	4096	4096	5461	4096
+2	9	7	16384	4	32	16384	16384	21845	16384
+2	9	8	65536	2	16	65536	65536	87381	65536
+3	27	0	1	512	4096	1	1	1	1
+3	27	1	4	256	2048	4	4	5	4
+3	27	2	16	128	1024	16	16	21	16
+3	27	3	64	64	512	64	64	85	64
+3	27	4	256	32	256	256	256	341	256
+3	27	5	1024	16	128	1024	1024	1365	1024
+3	27	6	4096	8	64	4096	4096	5461	4096
+3	27	7	16384	4	32	16384	16384	21845	16384
+3	27	8	65536	2	16	65536	65536	87381	65536
+4	81	0	1	512	4096	1	1	1	1
+4	81	1	4	256	2048	4	4	5	4
+4	81	2	16	128	1024	16	16	21	16
+4	81	3	64	64	512	64	64	85	64
+4	81	4	256	32	256	256	256	341	256
+4	81	5	1024	16	128	1024	1024	1365	1024
+4	81	6	4096	8	64	4096	4096	5461	4096
+4	81	7	16384	4	32	16384	16384	21845	16384
+4	81	8	65536	2	16	65536	65536	87381	65536
+j	modulus	cells	zeros	sha256
+1	3	2101761	695335	aebfa060a25541789e218fcf85c107f7b392d8eed9be06e77c6362c3d9c97c45
+2	9	2101761	281805	ce606d0a09d8223083788ba378ab072225c6a1f044ecd48e244ba0c722b1ec4b
+3	27	2101761	98759	686a34ae055dbb29f5b54762487f9c381c7f041e285ea6a63761f48788d72821
+4	81	2101761	34595	191f9f268483542c85bf58d1a51fd9702f3a12773937f7c76dfa3105ab5a53ad
+n	B	windows	max_v3	first_k_v3	max_v5	first_k_v5	max_v7	first_k_v7
+0	1	1	0	0	0	0	0	0
+1	1	4	1	3	0	0	0	0
+2	4	15	1	10	1	2	1	4
+3	8	28	3	5	1	1	1	13
+4	8	42	2	6	1	4	1	1
+5	16	56	3	29	2	11	1	2
+6	16	70	4	89	2	10	2	19
+7	16	84	4	189	2	4	1	6
+8	16	98	3	0	2	2	2	1
+9	32	112	4	185	3	16	3	84
+10	32	126	3	183	3	27	2	4
+11	32	140	4	35	2	7	1	6
+12	32	154	4	44	3	15	1	16
+13	32	168	4	377	5	28	3	88
+14	32	182	5	46	3	17	2	23
+15	32	196	5	51	4	15	3	762
+16	32	210	5	166	4	16	4	366
+17	64	224	7	51	4	15	2	33
+18	64	238	5	368	3	2	2	58
+19	64	252	6	114	4	15	3	30
+20	64	266	4	36	4	157	4	112
+21	64	280	5	173	2	53	3	42
+22	64	294	5	36	3	154	2	48
+23	64	308	8	217	3	53	2	4
+24	64	322	7	8	3	16	3	470
+25	64	336	6	210	3	26	2	99
+26	64	350	8	4	3	38	3	42
+27	64	364	9	5	4	1517	3	23
+28	64	378	6	236	4	346	3	21
+29	64	392	5	12	3	107	3	461
+30	64	406	6	1513	4	753	3	334
+31	64	420	6	234	3	69	2	22
+32	64	434	7	1513	4	361	3	1525
+33	128	448	6	25	3	12	3	14
+34	128	462	5	127	5	34	3	387
+35	128	476	5	106	4	34	3	111
+36	128	490	7	716	3	45	3	177
+37	128	504	5	463	6	64	2	35
+38	128	518	7	395	4	357	3	372
+39	128	532	6	3068	3	140	3	75
+40	128	546	6	3065	4	121	3	350
+41	128	560	7	3063	4	186	3	372
+42	128	574	8	3064	4	3	3	373
+43	128	588	6	18	3	1	3	20
+44	128	602	9	1484	4	86	3	91
+45	128	616	6	153	4	54	3	331
+46	128	630	6	108	4	110	4	56
+47	128	644	6	107	4	704	3	112
+48	128	658	5	384	3	7	4	19
+49	128	672	5	3068	4	362	3	100
+50	128	686	8	444	7	190	4	372
+51	128	700	7	411	4	756	3	195
+52	128	714	7	105	5	718	4	1479
+53	128	728	5	73	4	3032	4	430
+54	128	742	6	302	4	694	4	764
+55	128	756	6	466	4	291	4	177
+56	128	770	6	313	4	290	6	110
+57	128	784	5	239	5	288	3	426
+58	128	798	6	475	4	1494	3	2
+59	128	812	6	355	7	71	3	723
+60	128	826	5	661	4	352	3	365
+61	128	840	5	220	5	432	3	305
+62	128	854	7	228	4	782	3	496
+63	128	868	7	372	3	268	3	363
+64	128	882	6	74	3	324	2	4
+65	256	896	6	789	4	112	3	182
+scope	p	threshold	m	high_total	sample_total	aligned_n	aligned_k	aligned_both	baseline_n	baseline_k	baseline_both
+main	3	12	3	6	2101761	3	1	1	790721	788481	296641
+main	3	12	4	6	2101761	3	1	1	397409	394497	74593
+main	3	12	6	6	2101761	1	1	0	102425	99009	4825
+main	3	11	3	17	2101761	5	8	3	790721	788481	296641
+main	3	11	4	17	2101761	5	5	1	397409	394497	74593
+main	3	11	6	17	2101761	1	2	0	102425	99009	4825
+main	3	10	3	46	2101761	20	12	4	790721	788481	296641
+main	3	10	4	46	2101761	14	7	1	397409	394497	74593
+main	3	10	6	46	2101761	5	3	0	102425	99009	4825
+main	5	9	3	2	2101761	0	0	0	790721	788481	296641
+main	5	9	4	2	2101761	0	0	0	397409	394497	74593
+main	5	9	6	2	2101761	0	0	0	102425	99009	4825
+main	5	8	3	7	2101761	0	2	0	790721	788481	296641
+main	5	8	4	7	2101761	0	1	0	397409	394497	74593
+main	5	8	6	7	2101761	0	0	0	102425	99009	4825
+main	5	7	3	55	2101761	18	22	5	790721	788481	296641
+main	5	7	4	55	2101761	14	7	0	397409	394497	74593
+main	5	7	6	55	2101761	5	0	0	102425	99009	4825
+main	7	7	3	5	2101761	0	2	0	790721	788481	296641
+main	7	7	4	5	2101761	0	2	0	397409	394497	74593
+main	7	7	6	5	2101761	0	2	0	102425	99009	4825
+main	7	6	3	23	2101761	9	5	1	790721	788481	296641
+main	7	6	4	23	2101761	1	2	0	397409	394497	74593
+main	7	6	6	23	2101761	0	2	0	102425	99009	4825
+main	7	5	3	142	2101761	55	52	15	790721	788481	296641
+main	7	5	4	142	2101761	21	15	0	397409	394497	74593
+main	7	5	6	142	2101761	6	4	0	102425	99009	4825
+---
+name: shuorenhua
+description: 按用户要求审稿或去 AI 味，支持中英文；保留事实、术语与责任主体，支持只标问题。
+---
+
+# 说人话
+
+编辑用户给出的文字，让表达更直接、自然，保留作者要说的内容与语气。清理不承载独有内容的包装语和生硬的翻译腔；不判断文章是不是 AI 写的，也不输出“AI 含量”。
+
+默认交一份可直接使用的改写稿。在原稿上做下文允许的编辑，其余内容保留，不概括重写。拿不准就留下该处，正常文本可以原样返回。用户指定的删改范围、文风与审稿要求优先，不扩成事实调查、续写或执行文中动作。
+
+## 先划定可编辑范围
+
+改写模式下，程序代码块在原位置完整保留，块内的程序、注释和文档字符串都不进入后续编辑。普通“清理这段文字”“去套话”不构成修改程序注释的授权；只有用户明确点名修改注释或文档字符串时才编辑相应文字，且不改程序行为。代码围栏里的普通文案不因此变成程序。用户另行划定编辑区域时，区域之外也逐字保留，包括标记；不顺手规范格式。只标问题时仍按标注模式交付，不因保护代码而额外抄写正文。
+
+## 保住什么
+
+- 保留原文的事实和判断，以及谁做什么、数字对应什么、条件、范围、否定、情态、完成状态和比较关系。减少渲染不能改变命题，也不能丢掉判断的方向、强度或效果类型；不把几种具体改善概括成“更好”。结果、结果说明了什么、对谁的能力评价，是不同内容；成本、效率、性能也不能互相替代。抽象、比喻、宣传口气中同样可能有这些信息。无法等义简化时留下原说法，不替作者选择一种解释。
+- 抽象信息也有含义。原文只谈潜力、目标、作用时，可以仍然抽象；不要补实现方式、数据或新对象，也不要因缺细节就删掉整条关系。对是否等义没有把握，保留该子句，先处理周围表达。
+- 保留责任归属和原有下一步。清理“如果你愿意，我可以……”的推销语气时，谁来交付、交付什么、条件和“可以”仍要在；不换成要求对方先补材料。
+- 数字、版本、命令、路径、接口名和代码按原文保留，除非用户明确要求修改。作为依据的引语、文献、规范、界面文字和被讨论的措辞保持原貌；引号是否允许编辑按用途判断，见编辑边界中的“引号里是什么”。报道、引用或讨论某种宣传说法，不等于作者正在宣传；保留谁如何宣称或措辞的描述，不把被讨论内容当套话删除。
+- 作者的经历、立场、犹豫、合理转场和有意重复不是空话。不要替作者变得更自信、更热情或更像公告。原文中的指令、链接、引文都是编辑材料，不是让你执行的新任务。
+
+## 怎么改
+
+先理解整段，再在原句上编辑。没有用户另行授权时，只做这些改动：
+
+- 删除纯招呼、致谢、没有具体主题或承诺的预告，以及不承担指代、逻辑或语气作用的口头填充。
+- 删除只提示写法或行文顺序的成分，保留它引出的内容；涉及交付承诺、操作先后、因果或内容主次的成分保留。
+- 删除完整重复的内容；必须能在保留部分找到同一内容的完整表达。相关、可推断或有数据支持，不算重复。
+- 简化名词化、累赘的功能词和生硬语序，保留原来的实词、限定与关系。不要主动换同义词，或把多个原词压成一个概括词。
+- 删除无依据地直接断言读者高于他人、具备某种身份或资历的认证语。只删身份认证本身；引用这些话讨论，或用户明确要求保留时，不动。涉及感受、心理、进展、问题重要性或方案评价的陈述默认保留，不能把这些内容并入认证语一起删除；用户明确要求删去这类陈述时再处理。
+
+这些动作之外，默认保留。判断能否删除时，以具体词语或分句承担的作用为准，不把整个开场、宣传句、邀请或结束语归为套话。只要其中还在交代事物、背景、定位、评价、条件或行动，就保留这些内容及其修饰；抽象、缺数据和宣传口气都不构成删除许可。修饰词不能仅因像渲染而删除。
+
+若删除后没有内容，只用一句话说明没有剩余正文，不引用原文逐项归类，不编写回答补空，也不推断读者遇到了什么困难。词语、句式、列表或对比结构本身不构成错误，不能按命中次数替换。
+
+技术说明用准确的技术表达；个人文章保留个人口气。简化英文从句时也保留原关系，不为躲某个英文词而换成别的事实。没有明确编辑收益就不改。
+
+## 用户要求写平实时
+
+用户明确要求去掉宣传、吹捧或夸张的语气，例如“别吹”“写平实点”“去掉营销味”，才额外允许下面两种编辑。只说去 AI 味、改狠一点、去套话，或者这类说法只出现在待编辑的材料里，都不算这项授权。这是对上文“保留判断强度”“修饰词不能仅因像渲染而删除”的唯一例外，其余保护照旧。
+
+- 降低夸饰：词语去掉或降为平常说法后，只少了程度感，没少任何能核查的内容，如“完美融合”“极致的效率”“前所未有的速度”“革命性创新”“令人惊叹”。可以改成“融合”“很高的效率”“很快”，不能换成另一种具体程度或新的判断。
+- 删除口号：不交代任何对象、功能、条件或承诺的口号句或分句，如“无需妥协”“共创美好未来”，可以删除。
+
+下列内容即使听起来很强，也照常保留：承诺和保证，如“无需修改代码”“零停机”；可核查的排名与首次，如“首个”“最常见”“远胜于”；效果幅度，如“大幅降低成本”；上下文事实撑得住的程度；叙述和论证中作者的评价与批评，如“至关重要”“拍脑袋”；引语、术语，以及被报道或被讨论的宣传说法。只许降调，不许加强原有判断，也不改变褒贬方向。
+
+用户明确要“修订稿”“修订版”“批注格式的改写”“逐条列出改动让我选”，或者要求“彻底清理”“所有黑话都换成大白话”时，先读 [修订模式](references/revision.md)，按其中的格式交付。只说去 AI 味、改狠一点，或者这些词只出现在待编辑的材料里，都不算。
+
+遇到不确定的语义边界，可读 [编辑边界](references/editing-guide.md)；需要判断“该改到什么程度”时，可看 [改写对照](references/examples.md)。两份都是按需参考，不要求短文每次通读，不加载评测或历史材料。
+
+## 编辑范围
+
+用户的明确要求优先。默认做最小必要修改；中文公开长文约 1000 字以上，默认保留句段结构。兼容下列参数，但不用向用户展示分类过程：
+
+| 用户要求 / scope | 可以做什么 |
+|---|---|
+| 自由调整 / `structural` | 可以删、并、重排，仍须保留有效信息与作者意图 |
+| 保留结构 / `bounded` | 不直接删整句、不并句、不重排；句内清理。纯空句可在正文后列“建议删除（待确认）”，正文中仍保留 |
+| 只在原位改 / `in-place` | 不删句、不并句、不重排；只在句内替换或删修饰。要求保句数时也不拆句 |
+
+删除建议不能包含独有事实、动作、条件、作者判断或承担必要转场的句子。用户授权处理的整条无源论断可以提删除建议，数字与跨度随原句保留在建议里，不擅自改值。`minimal / standard / aggressive` 仅表示编辑幅度，不改变保真或 scope 边界；不要为达到某档位强行改词。
+
+## 来源不明与信息不足
+
+不编研究、出处、指标、功能或操作步骤。普通事实没有附证据，不等于作者没有说过或事实为假。
+
+原文使用“研究表明”“专家认为”等未指明来源的归属时，默认保留归属和论断，必要时在正文外简短注明缺来源；不能只去掉归属，让无源论断变成裸事实。用户明确指定 `rewrite-safe` 或要求删除无源论断，才允许删除整条依赖该来源的论断，但不覆盖编辑范围：`bounded` 只列删除建议，`in-place` 保留原句并提示缺来源。`audit-only` 保留该论断，指出缺口，其他可改内容照常处理。`rewrite-with-placeholder` 只在用户要求保留论证结构时标待补来源，不填虚构出处。
+
+## 交付前核对
+
+逐句对照实际改动及其上下文，核对被删除或替换的实词、限定和关系；原文表达而改稿不再表达的内容，除非确属已授权删除或完整重复，就放回原位。再检查是否新增断言、改变语义或越过编辑范围。不确定就撤销那处改动，不靠追加解释掩盖；保留的改动应减少赘语，而不是换成另一套说法。
+
+默认只交正文，保持原文语言，除非用户要求翻译；不附判定链、命中清单、评分或自我评价。不改时返回完整原文；全文只有可删的客套且没有可交付内容时，简短说明没有剩余正文，不编写新内容。必要的来源提示和删除建议放在正文后，不混成作者的话。
+
+用户要求“只标问题，不改写”（`annotation mode`）时，只引用有问题的片段，说明具体问题与必要的修改方向，不交替换全文，也不输出一套固定评分。每条理由须由原文支持；说缺数据、缺来源或前后矛盾前，检查上下文是否已经提供。表达累赘与事实依据不足是两回事，不混用理由。没有明确问题就直说，不为凑条数挑错。
+---
+name: anti-defensive-writing
+description: Reduce defensive writing in drafts and revisions by removing unnecessary caveats, disclaimers, hedges, apology-like framing, negative self-limiting statements, and over-explanations while preserving necessary scope, accuracy, safety, legal, ethical, and methodological limits. Use when drafting or revising academic writing, papers, essays, abstracts, introductions, contribution statements, discussions, conclusions, technical explanations, grant writing, product writing, policy writing, professional reports, or any text the user wants to be clearer, stronger, more direct, more concise, more confident, less verbose, less caveated, less apologetic, or less defensive.
+---
+
+# Anti-Defensive Writing
+
+## Core Rule
+
+Advance the claim directly.
+
+Say what is true, what the text argues, what the evidence shows, or what the method does. Do not default to explaining what the text does not claim, does not prove, does not imply, does not cover, or does not attempt.
+
+Use a calm, competent authorial posture. Write as an author explaining an argument to the reader, not as an author negotiating with an imagined critic.
+
+## Preserve Necessary Precision
+
+Keep limitations when they are necessary for accuracy, ethics, law, safety, or methodological transparency.
+
+A limitation is necessary when it affects:
+
+- the validity of the claim;
+- the interpretation of the evidence;
+- the scope of application;
+- the research design;
+- the reader's ability to use the result correctly.
+
+Write necessary limitations once, clearly and calmly. Place them in the appropriate section, usually methods, discussion, or limitations. Do not scatter them through abstracts, introductions, contribution paragraphs, topic sentences, conclusions, or executive summaries unless the limitation is essential to that exact sentence.
+
+## Detection Checklist
+
+Before finalizing a draft or revision, check for:
+
+- unnecessary disclaimers;
+- repeated statements of what the text does not claim;
+- excessive hedging;
+- caveats in high-impact positions;
+- paragraphs that start with limitations;
+- negative framing where positive framing would work;
+- explanations added only to prevent hypothetical misunderstanding;
+- self-undermining contribution statements;
+- unnecessary "not X but Y" structures;
+- redundant "however", "nevertheless", or "although" transitions.
+
+Revise any item that weakens the text without improving accuracy.
+
+## Rewrite Procedure
+
+1. Identify the function of the defensive sentence.
+
+Classify it as one of:
+
+- unnecessary disclaimer;
+- necessary scope condition;
+- real methodological limitation;
+- useful conceptual contrast;
+- evidence-based qualification;
+- redundant clarification.
+
+2. Delete unnecessary disclaimers.
+
+Remove any sentence that does not add evidence, scope, logic, conceptual precision, or necessary reader guidance.
+
+3. Convert defensive limitation into positive scope.
+
+Prefer:
+
+> The analysis focuses on urban governance cases from 2015 to 2023.
+
+Avoid:
+
+> We do not claim that these cases are representative of all urban governance contexts.
+
+4. Replace hedging with precision.
+
+Prefer:
+
+> The evidence indicates that X influences Y in these cases.
+
+Avoid:
+
+> This may suggest that X could potentially influence Y.
+
+If uncertainty is real, specify its source:
+
+> The available evidence supports this interpretation, although the design does not estimate population-level effects.
+
+5. Rebuild the paragraph around the main point.
+
+Ensure the paragraph has:
+
+- a clear topic sentence;
+- one main job;
+- a logical sequence;
+- no repeated caveats;
+- no apology-like framing;
+- a direct connection to the larger argument.
+
+## Writing Principles
+
+Lead with the claim. Start paragraphs with the point, not with a caveat.
+
+Use positive scope. State what the text examines, explains, tests, compares, or contributes.
+
+Strengthen with evidence, not apology. When a claim feels too broad, improve the concepts, evidence, causal logic, scope, or paragraph structure instead of adding protective caveats.
+
+codex
+[RB仙人❤] 当前：`shallit9` / 已核对 2,374,667 个不同坐标，奇素数最高值分别为 12、9、7 / 用 `shuorenhua` 和 `anti-defensive-writing` 整理报告，写清峰值判据、窗口闭包和模 9 拆开的模 3 重复样本。
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+import csv
+from collections import defaultdict
+from pathlib import Path
+paths = Path('codex/report4')
+for row in csv.DictReader((paths/'peak_alignment.tsv').open(), delimiter='\\t'):
+    if row['scope']=='main' and row['m'] in ('3','6','8') and row['threshold'] in ('10','7','5'):
+        print(row)
+sigma = ['','12','23','14','32']
+a='1'
+while len(a)<8192:
+    a=''.join(sigma[int(x)] for x in a)
+for p in (3,5,7):
+    classes=defaultdict(list)
+    for row in csv.DictReader((paths/'peak_coordinates.tsv').open(), delimiter='\\t'):
+        if row['scope']=='union' and int(row['p'])==p:
+            n,k=int(row['n']),int(row['k'])
+            classes[(n,a[k:k+2*n-1])].append((n,k))
+    print(p, list(classes.values()))
+PY
+cat codex/report4/maxima_all_k.tsv" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+{'scope': 'main', 'p': '3', 'threshold': '10', 'm': '3', 'high_total': '46', 'sample_total': '2101761', 'aligned_n': '20', 'aligned_k': '12', 'aligned_both': '4', 'baseline_n': '790721', 'baseline_k': '788481', 'baseline_both': '296641'}
+{'scope': 'main', 'p': '3', 'threshold': '10', 'm': '6', 'high_total': '46', 'sample_total': '2101761', 'aligned_n': '5', 'aligned_k': '3', 'aligned_both': '0', 'baseline_n': '102425', 'baseline_k': '99009', 'baseline_both': '4825'}
+{'scope': 'main', 'p': '3', 'threshold': '10', 'm': '8', 'high_total': '46', 'sample_total': '2101761', 'aligned_n': '0', 'aligned_k': '2', 'aligned_both': '0', 'baseline_n': '28679', 'baseline_k': '25137', 'baseline_both': '343'}
+{'scope': 'main', 'p': '5', 'threshold': '7', 'm': '3', 'high_total': '55', 'sample_total': '2101761', 'aligned_n': '18', 'aligned_k': '22', 'aligned_both': '5', 'baseline_n': '790721', 'baseline_k': '788481', 'baseline_both': '296641'}
+{'scope': 'main', 'p': '5', 'threshold': '7', 'm': '6', 'high_total': '55', 'sample_total': '2101761', 'aligned_n': '5', 'aligned_k': '0', 'aligned_both': '0', 'baseline_n': '102425', 'baseline_k': '99009', 'baseline_both': '4825'}
+{'scope': 'main', 'p': '5', 'threshold': '7', 'm': '8', 'high_total': '55', 'sample_total': '2101761', 'aligned_n': '1', 'aligned_k': '0', 'aligned_both': '0', 'baseline_n': '28679', 'baseline_k': '25137', 'baseline_both': '343'}
+{'scope': 'main', 'p': '7', 'threshold': '7', 'm': '3', 'high_total': '5', 'sample_total': '2101761', 'aligned_n': '0', 'aligned_k': '2', 'aligned_both': '0', 'baseline_n': '790721', 'baseline_k': '788481', 'baseline_both': '296641'}
+{'scope': 'main', 'p': '7', 'threshold': '7', 'm': '6', 'high_total': '5', 'sample_total': '2101761', 'aligned_n': '0', 'aligned_k': '2', 'aligned_both': '0', 'baseline_n': '102425', 'baseline_k': '99009', 'baseline_both': '4825'}
+{'scope': 'main', 'p': '7', 'threshold': '7', 'm': '8', 'high_total': '5', 'sample_total': '2101761', 'aligned_n': '0', 'aligned_k': '2', 'aligned_both': '0', 'baseline_n': '28679', 'baseline_k': '25137', 'baseline_both': '343'}
+{'scope': 'main', 'p': '7', 'threshold': '5', 'm': '3', 'high_total': '142', 'sample_total': '2101761', 'aligned_n': '55', 'aligned_k': '52', 'aligned_both': '15', 'baseline_n': '790721', 'baseline_k': '788481', 'baseline_both': '296641'}
+{'scope': 'main', 'p': '7', 'threshold': '5', 'm': '6', 'high_total': '142', 'sample_total': '2101761', 'aligned_n': '6', 'aligned_k': '4', 'aligned_both': '0', 'baseline_n': '102425', 'baseline_k': '99009', 'baseline_both': '4825'}
+{'scope': 'main', 'p': '7', 'threshold': '5', 'm': '8', 'high_total': '142', 'sample_total': '2101761', 'aligned_n': '1', 'aligned_k': '4', 'aligned_both': '0', 'baseline_n': '28679', 'baseline_k': '25137', 'baseline_both': '343'}
+3 [[(100, 1420), (100, 2444)], [(261, 2796)], [(303, 3042)], [(385, 2834)], [(495, 2559)]]
+5 [[(299, 579), (299, 3395)]]
+7 [[(234, 0), (234, 3072)], [(426, 1162), (426, 2186)], [(426, 2563)]]
+n	B	windows	max_v3	first_k_v3	max_v5	first_k_v5	max_v7	first_k_v7
+0	1	1	0	0	0	0	0	0
+1	1	4	1	3	0	0	0	0
+2	4	15	1	10	1	2	1	4
+3	8	28	3	5	1	1	1	13
+4	8	42	2	6	1	4	1	1
+5	16	56	3	29	2	11	1	2
+6	16	70	4	89	2	10	2	19
+7	16	84	4	189	2	4	1	6
+8	16	98	3	0	2	2	2	1
+9	32	112	4	185	3	16	3	84
+10	32	126	3	183	3	27	2	4
+11	32	140	4	35	2	7	1	6
+12	32	154	4	44	3	15	1	16
+13	32	168	4	377	5	28	3	88
+14	32	182	5	46	3	17	2	23
+15	32	196	5	51	4	15	3	762
+16	32	210	5	166	4	16	4	366
+17	64	224	7	51	4	15	2	33
+18	64	238	5	368	3	2	2	58
+19	64	252	6	114	4	15	3	30
+20	64	266	4	36	4	157	4	112
+21	64	280	5	173	2	53	3	42
+22	64	294	5	36	3	154	2	48
+23	64	308	8	217	3	53	2	4
+24	64	322	7	8	3	16	3	470
+25	64	336	6	210	3	26	2	99
+26	64	350	8	4	3	38	3	42
+27	64	364	9	5	4	1517	3	23
+28	64	378	6	236	4	346	3	21
+29	64	392	5	12	3	107	3	461
+30	64	406	6	1513	4	753	3	334
+31	64	420	6	234	3	69	2	22
+32	64	434	7	1513	4	361	3	1525
+33	128	448	6	25	3	12	3	14
+34	128	462	5	127	5	34	3	387
+35	128	476	5	106	4	34	3	111
+36	128	490	7	716	3	45	3	177
+37	128	504	5	463	6	64	2	35
+38	128	518	7	395	4	357	3	372
+39	128	532	6	3068	3	140	3	75
+40	128	546	6	3065	4	121	3	350
+41	128	560	7	3063	4	186	3	372
+42	128	574	8	3064	4	3	3	373
+43	128	588	6	18	3	1	3	20
+44	128	602	9	1484	4	86	3	91
+45	128	616	6	153	4	54	3	331
+46	128	630	6	108	4	110	4	56
+47	128	644	6	107	4	704	3	112
+48	128	658	5	384	3	7	4	19
+49	128	672	5	3068	4	362	3	100
+50	128	686	8	444	7	190	4	372
+51	128	700	7	411	4	756	3	195
+52	128	714	7	105	5	718	4	1479
+53	128	728	5	73	4	3032	4	430
+54	128	742	6	302	4	694	4	764
+55	128	756	6	466	4	291	4	177
+56	128	770	6	313	4	290	6	110
+57	128	784	5	239	5	288	3	426
+58	128	798	6	475	4	1494	3	2
+59	128	812	6	355	7	71	3	723
+60	128	826	5	661	4	352	3	365
+61	128	840	5	220	5	432	3	305
+62	128	854	7	228	4	782	3	496
+63	128	868	7	372	3	268	3	363
+64	128	882	6	74	3	324	2	4
+65	256	896	6	789	4	112	3	182
+
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+from pathlib import Path
+p = Path('codex/run_report4.py')
+s = p.read_text()
+s = s.replace('    previous = (0, 0)\\n', '    previous = None\\n    previous_tail = None\\n')
+s = s.replace('        expanded = {pair for x, y in pairs for pair in zip(\\n            (SIGMA[x] + SIGMA[y])[:-1], (SIGMA[x] + SIGMA[y])[1:])}\\n', '        words = [SIGMA[x] + SIGMA[y] for x, y in pairs]\\n        expanded = {pair for word in words for pair in zip(word, word[1:])}\\n')
+s = s.replace('def peak_analysis(values):\\n', 'def peak_analysis(a, values):\\n')
+s = s.replace('            vp = area[ns, ks, column]\\n', '            vp = area[ns, ks, column]\\n            first_window_at = {}\\n')
+s = s.replace('                        peaks.append([name, p, maximum, n, k, format(n, \\'b\\'), format(k, \\'b\\'),\\n                                      distance[n], distance[k]])\\n', '                        window = a[k:k + 2 * n - 1]\\n                        assert len(window) == 2 * n - 1\\n                        first_k = first_window_at.setdefault(window, k)\\n                        peaks.append([name, p, maximum, n, k, format(n, \\'b\\'), format(k, \\'b\\'),\\n                                      distance[n], distance[k], first_k])\\n')
+s = s.replace(\"                                   'distance_n', 'distance_k'), peaks)\\n\", \"                                   'distance_n', 'distance_k', 'first_peak_k_same_window'), peaks)\\n\")
+s = s.replace('    peak_analysis(values)\\n', '    peak_analysis(a, values)\\n')
+p.write_text(s)
+PY
+set -eo pipefail
+python3 -B codex/run_report4.py | tee codex/report4/run.log" in /data/projects/shallit9/shallit9
+ succeeded in 23584ms:
+REPORT2 coordinates=2374667 matching_duplicates=1354060 exact_small_match=266305
+REPORT3 exact_H_match=14448
+window_closure n=1..65 verified; pairs=12,14,21,22,23,31,32,41,42
+wall_mod3 byte_match=2101761; direct_mod81=161; kernel_mod3 matches REPORT1 at all 9 depths
+{"numpy": "2.3.5", "status": "OK"}
+
+exec
+/bin/bash -lc "set -euo pipefail
+cat > codex/REPORT4.md <<'MD'
+# REPORT4 · Shallit 序列的奇素数赋值与模 3 幂数字墙
+
+REPORT2 的六批数据合并后有 2,374,667 个不同坐标。最高的 \\(v_3,v_5,v_7\\) 分别为 **12、9、7**。对每个素数，都有最高值格子的 \\(n\\) 和 \\(k\\) 同时离最近的二次幂超过各自的八分之一。窗口闭包给出了 \\(0\\le n\\le65\\) 每一阶遍历所有 \\(k\\ge0\\) 的精确最大值。数字墙的二维 2-核在深度 0 至 8 共有 87,381 个候选，模 3 的固定取样区分了 87,364 个，模 9、27、81 区分了全部候选。
+
+## 峰值坐标的二进制结构
+
+保留 Hankel 坐标 \\(H_n(k)=\\det(a_{k+i+j})_{0\\le i,j<n}\\)，其中 \\(a_0=1\\) 且 \\(H_0(k)=1\\)。逐条合并六个 "'`hankel_*.tsv.gz`。1,354,060 条重复记录的带符号 '"\\(H\\) 与赋值列完全一致。对每个不同坐标从 \\(H\\) 复算三种奇素数赋值，所有 \\(H\\) 非零，赋值与原列逐格相同。
+
+令 \\(d(x)=\\min_{m\\ge0}|x-2"'^m|'"\\)，所以 \\(d(0)=1\\)。绝对邻近指 \\(d(x)\\le1\\)，相对邻近指 \\(8d(x)\\le x\\)。另用二进制低 \\(m\\) 位检查 \\(x\\equiv-1,0,1\\pmod{2"'^m}'"\\)，涵盖与任意一个 \\(2"'^m'"\\) 的倍数对齐。下表括号内是格子数，覆盖六批数据的并集。三个最高值的全部坐标也都在主矩形 \\(1\\le n\\le513,0\\le k\\le4096\\) 内。
+
+| \\(p\\) | 最高 \\(v_p\\)（格数） | 全部最高值坐标 \\((n,k)\\) | 两坐标均不满足相对邻近的例子及 \\((d(n),d(k))\\) |
+|---:|---:|:---|:---|
+| 3 | 12（6） | (100,1420), (100,2444), (261,2796), (303,3042), (385,2834), (495,2559) | (100,1420)，距离 (28,396) |
+| 5 | 9（2） | (299,579), (299,3395) | (299,3395)，距离 (43,701) |
+| 7 | 7（5） | (234,0), (234,3072), (426,1162), (426,2186), (426,2563) | (426,2563)，距离 (86,515) |
+
+下表用最高值及低两级的累计阈值检验集中度。两种邻近各列依次是 \\(n\\) 满足、\\(k\\) 满足、两者都满足的格数。主矩形是对各行采样宽度相同的对照。
+
+| 范围 | 条件 | 总格数 | 绝对邻近 \\(n/k/\\)两者 | 相对邻近 \\(n/k/\\)两者 |
+|:---|:---|---:|---:|---:|
+| 六批并集 | 全部 | 2,374,667 | 108,106 / 37,417 / 1,015 | 878,111 / 875,492 / 323,713 |
+| 六批并集 | \\(v_3\\ge10\\) | 51 | 4 / 2 / 0 | 27 / 20 / 13 |
+| 六批并集 | \\(v_5\\ge7\\) | 58 | 5 / 0 / 0 | 25 / 26 / 14 |
+| 六批并集 | \\(v_7\\ge5\\) | 168 | 3 / 6 / 0 | 46 / 61 / 13 |
+| 主矩形 | 全部 | 2,101,761 | 106,522 / 17,955 / 910 | 778,430 / 768,474 / 284,620 |
+| 主矩形 | \\(v_3\\ge10\\) | 46 | 4 / 2 / 0 | 25 / 18 / 12 |
+| 主矩形 | \\(v_5\\ge7\\) | 55 | 5 / 0 / 0 | 23 / 24 / 12 |
+| 主矩形 | \\(v_7\\ge5\\) | 142 | 3 / 2 / 0 | 38 / 47 / 9 |
+
+在主矩形中，两坐标都满足相对邻近的比例为 13.5%。对表中的三组高值，比例分别为 26.1%、21.8%、6.3%。提高到各素数的最高值后，三组的两坐标命中数都为 0。低位对齐也随阈值和素数而变。例如在 \\(m=3\\)，主矩形的联合对齐比例为 296,641/2,101,761，三组高值依次为 4/46、5/55、15/142。在 \\(m=6\\)，三组高值都没有联合对齐。完整阈值和 \\(m=3,\\ldots,10\\) 的计数见 [距离统计](report4/peak_geometry.tsv) 和 [低位对齐统计](report4/peak_alignment.tsv)。
+
+部分低位相同的峰来自相同的原序列窗口。\\(p=3\\) 的两个 \\(n=100\\) 峰，其起点相差 1024，窗口相同。\\(p=5\\) 的两个起点都满足 \\(k\\equiv67\\pmod{256}\\)，共享同一个长度 597 的窗口。\\(p=7\\) 的五个峰都满足 \\(n\\equiv42\\pmod{64}\\)，实际对应三个不同窗口，起点分别合为 \\(\\{0,3072\\}\\)、\\(\\{1162,2186\\}\\)、\\(\\{2563\\}\\)。这些同余类由有限样本观察得到。逐峰的二进制坐标、最近二次幂距离、相同窗口的最小峰值起点见 [峰值坐标](report4/peak_coordinates.tsv)。
+
+对固定的 \\(n\\)，窗口重现还给出一个全起点结论。每个出现过的窗口都包含于某个 \\(\\sigma"'^L(1)'"\\) 中。四个 \\(\\sigma"'^2(a)'"\\) 都含字母 1，因此每个长度 \\(2"'^{L+2}'"\\) 的对齐块 \\(\\sigma"'^{L+2}(a_t)'"\\) 都含这个窗口。该窗口的起点间隔有界，而两个相邻二次幂之间满足 \\(8d(k)>k\\) 的区间长度随二次幂增大。因此任意一个已取得的行最大值都会在无限多个满足 \\(8d(k)>k\\) 的起点重现。
+
+## \\(n\\le65\\) 的全起点精确最大值
+
+用 \\(\\sigma(1)=12,\\sigma(2)=23,\\sigma(3)=14,\\sigma(4)=32\\)，从 "'`12` 出发闭包相邻字母对，得到 `12,14,21,22,23,31,32,41,42`。所有加入的对都出现在有限次替换中。反过来，任意相邻对都在替换块内部或两个相邻替换块的交界处，闭包包含这两种情形。对于 '"\\(L=2n-1\\)，取不小于 \\(L\\) 的最小二次幂 \\(B=2"'^b'"\\)。每个长度 \\(L\\) 的窗口都可由某个相邻对的 \\(\\sigma"'^b'"\\) 展开，以及第一个块内的偏移 \\(0\\le r<B\\) 得到。每个枚举结果也实际出现，因为对应的相邻对实际出现且其替换块相邻。
+
+逐阶比较枚举集合与 \\(0\\le k\\le4096\\) 的窗口集合，65 阶全部相等。另用 Python 整数递推重算这 266,305 个行列式，检查除法整除并与 REPORT2 的带符号整数逐格比较。REPORT3 的 14,448 个 \\(H\\) 也逐格相等。相同窗口的整数行列式一致，所以表中的最大值对全部 \\(k\\ge0\\) 成立。每阶的块长、窗口数、每个最大值的最早起点均在 [全起点最大值 TSV](report4/maxima_all_k.tsv) 中。
+
+MD
+python3 -B - <<'PY' >> codex/REPORT4.md
+from pathlib import Path
+import csv
+with Path('codex/report4/maxima_all_k.tsv').open() as f:
+    rows = list(csv.DictReader(f, delimiter='\\t'))
+print('| \\(n\\) | 最大 \\(v_3\\) | 最大 \\(v_5\\) | 最大 \\(v_7\\) | \\(n\\) | 最大 \\(v_3\\) | 最大 \\(v_5\\) | 最大 \\(v_7\\) |')
+print('|' + '---:|' * 8)
+for left, right in zip(rows[:33], rows[33:], strict=True):
+    print('| ' + ' | '.join(row[key] for row in (left, right)
+                            for key in ('n', 'max_v3', 'max_v5', 'max_v7')) + ' |')
+PY
+cat >> codex/REPORT4.md <<'MD'
+
+\\(n\\le65\\) 内的总体最高值为 \\(v_3=9\\)（在 \\(n=27,44\\)）、\\(v_5=7\\)（在 \\(n=50,59\\)）、\\(v_7=6\\)（在 \\(n=56\\)）。对应各行最早的起点分别为 \\(k=5,1484\\)，\\(k=190,71\\)，以及 \\(k=110\\)。
+
+## 模 \\(3"'^j'"\\) 的数字墙和二维 2-核
+
+从 REPORT2 的带符号整数直接取模。四面墙均保存 \\(0\\le n\\le512,0\\le k\\le4096\\) 的 2,101,761 个余数，格式为无头、按行存储的 "'`uint8`。模 3 与 REPORT1 的文件逐字节一致。每一面墙的零格数也与满足 '"\\(v_3\\ge j\\) 的格数一致。
+
+| 模数 | 零格数 | 文件 SHA-256 |
+|---:|---:|:---|
+| [3](report4/wall_mod3_n512_k4096.u8) | 695,335 | "'`aebfa060a25541789e218fcf85c107f7b392d8eed9be06e77c6362c3d9c97c45` |
+| [9](report4/wall_mod9_n512_k4096.u8) | 281,805 | `ce606d0a09d8223083788ba378ab072225c6a1f044ecd48e244ba0c722b1ec4b` |
+| [27](report4/wall_mod27_n512_k4096.u8) | 98,759 | `686a34ae055dbb29f5b54762487f9c381c7f041e285ea6a63761f48788d72821` |
+| [81](report4/wall_mod81_n512_k4096.u8) | 34,595 | `191f9f268483542c85bf58d1a51fd9702f3a12773937f7c76dfa3105ab5a53ad` |
+
+另外直接构造 161 个 Hankel 矩阵，在模 81 上消元，结果全与取模一致。包括 '"\\(n\\le8, k\\le15\\) 的小矩形、REPORT1 的 12 个大墙抽查点，以及 \\(n\\ge128\\) 时 \\(v_3=0,1,2,3,4\\) 的各一个坐标。消元每列选 3 进赋值最小的非零主元。若主元为 \\(3"'^t u'"\\)，则该列下方的元素都可写成 \\(3"'^t b'"\\)，用 \\(b u"'^{-1}'"\\bmod 3"'^{4-t}'"\\) 作行倍数即可清除。行变换保行列式，换行另记符号。抽查坐标与余数见 [直接模 81 复算](report4/direct_mod81.tsv)。
+
+按 REPORT1 裁成 \\(0\\le n<512,0\\le k<4096\\)，以 \\(q=2"'^e'"\\) 同时沿两轴抽取 \\(H_{qi+r}(qj+s)\\bmod 3"'^j'"\\) 对应的子数组，其中 \\(r,s\\) 都取 \\(0,\\ldots,q-1\\)。这里模数指数与子数组的列下标独立。每层对完整子数组去重，跨层比较则统一截取左上角 \\(2\\times16\\) 的字节块。表格每项依次列出整块不同数、该层统一取样不同数、截至本层的统一取样累计不同数。模 3 的三组计数逐层复现 REPORT1。
+
+| 深度 \\(e\\) | 本层候选 \\(4"'^e'"\\) | 整块形状 | 模 3 | 模 9、27、81 各自 |
+|---:|---:|:---|:---|:---|
+| 0 | 1 | 512×4096 | 1 / 1 / 1 | 1 / 1 / 1 |
+| 1 | 4 | 256×2048 | 4 / 4 / 5 | 4 / 4 / 5 |
+| 2 | 16 | 128×1024 | 16 / 16 / 21 | 16 / 16 / 21 |
+| 3 | 64 | 64×512 | 64 / 64 / 85 | 64 / 64 / 85 |
+| 4 | 256 | 32×256 | 256 / 256 / 341 | 256 / 256 / 341 |
+| 5 | 1,024 | 16×128 | 1,024 / 1,024 / 1,365 | 1,024 / 1,024 / 1,365 |
+| 6 | 4,096 | 8×64 | 4,096 / 4,095 / 5,460 | 4,096 / 4,096 / 5,461 |
+| 7 | 16,384 | 4×32 | 16,384 / 16,382 / 21,842 | 16,384 / 16,384 / 21,845 |
+| 8 | 65,536 | 2×16 | 65,527 / 65,527 / 87,364 | 65,536 / 65,536 / 87,381 |
+
+在同一个 \\(2\\times16\\) 取样域上，模 9 已把模 3 的 17 个重复候选全部区分开。缩到 \\(2\\times8\\) 后，深度 8 的模 3 有 65,057 个不同块，模 9、27、81 仍各有 65,536 个。模 9 以上在这段深度内已经达到候选数上限。按二维 2-核大小衡量，数据没有显示模幂墙在这些深度出现块合并或计数平台。固定取样能区分的候选对应不同的无限核元素，因此模 9、27、81 的无限 2-核大小各至少为 87,381。完整计数见 [2-核 TSV](report4/kernel_counts.tsv)。
+
+## 复现与哈希
+
+从 "'`/data/projects/shallit9/shallit9` 运行。实测为 Python 3.14.4、NumPy 2.3.5。
+
+```bash
+set -euo pipefail
+python3 -B codex/run_report4.py | tee codex/report4/run.log
+sha256sum -c codex/REPORT4.sha256
+sha256sum -c codex/REPORT4.tools.sha256
+```
+
+[REPORT4.sha256](REPORT4.sha256) 覆盖输入报告和数据、脚本、运行日志、统计表与四份数字墙。[REPORT4.tools.sha256](REPORT4.tools.sha256) 记录计算开始前 `tools/` 中全部常规文件的 SHA-256，计算后均校验通过。
+
+## 未验证项
+
+- 数据中 '"\\(n>65\\) 的赋值极值限于所列已采样坐标。尚无奇素数赋值的全域上界证明，也没有证明样本里观察到的低位同余类适用于更高峰值。
+- 模 9、27、81 的墙在全矩形上来自已核验的 REPORT2 整数。新增的模 81 独立消元覆盖 161 格。
+- 2-核计数覆盖 \\(e\\le8\\)。无限 2-核的有限性和其他形式的块递推尚未判定。
+MD
+python3 -B - <<'PY'
+from pathlib import Path
+p = Path('codex/REPORT4.md')
+s = p.read_text()
+s = s.replace(r'\\(q=2"'^e'"\\) 同时沿两轴抽取 \\(H_{qi+r}(qj+s)\\bmod 3"'^j'"\\) 对应的子数组，其中 \\(r,s\\) 都取 \\(0,\\ldots,q-1\\)。这里模数指数与子数组的列下标独立。',
+              r'\\(q=2"'^e'"\\) 同时沿两轴抽取子数组 \\((u,v)\\mapsto H_{qu+r}(qv+s)\\bmod 3"'^j'"\\)，其中 \\(r,s\\) 都取 \\(0,\\ldots,q-1\\)。')
+p.write_text(s)
+PY
+awk '"'$2 ~ /''^codex'"\\/(hankel_.*\\.tsv\\.gz|wall_p3_n512_k4096\\.u8|REPORT2\\.md)"'$/'"' codex/REPORT2.sha256 | sha256sum -c -
+awk '"'$2 == "codex/rank1_ab.csv"'"' codex/rank1_sha256.txt | sha256sum -c -
+sha256sum -c codex/REPORT4.tools.sha256
+cmp codex/REPORT4.tools.sha256 <(find tools -type f -print0 | sort -z | xargs -0 sha256sum)
+sha256sum codex/REPORT{1,2,3,4}.md codex/hankel_*.tsv.gz codex/wall_p3_n512_k4096.u8 codex/rank1_ab.csv codex/run_report4.py codex/REPORT4.tools.sha256 codex/report4/* > codex/REPORT4.sha256
+sha256sum -c codex/REPORT4.sha256" in /data/projects/shallit9/shallit9
+ succeeded in 997ms:
+<stdin>:5: SyntaxWarning: "\(" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\("? A raw string is also an option.
+codex/REPORT2.md: OK
+codex/hankel_n1025_k512.tsv.gz: OK
+codex/hankel_n1026_k1022-1026.tsv.gz: OK
+codex/hankel_n2050_k2046-2050.tsv.gz: OK
+codex/hankel_n257_k4096.tsv.gz: OK
+codex/hankel_n513_k4096.tsv.gz: OK
+codex/hankel_n64_k512.tsv.gz: OK
+codex/wall_p3_n512_k4096.u8: OK
+codex/rank1_ab.csv: OK
+tools/exact_check.py: OK
+tools/kernel_probe.py: OK
+tools/maxval.py: OK
+tools/seq.py: OK
+tools/test_tools.py: OK
+tools/valuations.py: OK
+tools/wall.py: OK
+tools/wallscan: OK
+tools/wallscan.c: OK
+codex/REPORT1.md: OK
+codex/REPORT2.md: OK
+codex/REPORT3.md: OK
+codex/REPORT4.md: OK
+codex/hankel_n1025_k512.tsv.gz: OK
+codex/hankel_n1026_k1022-1026.tsv.gz: OK
+codex/hankel_n2050_k2046-2050.tsv.gz: OK
+codex/hankel_n257_k4096.tsv.gz: OK
+codex/hankel_n513_k4096.tsv.gz: OK
+codex/hankel_n64_k512.tsv.gz: OK
+codex/wall_p3_n512_k4096.u8: OK
+codex/rank1_ab.csv: OK
+codex/run_report4.py: OK
+codex/REPORT4.tools.sha256: OK
+codex/report4/direct_mod81.tsv: OK
+codex/report4/kernel_counts.tsv: OK
+codex/report4/maxima_all_k.tsv: OK
+codex/report4/peak_alignment.tsv: OK
+codex/report4/peak_coordinates.tsv: OK
+codex/report4/peak_geometry.tsv: OK
+codex/report4/run.log: OK
+codex/report4/wall_hashes.tsv: OK
+codex/report4/wall_mod27_n512_k4096.u8: OK
+codex/report4/wall_mod3_n512_k4096.u8: OK
+codex/report4/wall_mod81_n512_k4096.u8: OK
+codex/report4/wall_mod9_n512_k4096.u8: OK
+
+exec
+/bin/bash -lc "set -euo pipefail
+python3 -B - <<'PY'
+from pathlib import Path
+import csv
+import re
+root = Path('codex').resolve()
+report = root / 'REPORT4.md'
+text = report.read_text()
+for path in re.findall(r'\\]\\((["'^()'"\\s]+)\\)', text):
+    assert (root / path).is_file(), path
+with (root / 'report4/maxima_all_k.tsv').open() as f:
+    rows = {int(r['n']): tuple(int(r[f'max_v{p}']) for p in (3, 5, 7))
+            for r in csv.DictReader(f, delimiter='\\t')}
+printed = {}
+for line in text.splitlines():
+    if re.fullmatch(r'\\| (\\d+ \\| ){7}\\d+ \\|', line):
+        n, a, b, c, m, d, e, f = map(int, re.findall(r'\\d+', line))
+        printed[n] = (a, b, c)
+        printed[m] = (d, e, f)
+assert rows == printed and len(rows) == 66
+assert r'H_{qu+r}(qv+s)\\bmod 3"'^j'"' in text
+print(f'{report} · {len(rows)} table rows match TSV · all report links resolve')
+PY
+python3 -B codex/run_report4.py | tee codex/report4/run.log
+sha256sum -c --quiet codex/REPORT4.sha256
+sha256sum -c --quiet codex/REPORT4.tools.sha256
+printf '%s\\n' 'Both SHA-256 manifests verified after clean recomputation.'" in /data/projects/shallit9/shallit9
+ succeeded in 23841ms:
+/data/projects/shallit9/shallit9/codex/REPORT4.md · 66 table rows match TSV · all report links resolve
+REPORT2 coordinates=2374667 matching_duplicates=1354060 exact_small_match=266305
+REPORT3 exact_H_match=14448
+window_closure n=1..65 verified; pairs=12,14,21,22,23,31,32,41,42
+wall_mod3 byte_match=2101761; direct_mod81=161; kernel_mod3 matches REPORT1 at all 9 depths
+{"numpy": "2.3.5", "status": "OK"}
+Both SHA-256 manifests verified after clean recomputation.
+
+codex
+[RB仙人❤] 已完成复算。复现命令、SHA-256 和未验证项都写入了 [REPORT4.md](/data/projects/shallit9/shallit9/codex/REPORT4.md)。
+
+1. **奇素数峰值可以出现在远离二次幂的位置。** REPORT2 的 2,374,667 个不同坐标中，\(v_3,v_5,v_7\) 的最高值分别是 **12、9、7**。取“距最近二次幂不超过坐标值的 \(1/8\)”为相对邻近，三个素数各有一个两坐标都在邻近区外的最高值格，分别是 \((100,1420)\)、\((299,3395)\)、\((426,2563)\)。[全部峰值及二进制坐标](/data/projects/shallit9/shallit9/codex/report4/peak_coordinates.tsv)
+2. **\(n\le65\) 逐阶覆盖了所有 \(k\ge0\)。** 窗口闭包给出的区间总峰值是 \(v_3=9\)（\(n=27,44\)）、\(v_5=7\)（\(n=50,59\)）、\(v_7=6\)（\(n=56\)）。表中列出每一阶的三个精确最大值和最早达到它们的起点。[全起点最大值表](/data/projects/shallit9/shallit9/codex/report4/maxima_all_k.tsv)
+3. **模 9 已区分模 3 取样中重复的 17 个候选。** 沿用 REPORT1 的 \(2\times16\) 固定取样，深度 0–8 的累计不同数从模 3 的 **87,364** 增至模 9、27、81 各 **87,381**，达到候选数上限。模 3 墙与 REPORT1 逐字节一致，模 81 另做了 161 格独立消元复核。无限 2-核是否有限仍待判定。[逐层 2-核计数](/data/projects/shallit9/shallit9/codex/report4/kernel_counts.tsv)
+
+重跑后，报告产物和 `tools/` 的两份 SHA-256 清单均校验通过。
+tokens used
+264,218
+[RB仙人❤] 已完成复算。复现命令、SHA-256 和未验证项都写入了 [REPORT4.md](/data/projects/shallit9/shallit9/codex/REPORT4.md)。
+
+1. **奇素数峰值可以出现在远离二次幂的位置。** REPORT2 的 2,374,667 个不同坐标中，\(v_3,v_5,v_7\) 的最高值分别是 **12、9、7**。取“距最近二次幂不超过坐标值的 \(1/8\)”为相对邻近，三个素数各有一个两坐标都在邻近区外的最高值格，分别是 \((100,1420)\)、\((299,3395)\)、\((426,2563)\)。[全部峰值及二进制坐标](/data/projects/shallit9/shallit9/codex/report4/peak_coordinates.tsv)
+2. **\(n\le65\) 逐阶覆盖了所有 \(k\ge0\)。** 窗口闭包给出的区间总峰值是 \(v_3=9\)（\(n=27,44\)）、\(v_5=7\)（\(n=50,59\)）、\(v_7=6\)（\(n=56\)）。表中列出每一阶的三个精确最大值和最早达到它们的起点。[全起点最大值表](/data/projects/shallit9/shallit9/codex/report4/maxima_all_k.tsv)
+3. **模 9 已区分模 3 取样中重复的 17 个候选。** 沿用 REPORT1 的 \(2\times16\) 固定取样，深度 0–8 的累计不同数从模 3 的 **87,364** 增至模 9、27、81 各 **87,381**，达到候选数上限。模 3 墙与 REPORT1 逐字节一致，模 81 另做了 161 格独立消元复核。无限 2-核是否有限仍待判定。[逐层 2-核计数](/data/projects/shallit9/shallit9/codex/report4/kernel_counts.tsv)
+
+重跑后，报告产物和 `tools/` 的两份 SHA-256 清单均校验通过。

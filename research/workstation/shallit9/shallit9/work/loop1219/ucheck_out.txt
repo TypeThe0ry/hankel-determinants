@@ -1,0 +1,37 @@
+1 factors 2 zeros over Z(mod P): 1 [0]  zeros mod2: 1  mod3: 1
+2 factors 7 zeros over Z(mod P): 4 [1, 5, 6, 10]  zeros mod2: 4  mod3: 4
+3 factors 17 zeros over Z(mod P): 6 [0, 1, 2, 8, 9]  zeros mod2: 8  mod3: 6
+4 factors 30 zeros over Z(mod P): 6 [0, 1, 4, 5, 11]  zeros mod2: 11  mod3: 9
+5 factors 38 zeros over Z(mod P): 5 [3, 4, 15, 16, 20]  zeros mod2: 12  mod3: 8
+6 factors 52 zeros over Z(mod P): 6 [7, 14, 15, 25, 42]  zeros mod2: 24  mod3: 17
+7 factors 64 zeros over Z(mod P): 8 [41, 42, 45, 52, 53]  zeros mod2: 33  mod3: 18
+8 factors 76 zeros over Z(mod P): 6 [51, 52, 53, 58, 60]  zeros mod2: 35  mod3: 27
+9 factors 88 zeros over Z(mod P): 18 [10, 11, 25, 27, 34]  zeros mod2: 55  mod3: 33
+10 factors 100 zeros over Z(mod P): 13 [9, 10, 79, 80, 81]  zeros mod2: 61  mod3: 43
+11 factors 110 zeros over Z(mod P): 8 [78, 79, 80, 81, 82]  zeros mod2: 51  mod3: 37
+12 factors 120 zeros over Z(mod P): 8 [77, 78, 79, 80, 81]  zeros mod2: 51  mod3: 29
+13 factors 138 zeros over Z(mod P): 9 [1, 76, 77, 78, 79]  zeros mod2: 55  mod3: 45
+14 factors 156 zeros over Z(mod P): 8 [75, 76, 77, 78, 79]  zeros mod2: 80  mod3: 47
+15 factors 168 zeros over Z(mod P): 12 [74, 75, 76, 77, 78]  zeros mod2: 100  mod3: 55
+16 factors 180 zeros over Z(mod P): 12 [73, 74, 75, 76, 77]  zeros mod2: 108  mod3: 62
+17 factors 192 zeros over Z(mod P): 5 [14, 15, 109, 110, 111]  zeros mod2: 93  mod3: 70
+18 factors 204 zeros over Z(mod P): 2 [13, 14]  zeros mod2: 121  mod3: 57
+20 factors 228 zeros over Z(mod P): 0 []  zeros mod2: 124  mod3: 90
+40 factors 482 zeros over Z(mod P): 0 []  zeros mod2: 244  mod3: 146
+60 factors 736 zeros over Z(mod P): 0 []  zeros mod2: 378  mod3: 262
+65 factors 828 zeros over Z(mod P): 2 [958, 959]  zeros mod2: 427  mod3: 272
+66 factors 838 zeros over Z(mod P): 2 [957, 958]  zeros mod2: 387  mod3: 278
+80 factors 978 zeros over Z(mod P): 0 []  zeros mod2: 485  mod3: 321
+100 factors 1178 zeros over Z(mod P): 0 []  zeros mod2: 584  mod3: 398
+120 factors 1424 zeros over Z(mod P): 0 []  zeros mod2: 704  mod3: 474
+129 factors 1658 zeros over Z(mod P): 2 [126, 127]  zeros mod2: 863  mod3: 569
+130 factors 1670 zeros over Z(mod P): 2 [125, 126]  zeros mod2: 944  mod3: 569
+140 factors 1770 zeros over Z(mod P): 0 []  zeros mod2: 842  mod3: 627
+160 factors 1970 zeros over Z(mod P): 0 []  zeros mod2: 1021  mod3: 659
+180 factors 2170 zeros over Z(mod P): 0 []  zeros mod2: 1065  mod3: 740
+200 factors 2370 zeros over Z(mod P): 0 []  zeros mod2: 1183  mod3: 748
+256 factors 3312 zeros over Z(mod P): 0 []  zeros mod2: 1680  mod3: 1073
+300 factors 3754 zeros over Z(mod P): 0 []  zeros mod2: 1906  mod3: 1263
+384 factors 4594 zeros over Z(mod P): 0 []  zeros mod2: 2290  mod3: 1498
+512 factors 6640 zeros over Z(mod P): 0 []  zeros mod2: 3366  mod3: 2181
+640 factors 7922 zeros over Z(mod P): 0 []  zeros mod2: 3923  mod3: 2710

@@ -1,0 +1,86 @@
+\section{The digit \texorpdfstring{$1$}{1} in base \texorpdfstring{$4$}{4}: density zero}\label{sec:dens41}
+
+We cannot prove Conjecture~\ref{conj}(i), but we can show that its exceptions, if any, are rare.
+
+\begin{theorem}\label{thm:dens41}
+Let $(b,a)=(4,1)$. Then $\#\{n\le X:\det H_n=0\}=O\bigl(X/\sqrt{\log X}\bigr)$.
+\end{theorem}
+
+The proof combines the recursion of Theorem~\ref{thm:red} with an anti-concentration argument. For $(b,a)=(4,1)$ the program \texttt{identities.py} gives (\texttt{id\_4\_1.log}), with $(d_0,t_0,d_1,t_1)=\Pi=(\delta_q,\tau_q,\delta_{q+1},\tau_{q+1})$, $\Omega=d_1t_0-d_0t_1$, and up to the signs $\epsilon,\epsilon'$ of Theorem~\ref{thm:red},
+\[
+\begin{array}{c|c|c|c|c}
+\rho&\delta_{4q+\rho}&\tau_{4q+\rho}&C_\rho&E_\rho\\\hline
+0&-d_0(2t_0-d_0)Q(d_0,t_0)&-4t_0(2t_0-d_0)Q(d_0,t_0)&(2t_0-d_0)Q(d_0,t_0)&-t_0^2(2d_0+t_0)\\
+1&-(d_0^2+t_0^2)\Omega&-(d_0^2+4d_0t_0-2t_0^2)\Omega&(2t_0-d_0)Q(d_0,t_0)&-t_0^2(2d_0+t_0)\\
+2&-\Omega^2&3\Omega^2&-(2d_0+t_0)\Omega&d_0\Omega\\
+3&(d_1^2+t_1^2)\Omega&(d_1^2+4d_1t_1-2t_1^2)\Omega&-(2d_1+t_1)\Omega&d_1\Omega
+\end{array}
+\]
+where $Q(d,t)=d^2+2dt+2t^2$. These are polynomial identities, valid for all $q\ge0$ with $4q+\rho\ge1$ (Theorem~\ref{thm:red}); they were also compared with the actual determinants for $q<16$ (\texttt{check\_identities.py}). By Proposition~\ref{prop:H}, $\det H_n=\epsilon'(C_\rho\det H_{n_0}-E_\rho\mathcal S_{n_0})$ and $\mathcal S_n=\epsilon'C_\rho\mathcal S_{n_0}$ for $n=4q+\rho\ge2$, where $n_0=\lceil n/4\rceil$. The initial values are $(\delta_0,\tau_0)=(1,0)$, $(\delta_1,\tau_1)=(1,1)$ and $(\det H_1,\mathcal S_1)=(0,1)$. Put $x_q=\delta_q/\tau_q\in\mathbb Q\cup\{\infty\}$ and
+\[
+\phi(x)=\frac{x^2+1}{x^2+4x-2}.
+\]
+
+\begin{lemma}\label{lem:orbit41}
+Let $\mathcal X$ be the smallest set of rational numbers that contains $1$ and $-\frac13$ and is closed under $x\mapsto x/4$ and $x\mapsto\phi(x)$ (note $x^2+4x-2\ne0$ for rational $x$). Every $x\in\mathcal X$ satisfies $v_2(x)\le1$ and
+\[
+\text{either}\quad v_3(x)=0\text{ and }x\equiv1\pmod 3,\quad\text{or}\quad v_3(x)=-1\text{ and }3x\equiv2\pmod3 .
+\]
+In particular $0,\ 2,\ -2,\ -\frac12\notin\mathcal X$.
+\end{lemma}
+\begin{proof}
+Both properties hold for $1$ and $-\frac13$, and it suffices to check that they are preserved by the two maps. For $v_2$: if $v_2(x)\le1$ then $v_2(x/4)\le-1$; and $v_2(\phi(x))$ equals $-1$ if $v_2(x)=1$ (then $v_2(x^2+1)=0$ and $v_2(x^2+4x-2)=1$), equals $1$ if $v_2(x)=0$ (then $x^2+1\equiv2\pmod 8$ and $x^2+4x-2$ is odd), and equals $0$ if $v_2(x)<0$. For $v_3$: division by $4$ preserves both classes. If $x=1+3s$ with $v_3(s)\ge0$, then $x^2+1\equiv2$ and $x^2+4x-2=3(1+6s+3s^2)$, so $v_3(\phi(x))=-1$ and $3\phi(x)\equiv2\pmod3$. If $x=y/3$ with $y\equiv2\pmod 3$, then $\phi(x)=(y^2+9)/(y^2+12y-18)\equiv1\pmod3$, with $v_3=0$. So the properties hold on $\mathcal X$.
+
+They exclude $0$ (no $3$-adic class), $2$ and $-2$ (both $\equiv2\pmod 3$ with $v_3=0$). Suppose $-\frac12\in\mathcal X$. It is not $1$ or $-\frac13$, so $-\frac12=x/4$ or $-\frac12=\phi(x)$ for some $x\in\mathcal X$. The first gives $x=-2\notin\mathcal X$. The second gives $3x^2+4x=0$, so $x\in\{0,-\frac43\}$, but $0\notin\mathcal X$ and $v_2(-\frac43)=2>1$. Hence $-\frac12\notin\mathcal X$.
+\end{proof}
+
+\begin{lemma}\label{lem:nondeg41}
+For every $q\ge1$: $\tau_q\ne0$ and $x_q\in\mathcal X$. For every $q\ge0$: $x_q\ne x_{q+1}$, $\Omega(\Pi_q)\ne0$, and $C_\rho(\Pi_q)\ne0$ for every $\rho$ with $4q+\rho\ge2$. Consequently $\mathcal S_n\ne0$ for all $n\ge1$.
+\end{lemma}
+\begin{proof}
+Write $\Pi_q=(\delta_q,\tau_q,\delta_{q+1},\tau_{q+1})$; note $\Omega(\Pi_q)=\tau_q\tau_{q+1}(x_{q+1}-x_q)$ when $\tau_q\tau_{q+1}\ne0$, and $\Omega(\Pi_0)=1\cdot1-1\cdot0=1$. We prove by induction on $k\ge1$ the statement $S(k)$: $\tau_k\ne0$, $x_k\in\mathcal X$, and $x_{k-1}\ne x_k$ (for $k=1$: $x_0=\infty\ne1=x_1$). $S(1)$ holds. Let $k\ge2$, write $k=4q+\rho$ ($q\ge0$), and assume $S(j)$ for $j<k$; since $q+1<k$, $\Omega(\Pi_q)\ne0$, and $(\delta_q,\tau_q)\ne(0,0)$.
+
+The table gives $\tau_k\ne0$: for $\rho=0$ ($q\ge1$), $t_0\ne0$, $2t_0-d_0\ne0$ as $x_q\ne2$, and $Q(d_0,t_0)>0$; for $\rho=1$, $\Omega\ne0$ and $d_0^2+4d_0t_0-2t_0^2\ne0$ (its zeros have irrational ratio, and $(d_0,t_0)\ne(0,0)$); for $\rho=2$, $3\Omega^2\ne0$; for $\rho=3$, as for $\rho=1$ with $(d_1,t_1)$. It also gives $x_k=x_q/4$, $\phi(x_q)$, $-\frac13$, $\phi(x_{q+1})$ for $\rho=0,1,2,3$ (with $\phi(\infty)=1$ for $q=0$, $\rho=1$), so $x_k\in\mathcal X$. Finally $x_{k-1}\ne x_k$: the pair $(x_{k-1},x_k)$ is, for $\rho=1,2,3,0$ respectively (with $k-1=4q+\rho-1$, resp.\ $k-1=4(q-1)+3$ for $\rho=0$), one of $(u/4,\phi(u))$, $(\phi(u),-\frac13)$, $(-\frac13,\phi(v))$, $(\phi(v),v/4)$, with $u=x_q$, $v=x_{q+1}$ (resp.\ $v=x_q$, $q-1$ in place of $q$). Now $u/4=\phi(u)$ means $(u-2)(u^2+2u+2)=0$, and $\phi(u)=-\frac13$ means $(2u+1)^2=0$; both are excluded by Lemma~\ref{lem:orbit41} for $u\in\mathcal X$, and $u=\infty$ (only for $q=0$) gives $(\infty,1)$. This proves $S(k)$.
+
+Then $\Omega(\Pi_q)\ne0$ for all $q$, and $C_\rho(\Pi_q)\ne0$: for $\rho\in\{0,1\}$ it is $(2t_0-d_0)Q(d_0,t_0)$, which is $-1$ for $q=0$ and nonzero for $q\ge1$ as $x_q\ne2$; for $\rho=2$ it is $-(2d_0+t_0)\Omega$, which is $-2$ for $q=0$ and nonzero for $q\ge1$ as $x_q\ne-\frac12$; for $\rho=3$ it is $-(2d_1+t_1)\Omega$ with $x_{q+1}\ne-\frac12$. By induction, $\mathcal S_n=\pm\prod C\ne0$.
+\end{proof}
+
+By Lemma~\ref{lem:nondeg41}, $\theta_n=\det H_n/\mathcal S_n$ is defined for all $n\ge1$, $\theta_1=0$, $\theta_n=\theta_{n_0}-E_\rho/C_\rho$, and $\det H_n=0$ if and only if $\theta_n=0$. From the table, with
+\[
+g_0(x)=-\frac{2x+1}{(x-2)(x^2+2x+2)},\qquad g_2(x)=\frac{x}{2x+1}\qquad(g_0(\infty)=0,\ g_2(\infty)=\tfrac12),
+\]
+the increment $\theta_n-\theta_{n_0}$ is $g_0(x_q)$ for $\rho\in\{0,1\}$, $g_2(x_q)$ for $\rho=2$ and $g_2(x_{q+1})$ for $\rho=3$. We rewrite this along the digits of $m=n-1$. Let $m=4m'+e$ with $0\le e\le3$; then $n_0-1=m'$, and $(\rho,q)$ is $(e+1,m')$ for $e\le2$ and $(0,m'+1)$ for $e=3$. Call $s(m')=(x_{m'},x_{m'+1})$ the \emph{state} of $m'$. Then
+\begin{equation}\label{eq:state41}
+\theta_{m+1}-\theta_{m'+1}=\iota_e(s(m')),\qquad s(m)=T_e(s(m')),
+\end{equation}
+where, for $s=(u,v)$,
+\[
+\begin{aligned}
+\iota_0(s)&=g_0(u),&\iota_1(s)&=g_2(u),&\iota_2(s)&=g_2(v),&\iota_3(s)&=g_0(v),\\
+T_0(s)&=(u/4,\phi(u)),&T_1(s)&=(\phi(u),-\tfrac13),&T_2(s)&=(-\tfrac13,\phi(v)),&T_3(s)&=(\phi(v),v/4).
+\end{aligned}
+\]
+(The second formula is the recursion for $x$ read off from the table.) In particular $T_2(T_1(s))=(-\frac13,\phi(-\frac13))=(-\frac13,-\frac{10}{29})=:c^\ast$ for every state $s$: the digits $1,2$ (in this order from the top) reset the state.
+
+\begin{lemma}\label{lem:window41}
+Let $w_e$ be the word of digits $1,2,e,1,2$ (from the top), $e\in\{0,1\}$, and let $m=m_1\,w_e\,m_2$ be the concatenation of base-$4$ digit strings, with $m_1$ nonempty with nonzero leading digit and $m_2$ of fixed length. Then $\theta_{m+1}$ for $e=0$ minus $\theta_{m+1}$ for $e=1$ equals $\Delta=\frac{17281}{8190}$, independently of $m_1$ and $m_2$.
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:state41}, $\theta_{m+1}$ is the sum of $\iota$ over the digits of $m$ below the leading one, each evaluated at the state of the prefix above it, plus $\theta$ at the leading digit. The states of the prefixes ending above $e$ do not depend on $e$. The prefix ending with the top digits $1,2$ of $w_e$ has state $c^\ast$, and the prefix ending with the last two digits of $w_e$ has state $c^\ast$ for both values of $e$; so the states, and hence the increments, of all digits of $m_2$ do not depend on $e$. The increments of the three digits $e,1,2$, starting from the state $c^\ast$, add up to $g_0(-\frac13)+g_2(-\frac1{12})+g_2(-\frac13)=-\frac{911}{910}$ for $e=0$ and to $g_2(-\frac13)+g_2(-\frac{10}{29})+g_2(-\frac13)=-\frac{28}9$ for $e=1$ (the intermediate states are $T_0(c^\ast)=(-\frac1{12},\phi(-\frac13))$ and $T_1(c^\ast)=(-\frac{10}{29},-\frac13)$). The difference is $\Delta$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dens41}]
+Fix $M\ge2$ and let $m$ be uniform among the integers with exactly $M$ base-$4$ digits; its $M-1$ lower digits are independent and uniform. Partition the lower digits into $N=\lfloor(M-1)/5\rfloor$ disjoint blocks of five consecutive digits (and a remainder), and call a block \emph{active} if its digits are $1,2,e,1,2$ with $e\in\{0,1\}$; this has probability $2\cdot4^{-5}=2^{-9}$, independently for different blocks. Condition on the digits outside the blocks, on which blocks are active, and on the digits of the inactive blocks. Then the digits $e$ of the $K$ active blocks are independent and uniform on $\{0,1\}$, and by Lemma~\ref{lem:window41}, applied to one block at a time,
+\[
+\theta_{m+1}=C-\Delta\,(\#\{\text{active blocks with }e=0\}-K/2)\cdot(-1)
+\]
+for a constant $C$ determined by the conditioning; that is, $\theta_{m+1}=C'+\Delta Y$ where $Y$ is binomial with parameters $K$ and $\frac12$. Hence $\Prob(\theta_{m+1}=0\mid\cdot)\le\max_j\binom Kj2^{-K}\le K^{-1/2}$ for $K\ge1$. As $K$ is binomial with parameters $N$ and $2^{-9}$, $\Prob(K<2^{-10}N)\le e^{-2^{-13}N}$ (Chernoff), so
+\[
+\Prob(\det H_{m+1}=0)\le e^{-2^{-13}N}+2^5N^{-1/2}=O(M^{-1/2}).
+\]
+The integers $m$ with exactly $M$ digits number $3\cdot4^{M-1}$; summing over $M\le\log_4X+1$ gives $\#\{n\le X:\det H_n=0\}=O(X/\sqrt{\log X})$.
+\end{proof}
+
+\begin{remark}
+The argument uses three features of $(4,1)$: a word of digits that resets the state (here $1,2$, because $x_{4q+2}=-\frac13$ for all $q$), a proof that the recursion never degenerates (Lemma~\ref{lem:nondeg41}), and a pair of digits whose increments differ after a reset. For $(5,2)$ no word of length at most $2$ resets the state, and for $(5,1)$ the recursion does degenerate (Section~\ref{sec:data}). For $a=b-3$ with $b\in\{6,8\}$ there are resetting words of length $2$, but the recursion degenerates on the large known part of the zero set, so a proof along these lines would first have to control the degenerate states. The supplement program \texttt{check\_dens41.py} checks Lemma~\ref{lem:orbit41} on $x_q$ for $q\le3\cdot10^5$ and Lemma~\ref{lem:window41} on $300$ random pairs of orders.
+\end{remark}

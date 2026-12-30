@@ -1,0 +1,8 @@
+p=2 nmax=60 kmax=400 period=1024 cross=32246 inside=11066 inner=6768 outer=10336 max_window_used=16 zero_tail=0
+p=2 MATCH cells=24461 zeros=11474 reference_fallbacks=12573 sha256=c14ad0a35fed117d3320c62ae3ffafe14c2c10b17036db2b748cda6d7ae2350e elapsed_s=7.186
+p=3 nmax=60 kmax=400 period=1024 cross=41273 inside=4193 inner=5042 outer=9908 max_window_used=8 zero_tail=0
+p=3 MATCH cells=24461 zeros=7852 reference_fallbacks=8642 sha256=dc0a8f3ba61bce1045ddea70e57e5babac82bb413a83073b945d66e01c980cb9 elapsed_s=6.894
+p=5 nmax=60 kmax=400 period=1024 cross=48474 inside=1241 inner=2903 outer=7798 max_window_used=8 zero_tail=0
+p=5 MATCH cells=24461 zeros=4888 reference_fallbacks=5386 sha256=fb28bcddfda3c8286aa16470258f8732a9f3ca6b747800c2eaff61e35ae54df4 elapsed_s=6.022
+p=7 nmax=60 kmax=400 period=1024 cross=52377 inside=265 inner=1422 outer=6352 max_window_used=5 zero_tail=0
+p=7 MATCH cells=24461 zeros=3253 reference_fallbacks=3586 sha256=ac3cb4d3c0c405c99c21c6af86379bac0c3fc064d9e0c539e394f2dcb8f59ff6 elapsed_s=3.729

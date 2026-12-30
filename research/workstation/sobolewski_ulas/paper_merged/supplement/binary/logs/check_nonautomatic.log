@@ -1,0 +1,4 @@
+(2, 2) n= 404 H(n,-1)==0 via recursion polynomial: False
+(1, 3) n= 412 H(n,-1)==0 via recursion polynomial: False
+(0, 2) n= 26 H(n,-1)==0 via recursion polynomial: False
+0.96s

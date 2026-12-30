@@ -1,0 +1,8 @@
+Lemma W3 (formulas up to sign, zero set), n<120: ok
+Lemma red8 and the three formulas for H^(8), n<100: ok
+closed forms for P^(3,1) and the cases (i)-(iii), needed q<150: ok
+shift 8: nonvanishing pattern n<400 (mod 2^61-1): ok
+Theorem nine: stated set equals the complement of the conjecture set, n<3000: ok
+Lemma W3, bordered determinants G^(3), n<150: ok
+Theorem nine: nonvanishing pattern n<400 (mod 2^61-1): ok
+all checks passed

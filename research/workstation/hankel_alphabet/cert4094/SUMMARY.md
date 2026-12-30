@@ -1,0 +1,12 @@
+# cert4094: exact number walls of a2=c+2, a4=c+4, orders 1..4094, shifts 0..49199 (2026-12-19)
+- 12 blocks of 4100 shifts, gmpy2 exact, about 330-380 s per block. Script wallblock.py, logs blk*.log, lists blk*.q.txt.
+- ZERO: none. Every wall entry of a2 and a4 is nonzero for n<=4094, i<=49199.
+- |A|>|B| (root -A/B outside [-1,1]) only at:
+  - order 6: 6150 entries
+  - order 8: 1538
+  - order 14: 769
+  - order 44: 384
+  - order 98: 96
+  - nothing at orders 99..4094.
+- 4|A|>|B| at n>=99, as (order, root; count): (99, .309; 96) (99, .444; 96) (108, .318; 96) (305, .265; 48) (307, .463; 48) (315, .271; 48) (317, .482; 48) (675, -.285; 12) (823, -.264; 12) (840, -.362; 12) (842, -.386; 12) (1680/1682/1684/1686, about -.39; 6 each) (1695, -.7836; 12) (3360, -.4975; 3) (3362, -.4983; 3) (3372, -.4883; 3) (3374, -.4891; 3).
+- Top 20 |A/B| at orders 2047..4094 (order, root): 3362 -.49831; 3360 -.49754; 3374 -.48906; 3372 -.48831; 3373 +.14471; 3361 +.14392; 3417 +.14292; 3362 -.14096; 3361 -.14091; 3373 -.14020; 3372 -.14016; 3361 -.12510; 3360 -.12506; 3374 -.12451; 3373 -.12447; 3365 -.08634; 3369 -.08601; 3366 -.07537; 3364 -.07537; 3370 -.07512. Each occurs 3 times in the shift range.

@@ -1,0 +1,69 @@
+This is BibTeX, Version 0.99d (TeX Live 2025/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: sn-mathphys-num.bst
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: refs.bib
+sn-mathphys-num.bst [2024/07/19 v1.1  bibliography style]
+Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+You've used 55 entries,
+            7485 wiz_defined-function locations,
+            1491 strings with 17469 characters,
+and the built_in function-call counts, 226033 in all, are:
+= -- 35245
+> -- 1473
+< -- 764
++ -- 15557
+- -- 292
+* -- 9024
+:= -- 42376
+add.period$ -- 77
+call.type$ -- 55
+change.case$ -- 297
+chr.to.int$ -- 1949
+cite$ -- 55
+duplicate$ -- 2058
+empty$ -- 8166
+format.name$ -- 932
+if$ -- 56269
+int.to.chr$ -- 3
+int.to.str$ -- 86
+missing$ -- 0
+newline$ -- 725
+num.names$ -- 275
+pop$ -- 1009
+preamble$ -- 1
+purify$ -- 250
+quote$ -- 0
+skip$ -- 21098
+stack$ -- 0
+substring$ -- 21937
+swap$ -- 1099
+text.length$ -- 575
+text.prefix$ -- 0
+top$ -- 1
+type$ -- 2074
+warning$ -- 0
+while$ -- 1258
+width$ -- 0
+write$ -- 1053

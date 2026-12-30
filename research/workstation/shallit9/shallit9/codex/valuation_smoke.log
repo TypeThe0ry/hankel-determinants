@@ -1,0 +1,15 @@
+N=64 K=512 independently matched prefix length=639
+Exact integer wall finished; Bareiss fallbacks=0
+p=2147483647 compared n<= 64 certified highest rows=0 remaining max n=64 pivot-zero tail cells=0
+p=2147483629 compared n<= 64 certified highest rows=0 remaining max n=64 pivot-zero tail cells=0
+p=2147483587 compared n<= 64 certified highest rows=0 remaining max n=64 pivot-zero tail cells=0
+p=2147483579 compared n<= 64 certified highest rows=0 remaining max n=64 pivot-zero tail cells=0
+p=2147483563 compared n<= 64 certified highest rows=0 remaining max n=64 pivot-zero tail cells=0
+p=2147483549 compared n<= 64 certified highest rows=0 remaining max n=64 pivot-zero tail cells=0
+p=2147483543 compared n<= 64 certified highest rows=0 remaining max n=64 pivot-zero tail cells=0
+p=2147483497 compared n<= 64 certified highest rows=0 remaining max n=64 pivot-zero tail cells=0
+p=2147483489 compared n<= 64 certified highest rows=0 remaining max n=64 pivot-zero tail cells=0
+p=2147483477 compared n<= 64 certified highest rows=0 remaining max n=64 pivot-zero tail cells=0
+p=2147483423 compared n<= 64 certified highest rows=64 remaining max n=0 pivot-zero tail cells=0
+Certified 32832 signed integers by 361152 modular comparisons across 11 primes; pivot-zero tail cells=0
+Output finished; integer zero cells=0

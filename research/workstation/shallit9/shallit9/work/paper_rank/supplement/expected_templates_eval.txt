@@ -1,0 +1,46 @@
+b 16 e 4 r 7 L 15 rank 15 ok
+0.87 s
+b 16 e 4 r 13 L 15 rank 15 ok
+1.52 s
+b 32 e 6 r 7 L 28 rank 28 ok
+5.10 s
+b 32 e 6 r 13 L 28 rank 28 ok
+4.17 s
+b 64 e 9 r 7 L 55 rank 55 ok
+3.30 s
+b 64 e 9 r 13 L 55 rank 55 ok
+6.94 s
+b 128 e 14 r 7 L 120 rank 120 ok
+5.70 s
+b 128 e 14 r 13 L 120 rank 120 ok
+4.97 s
+b 256 e 21 r 7 L 253 rank 253 ok
+11.58 s
+b 256 e 21 r 13 L 253 rank 253 ok
+9.01 s
+b 512 e 30 r 7 L 496 rank 496 ok
+17.21 s
+b 512 e 30 r 13 L 496 rank 496 ok
+43.68 s
+b 1024 e 43 r 7 L 990 rank 990 ok
+44.70 s
+b 1024 e 43 r 13 L 990 rank 990 ok
+53.87 s
+b 2048 e 62 r 7 L 2016 rank 2016 ok
+178.42 s
+b 2048 e 62 r 13 L 2016 rank 2016 ok
+73.84 s
+b 4096 e 88 r 7 L 4005 rank 4005 ok
+316.45 s
+b 4096 e 88 r 13 L 4005 rank 4005 ok
+83.74 s
+b 8192 e 126 r 7 L 8128 rank 8128 ok
+279.03 s
+b 8192 e 126 r 13 L 8128 rank 8128 ok
+638.95 s
+b 256 e 21 r 7 L 253 rank 22 DEFICIENT
+b 64 e 10 r 7 L 66 rank 64 DEFICIENT
+b 16384 e 179 r 7 L 16290 rank 16290 ok
+1388.94 s
+b 16384 e 179 r 13 L 16290 rank 16290 ok
+4814.45 s

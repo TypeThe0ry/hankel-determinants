@@ -1,0 +1,17 @@
+Zenodo deposit metadata (prepared, NOT uploaded)
+
+Resource type:       Publication / Preprint
+Title:               Roots and zero sets of Hankel determinants of weighted binary sums of digits
+Creator:             Fu, Yutian  (affiliation: UWCSEA Dover, Singapore)   [ORCID: fill in if you have one]
+Publication date:    the day of upload
+Language:            English
+Licence:             CC BY 4.0 (suggested; TT to confirm)
+Keywords:            sum of digits; Hankel determinant; automatic sequence; roots of polynomials; interval arithmetic
+Related identifier:  arXiv:2607.09376  (relation: References; scheme: arXiv)
+Files:               fu_binary_hankel.pdf, fu_binary_hankel_supplement.zip (programs, logs, README)
+Note:                one step of the root bound is computer-assisted; the supplement zip contains both interval-arithmetic programs and the logs of the runs.
+Description (plain text, paste as is; it is the abstract of the paper with the formulas written out, followed by the AI statement):
+
+Sobolewski and Ulas studied the Hankel determinants H(n,t) = det[s_t(i+j)], 0 <= i,j < n, where s_t(m) is the weighted sum of the binary digits of m with weights t^j, and left a list of conjectures and questions. Using a formula for H(n,t) in terms of the runs of the binary expansion of n-1, we answer three of them and a fourth in one case. Every complex root of every H(n,t), n >= 2, satisfies |t| < (3+sqrt(5))/2, and this constant is best possible; all roots are algebraic integers, hence, the roots being bounded, only finitely many algebraic numbers of each degree occur as roots; the set {n : H(n,-1) = 0} is not 2-automatic; and the monotonicity conjecture for |H(n,1)| fails at n = 25. One step of the sharp bound is computer-assisted and is verified by two independent interval-arithmetic programs.
+
+AI use: this work was carried out with substantial assistance from AI systems. Claude Mythos 5.2 (Anthropic, model identifier claude-mythos-5-2, used through Claude Code 2.1.348) proposed the run decomposition and the proofs, wrote and ran the programs, searched for prior work and drafted the text; a separate instance of it proof-read the complete draft. OpenAI Codex (codex-cli 0.177.4, model gpt-6.1-sol) was used once as a referee of Section 7. The author directed the project and is responsible for the content. The full statement is in the section "Use of AI tools" of the paper.

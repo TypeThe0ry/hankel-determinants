@@ -1,0 +1,66 @@
+\section{The pair of level \texorpdfstring{$m$}{m}}\label{sec:pair}
+We keep the notation $d,e,G,h_i,T_i,\gamma,\Phi^{(m)}_q,P^{(m,\mu)}_q$ of Section~\ref{sec:red} ($m\ge1$, $q\ge0$, $1\le\mu\le b-1$), and write $D'=D^{(m)}_q$, $S'=S^{(m)}_q$ and, when the denominators are not zero, $\sigma_0=\sigma^{(m-1)}_q$, $\sigma_1=\sigma^{(m-1)}_{q+1}$, $\varsigma=\sigma^{(m)}_q$, $\theta_i=h_i/T_i$.
+
+\begin{lemma}[the pair]\label{pairall}
+For all $m\ge1$, $q\ge0$, with $\omega_\mu=\mu(2b-\mu)/c$,
+\[ \Phi^{(m)}_q=c^qGD',\qquad S^{(m-1)}_qT_1+c\,S^{(m-1)}_{q+1}T_0=c^qGS',\]\[ P^{(m,\mu)}_q(x)=d\,h_1+c\,e\,h_0+c^qG\bigl((x-b)D'+\omega_\mu S'\bigr). \]
+\end{lemma}
+\begin{proof}
+The first identity is Lemma~\ref{borderall}. For the second, apply $(\dagger)$ of the proof of Lemma~\ref{borderall} to the Hankel matrix $C+yU$ in place of $C$ (its shift is $C'+yU$): the $G$ do not change, as $\one$ is a column of the bordered matrices, and $\det(C_r+yU)=D_r+yS_r$; take the coefficient of $y$ (for $q=0$ both sides are $0$). For the third, $G\gamma=c^{q-1}G(cD'-bS')$ by Lemma~\ref{borderall} (also for $q=0$, where $G=\gamma=1$, $D'=1$, $S'=0$); inserting this and the first two identities into the definition of $P$ gives $dh_1+ceh_0+c^qG\bigl((x+2\mu-b)D'-\frac{\mu^2}cS'-2\mu D'+\frac{2\mu b}cS'\bigr)$.
+\end{proof}
+
+\begin{lemma}[closed form]\label{Fform}
+Let $\Phi^{(m)}_q\ne0$. Then $d,e,G,D'\ne0$, $\sigma_0\ne\sigma_1$,
+\[ d\,T_1(\sigma_1-\sigma_0)=\Phi\,(\sigma_1-\varsigma),\qquad c\,e\,T_0(\sigma_1-\sigma_0)=\Phi\,(\varsigma-\sigma_0), \]
+so $T_i=0$ if and only if $\varsigma=\sigma_i$; and for each $i$ with $T_i\ne0$,
+\[ \frac{P^{(m,\mu)}_q(x)}{\Phi^{(m)}_q}=x-b+\omega_\mu\varsigma+\theta_i+\frac{c\,(1-\frac bc\varsigma)^2}{\sigma_i-\varsigma}. \]
+\end{lemma}
+\begin{proof}
+$G,D'\ne0$ by Lemma~\ref{pairall}, and then $d,e\ne0$ by the remark after \eqref{sigone} ($G^{(t)}_n\ne0$ implies $D^{(t)}_n,D^{(t)}_{n+1}\ne0$). \eqref{jacall} reads $G^2=de(\sigma_1-\sigma_0)$, so $\sigma_0\ne\sigma_1$. The two displayed equations are the solution of $dT_1+ceT_0=\Phi$, $d\sigma_0T_1+ce\sigma_1T_0=\varsigma\Phi$, the second being Lemma~\ref{pairall}. By Lemma~\ref{pairall}, $P/\Phi=x-b+\omega_\mu\varsigma+\Omega$ with $\Omega=(dh_1+ceh_0)/\Phi$, and $\gamma=c^qD'(1-\frac bc\varsigma)=\Phi(1-\frac bc\varsigma)/G$ (Lemma~\ref{borderall}; also for $q=0$, where $\gamma=G=D'=1$ and $\varsigma=0$, and \eqref{jacall} holds with $h_0=1$, $T_0=0$, $T_1=1$). If $T_0\ne0$, \eqref{jacall} gives $h_1=(h_0T_1-\gamma^2)/T_0$, so $\Omega=\theta_0-d\gamma^2/(T_0\Phi)=\theta_0-d\Phi(1-\frac bc\varsigma)^2/(T_0G^2)$, and $G^2=de(\sigma_1-\sigma_0)$ together with $ceT_0(\sigma_1-\sigma_0)=\Phi(\varsigma-\sigma_0)$ turns the last term into $c(1-\frac bc\varsigma)^2/(\sigma_0-\varsigma)$. If $T_1\ne0$, $h_0=(h_1T_0+\gamma^2)/T_1$ and the same computation gives $\Omega=\theta_1+c(1-\frac bc\varsigma)^2/(\sigma_1-\varsigma)$.
+\end{proof}
+
+\begin{lemma}[the lifted families]\label{residues}
+Let $q\ge1$, $\Phi^{(m)}_q\ne0$ and $\varsigma\ge\max(\sigma_0,\sigma_1)$. If $b\nmid m$ or $b\nmid q$, then $\varsigma=1$, and $\sigma_i\le\frac b{b+1}$ for each $i$ with $T_i\ne0$. If $m=bs$ and $q=bu$, then $s,u\ge1$, $\Phi^{(s)}_u\ne0$, $D^{(s)}_u\ne0$, and, writing primes for the quantities of the pair $(s,u)$,
+\[ \varsigma=1-\frac1{1+b\varsigma'},\qquad \sigma_i=1-\frac1{1+\sigma_i'+(b-1)\varsigma'},\]\[ T^{(m)}_{q+i}\doteq(D^{(s)}_u)^{b-1}T^{(s)}_{u+i},\qquad \theta^{(m)}_{q+i}=\theta^{(s)}_{u+i}+\tfrac b2\varsigma' \]
+for $i=0,1$ (the last when $T^{(s)}_{u+i}\ne0$); moreover $\varsigma'\ge\max(\sigma'_0,\sigma'_1)$, and $T^{(m)}_{q+i}\ne0$ if and only if $T^{(s)}_{u+i}\ne0$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{Fform}, $d,e,D'\ne0$, so \eqref{sigone} applies to $\varsigma$, $\sigma_0$, $\sigma_1$. If all three were $<1$, then $b\mid q$ or $b\mid q+m$; $b\mid q$ or $b\mid q+m-1$; and $b\mid q+1$ or $b\mid q+m$. If $b\mid q$, the third gives $b\mid m$; if $b\nmid q$, the first two give $b\mid q+m$ and $b\mid q+m-1$, which is impossible. So if $b\nmid m$ or $b\nmid q$, one of them is $1$; as $\varsigma\ge\sigma_i$ and all are $\le1$, $\varsigma=1$; and $\sigma_i\ne\varsigma$ when $T_i\ne0$ (Lemma~\ref{Fform}), so these $\sigma_i$ are $\le\frac b{b+1}$ by \eqref{sigone}.
+
+Let $m=bs$, $q=bu$; then $s,u\ge1$. By Lemma~\ref{Wall}(a) with $\tau=\rho=0$, all classes are low and have $u$ elements, so $D'=D^{(bs)}_{bu}\doteq(D^{(s)}_u)^b\kappa$ with $\kappa=1+b\varsigma'$; as $D'\ne0$, $D^{(s)}_u\ne0$ and $\varsigma=1-1/\kappa$. For $\sigma_0=\sigma^{(b(s-1)+b-1)}_{bu}$ ($\tau=b-1$, $\rho=0$) the low classes are $\{0\}$, with $W^{(s-1)}_u$, and the high classes form the pairs $\{r,b-r\}$ (and the single class $b/2$ if $b$ is even), with $W^{(s)}_u$; so $\kappa=1+\sigma^{(s-1)}_u+(b-1)\varsigma'$. For $\sigma_1$ ($\rho=1$) the class $0$ has $u+1$ elements and the others $u$, so $\kappa=1+\sigma^{(s-1)}_{u+1}+(b-1)\varsigma'$. (The factors $D^{(s-1)}_u$, $D^{(s-1)}_{u+1}$, $D^{(s)}_u$ are not zero because $d,e\ne0$.) By Lemma~\ref{Gall}(b), $G=G^{(b(s-1)+b-1)}_{bu}=\pm G^{(s-1)}_u\cdot(\text{products of }D^{(s)}_u)$, so $G^{(s-1)}_u\ne0$ and $\Phi^{(s)}_u=c^uG^{(s-1)}_uD^{(s)}_u\ne0$. As $1+b\varsigma'\ge1+\sigma_i'+(b-1)\varsigma'$ if and only if $\varsigma'\ge\sigma_i'$, the hypothesis passes to $(s,u)$. The formulas for $T$ and $\theta$ are Proposition~\ref{levels}(a) at the orders $bu$ and $bu+1$, with $D^{(s)}_u\ne0$.
+\end{proof}
+
+\begin{proposition}[positivity]\label{posall}
+Let $\Phi^{(m)}_q\ne0$, $1\le\mu\le b-1$, $\tau=b-\mu$, $i'\in\{0,1\}$, and
+\[ x=\tau+\tfrac{\tau(\tau-1)}{2c}\varsigma+\tfrac{\mu(\mu-1)}{2c}\sigma_{i'}. \]
+Suppose $\theta^{(m')}_{n'}>0$ whenever $1\le m'\le m$, $n'\le q+1$ and $T^{(m')}_{n'}\ne0$. Then $P^{(m,\mu)}_q(x)/\Phi^{(m)}_q>0$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{Gall}, $0\le\sigma_0,\sigma_1,\varsigma\le1$ (with $\sigma^{(\cdot)}_0=0$). With $\omega_\mu=\mu(2b-\mu)/c$ and $\tau=b-\mu$ we get
+\[ E:=x-b+\omega_\mu\varsigma=-\mu+\frac{\mathcal A}{2c}\varsigma+\frac{\mu(\mu-1)}{2c}\sigma_{i'}\ \ge\ -\mu+\frac{\mathcal A}{2c}\varsigma,\]\[ \mathcal A=\tau(\tau-1)+2\mu(2b-\mu)=b^2+2b\mu-\mu^2-b+\mu>0. \]
+Put $v=1-\varsigma$, so that $c(1-\frac bc\varsigma)^2=(bv-1)^2/c$.
+
+\emph{Case 1: $\sigma_i>\varsigma$ for some $i$ with $T_i\ne0$.} Then $0<\sigma_i-\varsigma\le v$, so by Lemma~\ref{Fform}
+\[ c\Bigl(\frac P\Phi-\theta_i\Bigr)\ge-\mu c+\frac{\mathcal A}2(1-v)+\frac{(bv-1)^2}v=\mathcal K+\frac{\tau(\tau+1)}2v+\frac1v\ \ge\ \mathcal K+\sqrt{2\tau(\tau+1)}, \]
+since $b^2-\frac{\mathcal A}2=\frac{(b-\mu)^2+(b-\mu)}2=\frac{\tau(\tau+1)}2$, where $\mathcal K=\frac{\mathcal A}2-\mu c-2b=\frac{2b(\tau-1)-\tau^2-3\tau}2$. As $b\ge\tau+1$ and $\tau\ge1$, $\mathcal K\ge\frac{2(\tau+1)(\tau-1)-\tau^2-3\tau}2=\frac{\tau^2-3\tau-2}2$, and $\sqrt{2\tau(\tau+1)}\ge\frac{-\tau^2+3\tau+2}2$ (for $\tau=1$ both sides are $2$, for $\tau=2$ the right side is $2<\sqrt{12}$, for $\tau=3$ it is $1$, and for $\tau\ge4$ it is negative). So $P/\Phi\ge\theta_i>0$. (For $q=0$: $\varsigma=\sigma^{(m)}_0=0<\sigma_1=1/w(m)$ and $T_1=1$, so Case~1 applies.)
+
+\emph{Case 2: otherwise.} Then $q\ge1$, and by Lemma~\ref{Fform} $\varsigma>\sigma_i$ for each $i$ with $T_i\ne0$ and $\varsigma=\sigma_i$ for each $i$ with $T_i=0$; so Lemma~\ref{residues} applies, and we may apply it repeatedly. Let $a\ge0$ be the largest integer with $b^a\mid m$ and $b^a\mid q$, and write $m=b^am_0$, $q=b^aq_0$, so that $b\nmid m_0$ or $b\nmid q_0$. We apply Lemma~\ref{residues} to the pairs $(b^\alpha m_0,b^\alpha q_0)$ for $\alpha=a,a-1,\dots,1$ in turn; at each step its hypotheses ($q\ge1$, $\Phi\ne0$, $\varsigma\ge\max(\sigma_0,\sigma_1)$) are given by the conclusion of the previous step (for $\alpha=a$ by the above). Then $\Phi^{(m_0)}_{q_0}\ne0$, $q_0\ge1$, and at $(m_0,q_0)$ we have $\varsigma=1$ by the first part of Lemma~\ref{residues}. Fix $i$ with $T_i\ne0$ (there is one, as $\Phi\ne0$); then $T^{(m_0)}_{q_0+i}\ne0$. Along the chain of pairs $(b^{\alpha}m_0,b^{\alpha}q_0)$, $0\le\alpha\le a$, write $\varsigma_\alpha$ and $\sigma_{i,\alpha}$ for $\varsigma$ and $\sigma_i$ at the $\alpha$-th pair, $p_\alpha=1-\varsigma_\alpha$, $r_\alpha=1-\sigma_{i,\alpha}$, and $N_\alpha=c(1-\frac bc\varsigma_\alpha)^2/(\varsigma_\alpha-\sigma_{i,\alpha})=(bp_\alpha-1)^2/(c(r_\alpha-p_\alpha))$. Lemma~\ref{residues} gives $p_0=0$, $r_0\ge\frac1{b+1}$, $p_{\alpha+1}=1/(b+1-bp_\alpha)$, $r_{\alpha+1}=1/(b+1-r_\alpha-(b-1)p_\alpha)$, hence
+\[ bp_{\alpha+1}-1=(bp_\alpha-1)p_{\alpha+1},\qquad r_{\alpha+1}-p_{\alpha+1}=(r_\alpha-p_\alpha)\,r_{\alpha+1}p_{\alpha+1},\]\[ N_{\alpha+1}=N_\alpha\,\frac{p_{\alpha+1}}{r_{\alpha+1}}<N_\alpha, \]
+where we first note $0\le p_\alpha\le\frac1b$ for all $\alpha$ (as $0\le p\le\frac1b$ implies $0<1/(b+1-bp)\le\frac1b$), i.e.\ $\varsigma_\alpha\ge\frac cb$; then, since $r_\alpha\le1$, every denominator $b+1-r_\alpha-(b-1)p_\alpha\ge b-1-\frac{b-1}b>0$, and by induction $r_\alpha>p_\alpha>0$ for $\alpha\ge1$ (and $r_0>p_0=0$). Moreover $N_0=1/(cr_0)>0$ and $bp_\alpha-1=-p_1\cdots p_\alpha\ne0$, so $N_\alpha>0$ and the inequality is strict. So $N_a\le N_0\le\frac{b+1}c$. Also and $\theta_i=\theta_i^{(0)}+\frac b2\sum_{\alpha<a}\varsigma_\alpha$, with $\theta_i^{(0)}>0$ the value at $(m_0,q_0)$ (Lemma~\ref{residues}). By Lemma~\ref{Fform}, $P/\Phi=E+\theta_i-N_a$.
+
+For $a=0$ ($\varsigma=1$): $E\ge-\mu+\frac{\mathcal A}{2c}=\frac{b(b-1)+\mu(3-\mu)}{2c}\ge\frac{4(b-1)}{2c}=2$, because $\mu(3-\mu)$ is concave in $\mu$, so on $[1,b-1]$ its minimum is $\min(2,(b-1)(4-b))=(b-1)(4-b)$ (as $(b-1)(4-b)\le2$ for $b\ge3$), and $b(b-1)+(b-1)(4-b)=4(b-1)$. So $P/\Phi\ge\theta_i^{(0)}+2-\frac{b+1}{b-1}\ge\theta_i^{(0)}>0$.
+
+For $a\ge1$: $E\ge-\mu+\frac{\mathcal A}{2b}$ (as $\varsigma\ge\frac cb$), $\theta_i\ge\theta_i^{(0)}+\frac b2$ (as $\varsigma_0=1$), and $N_a<\frac{b+1}{b-1}$, so
+\[ \frac P\Phi>\theta_i^{(0)}+\frac{2b^2-b-\mu^2+\mu}{2b}-\frac{b+1}{b-1}\ge\theta_i^{(0)}+\frac{b^2+2b-2}{2b}-\frac{b+1}{b-1}>\theta_i^{(0)}, \]
+using $\mu\le b-1$ and $(b^2+2b-2)(b-1)-2b(b+1)=b^3-b^2-6b+2>0$ for $b\ge3$.
+\end{proof}
+
+\begin{lemma}[$\Phi=0$]\label{phizero}
+If $\Phi^{(m)}_q=0$, then $P^{(m,\mu)}_q(x)=d\,h_1+c\,e\,h_0$ for all $\mu$, $x$. If moreover $q\ge1$ and $d,e,D',T_0\ne0$, then $P^{(m,\mu)}_q(x)=-d\gamma^2/T_0\ne0$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{pairall}, $G=0$ or $D'=0$, and $D'=0$ implies $S'=0$ (Lemma~\ref{Gall}); in both cases the last term in Lemma~\ref{pairall} vanishes. If $d,e,D',T_0\ne0$, then $G=0$, $dT_1=-ceT_0$, and \eqref{jacall} gives $T_0(dh_1+ceh_0)=d(h_0T_1-\gamma^2)+ceh_0T_0=-d\gamma^2$. Finally $\gamma=c^qD'(1-\frac bc\varsigma)$, so it remains to see $\varsigma\ne\frac cb$. Let $t=m-1$; we have $G^{(t)}_q=0$ and $D^{(t)}_q,D^{(t)}_{q+1},D^{(t+1)}_q\ne0$, that is (Theorem~\ref{zeros}), $\XY GG(q,q+t)$ at some level $l$, and none of $\XY DD(q,q+t)$, $\XY DD(q+1,q+t+1)$, $\XY DD(q,q+t+1)$. At the level $l$: if $q\in I^D_l$, then $q+t\equiv L$ (as $q+t\in I^G_l\setminus I^D_l$), so $(b,l)\ne(3,1)$ (since $I^D_1=\emptyset$ for $b=3$) and $q+t+1\in I^D_l$ by (F3), against $\overline{\XY DD}(q,q+t+1)$; hence $q\equiv L$. If $(b,l)\ne(3,1)$, then $q+1\in I^D_l$ by (F3), so $q+t+1\notin I^D_l$, and as $q+t\in I^G_l$ this means $q+t\equiv cL-1$ (by (F3) again); if $(b,l)=(3,1)$, then $q\equiv q+t\equiv1=cL-1$. So in all cases $q\equiv L$ and $q+t\equiv cL-1\pmod{b^l}$. If $l=1$, then $q\equiv1$ and $t\equiv b-3\pmod b$, so $b\nmid q$ and $b\nmid q+m$ ($q+m\equiv b-1$), and $\varsigma=\sigma^{(m)}_q=1$ by \eqref{sigone}. If $l\ge2$, then $q=bu$ and $t=bs+b-1$, $m=b(s+1)$. By Lemma~\ref{Wall}(a), $D^{(t+1)}_q\doteq(D^{(s+1)}_u)^b\kappa$ with $\kappa=1+b\sigma^{(s+1)}_u$, so $\varsigma=f(\sigma^{(s+1)}_u)$ with $f(y)=by/(1+by)$; and as in the proof of Lemma~\ref{residues}, $D^{(t)}_q\ne0$ gives $D^{(s)}_u\ne0$, $D^{(t)}_{q+1}\ne0$ gives $D^{(s)}_{u+1}\ne0$, $D^{(t+1)}_q\ne0$ gives $D^{(s+1)}_u\ne0$, and $G^{(t)}_q=\pm G^{(s)}_u\cdot(\text{products of }D^{(s+1)}_u)$ gives $G^{(s)}_u=0$; and $u\ge1$. So the hypotheses of the claim (C) below hold for $(s,u)$ in place of $(t,q)$, with $1\le u<q$.
+
+Precisely, we prove by strong induction on $q$ the claim (C): \emph{if $q\ge1$, $G^{(t)}_q=0$ and $D^{(t)}_q,D^{(t)}_{q+1},D^{(t+1)}_q\ne0$, then $\sigma^{(t+1)}_q>\frac cb$.} The argument above, which uses only these hypotheses, shows: either $l=1$ and $\sigma^{(t+1)}_q=1>\frac cb$ (this covers every $q$ with $b\nmid q$, in particular $q=1$), or $l\ge2$, and then (C) applies to $(s,u)$ with $1\le u<q$, so $\sigma^{(s+1)}_u>\frac cb$ by induction, and $\sigma^{(t+1)}_q=f(\sigma^{(s+1)}_u)>\frac cb$, since $f(y)>\frac cb$ if and only if $y>\frac cb$. With $t=m-1$, (C) gives $\varsigma>\frac cb$, in particular $\varsigma\ne\frac cb$.
+\end{proof}
+

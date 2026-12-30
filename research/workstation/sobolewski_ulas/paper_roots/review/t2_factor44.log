@@ -1,0 +1,48 @@
+2 deg 0 nfactors 0
+3 deg 3 nfactors 3
+4 deg 6 nfactors 3
+5 deg 10 nfactors 3
+6 deg 13 nfactors 3
+7 deg 17 nfactors 4
+8 deg 22 nfactors 4
+9 deg 27 nfactors 4
+10 deg 30 nfactors 3
+11 deg 34 nfactors 4
+12 deg 39 nfactors 3
+13 deg 44 nfactors 5
+14 deg 49 nfactors 4
+15 deg 55 nfactors 4
+16 deg 62 nfactors 5
+17 deg 68 nfactors 5
+18 deg 71 nfactors 4
+19 deg 75 nfactors 4
+20 deg 80 nfactors 4
+21 deg 85 nfactors 3
+22 deg 90 nfactors 3
+23 deg 96 nfactors 4
+24 deg 103 nfactors 4
+25 deg 109 nfactors 4
+26 deg 114 nfactors 4
+27 deg 120 nfactors 5
+28 deg 127 nfactors 4
+29 deg 134 nfactors 4
+30 deg 141 nfactors 5
+31 deg 149 nfactors 5
+32 deg 158 nfactors 6
+33 deg 165 nfactors 6
+34 deg 168 nfactors 5
+35 deg 172 nfactors 5
+36 deg 177 nfactors 4
+37 deg 182 nfactors 6
+38 deg 187 nfactors 4
+39 deg 193 nfactors 4
+40 deg 200 nfactors 4
+41 deg 206 nfactors 4
+42 deg 211 nfactors 3
+43 deg 217 nfactors 5
+44 deg 224 nfactors 3
+H(4,t) = (1, [(x, 2), (x^2 + 2*x + 2, 1), (x + (-2), 2)])
+H(3,-1) = 0  H(8,-2) = 0  H(8,2)= 0  H(8,0)= 0
+rational roots (nonzero) over n<=44: [Fraction(-2, 1), Fraction(-1, 1), Fraction(2, 1)]
+distinct irreducible factors other than t: 44  violations 0
+root valuation counts over distinct factors: {Fraction(0, 1): 108, Fraction(1, 1): 62, Fraction(1, 2): 70}

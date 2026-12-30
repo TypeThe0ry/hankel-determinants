@@ -1,0 +1,11 @@
+=== Lemma W4: D^(4), G^(4), sigma^(4), zero sets; q<45 ===
+ok 1.6 s
+=== red11 and the k=12 formulas, n<90 ===
+ok 2.0 s
+=== P^(4,1): q=3u+1 and closed forms / bounds; u<27 ===
+ok 2.7 s
+=== Theorems for k=11,12, n<400 (mod 2^61-1) ===
+ok 35.8 s
+=== case lists, n<300000 ===
+ok 40.2 s
+all checks passed

@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\emergencystretch=4em
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\adj}{\operatorname{adj}}
+\title[Singular Hankel matrices of the shifted ternary sum of digits]{The singular Hankel matrices\\ of the shifted ternary sum of digits}
+\author{Yutian Fu}
+\address{UWCSEA Dover, Singapore}
+\date{24 December 2026 (draft)}
+\subjclass[2020]{Primary 11A63; Secondary 11C20, 15A15, 11B85}
+\keywords{sum of digits, Hankel determinant, $3$-adic valuation, Walnut}
+\begin{document}
+\begin{abstract}
+Let $s_3(m)$ be the sum of the base-$3$ digits of $m$. For every shift $k\ge0$ we determine the orders $n$ at which the Hankel matrix $[s_3(i+j+k)]_{0\le i,j<n}$ is singular: apart from $(n,k)=(1,0)$, this happens if and only if, for some $l\ge1$, the remainders of $n$ and of $n+k$ modulo $3^l$ both lie in the interval $[3^{l-1}+2,\,2\cdot3^{l-1}-1]$. This answers, for the ternary sum of digits, the question of Sobolewski and Ulas on the Hankel determinants of shifted digital sequences. The proof removes the last digit and works with all shifts at once. Three exact identities relate the bordered Hankel determinants of $s_3$ to those of the shifted valuation sequence $1+\nu_3(m)$; they reduce the nonvanishing to the positivity of an explicit rational function of a few ratios, which is proved by following the $3$-adic structure of the valuation matrices. One combinatorial lemma on base-$3$ digits is proved by hand and, independently, by the automatic theorem prover Walnut.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Sobolewski and Ulas~\cite{SU} studied the Hankel determinants of weighted binary sums of digits and asked for the Hankel determinants of the shifted sequences \cite[Problem~6.8]{SU}, for analogues in other bases \cite[Problem~6.7]{SU}, and for other digital sequences \cite[Problem~6.9]{SU}. For the base-$b$ sum of digits $s_b$ and $b\ge3$ the determinants $\det[s_b(i+j+k)]_{0\le i,j<n}$ vanish at many orders, and the question is to describe these orders. In this paper we do this for $b=3$ and every shift $k$.
+
+Throughout, $\one$ is an all-ones vector, $U=\one\one^T$ an all-ones matrix of the appropriate size (not necessarily square), $\adj$ the adjugate, $[P]$ equals $1$ if the statement $P$ holds and $0$ otherwise, and empty determinants are $1$. Let
+\[ H^{(k)}_n=\bigl[s_3(i+j+k)\bigr]_{0\le i,j<n}\qquad(k\ge0,\ n\ge0). \]
+\begin{theorem}\label{main}
+Let $k\ge0$, $n\ge1$ and $(n,k)\ne(1,0)$. For $l\ge1$ let $\mathcal G_l$ be the set of integers $m\ge0$ whose remainder modulo $3^l$ lies in $[\,3^{l-1}+2,\ 2\cdot3^{l-1}-1\,]$. Then $\det H^{(k)}_n=0$ if and only if there is an $l\ge1$ such that $n\in\mathcal G_l$ and $n+k\in\mathcal G_l$.
+\end{theorem}
+Since $\mathcal G_1=\emptyset$, only $l\ge2$ matters; for example $\mathcal G_2$ is the set of $m\equiv5\pmod9$ and $\mathcal G_3$ the set of $m$ with remainder in $[11,17]$ modulo $27$. So $\det H^{(9)}_n=0$ for $n\equiv5\pmod9$, although $n+9$ lies in the next block of length $9$.
+
+\subsection*{What was known}
+The statement of Theorem~\ref{main} for all bases $b\ge3$ (with $\mathcal G_l$ the set of $m$ whose remainder modulo $b^l$ lies in $[b^{l-1}+2,\,b^l-b^{l-1}-1]$) was conjectured by the author in a companion manuscript~\cite{F3}, on the basis of exact computations in bases $3$ to $8$. There, the implication ``if'' was proved for all $b\ge3$ and $k\ge0$; the conjecture was proved for $k=0$ in~\cite{F2}, for $1\le k\le4$ and all $b\ge3$, for $k=5$ and $b\ge4$, for all $k<b$, and for $5\le k\le18$ and $b=3$, each shift by its own argument. In particular, for $b=3$ the conjecture was open for every $k\ge19$. Both manuscripts are unpublished. We know of no other work on these determinants: a search on 24 December 2026 (arXiv, Zenodo, and works citing~\cite{SU}) found results on the binary case only (for instance~\cite{Sch1,Sch2}). The new result here is Theorem~\ref{main} for all $k$, with a proof that treats all shifts at once. It does not use~\cite{F2,F3}: the present paper is self-contained, apart from the results of Section~\ref{sec:if}, whose proof we include for completeness.
+
+\subsection*{Method}
+We remove the last base-$3$ digit, as in~\cite{F2,F3}, but we keep the shift as a variable. Besides $H^{(k)}$ we use the shifted valuation matrices $W^{(t)}_n=[1+\nu_3(i+j+t+1)]_{0\le i,j<n}$, and the bordered determinants of both. Removing the last digit expresses the matrices of level $k=3j+\tau$ and order $n=3q+\rho$ through those of levels $j$, $j+1$ and orders $q$, $q+1$ (Section~\ref{sec:red}); for $W$ this gives the exact zero sets of all the determinants involved (Section~\ref{sec:W}). Three identities (Lemma~\ref{borderall}) express the bordered determinants of $H^{(k)}$ through those of $W^{(k)}$; with them the determinants of $H^{(3j+1)}$ and $H^{(3j+2)}$ at the orders $3q+1$ and $3q+2$ become an explicit rational function of a few ratios $\sigma=\one^TW^{-1}\one$ and $\theta=\det H/\one^T\adj(H)\one$ (Lemma~\ref{Fform}), whose positivity follows from the possible values of $\sigma$ and from a recursion along powers of $3$ (Proposition~\ref{posall}). The proof of Theorem~\ref{main} is then an induction on $n$ for all $k$ at once (Section~\ref{sec:proof}); its bookkeeping is a statement about base-$3$ digits (Lemma~\ref{book}), which we prove by hand and which was also proved by Walnut~\cite{Walnut}.
+
+\subsection*{Generalisations}
+The three identities of Lemma~\ref{borderall} hold in every base $b\ge3$, with $3$ replaced by $b$ and $c=b-1$, by the same proofs (we checked them also with exact determinants for $b=4,5,7$). The block structure of the valuation matrices, the values of $\sigma$ and the positivity argument are specific to $b=3$; we have not tried to extend them.
+
+\section{Notation and three lemmas on determinants}\label{sec:tools}
+Let $c=2$ and $w(m)=1+\nu_3(m)$ for $m\ge1$. For integers $t,k\ge0$ and sizes $r,s$ let
+\[ W^{(t)}_{r\times s}=\bigl[w(i+j+t+1)\bigr]_{i<r,\ j<s},\qquad H^{(k)}_{r\times s}=\bigl[s_3(i+j+k)\bigr]_{i<r,\ j<s}, \]
+$W^{(t)}_n=W^{(t)}_{n\times n}$, $H^{(k)}_n=H^{(k)}_{n\times n}$, and
+\begin{gather*}
+D^{(t)}_n=\det W^{(t)}_n,\quad S^{(t)}_n=\one^T\adj(W^{(t)}_n)\one,\quad G^{(t)}_n=\det\bigl[\,W^{(t)}_{(n+1)\times n}\mid\one\,\bigr],\\
+h^{(k)}_n=\det H^{(k)}_n,\quad T^{(k)}_n=\one^T\adj(H^{(k)}_n)\one,\quad \gamma^{(k)}_n=\det\bigl[\,H^{(k)}_{(n+1)\times n}\mid\one\,\bigr],
+\end{gather*}
+so that $D_0=h_0=1$, $S_0=T_0=0$ and $G_0=\gamma_0=1$. When the denominators are not zero we write $\sigma^{(t)}_n=S^{(t)}_n/D^{(t)}_n$ and $\theta^{(k)}_n=h^{(k)}_n/T^{(k)}_n$; note $\sigma^{(t)}_0=0$. Since $s_3(z+1)=s_3(z)+1-c\,\nu_3(z+1)=s_3(z)+3-c\,w(z+1)$,
+\begin{equation}\label{HtoH}
+H^{(k)}_{r\times s}=H^{(k+1)}_{r\times s}-3U+c\,W^{(k)}_{r\times s}.
+\end{equation}
+\begin{lemma}\label{rk1}
+For a square matrix $A$ and a scalar $y$, $\det(A+yU)=\det A+y\,\one^T\adj(A)\one$, and $\one^T\adj(A+yU)\one=\one^T\adj(A)\one$.
+\end{lemma}
+\begin{proof}
+For invertible $A$ the first claim is the matrix determinant lemma; both sides are polynomials in the entries of $A$. The second follows by applying the first to $A+(y+y')U$ and comparing the coefficients of $y'$.
+\end{proof}
+\begin{lemma}\label{tools}
+\textup{(i)} Let $A$, $Z$ be square matrices, $a,a'$ vectors of the size of $A$ and $u,v$ vectors of the size of $Z$. Then
+\[ \det\begin{pmatrix}A&a\,v^T\\ u\,a'^T&Z\end{pmatrix}=\det A\,\det Z-\bigl(a'^T\adj(A)\,a\bigr)\bigl(v^T\adj(Z)\,u\bigr). \]
+\textup{(ii)} Let $A$ be a square matrix and $a,f$ vectors. Then $f^T\adj(A)\,a$ is the coefficient of $y$ in $\det(A+y\,af^T)$, and $\det(A+y\,af^T)=\det A+y\,f^T\adj(A)a$.\\
+\textup{(iii)} Let $M$ be a symmetric matrix of order $m+1$ with leading principal submatrix $M_m$, let $e=e_m$ be the last unit vector, and $M'$ the matrix $M$ without its last column. Then $\one^T\adj(M)\,e=\det[\,M'\mid\one\,]$ and
+\[ \bigl(\one^T\adj(M)\,e\bigr)^2=\det M_m\cdot\one^T\adj(M)\one-\det M\cdot\one^T\adj(M_m)\one. \]
+\end{lemma}
+\begin{proof}
+(i) Both sides are polynomials in the entries, so we may assume that $Z$ is invertible. The Schur complement of $Z$ is $A-\kappa\,aa'^T$ with $\kappa=v^TZ^{-1}u$, and $\det(A-\kappa\,aa'^T)=\det A-\kappa\,a'^T\adj(A)a$ by (ii). (ii) For invertible $A$ this is the matrix determinant lemma; both sides are polynomials. (iii) The first claim is the expansion of $\det[\,M'\mid\one\,]$ along its last column, together with the symmetry of $\adj(M)$. Let $B=\begin{psmallmatrix}M&\one\\ \one^T&0\end{psmallmatrix}$, of order $m+2$. The Desnanot--Jacobi identity for the last two rows and columns of $B$ reads $\det B\cdot\det M_m=\det\begin{psmallmatrix}M_m&\one\\ \one^T&0\end{psmallmatrix}\det M-\beta^2$, where $\beta$ is the determinant of $B$ without its row $m$ and its last column (by symmetry the other minor has the same value); this matrix is the transpose of $[\,M'\mid\one\,]$. Since $\det B=-\one^T\adj(M)\one$ and likewise for $M_m$, the identity follows.
+\end{proof}
+For $M=W^{(t)}_{n+1}$ and $M=H^{(k)}_{n+1}$ Lemma~\ref{tools}(iii) gives, for all $t,k,n\ge0$,
+\begin{equation}\label{jacall}
+(G^{(t)}_n)^2=D^{(t)}_nS^{(t)}_{n+1}-D^{(t)}_{n+1}S^{(t)}_n,\qquad (\gamma^{(k)}_n)^2=h^{(k)}_nT^{(k)}_{n+1}-h^{(k)}_{n+1}T^{(k)}_n .
+\end{equation}
+\begin{lemma}\label{pair}
+Let $V$ be a symmetric matrix of order $p+1$, $R$ its first $p$ columns, and $B=\begin{psmallmatrix}0&R\\ R^T&0\end{psmallmatrix}$, of order $2p+1$. Then $\det B=0$, and for a vector $y=(y',y'')$ whose first part $y'$ has length $p+1$, $y^T\adj(B)\one=(-1)^p\det[\,R\mid\one\,]\det[\,R\mid y'\,]$. If $B'=\begin{psmallmatrix}0&V'\\ V'&0\end{psmallmatrix}$ with $V'$ symmetric of order $p$, then $\det B'=(-1)^p(\det V')^2$ and $\one^T\adj(B')\one=2(-1)^p\det V'\cdot\one^T\adj(V')\one$.
+\end{lemma}
+\begin{proof}
+The first $p+1$ rows of $B$ are supported on $p$ columns, so $\det B=0$. We have $y^T\adj(B)\one=-\det\begin{psmallmatrix}0&R&\one\\ R^T&0&\one\\ y'^T&y''^T&0\end{psmallmatrix}$, and the first $p+1$ rows of this matrix vanish in the first $p+1$ columns, so its determinant is $(-1)^{p+1}\det[\,R\mid\one\,]\det[\,R\mid y'\,]$ (the second factor is the transpose of the complementary minor). For $B'$, $\det B'=(-1)^p(\det V')^2$, and for invertible $V'$, $B'^{-1}=\begin{psmallmatrix}0&V'^{-1}\\ V'^{-1}&0\end{psmallmatrix}$, so $\one^TB'^{-1}\one=2\,\one^TV'^{-1}\one$; the general case follows by continuity in the entries.
+\end{proof}
+
+\section{The vanishing determinants}\label{sec:if}
+The implication ``if'' of Theorem~\ref{main} is the case $b=3$ of~\cite[Theorem~1.8]{F3}; we repeat the proof for $b=3$.
+\begin{proposition}\label{zerohalf}
+Let $k\ge0$, $n\ge1$ and $l\ge1$. If $n\in\mathcal G_l$ and $n+k\in\mathcal G_l$, then $h^{(k)}_n=0$.
+\end{proposition}
+\begin{proof}
+Let $B=3^{l-1}$, $P=3^l$, $n=PQ+r$ and $n+k=PQ'+r'$ with $0\le r,r'<P$; by assumption $r,r'\in[B+2,\,P-B-1]$. For $m\ge0$ write $m=Bu+v$ with $0\le v<B$; then $s_3(m)=s_3(u)+s_3(v)$ and $s_3(m+B)=s_3(u+1)+s_3(v)$, so
+\begin{equation}\tag{$\ast$}\label{stepB}
+s_3(m+B)-s_3(m)=3-c\,w\bigl(\lfloor m/B\rfloor+1\bigr).
+\end{equation}
+Here $w(\lfloor m/B\rfloor+1)=1$ unless the remainder of $m$ modulo $P$ is at least $P-B$, and in that case $\lfloor m/B\rfloor+1=3(\lfloor m/P\rfloor+1)$ and $w(\lfloor m/B\rfloor+1)=1+w(\lfloor m/P\rfloor+1)$.
+
+Let $0\le t\le r-B-1$, and let $L$ be the remainder of $r-r'-t-B$ modulo $P$. We call $t$ \emph{admissible} if $r\le L\le P-B$. Let $t$ be admissible. The number $r-r'-t-B$ lies in $(-P,r)$, because $t\le r-B-1$ and $r'\le P-B-1$; since $r\le L$, this gives $L=P+r-r'-t-B$. As $k=P(Q'-Q)+r'-r$ and $Q'\ge Q$, we get $L+t+k=PK-B$ with $K=Q'-Q+1\ge1$, independent of $t$. The indices $Pj+t$ and $Pj+t+B$ with $0\le j\le Q$ are pairwise distinct and smaller than $n$, because $t<t+B<r<P$. Choose rational numbers $\zeta_0,\dots,\zeta_Q$, not all zero, with
+\begin{equation}\tag{$\ast\ast$}\label{zetasys}
+\sum_{j=0}^{Q}\zeta_j\,w(i'+j+K)=0\qquad(0\le i'<Q);
+\end{equation}
+these are $Q$ homogeneous equations in $Q+1$ unknowns, independent of $t$. Let $y$ be the vector of length $n$ with $y_{Pj+t}=-\zeta_j$, $y_{Pj+t+B}=\zeta_j$ ($0\le j\le Q$) and all other entries zero. By \eqref{stepB}, for $0\le i<n$,
+\[ \bigl(H^{(k)}_ny\bigr)_i=\sum_{j=0}^{Q}\zeta_j\Bigl(3-c\,w\bigl(\lfloor(i+Pj+t+k)/B\rfloor+1\bigr)\Bigr). \]
+Write $i=Pi'+\rho$ with $0\le\rho<P$. The remainder of $i+Pj+t+k$ modulo $P$ is that of $\rho+t+k$, and it is at least $P-B$ if and only if $L\le\rho\le L+B-1$, because $\rho+t+k\equiv\rho-L-B\pmod P$ and $L+B-1\le P-1$. For the other $i$ we get $(H^{(k)}_ny)_i=(3-c)\sum_j\zeta_j=\sum_j\zeta_j$. Let $L\le\rho\le L+B-1$. Then $\rho\ge r$, so $i<n$ forces $i'<Q$; and $\rho+t+k=PK-B+(\rho-L)$ with $0\le\rho-L<B$, so $\lfloor(i+Pj+t+k)/P\rfloor+1=i'+j+K$. By \eqref{zetasys}, $(H^{(k)}_ny)_i=(3-c)\sum_j\zeta_j-c\sum_j\zeta_jw(i'+j+K)=\sum_j\zeta_j$ again. So $H^{(k)}_ny=\bigl(\sum_{j}\zeta_j\bigr)\one$ and $y\ne0$.
+
+There are two admissible values $t_1<t_2$: as $t$ runs through $0,\dots,r-B-1$, the number $P+r-r'-t-B$ runs through the interval $J=[\,P-r'+1,\ P-r'+r-B\,]$ and is congruent to $r-r'-t-B$ modulo $P$, so each element of $J\cap[r,P-B]$, which lies in $[0,P-1]$, is the remainder $L$ of the corresponding $t$, and this $t$ is admissible. If $r\ge r'$, then $J\cap[r,P-B]=[\max(r,P-r'+1),\,P-B]$, and $\max(r,P-r'+1)\le P-B-1$ because $r\le P-B-1$ and $r'\ge B+2$. If $r<r'$, then $J\cap[r,P-B]=[\max(r,P-r'+1),\,P-r'+r-B]$, which contains at least two integers because $P-r'-B\ge1$ and $r-B-1\ge1$.
+
+Let $y^{(1)}$, $y^{(2)}$ be the vectors for $t_1$, $t_2$ with the same $\zeta_j$. Then $y^{(1)}-y^{(2)}$ lies in the kernel of $H^{(k)}_n$, and it is not zero: $y^{(1)}$ has a nonzero entry in the residue class $t_1$ modulo $P$, and $y^{(2)}$ vanishes on this class, which is neither $t_2$ nor $t_2+B$ because $t_1<t_2<t_2+B<P$.
+\end{proof}

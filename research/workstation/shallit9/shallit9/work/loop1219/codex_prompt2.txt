@@ -1,0 +1,7 @@
+You are a research mathematician. Think only; do not run code or touch files. Answer under 700 words.
+
+Setting: a = fixed point of 1->12, 2->23, 3->14, 4->32 (letters = integer values). M_n(k) = Hankel matrix (a_{k+i+j})_{i,j<n}, H = det M, S = sum of cofactors, so det(M+tJ) = H + tS with root t_W = -H/S. Goal: prove H != 0 for all n,k. The shifted sequence a+2 has H_11(189)=0, i.e. t_W=2 there.
+
+Proven: (i) S_{n+1}H_n - S_n H_{n+1} = D_n^2 where D_n = det of the (n+1)-Hankel with last row replaced by ones, so t_{n+1}-t_n = -D_n^2/(S_n S_{n+1}) and -1/t_W = 1^T M^{-1} 1 = sum_{m<n} P_m(1)^2 H_m/H_{m+1} (Christoffel kernel at 1). (ii) sigma^3(c) has identical letter counts for all c; mean 9/4; t_W is within 0.5 of -9/4 for ~97% of windows, but outliers of both signs occur at every n (when S is relatively small). (iii) sign(S_n S_{n+1}) is +/- with frequency 1/2, so no monotonicity/interlacing in n. (iv) (H,S) behaves like a random integer pair arithmetically (gcd statistics 1/p^2, no p-adic structure of t_W - t0).
+
+Question: give 5 concrete, cheaply testable NEW statements, specifically exploiting the quadratic identity (i) (and its analogue in the k direction and the Desnanot-Jacobi/number-wall relations among H, S, D, and the doubly bordered determinant), or the Christoffel-function interpretation, that could lead to an inductive proof that t_W != 0 while permitting t_W = 2. For each: exact statement, the numerical test, and the proof mechanism if true. No generic advice, no mod-p automaticity.

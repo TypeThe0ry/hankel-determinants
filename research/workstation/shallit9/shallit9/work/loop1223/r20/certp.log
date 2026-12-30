@@ -1,0 +1,6 @@
+16 320 no certifying prime <1000: 40 ex k 3 smallest certifying prime: {2: 188, 3: 32, 5: 22, '>=20': 14, 7: 13, 11: 6, 13: 2, 17: 2}
+24 480 no certifying prime <1000: 40 ex k 14 smallest certifying prime: {2: 267, 3: 75, '>=20': 50, 13: 18, 5: 14, 7: 8, 19: 6, 11: 1}
+32 640 no certifying prime <1000: 61 ex k 5 smallest certifying prime: {2: 345, '>=20': 78, 3: 45, 7: 32, 5: 28, 11: 19, 19: 12, 13: 10}
+48 960 no certifying prime <1000: 85 ex k 50 smallest certifying prime: {2: 584, 3: 92, '>=20': 76, 5: 41, 7: 30, 13: 21, 11: 14, 17: 12}
+64 1280 no certifying prime <1000: 142 ex k 2 smallest certifying prime: {2: 673, '>=20': 123, 3: 115, 5: 94, 7: 50, 11: 38, 13: 22, 17: 13}
+96 1920 no certifying prime <1000: 223 ex k 14 smallest certifying prime: {2: 1050, 3: 210, '>=20': 165, 5: 89, 11: 71, 7: 56, 13: 27, 17: 17}

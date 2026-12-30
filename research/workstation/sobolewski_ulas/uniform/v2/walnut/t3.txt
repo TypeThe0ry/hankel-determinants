@@ -1,0 +1,4 @@
+load book.txt;
+def pnzbad "?msd_3 q=0 | (~$gg(q,q+j) & ~$dd(q,q+j+1)) | ((~$dd(q,q+j) & ~$hh(q+1,q+j+2)) & ~(~$dd(q+1,q+j+1) & ~$hh(q,q+j+1))) | ((~$dd(q+1,q+j+1) & ~$hh(q,q+j+1)) & ~(~$dd(q,q+j) & ~$hh(q+1,q+j+2)))";
+eval bad11 "?msd_3 A j,q (~$hh(3*q+1,3*q+3*j+2)) => (~$dd(q,q+j) & $pnzbad(j,q))";
+eval bad2 "?msd_3 A j,q (~$hh(3*q+2,3*q+2+3*j)) => (~$tt(q+1,q+1+j) & ~$gg(q,q+j) & ~$dd(q+1,q+j+1))";

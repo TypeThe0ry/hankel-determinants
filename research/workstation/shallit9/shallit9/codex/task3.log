@@ -1,0 +1,1387 @@
+OpenAI Codex v0.173.0
+--------
+workdir: /data/projects/shallit9/shallit9
+model: gpt-6.2-sol
+provider: custom
+approval: never
+sandbox: danger-full-access
+reasoning effort: high
+reasoning summaries: none
+session id: 01a23bb9-0cab-7c51-8228-f120377eac68
+--------
+user
+工作目录 /data/projects/shallit9/shallit9，只在 codex/ 下写文件，不改 tools/，不联网发布。序列同上；记 d_i=2a_i-5∈{-3,-1,1,3}，则 a_i=(5+d_i)/2，Hankel 矩阵 M=(D+tJ)/2 型，t=5，J 为全1矩阵。
+任务（秩一结构路线）：H_n(k)=2^{-n}(det D + 5·1ᵀadj(D)1)，D=(d_{k+i+j})。令 A_n(k)=det D，B_n(k)=1ᵀadj(D)1（精确整数）。
+1. 计算 A,B 在 n≤48,k≤300 的表，检查 H=2^{-n}(A+5B) 与直接行列式一致。
+2. 对 A_n(k)≠0 的情形看比值 -A/B（H=0 当且仅当 A=-5B）；统计 -A/B 的取值分布，是否远离 5（例如 |A/B+5| 的最小值），是否有可证的界或规律（如 A/B 的符号、模 p 同余、p 进性质）。
+3. 检查 A_n(k) 本身是否全非零（若 D 部分对应 Cavalcante 类问题），以及 gcd(A,B) 规律。
+4. 如实写入 codex/REPORT3.md（复现命令、哈希、未验证项）。
+
+warning: Under-development features enabled: local_thread_store_compression. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /root/.codex/config.toml.
+codex
+当前：Hankel 秩一结构 / 已确定扫描范围 / 先从工作区确认序列定义和下标约定。
+exec
+/bin/bash -lc "pwd; git --no-optional-locks status --short; rg --files --hidden -g '"'!.git'"' -g '"'!**/.git/**'"' | head -180; ls -la /data/projects/shallit9/shallit9" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+/data/projects/shallit9/shallit9
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+prior_art.md
+decision_log.md
+CLAUDE.md
+CLAIM.md
+README.md
+data/max_valuations_n24_k200.txt
+data/big_prime_check_n300_k10000.txt
+data/scan_B_n500_k2e7.txt
+data/scan_C_n1500_k5e6.txt
+data/zeros_small_primes_n30_k600.csv
+data/INITIAL_RESULTS.md
+data/scan_A_n3000_k2e6.txt
+data/run_small_primes.txt
+data/scans_finished
+data/big_prime_check_n1000_k2000.txt
+data/big_prime_check_n120_k3000.txt
+progress_log.md
+tools/kernel_probe.py
+tools/exact_check.py
+tools/maxval.py
+tools/wall.py
+tools/test_tools.py
+tools/seq.py
+tools/valuations.py
+tools/wallscan
+tools/wallscan.c
+codex/task3.log
+codex/task2.md
+codex/wall_p7_n512_k4096.u8
+codex/frame_wall
+codex/REPORT1.md
+codex/verification1.log
+codex/task2.log
+codex/kernel1.log
+codex/check_frame_wall.py
+codex/wall_p5_n512_k4096.u8
+codex/wall_p2_n512_k4096.u8
+codex/probe_kernel.py
+codex/task1.log
+codex/frame_wall.c
+codex/task3.md
+codex/wall_p3_n512_k4096.u8
+codex/task1.md
+total 56
+drwxr-xr-x 5 root root 4096 Dec  3 12:17 .
+drwxr-xr-x 3 root root 4096 Dec  3 12:16 ..
+-rw-r--r-- 1 root root 1144 Dec  3 12:09 CLAIM.md
+-rw-r--r-- 1 root root 9420 Dec  3 12:09 CLAUDE.md
+-rw-r--r-- 1 root root 1231 Dec  3 12:10 README.md
+drwxr-xr-x 2 root root 4096 Dec  3 19:45 codex
+drwxr-xr-x 2 root root 4096 Dec  3 12:30 data
+-rw-r--r-- 1 root root 1100 Dec  3 15:17 decision_log.md
+-rw-r--r-- 1 root root 5876 Dec  3 12:09 prior_art.md
+-rw-r--r-- 1 root root 1722 Dec  3 19:45 progress_log.md
+drwxr-xr-x 2 root root 4096 Dec  3 12:16 tools
+
+exec
+/bin/bash -lc "cat codex/task3.md README.md CLAIM.md progress_log.md; sed -n '1,220p' tools/seq.py; sed -n '1,210p' tools/exact_check.py; rg -n 'Cavalcante|Hankel|morphism|automatic' prior_art.md CLAUDE.md; ls -lh codex; sha256sum tools/*; command -v g++" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+工作目录 /data/projects/shallit9/shallit9，只在 codex/ 下写文件，不改 tools/，不联网发布。序列同上；记 d_i=2a_i-5∈{-3,-1,1,3}，则 a_i=(5+d_i)/2，Hankel 矩阵 M=(D+tJ)/2 型，t=5，J 为全1矩阵。
+任务（秩一结构路线）：H_n(k)=2^{-n}(det D + 5·1ᵀadj(D)1)，D=(d_{k+i+j})。令 A_n(k)=det D，B_n(k)=1ᵀadj(D)1（精确整数）。
+1. 计算 A,B 在 n≤48,k≤300 的表，检查 H=2^{-n}(A+5B) 与直接行列式一致。
+2. 对 A_n(k)≠0 的情形看比值 -A/B（H=0 当且仅当 A=-5B）；统计 -A/B 的取值分布，是否远离 5（例如 |A/B+5| 的最小值），是否有可证的界或规律（如 A/B 的符号、模 p 同余、p 进性质）。
+3. 检查 A_n(k) 本身是否全非零（若 D 部分对应 Cavalcante 类问题），以及 gcd(A,B) 规律。
+4. 如实写入 codex/REPORT3.md（复现命令、哈希、未验证项）。
+# Shallit Open Problem 9 攻关包
+
+## 内容
+
+| 文件 | 用途 |
+|---|---|
+| `CLAUDE.md` | 给 Claude 的完整攻关 prompt（自主判断版） |
+| `prior_art.md` | 所有已知相关工作、链接，以及"查过但没找到"的记录 |
+| `CLAIM.md` | 怎么领 £50 奖金 |
+| `data/INITIAL_RESULTS.md` | 初步计算结果（可复现） |
+| `data/*.txt, *.csv` | 原始计算输出 |
+| `tools/*.py` | 计算工具（只需 Python 3.9+，不依赖第三方库） |
+| `progress_log.md`、`decision_log.md` | 进展和决策日志（Claude 每次会话更新） |
+
+## 怎么用
+
+**Claude Code（推荐）**：把整个文件夹放到电脑上，在文件夹里启动 Claude Code。`CLAUDE.md` 会自动加载，第一句可以直接说"开始"。
+
+**Claude 网页版或 Project**：新建一个 Project，把 `CLAUDE.md` 的内容粘贴到 Project instructions，再把其余文件上传到 Project 知识库。网页版不能直接跑 Python 工具，计算部分效果会差一些。
+
+## 先自检
+
+```
+python3 tools/test_tools.py     # 应输出 all tests passed
+python3 tools/seq.py 16         # 应输出 1 2 2 3 2 3 1 4 2 3 1 4 1 2 3 2
+python3 tools/wall.py --p 1000000007 --nmax 300 --kmax 2000   # 应为 0 zeros
+```
+# 怎么领奖
+
+- **奖金**：£50，Jeffrey Shallit（滑铁卢大学）个人悬赏，出自 2014 年 BCTCS 主题演讲幻灯片第 35 页。
+- **流程**：没有正式流程。做法是：
+  1. 写好完整证明（最好附上任何人都能运行的验证脚本或证书）；
+  2. 把预印本挂到 arXiv 或 Zenodo，拿到时间戳；
+  3. 发邮件给 Shallit 本人，附上链接和简要说明。他的邮箱在主页 https://cs.uwaterloo.ca/~shallit/ 上（以图片形式显示）。
+- **先例**：
+  - 他在网页上记录，第 10 题的解答者"在 WORDS 2015 会议上拿到了 25 欧元"。
+  - 第 6 题（2026-09）和第 8 题（2026-07）的解答者都是"借助 LLM"完成的，他都公开记录并认可。
+- **优先权**：没有 Conjectures.io 那种"不能先公开"的限制，反而越早公开越好。一旦得到正确证明，立刻挂预印本。
+- **部分结果**：奖金只针对完整解决（证明所有 Hankel 行列式非零，或给出一个为零的反例）。但部分结果，比如只证明 k = 0 的情形，或者证明自动性结构，也可以写成论文，并告诉 Shallit。
+# 进展日志
+
+格式：日期 · 做了什么 · 结果 · 来源或文件
+
+- 2026-12-03 · 项目初始化 · 工具已写好并通过交叉验证；初步数据见 `data/INITIAL_RESULTS.md`；prior art 见 `prior_art.md` · 前 2000 项内所有 Hankel 行列式非零（模 1000000007）；每个小素数下都有零点；p 进赋值很小
+- 2026-12-03 · 解包到 /data/projects/shallit9/shallit9，自检通过；重查 prior art（两次搜索）无新竞争者 · 新增 tools/wallscan.c（C，u128 取模，Desnanot–Jacobi + 逐行批量求逆，约 1e7 格/秒）；后台启动三个扫描：A p=2^61-1 n≤3000 k≤2e6，B 同素数 n≤500 k≤2e7，C p=2^62-57 n≤1500 k≤5e6，输出 data/scan_*.txt（含 ZERO 行即候选零点，需另一素数和精确值复核；无 ZERO 且末行 "no zeros" 才算通过）
+- 2026-12-03 · 扫描结束 · A(p=2^61-1,n≤3000,k≤2e6)、B(n≤500,k≤2e7)、C(p=2^62-57,n≤1500,k≤5e6)全部 "no zeros"（data/scan_*.txt）。各自只用单个素数、单一遍运行，未做第二素数/精确值复核（无零点故无需复核，但"全非零"结论依赖实现正确；wallscan.c 已在 n≤1000,k≤2000 与既有 wall.py 同结论）
+- 2026-12-03 · Codex 任务1完成（codex/REPORT1.md）· frame theorem 模 p 数字墙，与 wall.py 逐格一致，n≤512,k≤4096 · 二维 2-核累计计数 e=0..8：p=5,7 为 1,4,16,64,…,65536=4^e（完全不坍缩），p=2,3 略小（62,723/65,527 @e=8）；无平台，不支持"模 p 数字墙是有限二维自动"。限制：取样域下界、e≤8
+- 2026-12-03 11:45Z · 派 Codex 任务2（p 进赋值，codex/task2.md→REPORT2.md）与任务3（秩一 A+5B，task3.md→REPORT3.md）后台运行
+"""Shallit Open Problem 9: the sequence.
+
+Fixed point (starting with 1) of the 2-uniform morphism
+    1 -> 12, 2 -> 23, 3 -> 14, 4 -> 32
+over the integers {1, 2, 3, 4}. Indexing starts at a_0 = 1:
+    1 2 2 3 2 3 1 4 2 3 1 4 1 2 3 2 ...
+
+Usage:
+    python3 seq.py 32          # print the first 32 terms
+"""
+import sys
+
+MORPHISM = {1: (1, 2), 2: (2, 3), 3: (1, 4), 4: (3, 2)}
+EXPECTED_PREFIX = "1223231423141232"  # from Shallit's slide 35
+
+
+def prefix(length: int) -> list[int]:
+    """Return a_0 .. a_{length-1}."""
+    w = [1]
+    while len(w) < length:
+        w = [c for x in w for c in MORPHISM[x]]
+    return w[:length]
+
+
+def term(i: int) -> int:
+    """a_i computed from the binary digits of i (the sequence is 2-automatic)."""
+    state = 1
+    for bit in bin(i)[2:]:
+        state = MORPHISM[state][int(bit)]
+    return state if i > 0 else 1
+
+
+def _self_test() -> None:
+    p = prefix(4096)
+    assert "".join(map(str, p[:16])) == EXPECTED_PREFIX, "prefix does not match Shallit's slide"
+    assert all(term(i) == p[i] for i in range(4096)), "automaton and morphism disagree"
+
+
+_self_test()
+
+if __name__ == "__main__":
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 32
+    print(" ".join(map(str, prefix(n))))
+"""Exact integer shifted Hankel determinants (Bareiss, fraction-free).
+
+Slow but exact: use it to confirm 'nonzero over Z' in a region, to cross-check
+wall.py, and to inspect actual values (e.g. their prime factorisations, which
+show which primes can ever divide them).
+
+Usage:
+    python3 exact_check.py --nmax 24 --kmax 300
+    python3 exact_check.py --n 5 --k 0 --show        # print one determinant
+"""
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from seq import prefix  # noqa: E402
+
+
+def bareiss_det(m):
+    m = [r[:] for r in m]
+    n = len(m)
+    sign, prev = 1, 1
+    for c in range(n - 1):
+        if m[c][c] == 0:
+            sw = next((r for r in range(c + 1, n) if m[r][c] != 0), None)
+            if sw is None:
+                return 0
+            m[c], m[sw] = m[sw], m[c]
+            sign = -sign
+        for r in range(c + 1, n):
+            for j in range(c + 1, n):
+                m[r][j] = (m[r][j] * m[c][c] - m[r][c] * m[c][j]) // prev
+        prev = m[c][c]
+    return sign * m[n - 1][n - 1]
+
+
+def hankel(a, n, k):
+    return [[a[k + i + j] for j in range(n)] for i in range(n)]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--nmax", type=int, default=20)
+    ap.add_argument("--kmax", type=int, default=200)
+    ap.add_argument("--n", type=int)
+    ap.add_argument("--k", type=int)
+    ap.add_argument("--show", action="store_true")
+    args = ap.parse_args()
+    if args.n is not None:
+        a = prefix(args.k + 2 * args.n + 2)
+        print(bareiss_det(hankel(a, args.n, args.k)))
+        return
+    a = prefix(args.kmax + 2 * args.nmax + 2)
+    zeros = [(n, k) for n in range(1, args.nmax + 1) for k in range(args.kmax + 1)
+             if bareiss_det(hankel(a, n, k)) == 0]
+    print(f"exact integer zeros for 1<=n<={args.nmax}, 0<=k<={args.kmax}: {len(zeros)} {zeros[:20]}")
+
+
+if __name__ == "__main__":
+    main()
+CLAUDE.md:1:# 任务：解决 Shallit Open Problem 9（一个 4 字母态射序列的 Hankel 行列式是否全不为 0）
+CLAUDE.md:15:> The following morphism seems to generate such a sequence on 4 symbols: 1 → 12, 2 → 23, 3 → 14, 4 → 32. This generates the sequence 1223231423141232⋯. Does this sequence have all nonzero Hankel determinants? We have checked up to length 800.
+CLAUDE.md:19:- Hankel 行列式：H_n(k) = det(a_{k+i+j})_{0≤i,j<n}，**n ≥ 1，k ≥ 0 都取遍**。（幻灯片第 32 页的定义就带任意起点 k；第 33 页说"所有阶数"。）
+CLAUDE.md:24:**难度提醒**：Shallit 2026 年在网页上写，第 8 题（三个实数值）已被 Cavalcante 借助 LLM 解决，但"the much more interesting variant for 3 or 4 integers is still unresolved"。本题正是 4 个整数的情形，**比第 8 题难**，不能指望直接套用第 8 题的证明。
+CLAUDE.md:33:4. Cavalcante 解第 8 题的关键：值是 t + d_n（t 无理），每个行列式是 t 的至多一次多项式（秩一扰动：det(D + tJ) = det D + t·1ᵀadj(D)1），所以根都是有理数；再用 F₉ 上的二维 2-替换描述数字墙，最后精确验证。本题可以类似地写成 a_n = 5/2 + d_n/2（d_n ∈ {−3,−1,1,3}），但 t = 5/2 是有理数，"根是有理数所以 t 不是根"这一步失效。
+CLAUDE.md:39:3. **Hankel 连分式（Han）**：Hankel 行列式全不为 0 等价于生成函数有"每一步都是 1"的 H-fraction（J-fraction）。平移的情形对应一族生成函数。研究这些连分式在 Q 或 F_p 上的结构。
+CLAUDE.md:64:3. Cavalcante 的第 8 题工作：https://zenodo.org/records/22253667 （读懂方法，尤其是数字墙、tile 替换和验证器的结构）。
+CLAUDE.md:65:4. Zenodo、arXiv 搜索：Hankel + morphism / morphic / automatic / Shallit / "open problem 9"；以及 Cavalcante 在 Zenodo 上的所有新记录。
+CLAUDE.md:67:6. GitHub：https://github.com/vibemathing/problem-shallit-9 ，以及全站搜 "Shallit" "Hankel"。
+CLAUDE.md:68:7. 读 `prior_art.md` 第 2 节列的论文：Han 的 Hankel 连分式、Fu–Han 计算机辅助证明、自动序列 Hankel 行列式的自动性、Lunnon 的数字墙理论。
+prior_art.md:8:  - 第 32 页定义：n×n Hankel 行列式取自 (a_k, a_{k+1}, …)，**任意起点 k**。序列如果含有 overlap（axaxa），对应的行列式必为 0。
+prior_art.md:9:  - 第 33 页：两个实数值的序列，最长只有 14 项能让所有 Hankel 行列式非零（例：1,1,2,1,1,2,2,1,2,1,1,2,1,2）。Open Problem 8（£100）问三个实数值的情形。
+prior_art.md:10:  - 第 35 页：Open Problem 9（**£50**）："the following morphism seems to generate such a sequence on 4 symbols: 1 → 12, 2 → 23, 3 → 14, 4 → 32. This generates the sequence 1223231423141232⋯. Does this sequence have all nonzero Hankel determinants? We have checked up to length 800."
+prior_art.md:13:  - 关于第 8 题的备注："solved by Claudemir de Souza Cavalcante on July 31 2026, using an LLM … the much more interesting variant for 3 or 4 *integers* is still unresolved." 第 9 题的序列恰好取 4 个整数，所以 Shallit 认为它仍然开放，而且比第 8 题**更难**（"much more interesting"）。
+prior_art.md:20:| Cavalcante，Zenodo，2026-07/09：[v2](https://zenodo.org/records/22253667)、[v1](https://zenodo.org/records/21728308) | 解决第 8 题：Dakota 序列 s_n = t + d_n（t 为无理数）的所有平移 Hankel 行列式非零。方法：数字墙；每个行列式是 t 的至多一次多项式，所以实根都是有理数；F₉ 上的二维 2-替换（1358 个状态、8×8 分块编码）生成数字墙；独立的精确算术验证器检查 6,202 种相邻 2×2 tile 和 1,215,592 个 Desnanot–Jacobi 局部恒等式 | 最接近的模板。但它依赖 t 是无理数；本题的值是整数，"线性多项式的根是有理数"这一步不能直接用 |
+prior_art.md:21:| Allouche, Peyrière, Wen, Wen (1998) | Thue–Morse 序列的 Hankel 行列式模 2 构成二维自动结构，且非零 | 模 p 数字墙自动性方法的起点 |
+prior_art.md:22:| Han, *Hankel continued fraction and its applications*，[arXiv:1406.1593](http://arxiv.org/abs/1406.1593v1) | Hankel 连分式（H-fraction）：Hankel 行列式非零的位置由连分式的结构决定 | 另一条路：在 F_p[[x]] 或 Q[[x]] 上研究 H-fraction 的结构 |
+prior_art.md:23:| Han, *Hankel Determinant Calculus for the Thue-Morse and related sequences*，[arXiv:1406.1586](http://arxiv.org/abs/1406.1586v1)；[arXiv:1406.1594](http://arxiv.org/abs/1406.1594v1) | Thue–Morse 类序列的 Hankel 行列式 | 技术参考 |
+prior_art.md:24:| Fu, Han, *Computer assisted proof for Apwenian sequences related to Hankel determinants*，[arXiv:1601.04370](https://arxiv.org/pdf/1601.04370) | 计算机辅助证明"Hankel 行列式模 2 全不为 0"（Apwenian 序列） | 计算机辅助证明的范式 |
+prior_art.md:26:| *On the automaticity of the Hankel determinants of a family of automatic sequences*，[arXiv:1806.05864](http://arxiv.org/abs/1806.05864v2) | 一类自动序列的 Hankel 行列式（模 p）是自动的 | 自动性定理的可能来源 |
+prior_art.md:27:| *Hankel determinants of a Sturmian sequence*，[arXiv:2007.09940](https://arxiv.org/pdf/2007.09940)；*Hankel determinants of the Cantor sequence*，arXiv:1407.3578；*On the regularity of the Hankel determinant sequence of the characteristic sequence of powers*，arXiv:1806.08729；*Hankel determinants, Padé approximations, and irrationality exponents*，arXiv:1503.02797 | 其他特定序列的 Hankel 行列式 | 技术参考 |
+prior_art.md:28:| *Hankel determinants of weighted binary sums of digits*，[arXiv:2607.09376](https://arxiv.org/abs/2607.09376)（2026-07） | 新近同类工作 | 技术参考，也说明这个方向在升温 |
+prior_art.md:31:## 3. 相邻的 2026 年 AI 辅助 Hankel 研究（竞争信号）
+prior_art.md:33:Zenodo 上 2026 年 11 月底到 12 月初有好几篇借助 LLM 研究 OEIS 中 Hankel 行列式问题的预印本，例如：
+prior_art.md:34:- *The prime Hankel determinant problem (OEIS A024356): a subexponential bound on gaps between nonzero terms*：https://zenodo.org/records/24700110
+prior_art.md:35:- *The Square-Indicator Hankel Problem (OEIS A228624)*，2026-12-01
+prior_art.md:45:| Zenodo："Shallit" AND Hankel；"open problem 9" AND Hankel；Hankel AND morphism | 没有针对本题的记录 |
+prior_art.md:46:| arXiv：Hankel AND (morphism OR automatic OR substitution) | 没有针对本题的论文 |
+prior_art.md:50:**每次会话开头都重查这一节的所有来源**，再加上 Cavalcante 在 Zenodo 上的新记录。
+total 8.2M
+-rw-r--r-- 1 root root 7.5K Dec  3 12:25 REPORT1.md
+-rw-r--r-- 1 root root 1.5K Dec  3 12:22 check_frame_wall.py
+-rwxr-xr-x 1 root root  21K Dec  3 12:22 frame_wall
+-rw-r--r-- 1 root root 8.3K Dec  3 12:22 frame_wall.c
+-rw-r--r-- 1 root root 5.3K Dec  3 12:23 kernel1.log
+-rw-r--r-- 1 root root 4.2K Dec  3 12:23 probe_kernel.py
+-rw-r--r-- 1 root root  62K Dec  3 12:26 task1.log
+-rw-r--r-- 1 root root  862 Dec  3 12:17 task1.md
+-rw-r--r-- 1 root root  24K Dec  3 19:47 task2.log
+-rw-r--r-- 1 root root  814 Dec  3 19:45 task2.md
+-rw-r--r-- 1 root root 3.4K Dec  3 19:47 task3.log
+-rw-r--r-- 1 root root  901 Dec  3 19:45 task3.md
+-rw-r--r-- 1 root root 1.0K Dec  3 12:23 verification1.log
+-rw-r--r-- 1 root root 2.1M Dec  3 12:23 wall_p2_n512_k4096.u8
+-rw-r--r-- 1 root root 2.1M Dec  3 12:23 wall_p3_n512_k4096.u8
+-rw-r--r-- 1 root root 2.1M Dec  3 12:23 wall_p5_n512_k4096.u8
+-rw-r--r-- 1 root root 2.1M Dec  3 12:23 wall_p7_n512_k4096.u8
+7cefa5df4b82907e545667bf6bb1bb8f32c89e00b8e897be8d85284c6252117b  tools/exact_check.py
+86fa59dc74ddfa05367e885eb67905044db6e105d9f942545c321ffa59286dc1  tools/kernel_probe.py
+9f83a16724a52f54042d70b2e968f4df428ecde97f6de287e02ecdc5ea738265  tools/maxval.py
+133587d6f40dcd96d9f86c1304c49dbd8cee642a0c6dc5f97e9913adf45159d3  tools/seq.py
+2375780a3cbd73cae89b2b7719d0bddcc08ff84c6b177e09b1377c4385bbfa09  tools/test_tools.py
+ac26beb5ad62eff55e642d9b9e009e391a34c2370ebcab024f968c8114e1371a  tools/valuations.py
+adc8c585fb292b61e433a744509bbcde30154e6765b6b6365cb4566004f35b05  tools/wall.py
+c982f12386b2314c86216be43afcdec641ffbe39c8af2f944710ebe380b3d5d0  tools/wallscan
+a9b08437e1ee5297b91a8b6644b74b809d14106141fdc4a7b52b1862e5e9fdf0  tools/wallscan.c
+/usr/bin/g++
+
+exec
+/bin/bash -lc "cat tools/seq.py tools/exact_check.py; tail -c 2500 codex/task3.log; sed -n '1,24p' prior_art.md; ls -l /root/.codex/skills/{shuorenhua,anti-defensive-writing}/SKILL.md" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+"""Shallit Open Problem 9: the sequence.
+
+Fixed point (starting with 1) of the 2-uniform morphism
+    1 -> 12, 2 -> 23, 3 -> 14, 4 -> 32
+over the integers {1, 2, 3, 4}. Indexing starts at a_0 = 1:
+    1 2 2 3 2 3 1 4 2 3 1 4 1 2 3 2 ...
+
+Usage:
+    python3 seq.py 32          # print the first 32 terms
+"""
+import sys
+
+MORPHISM = {1: (1, 2), 2: (2, 3), 3: (1, 4), 4: (3, 2)}
+EXPECTED_PREFIX = "1223231423141232"  # from Shallit's slide 35
+
+
+def prefix(length: int) -> list[int]:
+    """Return a_0 .. a_{length-1}."""
+    w = [1]
+    while len(w) < length:
+        w = [c for x in w for c in MORPHISM[x]]
+    return w[:length]
+
+
+def term(i: int) -> int:
+    """a_i computed from the binary digits of i (the sequence is 2-automatic)."""
+    state = 1
+    for bit in bin(i)[2:]:
+        state = MORPHISM[state][int(bit)]
+    return state if i > 0 else 1
+
+
+def _self_test() -> None:
+    p = prefix(4096)
+    assert "".join(map(str, p[:16])) == EXPECTED_PREFIX, "prefix does not match Shallit's slide"
+    assert all(term(i) == p[i] for i in range(4096)), "automaton and morphism disagree"
+
+
+_self_test()
+
+if __name__ == "__main__":
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 32
+    print(" ".join(map(str, prefix(n))))
+"""Exact integer shifted Hankel determinants (Bareiss, fraction-free).
+
+Slow but exact: use it to confirm 'nonzero over Z' in a region, to cross-check
+wall.py, and to inspect actual values (e.g. their prime factorisations, which
+show which primes can ever divide them).
+
+Usage:
+    python3 exact_check.py --nmax 24 --kmax 300
+    python3 exact_check.py --n 5 --k 0 --show        # print one determinant
+"""
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from seq import prefix  # noqa: E402
+
+
+def bareiss_det(m):
+    m = [r[:] for r in m]
+    n = len(m)
+    sign, prev = 1, 1
+    for c in range(n - 1):
+        if m[c][c] == 0:
+            sw = next((r for r in range(c + 1, n) if m[r][c] != 0), None)
+            if sw is None:
+                return 0
+            m[c], m[sw] = m[sw], m[c]
+            sign = -sign
+        for r in range(c + 1, n):
+            for j in range(c + 1, n):
+                m[r][j] = (m[r][j] * m[c][c] - m[r][c] * m[c][j]) // prev
+        prev = m[c][c]
+    return sign * m[n - 1][n - 1]
+
+
+def hankel(a, n, k):
+    return [[a[k + i + j] for j in range(n)] for i in range(n)]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--nmax", type=int, default=20)
+    ap.add_argument("--kmax", type=int, default=200)
+    ap.add_argument("--n", type=int)
+    ap.add_argument("--k", type=int)
+    ap.add_argument("--show", action="store_true")
+    args = ap.parse_args()
+    if args.n is not None:
+        a = prefix(args.k + 2 * args.n + 2)
+        print(bareiss_det(hankel(a, args.n, args.k)))
+        return
+    a = prefix(args.kmax + 2 * args.nmax + 2)
+    zeros = [(n, k) for n in range(1, args.nmax + 1) for k in range(args.kmax + 1)
+             if bareiss_det(hankel(a, n, k)) == 0]
+    print(f"exact integer zeros for 1<=n<={args.nmax}, 0<=k<={args.kmax}: {len(zeros)} {zeros[:20]}")
+
+
+if __name__ == "__main__":
+    main()
+究（竞争信号）
+prior_art.md:33:Zenodo 上 2026 年 11 月底到 12 月初有好几篇借助 LLM 研究 OEIS 中 Hankel 行列式问题的预印本，例如：
+prior_art.md:34:- *The prime Hankel determinant problem (OEIS A024356): a subexponential bound on gaps between nonzero terms*：https://zenodo.org/records/24700110
+prior_art.md:35:- *The Square-Indicator Hankel Problem (OEIS A228624)*，2026-12-01
+prior_art.md:45:| Zenodo："Shallit" AND Hankel；"open problem 9" AND Hankel；Hankel AND morphism | 没有针对本题的记录 |
+prior_art.md:46:| arXiv：Hankel AND (morphism OR automatic OR substitution) | 没有针对本题的论文 |
+prior_art.md:50:**每次会话开头都重查这一节的所有来源**，再加上 Cavalcante 在 Zenodo 上的新记录。
+total 8.2M
+-rw-r--r-- 1 root root 7.5K Dec  3 12:25 REPORT1.md
+-rw-r--r-- 1 root root 1.5K Dec  3 12:22 check_frame_wall.py
+-rwxr-xr-x 1 root root  21K Dec  3 12:22 frame_wall
+-rw-r--r-- 1 root root 8.3K Dec  3 12:22 frame_wall.c
+-rw-r--r-- 1 root root 5.3K Dec  3 12:23 kernel1.log
+-rw-r--r-- 1 root root 4.2K Dec  3 12:23 probe_kernel.py
+-rw-r--r-- 1 root root  62K Dec  3 12:26 task1.log
+-rw-r--r-- 1 root root  862 Dec  3 12:17 task1.md
+-rw-r--r-- 1 root root  24K Dec  3 19:47 task2.log
+-rw-r--r-- 1 root root  814 Dec  3 19:45 task2.md
+-rw-r--r-- 1 root root 3.4K Dec  3 19:47 task3.log
+-rw-r--r-- 1 root root  901 Dec  3 19:45 task3.md
+-rw-r--r-- 1 root root 1.0K Dec  3 12:23 verification1.log
+-rw-r--r-- 1 root root 2.1M Dec  3 12:23 wall_p2_n512_k4096.u8
+-rw-r--r-- 1 root root 2.1M Dec  3 12:23 wall_p3_n512_k4096.u8
+-rw-r--r-- 1 root root 2.1M Dec  3 12:23 wall_p5_n512_k4096.u8
+-rw-r--r-- 1 root root 2.1M Dec  3 12:23 wall_p7_n512_k4096.u8
+7cefa5df4b82907e545667bf6bb1bb8f32c89e00b8e897be8d85284c6252117b  tools/exact_check.py
+86fa59dc74ddfa05367e885eb67905044db6e105d9f942545c321ffa59286dc1  tools/kernel_probe.py
+9f83a16724a52f54042d70b2e968f4df428ecde97f6de287e02ecdc5ea738265  tools/maxval.py
+133587d6f40dcd96d9f86c1304c49dbd8cee642a0c6dc5f97e9913adf45159d3  tools/seq.py
+2375780a3cbd73cae89b2b7719d0bddcc08ff84c6b177e09b1377c4385bbfa09  tools/test_tools.py
+ac26beb5ad62eff55e642d9b9e009e391a34c2370ebcab024f968c8114e1371a  tools/valuations.py
+adc8c585fb292b61e433a744509bbcde30154e6765b6b6365cb4566004f35b05  tools/wall.py
+c982f12386b2314c86216be43afcdec641ffbe39c8af2f944710ebe380b3d5d0  tools/wallscan
+a9b08437e1ee5297b91a8b6644b74b809d14106141fdc4a7b52b1862e5e9fdf0  tools/wallscan.c
+/usr/bin/g++
+
+# Prior art：Shallit Open Problem 9
+
+截至 2026-12-03。每次开工前按第 4 节重新核实。
+
+## 1. 题目本身
+
+- **原始出处**：J. Shallit, *Open Problems in Automata Theory: An Idiosyncratic View*，LMS Keynote，BCTCS 2014，第 31–35 页。https://cs.uwaterloo.ca/~shallit/Talks/bc4.pdf
+  - 第 32 页定义：n×n Hankel 行列式取自 (a_k, a_{k+1}, …)，**任意起点 k**。序列如果含有 overlap（axaxa），对应的行列式必为 0。
+  - 第 33 页：两个实数值的序列，最长只有 14 项能让所有 Hankel 行列式非零（例：1,1,2,1,1,2,2,1,2,1,1,2,1,2）。Open Problem 8（£100）问三个实数值的情形。
+  - 第 35 页：Open Problem 9（**£50**）："the following morphism seems to generate such a sequence on 4 symbols: 1 → 12, 2 → 23, 3 → 14, 4 → 32. This generates the sequence 1223231423141232⋯. Does this sequence have all nonzero Hankel determinants? We have checked up to length 800."
+- **Shallit 的最新状态记录**：https://cs.uwaterloo.ca/~shallit/talks.html （bc4 条目下的备注）
+  - 第 9 题**没有**任何解决记录。
+  - 关于第 8 题的备注："solved by Claudemir de Souza Cavalcante on July 31 2026, using an LLM … the much more interesting variant for 3 or 4 *integers* is still unresolved." 第 9 题的序列恰好取 4 个整数，所以 Shallit 认为它仍然开放，而且比第 8 题**更难**（"much more interesting"）。
+- **Prize Problem Ledger 条目**：https://prizeproblems.org/problems/036/
+
+## 2. 直接相关的已有工作
+
+| 工作 | 内容 | 对本题的意义 |
+|---|---|---|
+| Cavalcante，Zenodo，2026-07/09：[v2](https://zenodo.org/records/22253667)、[v1](https://zenodo.org/records/21728308) | 解决第 8 题：Dakota 序列 s_n = t + d_n（t 为无理数）的所有平移 Hankel 行列式非零。方法：数字墙；每个行列式是 t 的至多一次多项式，所以实根都是有理数；F₉ 上的二维 2-替换（1358 个状态、8×8 分块编码）生成数字墙；独立的精确算术验证器检查 6,202 种相邻 2×2 tile 和 1,215,592 个 Desnanot–Jacobi 局部恒等式 | 最接近的模板。但它依赖 t 是无理数；本题的值是整数，"线性多项式的根是有理数"这一步不能直接用 |
+| Allouche, Peyrière, Wen, Wen (1998) | Thue–Morse 序列的 Hankel 行列式模 2 构成二维自动结构，且非零 | 模 p 数字墙自动性方法的起点 |
+| Han, *Hankel continued fraction and its applications*，[arXiv:1406.1593](http://arxiv.org/abs/1406.1593v1) | Hankel 连分式（H-fraction）：Hankel 行列式非零的位置由连分式的结构决定 | 另一条路：在 F_p[[x]] 或 Q[[x]] 上研究 H-fraction 的结构 |
+| Han, *Hankel Determinant Calculus for the Thue-Morse and related sequences*，[arXiv:1406.1586](http://arxiv.org/abs/1406.1586v1)；[arXiv:1406.1594](http://arxiv.org/abs/1406.1594v1) | Thue–Morse 类序列的 Hankel 行列式 | 技术参考 |
+| Fu, Han, *Computer assisted proof for Apwenian sequences related to Hankel determinants*，[arXiv:1601.04370](https://arxiv.org/pdf/1601.04370) | 计算机辅助证明"Hankel 行列式模 2 全不为 0"（Apwenian 序列） | 计算机辅助证明的范式 |
+-rw-r--r-- 1 root root 22797 Nov 30 17:08 /root/.codex/skills/anti-defensive-writing/SKILL.md
+-rw-r--r-- 1 root root  9973 Nov 30 17:07 /root/.codex/skills/shuorenhua/SKILL.md
+
+web search: 
+web search: site:zenodo.org Cavalcante Dakota Hankel 22253667 Shallit nonzero Hankel determinants 3 real numbers
+exec
+/bin/bash -lc "head -c 1800 codex/task3.log; ls /usr/include/*/gmp.h /usr/include/gmpxx.h; python3 -B - <<'PY'
+from tools.seq import prefix
+w=prefix(1024)
+print(sorted(set(zip(w,w[1:]))))
+print(sorted(set(zip(w,w[1:],w[2:]))))
+print(sorted({c-2*b+a for a,b,c in zip(w,w[1:],w[2:])}))
+PY
+sha256sum tools/* > codex/rank1_tools.sha256" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+OpenAI Codex v0.173.0
+--------
+workdir: /data/projects/shallit9/shallit9
+model: gpt-6.2-sol
+provider: custom
+approval: never
+sandbox: danger-full-access
+reasoning effort: high
+reasoning summaries: none
+session id: 01a23bb9-0cab-7c51-8228-f120377eac68
+--------
+user
+工作目录 /data/projects/shallit9/shallit9，只在 codex/ 下写文件，不改 tools/，不联网发布。序列同上；记 d_i=2a_i-5∈{-3,-1,1,3}，则 a_i=(5+d_i)/2，Hankel 矩阵 M=(D+tJ)/2 型，t=5，J 为全1矩阵。
+任务（秩一结构路线）：H_n(k)=2^{-n}(det D + 5·1ᵀadj(D)1)，D=(d_{k+i+j})。令 A_n(k)=det D，B_n(k)=1ᵀadj(D)1（精确整数）。
+1. 计算 A,B 在 n≤48,k≤300 的表，检查 H=2^{-n}(A+5B) 与直接行列式一致。
+2. 对 A_n(k)≠0 的情形看比值 -A/B（H=0 当且仅当 A=-5B）；统计 -A/B 的取值分布，是否远离 5（例如 |A/B+5| 的最小值），是否有可证的界或规律（如 A/B 的符号、模 p 同余、p 进性质）。
+3. 检查 A_n(k) 本身是否全非零（若 D 部分对应 Cavalcante 类问题），以及 gcd(A,B) 规律。
+4. 如实写入 codex/REPORT3.md（复现命令、哈希、未验证项）。
+
+warning: Under-development features enabled: local_thread_store_compression. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /root/.codex/config.toml.
+codex
+当前：Hankel 秩一结构 / 已确定扫描范围 / 先从工作区确认序列定义和下标约定。
+exec
+/bin/bash -lc "pwd; git --no-optional-locks status --short; rg --files --hidden -g '"'!.git'"' -g '"'!**/.git/**'"' | head -180; ls -la /data/projects/shallit9/shallit9" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+/data/projects/shallit9/shallit9
+fatal/usr/include/CGAL/gmp.h
+/usr/include/gmpxx.h
+/usr/include/x86_64-linux-gnu/gmp.h
+[(1, 2), (1, 4), (2, 1), (2, 2), (2, 3), (3, 1), (3, 2), (4, 1), (4, 2)]
+[(1, 2, 2), (1, 2, 3), (1, 4, 1), (1, 4, 2), (2, 1, 2), (2, 2, 3), (2, 3, 1), (2, 3, 2), (3, 1, 2), (3, 1, 4), (3, 2, 1), (3, 2, 2), (3, 2, 3), (4, 1, 2), (4, 2, 3)]
+[-6, -5, -3, -2, -1, 0, 1, 2, 3, 4, 5]
+
+web search: 
+web search: https://cs.uwaterloo.ca/~shallit/Talks/bc4.pdf
+exec
+/bin/bash -lc "cat > codex/rank1_scan.cpp <<'EOF'
+// Exact Hankel determinants for 1 <= n <= 48 and 0 <= k <= 300.
+#include <gmpxx.h>
+
+#include <iostream>
+#include <stdexcept>
+#include <utility>
+#include <vector>
+
+using Integer = mpz_class;
+using Matrix = std::vector<std::vector<Integer>>;
+
+Integer determinant(Matrix matrix) {
+    const int n = static_cast<int>(matrix.size());
+    if (n == 0) return 1;
+    Integer previous = 1, numerator;
+    int sign = 1;
+    for (int col = 0; col < n - 1; ++col) {
+        int pivot_row = col;
+        while (pivot_row < n && matrix[pivot_row][col] == 0) ++pivot_row;
+        if (pivot_row == n) return 0;
+        if (pivot_row "'!= col) {
+            std::swap(matrix[pivot_row], matrix[col]);
+            sign = -sign;
+        }
+        const Integer& pivot = matrix[col][col];
+        for (int row = col + 1; row < n; ++row) {
+            for (int j = col + 1; j < n; ++j) {
+                mpz_mul(numerator.get_mpz_t(), pivot.get_mpz_t(), matrix[row][j].get_mpz_t());
+                mpz_submul(numerator.get_mpz_t(), matrix[row][col].get_mpz_t(),
+                           matrix[col][j].get_mpz_t());
+                if (!mpz_divisible_p(numerator.get_mpz_t(), previous.get_mpz_t())) {
+                    throw std::runtime_error("inexact Bareiss division");
+                }
+                mpz_divexact(matrix[row][j].get_mpz_t(), numerator.get_mpz_t(), previous.get_mpz_t());
+            }
+            matrix[row][col] = 0;
+        }
+        previous = pivot;
+    }
+    return sign * matrix.back().back();
+}
+
+Matrix hankel(const std::vector<int>& sequence, int n, int k) {
+    Matrix result(n, std::vector<Integer>(n));
+    for (int row = 0; row < n; ++row) {
+        for (int col = 0; col < n; ++col) {
+            result[row][col] = sequence.at(k + row + col);
+        }
+    }
+    return result;
+}
+
+int main() {
+    constexpr int nmax = 48, kmax = 300, length = kmax + 2 * nmax - 1;
+    std::vector<int> a;
+    int letter;
+    while (std::cin >> letter) {
+        if (letter < 1 || letter > 4) throw std::runtime_error("invalid letter");
+        a.push_back(letter);
+    }
+    if (!std::cin.eof() || a.size() != length) throw std::runtime_error("invalid prefix length");
+    std::vector<int> d, second_difference;
+    for (int x : a) d.push_back(2 * x - 5);
+    for (int i = 0; i + 2 < length; ++i) {
+        second_difference.push_back(a[i + 2] - 2 * a[i + 1] + a[i]);
+    }
+
+    std::cout << "n,k,A,B,H,gcd'"\\n\";
+    std::size_t checked = 0;
+    for (int n = 1; n <= nmax; ++n) {
+        const Integer scale = Integer(1) << (n - 1);
+        for (int k = 0; k <= kmax; ++k) {
+            const Integer A = determinant(hankel(d, n, k));
+            const Integer B = scale * determinant(hankel(second_difference, n - 1, k));
+            const Integer H = determinant(hankel(a, n, k));
+            if (A + 5 * B "'!= 2 * scale * H) {
+                throw std::runtime_error("rank-one mismatch at (n,k)=(" +
+                                         std::to_string(n) + "," + std::to_string(k) + ")");
+            }
+            Integer common;
+            mpz_gcd(common.get_mpz_t(), A.get_mpz_t(), B.get_mpz_t());
+            std::cout << n << '"',' << k << ',' << A << ',' << B << ',' << H << ',' << common << '\\n';
+            ++checked;
+        }
+    }
+    if ("'!std::cout) throw std::runtime_error("writing table failed");
+    std::cerr << "exact identities checked: " << checked << '"'\\n';
+}
+EOF
+set -e
+export TMPDIR=\""'$PWD/codex"
+python3 -B tools/seq.py 395 > codex/rank1_prefix.txt
+g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic codex/rank1_scan.cpp -lgmpxx -lgmp -o codex/rank1_scan
+./codex/rank1_scan < codex/rank1_prefix.txt > codex/rank1_ab.csv' in /data/projects/shallit9/shallit9
+exec
+/bin/bash -lc "wc -l codex/rank1_ab.csv; tail -3 codex/rank1_ab.csv; python3 -B - <<'PY'
+from collections import Counter
+import csv
+with open('codex/rank1_ab.csv') as f:
+ t=[tuple(map(int,r)) for r in csv.reader(f) if len(r)==6 and r[0]"'!='"'n' and r[-1]]
+print('zeros', [(s, sum(r[i]==0 for r in t), next((r for r in t if r[i]==0),None)) for s,i in zip('ABH',range(2,5))]); print(Counter(next(j for j in range(100) if r[-1]>>j&1)-(r[0]-1) for r in t if r[-1]))
+PY" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+13089 codex/rank1_ab.csv
+44,143,627047086071366926745389061204082688,-1282400853650190736522442019629432832,-328836744198473909129167,8796093022208
+44,144,-493808434863487870569885791162466304,989315756369628774698269241046466560,253110689924634243818756,8796093022208
+44,145,376265248798984279821611970771025920,-749335401574799542664312897964867584zeros [('A', 170, (2, 2, 0, -4, -5, 4)), ('B', 37, (2, 12, -4, 0, -1, 4)), ('H', 0, None)]
+Counter({0: 4927, 1: 4602, 2: 1429, 3: 960, 4: 535, 5: 275, 6: 207, 7: 72, 8: 43, 9: 36, 10: 14, 12: 13, 11: 4, 20: 4})
+
+ succeeded in 29895ms:
+exact identities checked: 14448
+
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+from collections import Counter
+from fractions import Fraction
+from csv import DictReader
+rows=[tuple(map(int,r.values())) for r in DictReader(open('codex/rank1_ab.csv'))]
+for i in [2,3,4,5]:
+ z=[r for r in rows if r[i]==0];print(i,len(z),Counter(r[0] for r in z),z[:2]);print('last',z[-1:]);
+R=[(Fraction(-r[2],r[3]),r) for r in rows if r[2]*r[3]]
+print('counts',len(R),len(set(x for x,_ in R)),Counter(x for x,_ in R).most_common(20));print('closest', sorted((abs(x-5),x,r) for x,r in R)[:12]);print('minmax',min(R),max(R));print('sign',Counter((x>0)-(x<0) for x,_ in R));
+print('gcd_norm',Counter(g>>(n-1) for n,k,a,b,h,g in rows).most_common(20));print('max normalized gcd',max((g>>(n-1),r) for r in rows for n,k,a,b,h,g in [r]));print('gcd odd',Counter(t//(t&-t) for r in rows if (t:=r[5])>0).most_common(20));
+for p in (2,3,5,7,11,13):
+ def val(a):
+  if not a:return 'inf'
+  j=0
+  while not a%p:a//=p;j+=1
+  return j
+ v=Counter((val(a>>(n-1)),val(b>>(n-1))) for n,k,a,b,h,g in rows)
+ w=Counter((x.numerator*pow(x.denominator,-1,p))%p if x.denominator%p else 'pole' for x,r in R)
+ m=Counter((a>>(n-1))%p==0 and (b>>(n-1))%p==0 for n,k,a,b,h,g in rows)
+ print('p',p,'equal to 5, pole',w[5%p],w['pole'],'dist',w,'both',m[True],'vmax',tuple(max(t[i] for t in v if isinstance(t[i],int)) for i in (0,1)))
+print('gcd v2',sorted(Counter(((g&-g).bit_length()-n) for n,k,a,b,h,g in rows).items()))
+print('small orders:'); print([(n, Counter((a==0,b==0) for m,k,a,b,h,g in rows if m==n)) for n in range(1,9)])
+PY" in /data/projects/shallit9/shallit9
+ succeeded in 288ms:
+2 170 Counter({2: 68, 5: 41, 3: 37, 4: 19, 6: 5}) [(2, 2, 0, -4, -5, 4), (2, 3, 0, 4, 5, 4)]
+last [(6, 266, 0, -256, -20, 256)]
+3 37 Counter({2: 29, 3: 5, 8: 3}) [(2, 12, -4, 0, -1, 4), (2, 20, -4, 0, -1, 4)]
+last [(8, 286, -2816, 0, -11, 2816)]
+4 0 Counter() []
+last []
+5 0 Counter() []
+last []
+counts 14241 9112 [(Fraction(1, 1), 260), (Fraction(1, 2), 134), (Fraction(-1, 1), 101), (Fraction(3, 1), 95), (Fraction(1, 3), 82), (Fraction(3, 5), 51), (Fraction(2, 5), 46), (Fraction(2, 3), 45), (Fraction(3, 7), 45), (Fraction(-3, 1), 38), (Fraction(3, 4), 36), (Fraction(3, 2), 32), (Fraction(5, 11), 28), (Fraction(3, 8), 25), (Fraction(-1, 3), 23), (Fraction(2, 1), 22), (Fraction(-2, 5), 21), (Fraction(5, 7), 21), (Fraction(5, 12), 19), (Fraction(5, 8), 19)]
+closest [(Fraction(91047, 40339939), Fraction(201790742, 40339939), (21, 152, -423185858166784, 84598983753728, -91047, 2097152)), (Fraction(91047, 40339939), Fraction(201790742, 40339939), (21, 280, -423185858166784, 84598983753728, -91047, 2097152)), (Fraction(977793746, 12404320787), Fraction(61043810189, 12404320787), (25, 42, -1024145189003853824, 208109969176788992, 488896873, 16777216)), (Fraction(1, 10), Fraction(49, 10), (7, 184, 6272, -1280, -1, 128)), (Fraction(3, 28), Fraction(137, 28), (10, 56, 140288, -28672, -3, 1024)), (Fraction(3, 28), Fraction(137, 28), (10, 232, 140288, -28672, -3, 1024)), (Fraction(429330346, 1832956053), Fraction(8735449919, 1832956053), (26, 97, -5569148145633329152, 1168572185548161024, 4078638287, 637534208)), (Fraction(1785199584480912, 7175361878227807), Fraction(34091609806658123, 7175361878227807), (37, 243, 2342757587001432341403926528, -493087113663257048044797952, -892599792240456, 68719476736)), (Fraction(120570645127551, 342649564939586), Fraction(1833818469825481, 342649564939586), (37, 215, 252038091350438519119020032, -47093397612932802744942592, 120570645127551, 137438953472)), (Fraction(17034370181, 35537423293), Fraction(194721486646, 35537423293), (27, 97, -26135075530408460288, 4769752213360738304, -17034370181, 134217728)), (Fraction(304253, 332463), Fraction(1358062, 332463), (18, 51, -356007804928, 87153180672, 304253, 262144)), (Fraction(145653, 148189), Fraction(595292, 148189), (15, 181, -19506528256, 4855857152, 145653, 32768))]
+minmax (Fraction(-16671613379, 856597011), (29, 231, 13425756418942697472, 689823027768066048, 31431897651, 805306368)) (Fraction(2228077864012, 6817454675), (33, 213, 19139043117746150703104, -58561489742174617600, 2193990590637, 8589934592))
+sign Counter({1: 13660, -1: 581})
+gcd_norm [(1, 4491), (2, 4117), (4, 1353), (8, 909), (16, 512), (6, 322), (3, 293), (32, 234), (64, 157), (18, 141), (10, 139), (9, 126), (5, 124), (12, 67), (7, 61), (25, 60), (128, 58), (22, 54), (14, 53), (36, 47)]
+max normalized gcd (33103317245624320, (33, 32, 142177664959069253502238720, -284355329918138507004477440, -148964927605309440, 142177664959069253502238720))
+gcd odd [(1, 11918), (3, 800), (9, 387), (5, 350), (7, 156), (11, 126), (25, 107), (27, 75), (13, 65), (17, 50), (49, 48), (125, 40), (19, 27), (81, 18), (15, 18), (45, 13), (23, 11), (289, 9), (180625, 8), (37, 8)]
+p 2 equal to 5, pole 6396 3962 dist Counter({1: 6396, 'pole': 3962, 0: 3883}) both 9056 vmax (20, 21)
+p 3 equal to 5, pole 3634 3355 dist Counter({0: 3809, 2: 3634, 1: 3443, 'pole': 3355}) both 1397 vmax (8, 7)
+p 5 equal to 5, pole 2252 2388 dist Counter({3: 2586, 1: 2543, 'pole': 2388, 0: 2252, 2: 2250, 4: 2222}) both 591 vmax (5, 5)
+p 7 equal to 5, pole 1700 1825 dist Counter({1: 1931, 3: 1890, 4: 1852, 'pole': 1825, 6: 1734, 2: 1719, 5: 1700, 0: 1590}) both 242 vmax (5, 5)
+p 11 equal to 5, pole 1128 1158 dist Counter({1: 1357, 4: 1342, 6: 1202, 10: 1198, 9: 1178, 3: 1172, 7: 1170, 'pole': 1158, 8: 1145, 5: 1128, 2: 1122, 0: 1069}) both 155 vmax (3, 3)
+p 13 equal to 5, pole 1010 1008 dist Counter({1: 1183, 6: 1071, 7: 1061, 2: 1034, 9: 1030, 12: 1017, 5: 1010, 'pole': 1008, 3: 1006, 4: 1000, 11: 985, 8: 980, 0: 946, 10: 910}) both 81 vmax (3, 4)
+gcd v2 [(0, 5392), (1, 5078), (2, 1579), (3, 1076), (4, 608), (5, 301), (6, 219), (7, 79), (8, 45), (9, 36), (10, 14), (11, 4), (12, 13), (20, 4)]
+small orders:
+[(1, Counter({(False, False): 301})), (2, Counter({(False, False): 204, (True, False): 68, (False, True): 29})), (3, Counter({(False, False): 259, (True, False): 37, (False, True): 5})), (4, Counter({(False, False): 282, (True, False): 19})), (5, Counter({(False, False): 260, (True, False): 41})), (6, Counter({(False, False): 296, (True, False): 5})), (7, Counter({(False, False): 301})), (8, Counter({(False, False): 298, (False, True): 3}))]
+
+codex
+当前：Hankel 秩一结构 / 14,448 格的精确恒等式全部通过，发现 170 个 \(A=0\) / 正在复核零点、比值极值和 gcd 规律。
+web search: 
+web search: https://zenodo.org/records/21728308
+web search: 
+web search: https://cs.uwaterloo.ca/~shallit/Talks/bc4.pdf
+exec
+/bin/bash -lc "cat > codex/rank1_analyze.py <<'EOF'
+\"\"\"Validate the CSV, cross-check selected determinants, and summarize exact ratios.\"\"\"
+import csv
+import json
+from collections import Counter
+from fractions import Fraction
+from math import gcd
+from pathlib import Path
+import sys
+from typing import NamedTuple
+
+
+CODEX = Path(__file__).resolve().parent
+sys.path.insert(0, str(CODEX.parent))
+from tools.exact_check import bareiss_det, hankel  # noqa: E402
+from tools.seq import term  # noqa: E402
+
+
+class Cell(NamedTuple):
+    n: int
+    k: int
+    A: int
+    B: int
+    H: int
+    G: int
+
+    @property
+    def coordinate(self):
+        return (self.n, self.k)
+
+    @property
+    def scale(self):
+        return 1 << (self.n - 1)
+
+
+def valuation(value, prime):
+    if value == 0:
+        return None
+    exponent = 0
+    while value % prime == 0:
+        value //= prime
+        exponent += 1
+    return exponent
+
+
+def extremum_entry(ratios, value):
+    return {\"value\": str(value), \"cells\": [c.coordinate for q, c in ratios if q == value]}
+
+
+def largest_finite_valuation(values, prime):
+    return max(valuation(value, prime) for value in values if value)
+
+
+def main():
+    with (CODEX / \"rank1_ab.csv\").open(newline=\"\") as source:
+        reader = csv.reader(source)
+        assert next(reader) == [\"n\", \"k\", \"A\", \"B\", \"H\", \"gcd\"]
+        cells = [Cell(*map(int, fields)) for fields in reader]
+    assert [c.coordinate for c in cells] == [(n, k) for n in range(1, 49) for k in range(301)]
+
+    for c in cells:
+        assert c.A + 5 * c.B == 2 * c.scale * c.H, c
+        assert c.A % c.scale == c.B % c.scale == 0, c
+        assert gcd(c.A, c.B) == c.G == c.scale * gcd(2 * c.H, c.B // c.scale), c
+        assert (c.A // c.scale - c.B // c.scale) % 2 == 0, c
+
+    ratios = [(Fraction(-c.A, c.B), c) for c in cells if c.A and c.B]
+    values = sorted(q for q, _ in ratios)
+    frequencies = Counter(values)
+    nearest = min(abs(q - 5) for q in values)
+    near = [(q, c) for q, c in ratios if abs(q - 5) == nearest]
+    bands = [(-5, 0), (0, 1), (1, 2), (2, 4), (4, 5), (5, 6), (6, 10)]
+    distribution = {\"(-inf,-5)\": sum(q < -5 for q in values)}
+    for lo, hi in bands:
+        distribution[f\"[{lo},{hi})\"] = sum(lo <= q < hi for q in values)
+    distribution[\"[10,+inf)\"] = sum(q >= 10 for q in values)
+
+    with (CODEX / \"rank1_ratio_frequency.csv\").open(\"w\", newline=\"\") as target:
+        writer = csv.writer(target, lineterminator=\"\\n\")
+        writer.writerow([\"numerator\", \"denominator\", \"count\"])
+        for q, count in sorted(frequencies.items()):
+            writer.writerow([q.numerator, q.denominator, count])
+
+    # Recompute with the project's Python implementation and the bordered
+    # determinant -det([[D,1],[1"'^T,0]]), independently of second differences.
+    # Use the binary automaton for the prefix instead of morphism iteration.
+    prefix = [term(i) for i in range(395)]
+    assert prefix == list(map(int, (CODEX / "rank1_prefix.txt").read_text().split()))
+    selected = {(n, k) for n in range(1, 49) for k in (0, 100, 200, 300)}
+    selected.update(c.coordinate for c in cells if 0 in (c.A, c.B, c.H))
+    selected.update(c.coordinate for q, c in ratios if q in (values[0], values[-1]))
+    selected.update(c.coordinate for _, c in near)
+    selected.update(c.coordinate for c in cells if c.G // c.scale == max_normalized_gcd(cells))
+    d = [2 * a - 5 for a in prefix]
+    for c in cells:
+        if c.coordinate not in selected:
+            continue
+        D = hankel(d, c.n, c.k)
+        border = [row + [1] for row in D] + [[1] * c.n + [0]]
+        assert c.A == bareiss_det(D), c
+        assert c.B == -bareiss_det(border), c
+        assert c.H == bareiss_det(hankel(prefix, c.n, c.k)), c
+
+    primes = {}
+    for prime in (2, 3, 5, 7, 11, 13):
+        residues = Counter()
+        exponents = []
+        for q in values:
+            if q.denominator % prime:
+                residue = q.numerator * pow(q.denominator, -1, prime) % prime
+                residues[str(residue)] += 1
+            else:
+                residues["pole"] += 1
+            if q != 5:
+                exponents.append(valuation(q.numerator - 5 * q.denominator, prime)
+                                 - valuation(q.denominator, prime))
+        alphas = [c.A // c.scale for c in cells]
+        betas = [c.B // c.scale for c in cells]
+        primes[prime] = {
+            "ratio_residues": residues,
+            "v_p_ratio_minus_5_range_finite": [min(exponents), max(exponents)],
+            "normalized_A_and_B_divisible": sum(a % prime == b % prime == 0 for a, b in zip(alphas, betas)),
+            "max_finite_v_p_normalized_A_and_B": [largest_finite_valuation(alphas, prime),
+                                                   largest_finite_valuation(betas, prime)],
+        }
+
+    gcd_counts = Counter(c.G // c.scale for c in cells)
+    gcd_v2 = Counter(valuation(c.G // c.scale, 2) for c in cells if c.G)
+    summary = {
+        "cells": len(cells),
+        "bordered_exact_cross_checks": len(selected),
+        "zero_counts_by_n": {
+            key: dict(sorted(Counter(c.n for c in cells if getattr(c, key) == 0).items()))
+            for key in ("A", "B", "H")
+        },
+        "joint_A_B_zeros": sum(c.A == c.B == 0 for c in cells),
+        "finite_nonzero_ratios": len(values),
+        "distinct_ratios": len(frequencies),
+        "sign_counts": {"positive": sum(q > 0 for q in values), "negative": sum(q < 0 for q in values)},
+        "ratio_5_count": frequencies[Fraction(5)],
+        "ratio_min": extremum_entry(ratios, values[0]),
+        "ratio_max": extremum_entry(ratios, values[-1]),
+        "ratio_median": str(values[len(values) // 2]),
+        "ratio_bands": distribution,
+        "most_frequent_ratios": [(str(q), count) for q, count in frequencies.most_common(10)],
+        "min_distance_to_5": str(nearest),
+        "nearest_cells": [{"ratio": str(q), "n_k_A_B_H_gcd": list(c)} for q, c in near],
+        "gcd_normalized_most_frequent": gcd_counts.most_common(10),
+        "gcd_normalized_max": max(gcd_counts),
+        "gcd_normalized_max_cells": [list(c) for c in cells if c.G // c.scale == max(gcd_counts)],
+        "gcd_normalized_pure_power_of_2": sum(1 for c in cells if c.G and c.G == c.G & -c.G),
+        "gcd_normalized_zero_count": sum(c.G == 0 for c in cells),
+        "gcd_normalized_v2": dict(sorted(gcd_v2.items())),
+        "primes": primes,
+    }
+    print(json.dumps(summary, indent=2))
+
+
+def max_normalized_gcd(cells):
+    return max(c.G // c.scale for c in cells)
+
+
+if __name__ == "__main__":
+    main()
+EOF
+python3 -B - <<'"'PY'
+from pathlib import Path
+p = Path('codex/rank1_analyze.py')
+s = p.read_text()
+s = s.replace('    selected.update(c.coordinate for c in cells if c.G // c.scale == max_normalized_gcd(cells))', '    largest_gcd = max(c.G // c.scale for c in cells)\\n    selected.update(c.coordinate for c in cells if c.G // c.scale == largest_gcd)')
+s = s.replace('\\n\\ndef max_normalized_gcd(cells):\\n    return max(c.G // c.scale for c in cells)\\n', '')
+s = s.replace('c.G == c.G & -c.G', '(c.G & (c.G - 1)) == 0')
+p.write_text(s)
+PY
+python3 -B codex/rank1_analyze.py > codex/rank1_stats.json" in /data/projects/shallit9/shallit9
+ succeeded in 1714ms:
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+from tools.seq import MORPHISM as s
+from itertools import product
+from collections import defaultdict
+W={x:[x] for x in s}
+for p in range(1,7):
+ W={x:[y for z in w for y in s[z]] for x,w in W.items()}
+ out=defaultdict(list)
+ for j in range(2**p-2):
+  T={tuple(w[j:j+3]) for w in W.values()}
+  if all((2*a-5)*(2*c-5)==(2*b-5)**2 for a,b,c in T):out['A=0'].append((j, sorted(T)))
+  if all(a-2*b+c==0 for a,b,c in T):out['B=0'].append((j, sorted(T)))
+ if out:
+  print(p,dict(out));break
+for x in s: print(x, ''.join(str(y) for y in W[x]))
+PY
+cat codex/rank1_stats.json | head -220
+sha256sum -c codex/rank1_tools.sha256" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+5 {'A=0': [(2, [(1, 4, 1), (2, 3, 2)])]}
+1 12232314231412322314123212231423
+2 23141232122314231223231412322314
+3 12232314231412321223142323141232
+4 12232314123223142314123212231423
+{
+  "cells": 14448,
+  "bordered_exact_cross_checks": 404,
+  "zero_counts_by_n": {
+    "A": {
+      "2": 68,
+      "3": 37,
+      "4": 19,
+      "5": 41,
+      "6": 5
+    },
+    "B": {
+      "2": 29,
+      "3": 5,
+      "8": 3
+    },
+    "H": {}
+  },
+  "joint_A_B_zeros": 0,
+  "finite_nonzero_ratios": 14241,
+  "distinct_ratios": 9112,
+  "sign_counts": {
+    "positive": 13660,
+    "negative": 581
+  },
+  "ratio_5_count": 0,
+  "ratio_min": {
+    "value": "-16671613379/856597011",
+    "cells": [
+      [
+        29,
+        231
+      ]
+    ]
+  },
+  "ratio_max": {
+    "value": "2228077864012/6817454675",
+    "cells": [
+      [
+        33,
+        213
+      ]
+    ]
+  },
+  "ratio_median": "144367145/292900207",
+  "ratio_bands": {
+    "(-inf,-5)": 15,
+    "[-5,0)": 566,
+    "[0,1)": 12848,
+    "[1,2)": 586,
+    "[2,4)": 183,
+    "[4,5)": 8,
+    "[5,6)": 4,
+    "[6,10)": 24,
+    "[10,+inf)": 7
+  },
+  "most_frequent_ratios": [
+    [
+      "1",
+      260
+    ],
+    [
+      "1/2",
+      134
+    ],
+    [
+      "-1",
+      101
+    ],
+    [
+      "3",
+      95
+    ],
+    [
+      "1/3",
+      82
+    ],
+    [
+      "3/5",
+      51
+    ],
+    [
+      "2/5",
+      46
+    ],
+    [
+      "3/7",
+      45
+    ],
+    [
+      "2/3",
+      45
+    ],
+    [
+      "-3",
+      38
+    ]
+  ],
+  "min_distance_to_5": "91047/40339939",
+  "nearest_cells": [
+    {
+      "ratio": "201790742/40339939",
+      "n_k_A_B_H_gcd": [
+        21,
+        152,
+        -423185858166784,
+        84598983753728,
+        -91047,
+        2097152
+      ]
+    },
+    {
+      "ratio": "201790742/40339939",
+      "n_k_A_B_H_gcd": [
+        21,
+        280,
+        -423185858166784,
+        84598983753728,
+        -91047,
+        2097152
+      ]
+    }
+  ],
+  "gcd_normalized_most_frequent": [
+    [
+      1,
+      4491
+    ],
+    [
+      2,
+      4117
+    ],
+    [
+      4,
+      1353
+    ],
+    [
+      8,
+      909
+    ],
+    [
+      16,
+      512
+    ],
+    [
+      6,
+      322
+    ],
+    [
+      3,
+      293
+    ],
+    [
+      32,
+      234
+    ],
+    [
+      64,
+      157
+    ],
+    [
+      18,
+      141
+    ]
+  ],
+  "gcd_normalized_max": 33103317245624320,
+  "gcd_normalized_max_cells": [
+    [
+      32,
+      32,
+      -71088832479534626751119360,
+      142177664959069253502238720,
+      148964927605309440,
+      71088832479534626751119360
+    ],
+    [
+      32,
+      33,
+      71088832479534626751119360,
+      -142177664959069253502238720,
+      -148964927605309440,
+      71088832479534626751119360
+    ],
+    [
+      33,
+      31,
+      -142177664959069253502238720,
+      284355329918138507004477440,
+      148964927605309440,
+      142177664959069253502238720
+    ],
+    [
+      33,
+      32,
+      142177664959069253502238720,
+      -284355329918138507004477440,
+      -148964927605309440,
+      142177664959069253502238720
+    ]
+  ],
+  "gcd_normalized_pure_power_of_2": 11918,
+  "gcd_normalized_zero_count": 0,
+  "gcd_normalized_v2": {
+    "0": 5392,
+    "1": 5078,
+    "2": 1579,
+    "3": 1076,
+    "4": 608,
+    "5": 301,
+    "6": 219,
+    "7": 79,
+    "8": 45,
+    "9": 36,
+    "10": 14,
+    "11": 4,
+    "12": 13,
+    "20": 4
+  },
+  "primes": {
+    "2": {
+tools/exact_check.py: OK
+tools/kernel_probe.py: OK
+tools/maxval.py: OK
+tools/seq.py: OK
+tools/test_tools.py: OK
+tools/valuations.py: OK
+tools/wall.py: OK
+tools/wallscan: OK
+tools/wallscan.c: OK
+
+web search: 
+web search: Claudemir de Souza Cavalcante Dakota sequence Hankel determinant Zenodo Shallit problem 8 three real numbers
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+import json, csv
+from fractions import Fraction
+with open('codex/rank1_stats.json') as f: s=json.load(f)
+for k in ('ratio_min', 'ratio_max', 'ratio_median', 'min_distance_to_5'):
+ v=s[k]['value'] if isinstance(s[k],dict) else s[k]
+ print(k,v,float(Fraction(v)))
+for p,m in s['primes'].items():
+ print(p,m['ratio_residues'].get(str(5%int(p)),0),m['ratio_residues']['pole'],m['v_p_ratio_minus_5_range_finite'],m['normalized_A_and_B_divisible'],m['max_finite_v_p_normalized_A_and_B'])
+with open('codex/rank1_ab.csv') as f:
+ r=list(csv.DictReader(f))
+ for n,k in [(1,0),(1,1),(1,2),(1,7),(2,2),(2,12),(7,184)]:
+  print(next(x for x in r if int(x['n'])==n and int(x['k'])==k))
+PY
+python3 --version
+g++ -dumpfullversion
+pkg-config --modversion gmp
+sha256sum codex/rank1_scan.cpp codex/rank1_analyze.py codex/rank1_prefix.txt codex/rank1_ab.csv codex/rank1_ratio_frequency.csv codex/rank1_stats.json codex/rank1_tools.sha256 | tee codex/rank1_sha256.txt" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+ratio_min -16671613379/856597011 -19.462609797736032
+ratio_max 2228077864012/6817454675 326.81960793703405
+ratio_median 144367145/292900207 0.4928885045137575
+min_distance_to_5 91047/40339939 0.002256993992975547
+2 6396 3962 [-12, 15] 9056 [20, 21]
+3 3634 3355 [-7, 8] 1397 [8, 7]
+5 2252 2388 [-5, 6] 591 [5, 5]
+7 1700 1825 [-5, 4] 242 [5, 5]
+11 1128 1158 [-3, 4] 155 [3, 3]
+13 1010 1008 [-4, 3] 81 [3, 4]
+{'n': '1', 'k': '0', 'A': '-3', 'B': '1', 'H': '1', 'gcd': '1'}
+{'n': '1', 'k': '1', 'A': '-1', 'B': '1', 'H': '2', 'gcd': '1'}
+{'n': '1', 'k': '2', 'A': '-1', 'B': '1', 'H': '2', 'gcd': '1'}
+{'n': '1', 'k': '7', 'A': '3', 'B': '1', 'H': '4', 'gcd': '1'}
+{'n': '2', 'k': '2', 'A': '0', 'B': '-4', 'H': '-5', 'gcd': '4'}
+{'n': '2', 'k': '12', 'A': '-4', 'B': '0', 'H': '-1', 'gcd': '4'}
+{'n': '7', 'k': '184', 'A': '6272', 'B': '-1280', 'H': '-1', 'gcd': '128'}
+Python 3.14.4
+15.2.0
+6.3.0
+0a2d38c49e8f9a7da797eabde7bc8ac37c41c0068c2cdba8cf8d50f66f8530bc  codex/rank1_scan.cpp
+1e48299ceea82d97f1088464ac19aca74154378dc292ef54cbf3924d1a239e12  codex/rank1_analyze.py
+75ff8564a491916119b893ba3a8fee00904ceb3bbeace9fd41091465d13afe55  codex/rank1_prefix.txt
+cee3feac6cb5ff3f3f8b7c6554481a0217f3cbea351b2efb976322fab521454e  codex/rank1_ab.csv
+b088cdf0740ebeee456d4e2337b33b284459cdc6e0df1f0db13f32e78e091319  codex/rank1_ratio_frequency.csv
+1137cfae83f63e17a9214a8af01b54948c461cf600420cc0dcb167e64ba5a209  codex/rank1_stats.json
+a9806a46d974f4ca800651a33f31c2dbd8c54ffa9ec01d87bd9fe57cadcbf205  codex/rank1_tools.sha256
+
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+from pathlib import Path
+p = Path('codex/rank1_scan.cpp')
+s = p.read_text().replace('#include <stdexcept>\\n', '#include <stdexcept>\\n#include <string>\\n')
+p.write_text(s)
+p = Path('codex/rank1_analyze.py')
+s = p.read_text().replace('from tools.seq import term', 'from tools.seq import MORPHISM, term')
+s = s.replace('    primes = {}\\n', '''    block_triples = {}
+    for letter in MORPHISM:
+        block = [letter]
+        for _ in range(5):
+            block = [child for parent in block for child in MORPHISM[parent]]
+        block_triples[letter] = block[2:5]
+    assert block_triples == {1: [2, 3, 2], 2: [1, 4, 1], 3: [2, 3, 2], 4: [2, 3, 2]}
+    family_cells = [c for c in cells if c.n == 2 and c.k % 32 == 2]
+    assert all(c.A == 0 and c.B in (-4, -12) and c.H == 5 * c.B // 4 for c in family_cells)
+
+    alphas = [c.A // c.scale for c in cells]
+    betas = [c.B // c.scale for c in cells]
+    primes = {}
+''')
+s = s.replace('        alphas = [c.A // c.scale for c in cells]\\n        betas = [c.B // c.scale for c in cells]\\n', '')
+s = s.replace('        \"joint_A_B_zeros\":', '''        \"n2_k_2_mod_32_triples_by_seed\": block_triples,
+        \"n2_k_2_mod_32_cells_checked\": len(family_cells),
+        \"joint_A_B_zeros\":''')
+p.write_text(s)
+PY
+set -e
+export TMPDIR=\""'$PWD/codex"
+python3 -B tools/seq.py 395 > codex/rank1_prefix.txt
+g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic codex/rank1_scan.cpp -lgmpxx -lgmp -o codex/rank1_scan
+./codex/rank1_scan < codex/rank1_prefix.txt > codex/rank1_ab.csv
+python3 -B codex/rank1_analyze.py > codex/rank1_stats.json
+sha256sum codex/rank1_scan.cpp codex/rank1_analyze.py codex/rank1_prefix.txt codex/rank1_ab.csv codex/rank1_ratio_frequency.csv codex/rank1_stats.json codex/rank1_tools.sha256 > codex/rank1_sha256.txt
+cat codex/rank1_sha256.txt' in /data/projects/shallit9/shallit9
+ succeeded in 23649ms:
+exact identities checked: 14448
+8042b213d1dcd9d1d58fc68c5742fb0a0e9e442d213c85168c2f15d975d87126  codex/rank1_scan.cpp
+677bff05288a51ea93d4371eb5f474c3ce35ba97b766dfd7b8dd5aed50dcb9d6  codex/rank1_analyze.py
+75ff8564a491916119b893ba3a8fee00904ceb3bbeace9fd41091465d13afe55  codex/rank1_prefix.txt
+cee3feac6cb5ff3f3f8b7c6554481a0217f3cbea351b2efb976322fab521454e  codex/rank1_ab.csv
+b088cdf0740ebeee456d4e2337b33b284459cdc6e0df1f0db13f32e78e091319  codex/rank1_ratio_frequency.csv
+f37f6d2720a59f6758e32a7fc61d72d161106518d684ace732b6d0c4113e21b5  codex/rank1_stats.json
+a9806a46d974f4ca800651a33f31c2dbd8c54ffa9ec01d87bd9fe57cadcbf205  codex/rank1_tools.sha256
+
+codex
+当前：Hankel 秩一结构 / 404 格复算一致，且已证明 \(A_2(32m+2)=0\) / 正在整理报告与复现命令。
+exec
+/bin/bash -lc "cat > codex/REPORT3.md <<'EOF'
+# REPORT3 · Shallit 序列的 Hankel 秩一分解
+
+在 \\(1\\le n\\le48,\\ 0\\le k\\le300\\) 的 **14,448 格**中，直接计算的 \\(H_n(k)\\) 全部非零，且逐格等于 \\(2"'^{-n}(A+5B)'"\\)。\\(A=0\\) 有 **170 格**，\\(B=0\\) 有 **37 格**，两者没有同时为零的格。区间以外也能证明一族 \\(A\\) 零点：\\(A_2(32m+2)=0\\) 对每个 \\(m\\ge0\\) 成立。
+
+## 精确计算和交叉复算
+
+使用 "'`tools/seq.py` 中从 '"\\(a_0=1\\) 开始的固定点，替换规则为 \\(\\sigma(1)=12,\\ \\sigma(2)=23,\\ \\sigma(3)=14,\\ \\sigma(4)=32\\)。最大访问下标为 394。表中的阶数从 1 起。若采用空矩阵约定，则 \\(n=0\\) 有 \\((A,B,H)=(1,0,1)\\)，不计入统计。
+
+令 \\(E\\) 的第 0 行为 \\(e_0"'^'"\\mathsf{T}\\)，第 \\(i>0\\) 行为 \\(e_i"'^'"\\mathsf{T}-e_{i-1}"'^'"\\mathsf{T}\\)，其中 \\(e_i\\) 是标准基向量。\\(\\det E=1\\)，且 \\(E\\mathbf 1=e_0\\)。因此 \\(\\det(D+tJ)=\\det(EDE"'^'"\\mathsf{T}+t e_0e_0"'^'"\\mathsf{T})\\)，而 \\(t\\) 的系数是删去第 0 行、第 0 列后的余子式。该子矩阵每项为相邻行列各差分一次，即 \\(d_{j+2}-2d_{j+1}+d_j\\)，所以
+
+\\[
+A=\\det D,\\qquad
+B=2"'^{n-1}'"\\det\\bigl(a_{k+i+j+2}-2a_{k+i+j+1}+a_{k+i+j}\\bigr)_{0\\le i,j<n-1}.
+\\]
+
+此式在 \\(D\\) 奇异时也成立。主程序对 \\(D\\)、二阶差分矩阵、原 \\(a\\)-Hankel 矩阵分别做 GMP 整数 Bareiss 消元，显式检查每一次除法整除，并逐格核对 \\(A+5B=2"'^nH'"\\)。Python 复算使用二进制自动机独立生成同一前缀，并对 **404 格**重算 \\(A,H\\) 和 \\(B=-\\det\\begin{pmatrix}D&\\mathbf 1\\\\\\mathbf 1"'^'"\\mathsf{T}&0\\end{pmatrix}\\)。这 404 格覆盖全部 \\(A\\) 或 \\(B\\) 零点、每阶的 \\(k=0,100,200,300\\)、比值极值、距 5 最近的格，以及归一化 gcd 最大的格。两套消元都用 Bareiss，\\(B\\) 的计算矩阵不同。
+
+## 零点
+
+| 量 | 零点总数 | 按阶数分布 "'`n: 个数` |
+|---|---:|---|
+| '"\\(A\\) | 170 | "'`2: 68, 3: 37, 4: 19, 5: 41, 6: 5` |
+| '"\\(B\\) | 37 | "'`2: 29, 3: 5, 8: 3` |
+| '"\\(H\\) | 0 | — |
+
+\\((n,k)=(2,2)\\) 的 \\((A,B,H)=(0,-4,-5)\\)。一般地，每个长度 32 的对齐块都是 \\(\\sigma"'^5(a_m)'"\\)。对种子 \\(1,2,3,4\\)，块内偏移 2 处开始的三个字母依次为 "'`232, 141, 232, 232`，可直接展开验证。对应的 '"\\(d\\) 三元组都是 \\((r,-r,r)\\)，其中 \\(r=-1\\) 或 \\(-3\\)。代入二阶矩阵得
+
+\\[
+A_2(32m+2)=0,\\qquad B_2(32m+2)=4r,\\qquad H_2(32m+2)=5r.
+\\]
+
+因而这个中心化差值序列的全部平移 Hankel 行列式非零这一命题为假。与 "'`prior_art.md` 中所述 Cavalcante 路线相同的是 '"\\(\\det(D+tJ)=A+tB\\) 对参数至多一次。对无理参数，非零有理系数一次式的根不会命中，仍须排除 \\(A=B=0\\)。这里的参数是 5，需排除命中有理根 5 或恒等为零两种情况。本报告只核对了该代数类比，未独立复核所引文献的证书与序列。
+
+## 比值 \\(q=-A/B\\)
+
+在 \\(A\\ne0\\) 的格里有 37 格 \\(B=0\\)。例如 \\((2,12)\\) 有 \\((A,B,H)=(-4,0,-1)\\)，此时行列式关于 \\(t\\) 为非零常数。除去这些格以及 170 个 \\(A=0\\) 格后，有 **14,241 个比值，9,112 个不同的既约有理数**。正值 13,660 个，负值 581 个，两个符号在 \\(n=1\\) 就都出现。中位数约为 0.492889，最常见的是 \\(1\\)（260 次）、\\(1/2\\)（134 次）、\\(-1\\)（101 次）、\\(3\\)（95 次）、\\(1/3\\)（82 次）。最小值约为 \\(-19.462610\\)，在 \\((29,231)\\) 取得。最大值约为 \\(326.819608\\)，在 \\((33,213)\\) 取得。
+
+| \\(q\\) 区间 | 格数 | \\(q\\) 区间 | 格数 |
+|---|---:|---|---:|
+| \\(({-\\infty},-5)\\) | 15 | \\([2,4)\\) | 183 |
+| \\([-5,0)\\) | 566 | \\([4,5)\\) | 8 |
+| \\([0,1)\\) | 12,848 | \\([5,6)\\) | 4 |
+| \\([1,2)\\) | 586 | \\([6,10)\\) | 24 |
+| | | \\([10,+\\infty)\\) | 7 |
+
+**最小距离**为 \\(91047/40339939\\approx0.002256994\\)，在 \\((21,152)\\) 和 \\((21,280)\\) 同时取得。两格的 \\(q=201790742/40339939\\)，\\(H=-91047\\)。样本里 \\(q\\) 在 5 两侧均出现，恰等于 5 的格数为 0。
+
+令 \\(\\alpha=A/2"'^{n-1}'"\\)、\\(\\beta=B/2"'^{n-1}'"\\)。由上式 \\(\\beta\\) 为整数，而 \\(\\alpha=2H-5\\beta\\) 也是整数。当 \\(\\beta\\ne0\\) 时，
+
+\\[
+|q-5|=\\frac{2|H|}{|\\beta|}.
+\\]
+
+在 \\(H\\ne0\\) 的条件下，这给出 \\(|q-5|\\ge2/|\\beta|\\)。再由二阶差分的绝对值至多为 6 和 Hadamard 界，对 \\(n\\ge2\\) 得 \\(|q-5|\\ge 2/(6\\sqrt{n-1})"'^{n-1}'"\\)。这个界随阶数升高趋于 0，且以 \\(H\\ne0\\) 为前提。
+
+## gcd、同余和赋值
+
+设 \\(g=\\gcd(\\alpha,\\beta)\\) 取非负值，\\(\\gcd(0,0)=0\\)。欧几里得算法给出任意阶数和起点都成立的等式
+
+\\[
+\\gcd(A,B)=2"'^{n-1}g,'"\\qquad
+ g=\\gcd(\\beta,2H),\\qquad \\alpha\\equiv\\beta\\pmod 2,
+ \\qquad \\alpha\\equiv 2H\\pmod 5.
+\\]
+
+因此当 \\(H\\ne0\\) 时，归一化 gcd 是 \\(2|H|\\) 的因子。样本中 \\(g=1,2,4,8,16\\) 分别出现 4,491、4,117、1,353、909、512 次。包含 1 在内，11,918 格的 \\(g\\) 是 2 的幂，另有 2,530 格带奇素因子。\\(v_2(g)\\) 的众数是 0（5,392 格）与次多值 1（5,078 格），最大值 20 出现 4 次。\\(g\\) 最大为 33,103,317,245,624,320，在 \\((32,32),(32,33),(33,31),(33,32)\\) 取得，四格的 \\(q\\) 都是 \\(1/2\\)。
+
+对 \\(\\beta\\ne0\\) 且 \\(H\\ne0\\) 的格，有 \\(v_p(q-5)=v_p(2H)-v_p(\\beta)\\)。特别地，\\(\\beta\\) 为奇数时，\\(\\alpha\\) 也为奇数，\\(q\\equiv1\\pmod 2\\)，且 \\(v_2(q-5)=1+v_2(H)\\)。对奇素数，\\(v_p(g)\\le v_p(H)\\)。统计同余时用既约分子分母，分母被 \\(p\\) 整除记为极点。下表的比值列统计 14,241 个比值，公因子列统计全部 14,448 格。
+
+| \\(p\\) | \\(q\\equiv5\\pmod p\\) | 极点 | \\(v_p(q-5)\\) 最小至最大 | \\(p\\mid g\\) |
+|---:|---:|---:|:---:|---:|
+| 2 | 6,396 | 3,962 | \\([-12,15]\\) | 9,056 |
+| 3 | 3,634 | 3,355 | \\([-7,8]\\) | 1,397 |
+| 5 | 2,252 | 2,388 | \\([-5,6]\\) | 591 |
+| 7 | 1,700 | 1,825 | \\([-5,4]\\) | 242 |
+| 11 | 1,128 | 1,158 | \\([-3,4]\\) | 155 |
+| 13 | 1,010 | 1,008 | \\([-4,3]\\) | 81 |
+
+这些素数的每一个都出现了全部剩余类，也各有格命中 \\(5\\bmod p\\)。当某格的既约分母被 \\(p\\) 整除，或 \\(q\\) 与 5 的剩余类不同时，单个素数仍可排除该格的 \\(q=5\\)。
+
+## 文件和复现命令
+
+从 "'`/data/projects/shallit9/shallit9` 执行。实测使用 Python 3.14.4、g++ 15.2.0、GMP 6.3.0。`-B` 避免在 `tools/` 生成 Python 字节码，编译临时文件放在 `codex/`。
+
+```sh
+set -eu
+export TMPDIR="$PWD/codex"
+python3 -B tools/seq.py 395 > codex/rank1_prefix.txt
+g++ -std=c++17 -O3 -Wall -Wextra -Wpedantic codex/rank1_scan.cpp -lgmpxx -lgmp -o codex/rank1_scan
+./codex/rank1_scan < codex/rank1_prefix.txt > codex/rank1_ab.csv
+python3 -B codex/rank1_analyze.py > codex/rank1_stats.json
+sha256sum -c codex/rank1_sha256.txt
+sha256sum -c codex/rank1_tools.sha256
+```
+
+- `rank1_ab.csv` 为完整逐格表，列为 `n,k,A,B,H,gcd`，按 '"\\(n\\) 再按 \\(k\\) 排序。SHA-256 "'`cee3feac6cb5ff3f3f8b7c6554481a0217f3cbea351b2efb976322fab521454e`。
+- `rank1_ratio_frequency.csv` 的列为 `numerator,denominator,count`，分母取正，按比值排序。SHA-256 `b088cdf0740ebeee456d4e2337b33b284459cdc6e0df1f0db13f32e78e091319`。
+- `rank1_stats.json` 包含精确极值、坐标、同余分布和赋值统计。SHA-256 `f37f6d2720a59f6758e32a7fc61d72d161106518d684ace732b6d0c4113e21b5`。
+- `rank1_sha256.txt` 记录源码、前缀和输出文件的哈希。`rank1_tools.sha256` 在计算前记录 `tools/` 的全部常规文件哈希，计算后逐个校验通过。
+
+## 未验证项
+
+- 矩形以外未作本路线的逐格精确扫描。对所有 '"\\(n,k\\) 的 \\(H\\ne0\\)、\\(A,B\\) 无共同零点，以及无条件且与阶数无关的 \\(|q-5|\\) 正下界，均未得到证明。
+- \\(A\\) 的无限零点族只给出一类二阶零点。更高阶是否还有零点、gcd 的奇数部分及额外 2 进因子是否有普遍规律，也未得到证明。
+EOF
+sha256sum -c codex/rank1_sha256.txt
+sha256sum -c codex/rank1_tools.sha256
+python3 -B - <<'PY'
+from pathlib import Path
+from hashlib import sha256
+import csv, json
+root = Path('codex').resolve()
+for name in ('REPORT3.md', 'rank1_ab.csv', 'rank1_ratio_frequency.csv', 'rank1_stats.json', 'rank1_sha256.txt'):
+    p = root / name
+    b = p.read_bytes()
+    b.decode('utf-8')
+    print(p, len(b), sha256(b).hexdigest())
+with (root / 'rank1_ab.csv').open() as f:
+    assert sum(1 for _ in csv.DictReader(f)) == 14448
+with (root / 'rank1_ratio_frequency.csv').open() as f:
+    freq = list(csv.DictReader(f))
+    assert len(freq) == 9112 and sum(int(r['count']) for r in freq) == 14241
+with (root / 'rank1_stats.json').open() as f:
+    s = json.load(f)
+    print('reopened', s['bordered_exact_cross_checks'], s['n2_k_2_mod_32_cells_checked'], s['min_distance_to_5'])
+PY" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+codex/rank1_scan.cpp: OK
+codex/rank1_analyze.py: OK
+codex/rank1_prefix.txt: OK
+codex/rank1_ab.csv: OK
+codex/rank1_ratio_frequency.csv: OK
+codex/rank1_stats.json: OK
+codex/rank1_tools.sha256: OK
+tools/exact_check.py: OK
+tools/kernel_probe.py: OK
+tools/maxval.py: OK
+tools/seq.py: OK
+tools/test_tools.py: OK
+tools/valuations.py: OK
+tools/wall.py: OK
+tools/wallscan: OK
+tools/wallscan.c: OK
+/data/projects/shallit9/shallit9/codex/REPORT3.md 7742 11dced8cdd6030a5db89bcd16ffb3a4690cfb12fffc148f4f2f0b191ca2447ac
+/data/projects/shallit9/shallit9/codex/rank1_ab.csv 1007569 cee3feac6cb5ff3f3f8b7c6554481a0217f3cbea351b2efb976322fab521454e
+/data/projects/shallit9/shallit9/codex/rank1_ratio_frequency.csv 291403 b088cdf0740ebeee456d4e2337b33b284459cdc6e0df1f0db13f32e78e091319
+/data/projects/shallit9/shallit9/codex/rank1_stats.json 5769 f37f6d2720a59f6758e32a7fc61d72d161106518d684ace732b6d0c4113e21b5
+/data/projects/shallit9/shallit9/codex/rank1_sha256.txt 628 cad89968c2cd58c6f918d83121af3f8d9b289bb5f705ee5c414cd2eb7a898980
+reopened 404 10 91047/40339939
+
+codex
+当前：Hankel 秩一计算已完成。复现命令、SHA-256 和未验证项均已写入 [REPORT3.md](/data/projects/shallit9/shallit9/codex/REPORT3.md)。
+
+1. **逐格核对。** 在 \(1\le n\le48,\ 0\le k\le300\) 的 14,448 格中，\(2^{-n}(A+5B)\) 全部与直接计算的 \(H\) 一致，且 \(H\) 全部非零。另用加边行列式复算了 404 格，包括全部 \(A\) 或 \(B\) 零点。完整数据见 [rank1_ab.csv](/data/projects/shallit9/shallit9/codex/rank1_ab.csv)。
+2. **比值。** 在 \(A,B\) 均非零的 14,241 格中，\(q=-A/B\) 有 9,112 个不同取值，正值 13,660 格，负值 581 格。最小距离 \(|q-5|\) 为 \(91047/40339939\approx0.002256994\)，在 \((21,152)\) 和 \((21,280)\) 取得。所测的六个小素数各有格满足 \(q\equiv5\pmod p\)。全域的非零性和统一正下界仍未证明。[比值频数表](/data/projects/shallit9/shallit9/codex/rank1_ratio_frequency.csv)
+3. **零点与 gcd。** 表内有 170 个 \(A=0\)、37 个 \(B=0\)，没有共同零点。由替换规则可证明 \(A_2(32m+2)=0\) 对所有 \(m\ge0\) 成立。令 \(\beta=B/2^{n-1}\)，则任意阶数和起点都有 \(\gcd(A,B)=2^{n-1}\gcd(\beta,2H)\)。样本中去掉 \(2^{n-1}\) 后，仍有 2,530 格的 gcd 含奇素因子。[统计汇总](/data/projects/shallit9/shallit9/codex/rank1_stats.json)
+
+所有产物均在 `codex/` 下，`tools/` 的文件哈希前后逐一一致。[哈希清单](/data/projects/shallit9/shallit9/codex/rank1_sha256.txt)
+tokens used
+325,492
+当前：Hankel 秩一计算已完成。复现命令、SHA-256 和未验证项均已写入 [REPORT3.md](/data/projects/shallit9/shallit9/codex/REPORT3.md)。
+
+1. **逐格核对。** 在 \(1\le n\le48,\ 0\le k\le300\) 的 14,448 格中，\(2^{-n}(A+5B)\) 全部与直接计算的 \(H\) 一致，且 \(H\) 全部非零。另用加边行列式复算了 404 格，包括全部 \(A\) 或 \(B\) 零点。完整数据见 [rank1_ab.csv](/data/projects/shallit9/shallit9/codex/rank1_ab.csv)。
+2. **比值。** 在 \(A,B\) 均非零的 14,241 格中，\(q=-A/B\) 有 9,112 个不同取值，正值 13,660 格，负值 581 格。最小距离 \(|q-5|\) 为 \(91047/40339939\approx0.002256994\)，在 \((21,152)\) 和 \((21,280)\) 取得。所测的六个小素数各有格满足 \(q\equiv5\pmod p\)。全域的非零性和统一正下界仍未证明。[比值频数表](/data/projects/shallit9/shallit9/codex/rank1_ratio_frequency.csv)
+3. **零点与 gcd。** 表内有 170 个 \(A=0\)、37 个 \(B=0\)，没有共同零点。由替换规则可证明 \(A_2(32m+2)=0\) 对所有 \(m\ge0\) 成立。令 \(\beta=B/2^{n-1}\)，则任意阶数和起点都有 \(\gcd(A,B)=2^{n-1}\gcd(\beta,2H)\)。样本中去掉 \(2^{n-1}\) 后，仍有 2,530 格的 gcd 含奇素因子。[统计汇总](/data/projects/shallit9/shallit9/codex/rank1_stats.json)
+
+所有产物均在 `codex/` 下，`tools/` 的文件哈希前后逐一一致。[哈希清单](/data/projects/shallit9/shallit9/codex/rank1_sha256.txt)

@@ -1,0 +1,10 @@
+delta/tau table (eps=+1) vs direct determinants, 1<=k<240: mismatches 0
+Omega(Pi_0) = -1 (paper says 1)
+n=2 q=0 rho=2 C=2 E=-1
+n=3 q=0 rho=3 C=3 E=-1
+n=4 q=1 rho=0 C=5 E=-3
+exact det H_n, S_n for n<=300 (65s): theta mismatches 0, C/E-relation mismatches (eps'=(-1)^(q+1)) 0, zeros [1]
+window pair n=1415,1431 (m1=1, m2=(0, 0)): Delta identity and theta_rec agree mod both primes: True  (27s)
+window pair n=2439,2455 (m1=2, m2=(0, 0)): Delta identity and theta_rec agree mod both primes: True  (93s)
+window pair n=3463,3479 (m1=3, m2=(0, 0)): Delta identity and theta_rec agree mod both primes: True  (207s)
+max/min x_q, q<=1250: 2.589576249345294 -1.8601472134595163

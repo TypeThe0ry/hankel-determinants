@@ -1,0 +1,10 @@
+k=0 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+k=1 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+k=2 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+k=3 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+k=4 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+k=5 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+k=6 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+k=7 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+k=8 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+moments=1034 orthogonality_checks=1181952

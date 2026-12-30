@@ -1,0 +1,5 @@
+u 0 theta4_{3u+1},theta4_{3u+2} = 2 5/2
+u=0: T4_0 = 0  hatT_0 = 0  gamma4_0 = 1  gamma4_2= 0 T4_3= -4
+hatPhi_1 = -4
+u 1 theta4_{3u+1},theta4_{3u+2} = 11/4 31/12
+U = 85 failures: 0

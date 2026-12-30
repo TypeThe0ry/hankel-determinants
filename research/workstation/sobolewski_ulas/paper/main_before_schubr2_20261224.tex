@@ -1,0 +1,430 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[a4paper,left=30mm,right=30mm,top=30mm,bottom=30mm]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cG}{\widetilde{\mathcal{G}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\w}{\mathbf{w}}
+
+\title[Roots and zero sets of digit-sum Hankel determinants]{Roots and zero sets of Hankel determinants\\ of weighted binary sums of digits}
+\author{Yutian Fu}
+\address{UWCSEA Dover, Singapore}
+\date{23 December 2026 (draft; priority statement corrected)}
+\subjclass[2020]{Primary 11B85; Secondary 11C20, 15B05, 68Q45}
+\keywords{sum of digits, Hankel determinant, automatic sequence, roots of polynomials, interval arithmetic}
+
+\emergencystretch=4em
+\begin{document}
+
+\begin{abstract}
+Sobolewski and Ulas studied the Hankel determinants $\cH(n,t)=\det[s_t(i+j)]_{0\le i,j<n}$,
+where $s_t(m)=\sum_j \varepsilon_j t^j$ is the weighted sum of the binary digits $\varepsilon_j$ of $m$,
+and left a list of conjectures and questions.
+Using a formula for $\cH(n,t)$ in terms of the runs of the binary expansion of $n-1$, we answer three of them and a fourth in one case; the answers to the first three were obtained earlier, by other methods, by S.~Schubr.
+Every complex root of every $\cH(n,t)$, $n\ge2$, satisfies $|t|<(3+\sqrt5)/2$, and this constant is best possible;
+all roots are algebraic integers, hence, the roots being bounded, only finitely many algebraic numbers of each degree occur as roots;
+the set $\{n:\cH(n,-1)=0\}$ is not $2$-automatic;
+and the monotonicity conjecture for $|\cH(n,1)|$ fails at $n=25$.
+One step of the sharp root bound is computer-assisted and is verified by two independent interval-arithmetic programs.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}
+
+For a sequence of complex weights $\w=(w_j)_{j\ge0}$ and an integer $m=\sum_{j}\varepsilon_j2^j$ with $\varepsilon_j\in\{0,1\}$,
+let $s_\w(m)=\sum_j\varepsilon_jw_j$. Sobolewski and Ulas \cite{SU} studied the Hankel determinants
+\[
+\cH_\w(n)=\det\bigl[s_\w(i+j)\bigr]_{0\le i,j<n},
+\]
+in particular the specialisation $w_j=t^j$, for which we write $\cH(n,t)\in\Z[t]$.
+The case $t=1$ is the ordinary binary sum of digits, for which a closed form was asked for by Allouche and Shallit \cite[p.~208]{AS}.
+The main tool of \cite{SU} is a recursion (\cite[Theorem~4.2]{SU}, recalled in Section~\ref{sec:run}) which expresses $\cH_\w(n)$
+through a determinant of roughly half the size. The paper \cite{SU} ends with a number of conjectures and open questions.
+This note answers three of them, and a fourth in the case $t=-1$; the first three answers were obtained earlier by Schubr~\cite{Sch} (see the end of this section).
+
+\begin{theorem}[Question 6.3 of \cite{SU}]\label{thm:bound}
+Let $n\ge2$ and let $t\in\C$ be a root of $\cH(n,t)$. Then
+\[
+|t|<\frac{3+\sqrt5}{2}=2.618\ldots
+\]
+The constant cannot be replaced by a smaller one: there are $n_j\to\infty$ and, for all large $j$, real roots $t_j$ of $\cH(n_j,t)$ with $t_j\to-(3+\sqrt5)/2$.
+\end{theorem}
+
+The value $(3+\sqrt5)/2$ and the fact that it is approached from within by negative real roots were predicted in \cite{SU} on the basis of computations.
+
+\begin{theorem}[Question 6.4 of \cite{SU}]\label{thm:finite}
+Every root of every polynomial $\cH(n,t)$, $n\ge2$, is an algebraic integer.
+Consequently, since the roots are bounded (Lemma~\ref{lem:crude}), for every $D\ge1$ there are only finitely many algebraic numbers of degree at most $D$ which are a root of $\cH(n,t)$ for some $n\ge2$;
+equivalently, the polynomials $\cH(n,t)$ have only finitely many distinct irreducible factors of each degree over $\Q$.
+\end{theorem}
+
+\begin{theorem}[Problem 6.1 of \cite{SU} at $t=-1$]\label{thm:auto}
+The set $\{n\ge1:\cH(n,-1)=0\}$ is not $2$-automatic.
+\end{theorem}
+
+Problem 6.1 of \cite{SU} asks for the structure of the zero set $\{n:\cH(n,t)=0\}$ for fixed $t$ and whether it is automatic,
+pointing to $t=\zeta$ and $t=2\zeta$ with $\zeta$ a root of unity. For $t=2\zeta$ the zero set is described by \cite[Conjecture~5.7]{SU},
+which has since been proved and formalised in Lean \cite{TR} (see also \cite{L4H}), so the zero set is known explicitly there.
+Theorem~\ref{thm:auto} shows that for the root of unity $t=-1$ the zero set is not automatic.
+For further algebraic $t$, such as $(-1\pm\sqrt{-7})/2$ and $-1\pm i$, Section~\ref{sec:periodic} exhibits infinite periodic families of zeros.
+
+\begin{theorem}[Conjecture 4.7(1) of \cite{SU} is false]\label{thm:c47}
+Let $n_k=\lceil 2^{k+2}/3\rceil$. The sequence $|\cH(n,1)|$ is not increasing on $[n_4,2^5+1]=[22,33]$:
+\[
+|\cH(25,1)|=738>351=|\cH(26,1)|.
+\]
+\end{theorem}
+
+\subsection*{Strategy}
+All four results come from one formula. Write $N=n-1$ in binary and, for each bit position $k$, let $r_k$ be the position of that bit
+inside its run of equal bits, counted from the top of the run. Unrolling the recursion of \cite{SU} gives (Proposition~\ref{prop:run})
+\[
+\cH(n,t)=c\,t^{a}\prod_{k}\bigl(t^{r_k}-2^{r_k}\bigr)^{E_k-1}\cdot P_n(t),\qquad
+P_n(t)=\sum_{k}2^{r_k-1}t^{k}\prod_{i\ne k}\bigl(t^{r_i}-2^{r_i}\bigr),
+\]
+with $c\ne0$ rational and explicit exponents. Hence, for $n\ge2$, the roots of $\cH(n,t)$ are among $0$, numbers $2\zeta$ with $\zeta$ a root of unity, and the roots of $P_n$;
+with $t=2z$ the latter are the zeros of
+\[
+R_n(z)=\sum_{k}\frac{2^{k-1}z^{k}}{z^{r_k}-1}.
+\]
+Theorem~\ref{thm:finite} follows because $P_n$ is monic and the roots are bounded. Theorem~\ref{thm:auto} follows because at $z=-1/2$, for words all of whose runs have length one or two, the sum $R_n$ becomes a signed count of runs.
+For Theorem~\ref{thm:bound} we group the terms of $R_n$ by runs; the contribution of a run of length $L$ is $(2z)^{-j}F_L(z)$ with an explicit function $F_L$,
+and a root is excluded as soon as the first run dominates the others. The only tight case is a run of length $1$ followed by runs of length $2$;
+it is treated by hand and yields the quadratic $4x^2-6x+1$, whose larger root is $(3+\sqrt5)/4$. All remaining cases have a margin and are checked by rigorous interval arithmetic
+on the compact region $(3+\sqrt5)/4\le|z|\le2$; for $|z|\ge2$ a two-line estimate suffices.
+
+\subsection*{Relation to earlier work}
+The recursion is due to Sobolewski and Ulas \cite{SU}. Its two cases have been machine-checked in Lean~4 in the \emph{trureturing} project \cite{TR}
+(theorems \texttt{weighted\_reflection} and \texttt{weighted\_deletion}), so the present note does not rest on an unrefereed statement alone.
+A run-length product and sum formula of the kind stated in Proposition~\ref{prop:run} was, according to the public record \cite{TR29614}, written down on 12 November 2026
+in work of the trureturing project in correspondence with B.~Sobolewski, where it is used to prove that $\cH(n+1,1)\bmod 2^k$ is $2$-automatic (Question~4.15 of \cite{SU}).
+I have not seen that manuscript and claim no priority for Proposition~\ref{prop:run}; a proof is included only to keep the note self-contained.
+Conjecture~4.7(2) of \cite{SU} was disproved and Question~6.2 of \cite{SU} was answered by others in the Lean4Human repositories \cite{L4H}.
+Theorems~\ref{thm:bound}, \ref{thm:finite} and~\ref{thm:c47} are not new. They are contained in the preprint of S.~Schubr \cite{Sch}, deposited on Zenodo on 9~December 2026 (second edition 17~December 2026), ten days before the first draft of this note: Theorem~1.4 there gives the bound $(3+\sqrt5)/2$, its optimality, and the finiteness statement of Question~6.4, with the algebraic integrality of the roots derived from \cite[Proposition~4.8(b)]{SU}; Proposition~1.3 there gives the values $|\cH(25,1)|=738>351=|\cH(26,1)|$ and refutes both interval clauses of Conjecture~4.7. We learned of \cite{Sch} on 23~December 2026, after our proofs were written; the proofs given here, through the run formula, were found independently, and we keep them only so that the note is self-contained. For $w_j=t^j$ the quotient form of Proposition~\ref{prop:run} is also in \cite[Lemma~6.2 and (43)]{Sch}. Proposition~\ref{prop:periodic} is a reformulation, with a different proof, of \cite[Corollary~5.12]{SU}, which we had overlooked; what is new in Section~\ref{sec:periodic} is the explicit condition $B_u(t)=0$, the list of examples, the family $(1100)^j11$ and the census. We found no earlier source for Theorem~\ref{thm:auto}: \cite{Sch} determines the multiplicity of the root $t=-1$ of $\cH(55,t)$ and of an infinite family of orders, but does not consider the structure of the zero set at $t=-1$, and the Lean4Human repository on Problem~6.1 of \cite{SU} records the problem as open (checked on 23~December 2026). We could not read two further Zenodo records with related titles, by Z.~He, which are no longer available and could not be consulted, nor private correspondence.
+
+\section{The run formula}\label{sec:run}
+
+Besides $\cH_\w(n)$, let $d_\w(m)=s_\w(m+1)-s_\w(m)$ and let $\cG_\w(n)$ be the determinant of the $n\times n$ matrix whose $(i,j)$ entry is $d_\w(i+j)$ for $j<n-1$ and $1$ for $j=n-1$.
+
+\begin{theorem}[{\cite[Theorem 4.2]{SU}}]\label{thm:SU}
+Let $n\ge5$, let $K$ be such that $2^K<n\le2^{K+1}$, and put $u=w_{K+1}-2w_K$.
+\begin{itemize}
+\item[(a)] If $n\le3\cdot2^{K-1}$, let $m=2^{K+1}-n+1$ and $e=2n-2^{K+1}-1$. Then
+\[
+\cH_\w(n)=(-1)^{n+1}u^{e}\,\cH_\w(m)+w_K^2u^{e-1}\,\cG_\w(m),\qquad \cG_\w(n)=(-1)^nu^{e}\,\cG_\w(m).
+\]
+\item[(b)] If $n>3\cdot2^{K-1}$, let $m=n-2^K$, $b=2n-3\cdot2^K-1$, and let $\w'$ be obtained from $\w$ by replacing $w_K$ with $w_{K+1}/2$. Then
+\[
+\cH_\w(n)=2^{b}u^{2^K}\cH_{\w'}(m)+(-1)^n2^{b}w_K^2u^{2^K-1}\cG_{\w'}(m),\qquad \cG_\w(n)=2^{b}u^{2^K}\cG_{\w'}(m).
+\]
+\end{itemize}
+\end{theorem}
+
+Only the weights $w_0,\dots,w_{K+1}$ enter $\cH_\w(n)$ and $\cG_\w(n)$. In (a) one has $2^{K-1}<m\le2^K$, and in (b) also $2^{K-1}<m\le2^K$.
+
+\begin{definition}\label{def:data}
+Let $n\ge2$, $N=n-1=\sum_{k=0}^Kb_k2^k$ with $b_K=1$. For $0\le k\le K$:
+\begin{itemize}
+\item $r_k\ge1$ is the largest $r$ with $k+r-1\le K$ and $b_k=b_{k+1}=\dots=b_{k+r-1}$;
+\item level $k$ is of \emph{type} (b) if $k=0$ or $b_{k-1}=b_k$, and of type (a) otherwise;
+\item $n_K=n$, and $n_{k-1}=n_k-2^k$ if level $k$ is of type (b), $n_{k-1}=2^{k+1}-n_k+1$ if it is of type (a);
+\item $E_k=2^k$ for type (b) and $E_k=2n_k-2^{k+1}-1$ for type (a);
+\item $c_k=\epsilon\,2^{2n_k-3\cdot2^k-1}$ for type (b), where $\epsilon=-1$ if $n_k\in\{2,4\}$ and $\epsilon=1$ otherwise, and $c_k=(-1)^{n_k}$ for type (a);
+\item $u_k=\bigl(w_{k+r_k}-2^{r_k}w_k\bigr)/2^{r_k-1}$.
+\end{itemize}
+\end{definition}
+
+One checks by induction that $2^k<n_k\le2^{k+1}$, that $n_k-1$ has binary digits $b_k\dots b_0$ if $b_k=1$ and the complementary digits if $b_k=0$,
+and hence that level $k$ is of type (a) exactly when $n_k\le3\cdot2^{k-1}$. In particular $E_k\ge1$ for all $k$, and $n_0=2$.
+
+\begin{proposition}[Run formula]\label{prop:run}
+For all $n\ge2$ and all weights, as identities of polynomials in $w_0,\dots,w_{K+1}$,
+\[
+\cG_\w(n)=\prod_{k=0}^Kc_ku_k^{E_k},\qquad
+\cH_\w(n)=(-1)^n\Bigl(\prod_{k=0}^Kc_k\Bigr)\sum_{k=0}^Kw_k^2\,u_k^{E_k-1}\prod_{i\ne k}u_i^{E_i}.
+\]
+Equivalently, $\cH_\w(n)=(-1)^n\,\cG_\w(n)\sum_{k}w_k^2/u_k$ whenever all $u_k\ne0$.
+\end{proposition}
+
+\begin{proof}
+It suffices to prove the identities for indeterminate weights, where they may be written in the rational form. The induction hypothesis will be applied to the weights $\w'$ of Theorem~\ref{thm:SU}(b); the weights $w'_0,\dots,w'_K$, the only ones that enter for the index $m$, are again algebraically independent, so the rational form remains legitimate for them.
+For $n\in\{2,3,4\}$ they are verified by direct expansion of the determinants (script \texttt{check\_base\_symbolic.py} of the supplement).
+Let $n\ge5$, so $K\ge2$, and assume the statement for all smaller indices and all weights. We use Theorem~\ref{thm:SU}; note $r_K=1$ and $u=u_K$.
+
+\emph{Case} (a). Here $b_{K-1}=0$, $m=n_{K-1}$, and $m-1$ has the digits complementary to $b_{K-1}\dots b_0$.
+Complementation preserves runs, so the data $r_k,E_k,c_k,u_k$ ($k<K$) of Definition~\ref{def:data} for $(m,\w)$ coincide with those for $(n,\w)$.
+The formula for $\cG_\w(n)$ follows from $c_K=(-1)^n$, $E_K=e$. For $\cH$, dividing the two relations gives
+$\cH_\w(n)/\cG_\w(n)=-\cH_\w(m)/\cG_\w(m)+(-1)^nw_K^2/u_K$; since $n+m$ is odd, the induction hypothesis turns the right-hand side into $(-1)^n\sum_{k\le K}w_k^2/u_k$.
+
+\emph{Case} (b). Here $b_{K-1}=1$, $m=n_{K-1}$ and $m-1=N-2^K$. The top run of $N$ has some length $\ell\ge2$ and loses its top bit; thus, for $(m,\w')$, the run positions are $r_k'=r_k-1$ for $K-\ell<k<K$ and $r'_k=r_k$ otherwise.
+For $k$ in the top run we have $k+r'_k=K$ and $w'_K=w_{K+1}/2$, so
+\[
+u'_k=\frac{w_{K+1}/2-2^{r_k-1}w_k}{2^{r_k-2}}=\frac{w_{K+1}-2^{r_k}w_k}{2^{r_k-1}}=u_k ,
+\]
+and for the other $k<K$ we have $k+r_k\le K-1$, so $u'_k=u_k$ as well. The quantities $n_k,E_k,c_k$ for $k<K$ agree by definition.
+With $c_K=2^b$ and $E_K=2^K$ the formula for $\cG_\w(n)$ follows, and
+$\cH_\w(n)/\cG_\w(n)=\cH_{\w'}(m)/\cG_{\w'}(m)+(-1)^nw_K^2/u_K$ with $n-m$ even gives the formula for $\cH_\w(n)$.
+\end{proof}
+
+As an independent check, both identities were compared with directly computed determinants, with random weights modulo the prime $2^{61}-1$, for every $2\le n\le1030$
+(script \texttt{check\_run\_formula\_modp.py}).
+
+\subsection*{The case $w_j=t^j$}
+Now $u_k=t^k(t^{r_k}-2^{r_k})/2^{r_k-1}$, and Proposition~\ref{prop:run} becomes
+\begin{equation}\label{eq:fact}
+\cH(n,t)=c\,t^{a}\prod_{k=0}^K\bigl(t^{r_k}-2^{r_k}\bigr)^{E_k-1}P_n(t),\qquad
+P_n(t)=\sum_{k=0}^K2^{r_k-1}t^{k}\prod_{i\ne k}\bigl(t^{r_i}-2^{r_i}\bigr),
+\end{equation}
+where $c\in\Q\setminus\{0\}$ and $a\ge0$ depend on $n$. If $t\ne0$ and $z=t/2$ is not a root of unity, then all $u_k\ne0$ and
+\begin{equation}\label{eq:R}
+\cH(n,t)=0\iff R_n(z):=\sum_{k=0}^K\frac{2^{k-1}z^k}{z^{r_k}-1}=0 .
+\end{equation}
+
+\begin{remark}
+For $t=1$ all $u_k$ are negative, so \eqref{eq:fact} gives $\cH(n,1)\ne0$ for all $n\ge2$ together with the explicit value
+$\cH(n,1)=(-1)^{n+1}\cG(n,1)\sum_k2^{r_k-1}/(2^{r_k}-1)$, where $\cG(n,1)=\prod_kc_k\bigl(-(2^{r_k}-1)/2^{r_k-1}\bigr)^{E_k}$,
+which answers the question of Allouche and Shallit in terms of the runs of $n-1$. In view of \cite{TR29614} this is not claimed as new.
+\end{remark}
+
+\section{The counterexample to Conjecture 4.7(1)}
+
+\begin{proof}[Proof of Theorem \ref{thm:c47}]
+Exact evaluation of the integer determinants gives the following values.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & 22 & 23 & 24 & 25 & 26 & 27\\
+$\cH(n,1)$ & $-5$ & $-14$ & $-267$ & $-738$ & $351$ & $-1134$\\
+\midrule
+$n$ & 28 & 29 & 30 & 31 & 32 & 33\\
+$\cH(n,1)$ & $-28431$ & $-538002$ & $9537507$ & $891167508$ & $361226647845$ & $-471103550820$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These agree with Proposition~\ref{prop:run} (script \texttt{check\_conj47.py}). For instance, for $n=26$ one has $N=n-1=25=11001_2$ and $(r_4,\dots,r_0)=(1,2,1,2,1)$.
+\end{proof}
+
+The pair $(25,26)$ is the first failure; for larger $k$ the run formula produces more: the number of $n\in[n_k,2^{k+1}]$ with $|\cH(n,1)|\ge|\cH(n+1,1)|$ is $2,8,15,43,79,195$ for $k=5,\dots,10$.
+The accompanying assertion of \cite{SU} that $|\cH(2^k+1,1)|=\max_{n\le2^k+1}|\cH(n,1)|$ holds for all $k\le12$ (script \texttt{check\_conj47\_extended.py}).
+
+\section{Algebraic integrality: proof of Theorem \ref{thm:finite}}
+
+\begin{lemma}\label{lem:monic}
+The polynomial $P_n\in\Z[t]$ in \eqref{eq:fact} is monic of degree $K-1+\sum_ir_i$.
+\end{lemma}
+\begin{proof}
+The $k$-th summand has degree $k-r_k+\sum_ir_i$ and leading coefficient $2^{r_k-1}$. For $k=K$ we have $r_K=1$, giving degree $K-1+\sum_ir_i$ and leading coefficient $1$.
+For $k<K$ we have $k-r_k\le K-2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:finite}]
+By \eqref{eq:fact} every root of $\cH(n,t)$ is a root of the monic integer polynomial $t\prod_k(t^{r_k}-2^{r_k})P_n(t)$, hence an algebraic integer.
+Let $\alpha$ be such a root, of degree at most $D$. Since $\cH(n,t)\in\Z[t]$, every conjugate of $\alpha$ is a root of the same polynomial and so has modulus less than $4$ by Lemma~\ref{lem:crude} below
+(or less than $(3+\sqrt5)/2$ by Theorem~\ref{thm:bound}). The minimal polynomial of $\alpha$ is therefore a monic integer polynomial of degree at most $D$ whose coefficients are bounded in terms of $D$.
+There are finitely many such polynomials.
+\end{proof}
+
+Note that this proof uses only the elementary bound of Lemma~\ref{lem:crude}, not the computer-assisted part of Theorem~\ref{thm:bound}.
+
+\section{The root bound: proof of Theorem \ref{thm:bound}}
+
+Roots equal to $0$ or to $2\zeta$ have modulus at most $2$, so by \eqref{eq:R} it remains to study the zeros of $R_n$. Throughout, $x=|z|$.
+
+\begin{lemma}\label{lem:crude}
+If $|z|\ge2$ then $R_n(z)\ne0$. Hence all roots of $\cH(n,t)$, $n\ge2$, satisfy $|t|<4$.
+\end{lemma}
+\begin{proof}
+The term $k=K$ has $r_K=1$ and modulus at least $2^{K-1}x^K/(x+1)$. For $k<K$ the modulus is at most $2^{k-1}x^k/(x-1)$, and
+$\sum_{k<K}2^{k-1}x^k<(2x)^K/(2(2x-1))$. Thus $R_n(z)\ne0$ as soon as $(2x-1)(x-1)\ge x+1$, that is, $x\ge2$.
+\end{proof}
+
+\subsection*{Grouping by runs}
+Let the runs of the binary expansion of $N$, from the most significant bit down, have lengths $L_1,\dots,L_q$, and let $j_1=0$, $j_{i+1}=j_i+L_i$.
+The bit at distance $j_i+s-1$ below the top ($1\le s\le L_i$) has $k=K-j_i-s+1$ and $r_k=s$. Therefore
+\begin{equation}\label{eq:runs}
+R_n(z)=\frac{2^{K-1}z^K}{z-1}\sum_{i=1}^q(2z)^{-j_i}F_{L_i}(z),\qquad
+F_L(z)=\sum_{s=1}^L(2z)^{1-s}\frac{z-1}{z^{s}-1}.
+\end{equation}
+For example $F_1=1$ and $F_2(z)=1+\dfrac{1}{2z(z+1)}$.
+
+\begin{lemma}\label{lem:dom}
+Let $|z|=x>1$ and suppose that there is $V>0$ with
+\begin{equation}\label{eq:cond}
+|F_L(z)|\le V\bigl(1-(2x)^{-L}\bigr)\quad\text{and}\quad |F_L(z)|\,(2x)^L\ge V\qquad\text{for all }L\ge1 .
+\end{equation}
+Then $R_n(z)\ne0$ for all $n\ge2$.
+\end{lemma}
+\begin{proof}
+Put $T_i=\sum_{l\ge i}(2z)^{-(j_l-j_i)}F_{L_l}(z)$, so that $T_i=F_{L_i}+(2z)^{-L_i}T_{i+1}$ and $T_{q+1}=0$.
+By downward induction $|T_i|<V$ for all $i\ge1$: indeed $|T_q|=|F_{L_q}|<V$ and $|T_i|\le V(1-(2x)^{-L_i})+(2x)^{-L_i}|T_{i+1}|<V$.
+Hence $|T_1|\ge|F_{L_1}|-(2x)^{-L_1}|T_2|>(2x)^{-L_1}\bigl(|F_{L_1}|(2x)^{L_1}-V\bigr)\ge0$ if $q\ge2$, and $|T_1|=|F_{L_1}|>0$ if $q=1$.
+By \eqref{eq:runs}, $R_n(z)\ne0$.
+\end{proof}
+
+Let $x_0=(3+\sqrt5)/4$, the larger root of $4x^2-6x+1$. We verify \eqref{eq:cond} with $V=2x$ for $x_0\le x\le2$.
+
+\begin{lemma}\label{lem:hand}
+Let $|z|=x$. Then $|F_1|(2x)=2x$; $|F_1|<2x(1-(2x)^{-1})$ for $x>1$; and $|F_2(z)|\le 2x(1-(2x)^{-2})$ for $x\ge x_0$.
+\end{lemma}
+\begin{proof}
+The first two claims are immediate. For the third, $|F_2(z)|\le1+\frac{1}{2x(x-1)}$ because $|z+1|\ge x-1$, and
+\[
+1+\frac1{2x(x-1)}\le\frac{4x^2-1}{2x}\iff 2x^2-2x+1\le(4x^2-1)(x-1)\iff x(4x^2-6x+1)\ge0 . \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[computer-assisted]\label{lem:box}
+For all $z$ with $x_0\le|z|\le2$:
+\begin{itemize}
+\item[(i)] $|F_L(z)|<2x\bigl(1-(2x)^{-L}\bigr)$ for all $L\ge3$;
+\item[(ii)] $|F_L(z)|\,(2x)^L>2x$ for all $L\ge2$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+By $F_L(\bar z)=\overline{F_L(z)}$ it suffices to treat $z=xe^{i\theta}$ with $(x,\theta)\in[x_0,2]\times[0,\pi]$.
+For $L>\Lambda$ we have $|F_L-F_\Lambda|\le\tau_\Lambda(x):=\dfrac{x+1}{x^{\Lambda+1}-1}\cdot\dfrac{(2x)^{-\Lambda}}{1-(2x)^{-1}}$, because $|z^s-1|\ge x^{\Lambda+1}-1$ for $s>\Lambda$.
+Hence (i) and (ii) for all $L>\Lambda$ follow from
+\[
+|F_\Lambda|+\tau_\Lambda<2x\bigl(1-(2x)^{-\Lambda}\bigr),\qquad \bigl(|F_\Lambda|-\tau_\Lambda\bigr)(2x)^{\Lambda+1}>2x .
+\]
+These two inequalities, together with (i) for $3\le L\le\Lambda$ and (ii) for $2\le L\le\Lambda$, are finitely many strict inequalities between continuous functions on a rectangle.
+They were verified with rigorous interval arithmetic by adaptive subdivision of a rectangle containing $[x_0,2]\times[0,\pi]$, by two independent programs:
+\texttt{box\_check\_arb.py} (ball arithmetic of FLINT/Arb, $\Lambda=30$, 297\,465 boxes) and \texttt{box\_check\_mpmath.py} (interval arithmetic of mpmath, powers computed in polar form, $\Lambda=26$, 50\,217 boxes).
+Details are in Section~\ref{sec:comp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:bound}, upper bound]
+Let $t$ be a root of $\cH(n,t)$ with $|t|>2$ and put $z=t/2$, so $R_n(z)=0$ by \eqref{eq:R}. By Lemma~\ref{lem:crude}, $x<2$.
+If $x\ge x_0$, Lemmas \ref{lem:hand} and \ref{lem:box} give \eqref{eq:cond} with $V=2x$, and Lemma~\ref{lem:dom} gives $R_n(z)\ne0$, a contradiction. Hence $|t|=2x<2x_0=(3+\sqrt5)/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:bound}, sharpness]
+For $j\ge1$ let $N_j$ be the integer whose binary expansion has runs of lengths $1,2,2,\dots,2$ ($j$ twos) from the top, i.e.\ $N_1=100_2$, $N_2=10011_2$, and let $n_j=N_j+1$
+(so $n_1=5$, $n_2=20$, $n_3=77$; these are every second term of the sequence $a_k$ of \cite[Question~6.3]{SU}). By \eqref{eq:runs}, up to a nonvanishing factor,
+\[
+R_{n_j}(z)\ \propto\ T^{(j)}(z)=1+F_2(z)\sum_{i=1}^{j}(2z)^{-(2i-1)} .
+\]
+On a small disc around $-x_0$ the functions $T^{(j)}$ converge uniformly to
+\[
+T^{(\infty)}(z)=1+\frac{2z\,F_2(z)}{4z^2-1}=\frac{z\,(4z^2+6z+1)}{(z+1)(4z^2-1)},
+\]
+which has a simple zero at $z=-x_0$. By Hurwitz's theorem $T^{(j)}$ has a zero $z_j\to-x_0$; since $T^{(j)}$ has real coefficients and the zero of the limit is simple, $z_j$ is real for large $j$.
+Then $t_j=2z_j$ is a root of $\cH(n_j,t)$ by \eqref{eq:R}, and $t_j\to-(3+\sqrt5)/2$.
+\end{proof}
+
+Numerically, the largest modulus of a root of $\cH(n,t)$ for $n\le4096$ is $2.618009$, attained at $n=2458$, against $(3+\sqrt5)/2=2.618034$.
+
+\section{Non-automaticity at $t=-1$: proof of Theorem \ref{thm:auto}}\label{sec:auto}
+
+Let $z=-1/2$. This is not a root of unity, so \eqref{eq:R} applies, and $2z=-1$ gives
+\[
+2R_n(-\tfrac12)=\sum_{k=0}^K(-1)^k\gamma_{r_k},\qquad \gamma_r=\frac{1}{(-1/2)^r-1},\quad \gamma_1=-\tfrac23,\ \gamma_2=-\tfrac43 .
+\]
+A run of length $1$ whose bit is at position $p$ contributes $(-1)^p(-\tfrac23)$. A run of length $2$ occupying positions $p+1,p$ contributes
+$(-1)^{p+1}\gamma_1+(-1)^p\gamma_2=(-1)^p(-\tfrac23)$ as well.
+
+For $a,b\ge0$ let $N(a,b)$ be the integer whose runs, from the least significant bit upward, have lengths $2,\dots,2$ ($a$ times), $1$, $2,\dots,2$ ($b$ times), the top run consisting of ones.
+The lowest positions of these runs are $0,2,\dots,2a-2$, then $2a$, then $2a+1,2a+3,\dots,2a+2b-1$. Hence
+\[
+2R_{N(a,b)+1}(-\tfrac12)=-\tfrac23\,(a+1-b),
+\]
+and $\cH(N(a,b)+1,-1)=0$ if and only if $b=a+1$.
+
+Suppose $Z=\{n:\cH(n,-1)=0\}$ were $2$-automatic. Then so is $Z-1$, and the set of binary expansions (most significant digit first, no leading zeros) of its elements is a regular language \cite[Ch.~5]{AS}.
+Let $\mathcal L$ be the set of binary words that begin with $1$ and whose sequence of run lengths, read from the left, is $2,\dots,2,1,2,\dots,2$ with $b\ge0$ twos before the $1$ and $a\ge0$ twos after it.
+This is a regular language, and its elements are exactly the expansions of the numbers $N(a,b)$. The intersection of $\mathcal L$ with the expansions of $Z-1$ would then be regular.
+But by the computation above this intersection consists of the words in $\mathcal L$ with $b=a+1$, and that language is not regular by the pumping lemma: pumping inside the leading block of twos changes $b$ and leaves the run of length one and everything after it, hence $a$, unchanged. This contradiction proves Theorem~\ref{thm:auto}.
+
+The identity $\cH(N(a,b)+1,-1)=0\iff b=a+1$ was confirmed with exact rational arithmetic for $0\le a\le12$, $0\le b\le14$, and directly from the polynomials $\cH(n,t)$ for $n=7,101,1645$ (zero) and $n=26,28,404,412$ (nonzero);
+see \texttt{check\_nonautomatic.py}.
+
+\begin{remark}
+The same computation shows why $t=2\zeta$ behaves differently: there $R_n$ has poles and the vanishing of $\cH$ is governed by which $r_k$ are multiples of the order of $\zeta$, a condition on run lengths; we expect, but do not prove here, that the zero set is $2$-automatic in that case.
+For rational $t$ the picture is complete, granted the computer-assisted Theorem~\ref{thm:bound} (needed to exclude $t=\pm3$) and the result of \cite{TR} quoted below, which I did not re-check. The roots are algebraic integers of modulus less than $(3+\sqrt5)/2$ and $\cH(n,1)\ne0$ for $n\ge2$, so only $t\in\{-2,-1,0,2\}$ can occur. Restricting to $n\ge2$ (note $\cH(1,t)=0$ for all $t$): for $t=0$ and $t=2$ the sequence $s_t(m)$ is $m\bmod2$, respectively $m$, the Hankel matrix has rank at most $2$, and the zero set is $\{n\ge3\}$. For $t=-2$ the zero set is the complement in $\{n\ge2\}$ of $\{n_k-1,n_k,n_k+1:k\ge0\}$ with $n_k=\lceil2^{k+2}/3\rceil$; this is the case $d=2$ of Conjecture~5.7 of \cite{SU}, proved and formalised in \cite{TR}, and the set is $2$-automatic because the binary expansions of the $n_k$, $k\ge1$, are the words $(10)^j11$ and $(10)^j110$, and shifts by $\pm1$, finite unions and complements preserve $2$-automaticity. Finally $t=-1$ is Theorem~\ref{thm:auto}. Thus among rational $t$ the zero set fails to be $2$-automatic exactly for $t=-1$. For algebraic $t$ see Section~\ref{sec:periodic}; a classification remains open.
+\end{remark}
+
+\section{Periodic families for algebraic $t$}\label{sec:periodic}
+
+Problem~6.1 of \cite{SU} also concerns irrational $t$. The run formula produces, for many algebraic $t$, infinite families of zeros.
+
+\begin{proposition}[{a reformulation of \cite[Corollary~5.12]{SU}}]\label{prop:periodic}
+Let $u=u_0u_1\cdots u_{L-1}$ be a binary word with $u_0=1$ and $u_{L-1}=0$. Put $\rho_0=1$ and, for $1\le i<L$, $\rho_i=\rho_{i-1}+1$ if $u_i=u_{i-1}$ and $\rho_i=1$ otherwise, and let
+\[
+B_u(t)=\sum_{i=0}^{L-1}\frac{2^{\rho_i}\,t^{-i}}{t^{\rho_i}-2^{\rho_i}} .
+\]
+Let $t\ne0$ be such that $t/2$ is not a root of unity and $B_u(t)=0$. Then $\cH(n,t)=0$ for every $n$ such that the binary expansion of $n-1$ is $u^j$, $j\ge1$.
+In particular the zero set $\{n:\cH(n,t)=0\}$ is infinite.
+\end{proposition}
+\begin{proof}
+Here $K=Lj-1$ and the bit of $n-1$ at position $K-mL-i$ is $u_i$ ($0\le m<j$, $0\le i<L$). Because $u_{L-1}\ne u_0$, no run of equal bits crosses the boundary of two copies of $u$,
+and $r_k$ counts the equal bits at positions $k,k+1,\dots$, that is, the equal letters $u_i,u_{i-1},\dots$ read backwards in the word; so $r_{K-mL-i}=\rho_i$, the number of consecutive equal letters of $u$ ending at $u_i$. With $z=t/2$ we have $2^{k-1}z^k/(z^{r}-1)=\tfrac12\,t^k2^{r}/(t^{r}-2^{r})$, hence
+\[
+R_n(z)=\frac12\sum_{m=0}^{j-1}\sum_{i=0}^{L-1}\frac{2^{\rho_i}\,t^{K-mL-i}}{t^{\rho_i}-2^{\rho_i}}=\frac{t^K}{2}\,B_u(t)\sum_{m=0}^{j-1}t^{-mL}=0,
+\]
+and \eqref{eq:R} applies.
+\end{proof}
+
+Written over its least common denominator, $B_u$ has as numerator a nonzero constant times a polynomial $Q_u\in\Z[t]$. For example,
+\[
+Q_{110}=(t+1)(t^2+t+2),\qquad Q_{100}=t^3+3t^2+2t+2,\qquad Q_{1100}=(t^2+1)(t^2+2t+2),
+\]
+so that $\cH(n,t)=0$ for $t=(-1\pm\sqrt{-7})/2$ and $n-1=(110)^j$; for the three roots of $t^3+3t^2+2t+2$ and $n-1=(100)^j$; and for $t=-1\pm i$ and $n-1=(1100)^j$.
+In each case $t/2$ is not a root of unity: $|t|=\sqrt2$ for the two quadratic factors, and the cubic is irreducible (already modulo $3$) with constant term $2$, whereas a root $2\zeta$ would force the product of its conjugates to have modulus $8$. The remaining factors give $t=-1$ for $n-1=(110)^j$ and $t=\pm i$ for $n-1=(1100)^j$.
+For $t=-1\pm i$ the same computation also gives $n-1=(1100)^j11$, $j\ge0$, because all runs of these words have length two, and a run occupying the positions $k,k-1$ has $r_k=1$, $r_{k-1}=2$ and contributes $t^k\bigl(2/(t-2)+4/(t(t^2-4))\bigr)$ to $2R_n$, which vanishes when $t^2+2t+2=0$.
+The word $u=10$ gives $t=-1$ and the zeros $n-1=(10)^j$, which are zeros at $t=-1$ (compare Section~\ref{sec:auto}).
+These vanishings were confirmed by direct evaluation of the determinants modulo primes, without the run formula (script \texttt{check\_periodic.py}).
+
+\begin{remark}\label{rem:census}
+A computation (script \texttt{census\_low\_degree.py}) of all irreducible factors of degree at most $3$ of the numerators of $R_n$, $2\le n\le4096$, shows the following.
+The numbers $t\ne0$ of degree at most $3$ over $\Q$, with $t/2$ not a root of unity, that are roots of some $\cH(n,t)$ with $2\le n\le4096$ are exactly
+$t=-1$; the roots of unity $\pm i$ and $(\pm1\pm\sqrt{-3})/2$; and $-1\pm i$, $(-1\pm\sqrt{-7})/2$ and the roots of $t^3+3t^2+2t+2$.
+For the last three, the zeros in this range are exactly those listed above. We do not know whether the list is complete for all $n$, nor whether these zero sets are exactly the periodic families;
+if they are, the zero sets are $2$-automatic for these $t$, in contrast with $t=-1$.
+\end{remark}
+
+\section{Computations and reproducibility}\label{sec:comp}
+
+The supplement (directory \texttt{supplement/}, with a \texttt{README}) contains every program used. All are deterministic, apart from the fixed-seed random weights in \texttt{check\_run\_formula\_modp.py}.
+
+\subsection*{The box verification of Lemma \ref{lem:box}}
+Both programs enclose $F_L(z)$ over a box $[x^-,x^+]\times[\theta^-,\theta^+]$ by interval evaluation of the defining sum, test the inequalities with outward rounding, and bisect the box when a test is inconclusive.
+The initial rectangle is $[1.30901699437494,\,2]\times[0,\theta^+]$ with $\theta^+\ge\pi$ (an enclosure of $\pi$ in the first program, $\theta^+=3.1416$ in the second, which was run on nine consecutive slices in $x$); note $1.30901699437494<x_0=1.3090169943749474\ldots$ (script \texttt{check\_endpoints.py}).
+A box is accepted only if every inequality is certified on the whole box, so termination of the program proves the lemma. The two programs differ in the arithmetic library, in the working precision (80 bits; 30 digits),
+in the cut-off $\Lambda$, in how powers of $z$ are enclosed and in the subdivision rule.
+
+\subsection*{Software}
+Python 3.12.16, python-flint 0.9.0 (FLINT/Arb), mpmath 1.3.0, SymPy 1.14.0, NumPy (illustrations only).
+
+\section*{Use of AI tools}
+This work was carried out with substantial assistance from an AI system: Claude Mythos~5.2 (Anthropic; model identifier \texttt{claude-mythos-5-2}, as reported by the session record on 19 December 2026), used through Claude Code version 2.1.348.
+The AI system proposed the run decomposition and the proofs, wrote and ran all programs, searched for prior work, and drafted this text. A second AI system, OpenAI Codex (codex-cli 0.177.4, model \texttt{gpt-6.1-sol}), was used once as a referee of Section~\ref{sec:periodic}; its remarks led to two clarifications of wording. Finally a separate instance of the first system, which had not seen the proofs, read the complete draft as a referee; it found no error in any theorem, proposition or lemma, and its remarks led to corrections of wording, to more precise statements of what is computer-assisted, and to additions to the supplement. On 23 December 2026 the statements on earlier work were revised, after the preprint \cite{Sch} came to our attention, with Claude Opus 5.6 and Claude Opus 5.5 (Anthropic; model identifiers \texttt{claude-opus-5-6}, \texttt{claude-opus-5-5}; the tool switches between them), used through Claude Code version 2.1.354; that revision changed no mathematical statement or proof. The author directed the project and is responsible for the content.
+The Lean formalisation cited as \cite{TR} is the work of others and was not re-compiled for this note.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{AS} J.-P. Allouche and J. Shallit, \emph{Automatic Sequences: Theory, Applications, Generalizations}, Cambridge University Press, 2003.
+\bibitem{SU} B. Sobolewski and M. Ulas, \emph{Hankel determinants of weighted binary sums of digits}, preprint, arXiv:2607.09376v1, 2026.
+\bibitem{TR} The trureturing project, Lean~4 development \texttt{D5/S3/Combinatorics/DigitHankel}, files \texttt{Cyclotomic\-Digit\-Hankel\-Reflection.lean}, \texttt{Cyclotomic\-Digit\-Hankel\-Deletion.lean} and \texttt{Cyclotomic\-Digit\-Hankel.lean}; issues 12663, 12688, 12745, 12866.
+\url{https://github.com/the-omega-institute/trureturing}, accessed 19 December 2026.
+\bibitem{Sch} S.~Schubr, \emph{Binary digit Hankel determinants: formulas, zeros, and automaticity}, Zenodo, first edition 9 December 2026, doi:10.5281/zenodo.25029102; second edition 17 December 2026, doi:10.5281/zenodo.25336111.
+\bibitem{TR29614} The trureturing project, issue 29614, \emph{Research return: Sobolewski periodic odd-weight Hankel determinant automaticity}, 12 November 2026.
+\url{https://github.com/the-omega-institute/trureturing/issues/29614}, accessed 19 December 2026.
+\bibitem{L4H} Lean4Human, repositories \texttt{L4H-20261209-112326-82B3} (Conjecture 5.7), \texttt{L4H-20261209-153802-33C0} (Conjecture 4.7(2)), \texttt{L4H-20261209-153913-33C3} (Question 6.2).
+\url{https://github.com/lean4human}, accessed 19 December 2026.
+\end{thebibliography}
+
+\end{document}

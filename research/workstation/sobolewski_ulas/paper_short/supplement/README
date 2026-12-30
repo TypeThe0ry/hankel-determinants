@@ -1,0 +1,26 @@
+Supplement to "The zero set of the Hankel determinants of the alternating binary sum of digits"
+==============================================================================================
+
+Requirements: Python 3.12, python-flint 0.9.0, sympy 1.14.  Run from this directory.
+All programs are deterministic (check_run_formula_modp.py uses fixed seeds).  The proofs do not depend on them.
+
+Library modules (copied from the author's longer draft)
+  closed.py    levels(n): the data of Definition 4; H_closed(n,t): run formula for w_j = t^j.
+  roots.py     rk(n): run positions r_k; numer(n): numerator of R_n(z) in Z[z].
+  su.py        direct determinants and the Sobolewski-Ulas recursion with polynomial weights.
+
+Checks
+  check_base_symbolic.py        Proposition 5 (run formula), base cases: symbolic identity, general weights.
+  check_run_formula_modp.py A B SEED
+                                Proposition 5 against direct determinants, random weights mod 2^61-1.
+                                Used: (2,400,1) (401,600,2) (601,760,3) (761,900,4) (901,1030,5).
+  check_zero_set.py [NMAX]      Theorem 1 against exact integer determinants for 2 <= n <= NMAX (used: 520),
+                                the run-by-run form, and S(N(a,b)) = -2/3 (a+1-b) for a <= 12, b <= 14.
+  check_nonautomatic.py         H(N(a,b)+1,-1) = 0 iff b = a+1 (exact), and direct polynomial checks.
+  check_periodic.py             Proposition 7 examples: determinants mod p at roots of Q_u, n-1 = u^j, n <= 260.
+  check_periodic2.py            Section 4: exact factorisations of H(5,t), H(7,t), H(13,t); the four families incl.
+                                (1100)^j 11, determinants mod three primes up to n = 820, controls at n+1.
+  census_low_degree.py NMAX DEG Remark 8 (used: 4096 3; about ten minutes).
+
+Logs: logs/ (check_zero_set.log of 23 December 2026; the others are the runs of 19 December 2026
+for the longer draft, with unchanged programs).

@@ -1,0 +1,207 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\p}{\mathfrak{p}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\Prob}{\mathbb{P}}
+\title[Zeros of binary-digit Hankel determinants at roots of unity]{How often do binary-digit Hankel determinants vanish at a root of unity?}
+\author{Yutian Fu}
+\address{UWCSEA Dover, Singapore}
+\date{24 December 2026 (draft)}
+\begin{document}
+\begin{abstract}
+Let $H(n,t)$ be the Hankel determinant of order $n$ of the binary sum of digits in which the $j$th digit has weight $t^j$, and for a root of unity $\zeta\ne1$ let $Z_\zeta=\{n\ge2:H(n,\zeta)=0\}$. Sobolewski and Ulas, and later Schubr, asked for the order of growth of $Z_\zeta(X)=\#\{n\le X:n\in Z_\zeta\}$. We show that $Z_\zeta$ has density zero; more precisely $Z_\zeta(X)\le X\exp\bigl(-c(\log\log X)^2/\log\log\log X\bigr)$ for large $X$, with $c>0$ depending only on $\zeta$. The proof is an anti-concentration argument for the run formula of Schubr, in which the needed independence comes from primitive prime ideals of $2^r-\zeta^r$. In the other direction, $Z_\zeta(X)\ge\frac18X^{1/d}$ for $\zeta$ of order $d$, by an elementary construction, and rigorous counts of all orders up to $2^{34}$ (for $\zeta=-1$) and $2^{30}$ (orders $3,4,6$) give $Z_{-1}(X)\gg X^{0.845}$ and $Z_\zeta(X)\gg X^{0.69}$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For $v=\sum_{j\ge0}\varepsilon_j(v)2^j$ with $\varepsilon_j(v)\in\{0,1\}$ and $t\in\C$ put
+\[
+S(v,t)=\sum_{j\ge0}\varepsilon_j(v)t^j,\qquad H(n,t)=\det\bigl[S(i+j,t)\bigr]_{0\le i,j<n}.
+\]
+Sobolewski and Ulas~\cite{SU} showed, among other things, that $H(n,\zeta)=0$ for infinitely many $n$ whenever $\zeta\ne1$ is a root of unity~\cite[Theorem~4.4]{SU}, and asked about the zero sets $Z_t=\{n\ge2:H(n,t)=0\}$: whether one zero implies infinitely many, and how large $Z_t$ is~\cite[Section~5, questions (2) and (3)]{SU}; their Problem~6.1 asks whether $Z_t$ is automatic. Schubr~\cite{Sch} proved a \emph{run formula}: for $t$ outside the set $E=\{0\}\cup\{2\xi:\xi\text{ a root of unity}\}$, $H(n,t)=0$ if and only if a sum $U(n,t)$, with one term for each binary digit of $n-1$, vanishes (Theorem~\ref{thm:run} below). With it he showed that $Z_\zeta$ is infinite and not $2$-automatic for every root of unity $\zeta\ne1$, and asked~\cite[Question~6.3]{Sch}, as a special case of~\cite[Section~5, question~(3)]{SU}:
+\begin{quote}
+For a root of unity $\zeta\ne1$, what is the order of growth of $\#\{n\le X:n\in Z_\zeta\}$?
+\end{quote}
+The families of zeros written down in~\cite{SU,Sch} have $\gg\log X$ elements up to $X$; Schubr's periodic-pattern theorem~\cite[Theorem~4.3]{Sch} gives $\gg X^{1/d}$ at once when applied to all compositions (see the first part of Theorem~\ref{thm:lower} below), but this is not stated there. Write $Z_\zeta(X)=\#\{n\le X:n\in Z_\zeta\}$.
+
+\begin{theorem}\label{thm:upper}
+Let $\zeta\ne1$ be a root of unity. There are $c>0$ and $X_0$, depending only on $\zeta$, such that
+\[
+Z_\zeta(X)\le X\exp\Bigl(-c\,\frac{(\log\log X)^2}{\log\log\log X}\Bigr)\qquad(X\ge X_0).
+\]
+In particular $Z_\zeta(X)=O_A\bigl(X(\log X)^{-A}\bigr)$ for every $A>0$, and $Z_\zeta$ has density zero.
+\end{theorem}
+
+\begin{theorem}\label{thm:lower}
+Let $\zeta$ be a root of unity of order $d\ge2$. Then $Z_\zeta(X)\ge\frac18X^{1/d}$ for $X\ge2^{2d}$. Moreover (computer-assisted) $Z_{-1}(X)\gg X^{0.8457}$, and $Z_\zeta(X)\gg X^{0.6996}$, $X^{0.7240}$, $X^{0.7080}$ for $\zeta$ a primitive root of unity of order $3$, $4$, $6$ respectively.
+\end{theorem}
+
+So the order of growth lies strictly between every power $X^{\alpha}$ with $\alpha<0.8457$ (for $\zeta=-1$) and $X/(\log X)^A$. We have no conjecture for the exact order; Remark~\ref{rem:heur} explains why the numerical data up to $2^{34}$ are probably far from the asymptotic regime.
+
+The proof of Theorem~\ref{thm:upper} (Section~\ref{sec:upper}) is a Littlewood--Offord type argument. The binary word of a random $n-1$ contains many disjoint windows in which a run of length $1$ followed by a run of length $r$ can be exchanged with a run of length $r$ followed by a run of length $1$; the exchange does not move any other run and changes $U(n,\zeta)$ by $\pm a_r$ for an explicit $a_r\in\Q(\zeta)$. Using several prime values of $r$, $U(n,\zeta)$ becomes a fixed number plus $\sum_ra_rW_r$ with independent simple random walks $W_r$, and the vanishing of $U$ forces every $W_r$ to take one specific value, because the $a_r$ are independent over integers of moderate size. That independence comes from the prime ideals dividing $2^r-\zeta^r$ but no $2^\lambda-\zeta^\lambda$ with $\lambda<r$ (Lemma~\ref{lem:prim}).
+
+\section{The run formula and compositions}\label{sec:run}
+Let $n\ge2$ and let $m=n-1$ have the binary digits $b_{K}\cdots b_0$ with $b_K=1$. A \emph{run} is a maximal block of equal consecutive digits. For $0\le i\le K$ the \emph{depth} $\lambda_i$ is the number of $j$ with $i\le j\le K$ and $b_i=b_{i+1}=\dots=b_j$; the top digit of a run has depth $1$ and the bottom digit of a run of length $r$ has depth $r$. Put
+\[
+\gamma_t(\lambda)=\frac{2^{\lambda-1}}{t^\lambda-2^\lambda},\qquad U(n,t)=\sum_{i=0}^{K}t^i\gamma_t(\lambda_i).
+\]
+\begin{theorem}[Schubr~{\cite[Theorem~3.3]{Sch}}]\label{thm:run}
+For $n\ge2$ and $t\notin E$, $H(n,t)=0$ if and only if $U(n,t)=0$.
+\end{theorem}
+(Precisely, $H(n,t)=(-1)^n\widetilde G(n,t)U(n,t)$ with an explicit determinant $\widetilde G(n,t)$ that does not vanish for $t\notin E$.) A root of unity $\zeta\ne1$ is not in $E$, since $|\zeta|=1$.
+
+Let the runs of $m$, from the least significant end, have lengths $r_1,\dots,r_s$ and occupy the positions $[q_{k-1},q_k-1]$, $0=q_0<q_1<\dots<q_s=K+1$. We call $c=(r_1,\dots,r_s)$ the \emph{composition} of $m$ (read from the bottom; Schubr~\cite{Sch} reads compositions from the top, which reverses the order of the parts in the statements quoted from there) and $|c|=r_1+\dots+r_s=K+1$ its \emph{size}. Every composition of size $M$ is the composition of exactly one $m$ with $2^{M-1}\le m<2^M$. Grouping the terms of $U$ by runs and putting
+\[
+V_r(t)=\sum_{\lambda=1}^{r}t^{r-\lambda}\gamma_t(\lambda),
+\]
+we get, since position $i$ of the $k$th run has depth $q_k-i$,
+\begin{equation}\label{eq:runs}
+U(n,t)=\sum_{k=1}^{s}t^{q_{k-1}}V_{r_k}(t).
+\end{equation}
+We write $U_c(t)$ for the right-hand side when $c$ is the composition of $n-1$, and call $c$ a \emph{zero} (at $t$) if $U_c(t)=0$. For compositions $c,c'$ let $cc'$ be the composition consisting of the parts of $c$ followed by those of $c'$ (so $c$ sits at the bottom). By~\eqref{eq:runs},
+\begin{equation}\label{eq:concat}
+U_{cc'}(t)=U_c(t)+t^{|c|}U_{c'}(t).
+\end{equation}
+This is Schubr's concatenation lemma~\cite[Lemma~4.1]{Sch}, in the language of compositions read from the bottom.
+
+\section{Proof of Theorem~\ref{thm:upper}}\label{sec:upper}
+Fix a root of unity $\zeta\ne1$ of order $d$, let $F=\Q(\zeta)$, $\cO=\Z[\zeta]$ its ring of integers and $\varphi=[F:\Q]=\varphi(d)$. Put $\alpha=2\zeta^{-1}\in\cO$. Then
+\begin{equation}\label{eq:den}
+\zeta^\lambda-2^\lambda=-\zeta^\lambda(\alpha^\lambda-1),\qquad \gamma_\zeta(\lambda)=-\frac{2^{\lambda-1}\zeta^{-\lambda}}{\alpha^\lambda-1}.
+\end{equation}
+
+\subsection{The exchange}
+For $r\ge2$ put
+\[
+a_r=(1-\zeta^r)V_1(\zeta)-(1-\zeta)V_r(\zeta)\in F.
+\]
+\begin{lemma}\label{lem:swap}
+Let $c=c'\,(1,r)\,c''$ and $\tilde c=c'\,(r,1)\,c''$ be compositions that differ only in two consecutive parts, and let $q=|c'|$. Then $U_{\tilde c}(\zeta)-U_c(\zeta)=-\zeta^qa_r$.
+\end{lemma}
+\begin{proof}
+The parts of $c''$ start at the same positions in $c$ and $\tilde c$, since $1+r=r+1$. By~\eqref{eq:runs} the difference is $\zeta^q\bigl(V_r+\zeta^rV_1\bigr)-\zeta^q\bigl(V_1+\zeta V_r\bigr)=\zeta^q\bigl((1-\zeta)V_r-(1-\zeta^r)V_1\bigr)$.
+\end{proof}
+
+\subsection{Primitive prime ideals}
+For a prime number $r$ call a nonzero prime ideal $\p$ of $\cO$ \emph{$r$-primitive} if $\p\nmid2$ and the multiplicative order of $\alpha$ modulo $\p$ is $r$. Let $I_r=\prod\p^{v_\p(\alpha^r-1)}$, the product over the $r$-primitive $\p$.
+
+\begin{lemma}\label{lem:prim}
+Let $r$ be a prime with $r>d^{\varphi}$. Then:
+\begin{enumerate}
+\item[(a)] no $r$-primitive $\p$ divides $d$; in particular $\p\nmid(1-\zeta)$;
+\item[(b)] $N(I_r)\ge\bigl((2^r-1)/(3r)\bigr)^{\varphi}$;
+\item[(c)] if $\p$ is $r$-primitive and $\lambda\ge1$, then $\p\mid\alpha^\lambda-1$ if and only if $r\mid\lambda$;
+\item[(d)] if $u\in\Z$ and $I_r\mid u\cO$, then $u=0$ or $|u|\ge(2^r-1)/(3r)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(c) is the definition of the order. (a) If $\p$ is $r$-primitive then $r$ divides $|(\cO/\p)^\times|=N(\p)-1$, so $N(\p)>r>d^{\varphi}$. If $\p\mid d$, then $\p$ lies above a prime $p\mid d$ and $N(\p)\le p^{\varphi}\le d^\varphi$, a contradiction. Since $1-\zeta$ divides $d$ in $\cO$, $\p\nmid(1-\zeta)$.
+
+(b) We have $\alpha^r-1=(\alpha-1)\Phi_r(\alpha)$ with $\Phi_r(x)=1+x+\dots+x^{r-1}$. Every conjugate of $\alpha$ has modulus $2$, so every conjugate of $\alpha^r-1$ has modulus at least $2^r-1$ and every conjugate of $\alpha-1$ modulus at most $3$; hence $|N(\Phi_r(\alpha))|\ge((2^r-1)/3)^\varphi$. Let $\p\mid\Phi_r(\alpha)$. Then $\p\nmid2$ (as $\alpha\equiv0$ modulo every prime above $2$ and $\Phi_r(0)=1$), and the order of $\alpha$ modulo $\p$ divides $r$, so it is $r$ or $1$. If it is $1$, then $\alpha\equiv1$ and $\Phi_r(\alpha)\equiv r\pmod\p$, so $\p$ lies above $r$; as $r>d^{\varphi}\ge d$, the prime $r$ is unramified in $F$, and the standard lifting-the-exponent lemma for an unramified prime above an odd $p=r$ gives $v_\p(\alpha^r-1)=v_\p(\alpha-1)+1$, that is, $v_\p(\Phi_r(\alpha))=1$. So $\Phi_r(\alpha)\cO=I_r'\cdot J$, where $I_r'$ is the part supported on $r$-primitive primes and $J$ divides $r\cO$, whence $N(J)\le r^\varphi$. Finally $v_\p(\alpha-1)=0$ for $r$-primitive $\p$, so $I_r'=I_r$ and $N(I_r)\ge N(\Phi_r(\alpha))/r^\varphi$.
+
+(d) If $u\ne0$, then $N(I_r)$ divides $N(u\cO)=|u|^\varphi$, and (b) gives the bound.
+\end{proof}
+
+\begin{lemma}\label{lem:indep}
+Let $d^\varphi<r_1<r_2<\dots<r_s$ be primes, $B=(2^{r_1}-1)/(3r_1)$, and $u_1,\dots,u_s\in\Z$ with $|u_i|<B$. If $\sum_iu_ia_{r_i}=0$, then $u_1=\dots=u_s=0$.
+\end{lemma}
+\begin{proof}
+Suppose not, and let $j$ be the largest index with $u_j\ne0$. Let $\p$ be $r_j$-primitive. By~\eqref{eq:den} and Lemma~\ref{lem:prim}(c), $\gamma_\zeta(\lambda)$ is $\p$-integral for $\lambda<r_j$, while $v_\p(\gamma_\zeta(r_j))=-v_\p(\alpha^{r_j}-1)$ (the numerator $2^{r_j-1}\zeta^{-r_j}$ is a $\p$-unit). Hence $v_\p(V_{r_j})=-v_\p(\alpha^{r_j}-1)$, while $V_1$ and $V_{r_i}$ for $i<j$ (which involve only $\gamma_\zeta(\lambda)$ with $\lambda\le r_i<r_j$) are $\p$-integral. As $\p\nmid(1-\zeta)$ by Lemma~\ref{lem:prim}(a), $v_\p(a_{r_j})=-v_\p(\alpha^{r_j}-1)$ and $a_{r_i}$ is $\p$-integral for $i<j$. From $u_ja_{r_j}=-\sum_{i<j}u_ia_{r_i}$ we get $v_\p(u_j)\ge v_\p(\alpha^{r_j}-1)$. This holds for every $r_j$-primitive $\p$, so $I_{r_j}\mid u_j$, and Lemma~\ref{lem:prim}(d) gives $|u_j|\ge(2^{r_j}-1)/(3r_j)\ge B$, a contradiction. (The function $r\mapsto(2^r-1)/(3r)$ is increasing for $r\ge2$.)
+\end{proof}
+
+\subsection{Random words}
+Fix $M\ge2$ and let $m$ be uniform in $[2^{M-1},2^M)$, so that $n=m+1$ is uniform in $(2^{M-1},2^M]$. Write $b_{M-1}=1,b_{M-2},\dots,b_0$ for the digits of $m$ and $\beta_i=[b_i\ne b_{i+1}]$ for $0\le i\le M-2$. The map $m\mapsto(\beta_0,\dots,\beta_{M-2})$ is a bijection onto $\{0,1\}^{M-1}$, so the $\beta_i$ are independent fair bits; the composition of $m$ is determined by them (a run ends below position $i+1$ exactly when $\beta_i=1$).
+
+A \emph{window of type $r$ at $q$} (with $1\le q$ and $q+r\le M-2$) is the set of indices $\{q-1,q,\dots,q+r\}$. It is \emph{active} if $\beta_{q-1}=\beta_{q+r}=1$ and $(\beta_q,\dots,\beta_{q+r-1})$ is $(1,0,\dots,0)$ or $(0,\dots,0,1)$. In the first case the digits at positions $q,\dots,q+r$ form a run of length $1$ followed (upwards) by a run of length $r$, in the second a run of length $r$ followed by a run of length $1$, and in both cases the parts of the composition below $q$ and above $q+r$ are the same. A window is active with probability $2\cdot2^{-r-2}=2^{-r-1}$, and given that it is active its two states are equally likely.
+
+\begin{proposition}\label{prop:anti}
+Let $d^\varphi<r_1<\dots<r_s$ be primes, $B=(2^{r_1}-1)/(3r_1)$ and $N_i=\lfloor B\,2^{r_i}\rfloor$. Suppose that $M-2-d\ge\sum_iN_i(r_i+2+d)$. Then
+\[
+\Prob\bigl(U(n,\zeta)=0\bigr)\le 2s\,e^{-(B-2)/16}+\Bigl(\frac{4}{B-2}\Bigr)^{s/2}\qquad(B>6).
+\]
+\end{proposition}
+\begin{proof}
+Place $N_i$ windows of type $r_i$ for every $i$, pairwise disjoint, each at a position $q\equiv0\pmod d$ with $q\ge d$; this is possible, since a window of type $r$ together with the gap needed to reach the next multiple of $d$ uses at most $r+2+d$ indices. Let $K_i$ be the number of active windows of type $r_i$. Condition on all $\beta_j$ outside the windows, on which windows are active, and on the values of the $\beta_j$ in the inactive windows. Under this conditioning the states of the active windows are independent and uniform. By Lemma~\ref{lem:swap}, and since $\zeta^q=1$ for every window, the two states of an active window of type $r$ change $U(n,\zeta)$ by $\pm a_r/2$ around their mean. Hence, conditionally,
+\[
+U(n,\zeta)=C+\sum_{i=1}^{s}\frac{a_{r_i}}2\,W_i,
+\]
+where $C\in F$ is fixed and the $W_i$ are independent, $W_i$ being a sum of $K_i$ independent uniform signs.
+
+Suppose $1\le K_i<B$ for all $i$. If $(w_i)$ and $(w_i')$ are two possible values of $(W_i)$ that both give $U=0$, then $u_i=(w_i-w_i')/2$ is an integer (as $w_i\equiv w_i'\equiv K_i\bmod2$) with $|u_i|\le K_i<B$, and $\sum_iu_ia_{r_i}=0$; by Lemma~\ref{lem:indep}, $u=0$. So at most one value of $(W_i)$ gives $U=0$, and
+\[
+\Prob(U=0\mid\cdot)\le\prod_i\max_w\Prob(W_i=w)\le\prod_iK_i^{-1/2},
+\]
+using $\binom{K}{\lfloor K/2\rfloor}2^{-K}\le K^{-1/2}$.
+
+Unconditionally, $K_i$ is binomial with $N_i$ trials and success probability $2^{-r_i-1}$, so its mean $\mu_i$ satisfies $B/2-1\le\mu_i\le B/2$. By the Chernoff bounds, $\Prob(K_i\ge B)\le\Prob(K_i\ge2\mu_i)\le e^{-\mu_i/3}$ and $\Prob(K_i\le\mu_i/2)\le e^{-\mu_i/8}$. Outside these events $K_i\ge\mu_i/2\ge(B-2)/4>1$ and $K_i<B$. Summing,
+\[
+\Prob(U=0)\le\sum_i\bigl(e^{-\mu_i/3}+e^{-\mu_i/8}\bigr)+\Bigl(\frac{B-2}4\Bigr)^{-s/2},
+\]
+which is at most the stated bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Let $M$ be large and $R=\lfloor\frac14\log_2M-\log_2\log_2M\rfloor$, so that $2^{4R}\le M/(\log_2M)^4$ and $2^R\ge M^{1/4}/(2\log_2M)$. By the prime number theorem the interval $(R,2R]$ contains at least $R/(2\log R)$ primes for large $R$; let $r_1<\dots<r_s$ be the $s=\lfloor R/(2\log R)\rfloor$ smallest of them. For large $M$ we have $r_1>R>d^\varphi$ and
+\[
+\frac{2^{R}}{8R}\le B=\frac{2^{r_1}-1}{3r_1}\le\frac{2^{2R}}{3R},\qquad N_i\le B\,2^{r_i}\le\frac{2^{4R}}{3R},
+\]
+so $\sum_iN_i(r_i+2+d)\le s\cdot2^{4R}(2R+2+d)/(3R)\le R\,2^{4R}\le M/(\log_2M)^3\le M-2-d$. Proposition~\ref{prop:anti} applies, and $B\ge M^{1/4}/(16(\log_2M)^2)$. Since $\log\frac{B-2}4\ge\frac15\log M$ and $\frac s2\ge\frac{R}{5\log R}\ge\frac{\log_2M}{25\log\log M}$ for large $M$, it gives
+\[
+\frac{\#\{n\in(2^{M-1},2^M]:n\in Z_\zeta\}}{2^{M-1}}\le2s\,e^{-(B-2)/16}+\Bigl(\frac{4}{B-2}\Bigr)^{s/2}\le\exp\Bigl(-c_1\frac{(\log M)^2}{\log\log M}\Bigr)
+\]
+for some $c_1>0$ depending only on $\zeta$ and all $M\ge M_0(\zeta)$. Summing over the blocks $(2^{M-1},2^M]$ with $M\le\log_2X+1$ (the blocks with $M\le\frac12\log_2X$ contribute at most $2X^{1/2}$, and on the others the bound is at most its value at $M=\lfloor\frac12\log_2X\rfloor$) gives the theorem.
+\end{proof}
+
+\begin{remark}
+With a fixed number $s$ of types (and the primes $r_i$ in $(R,(1+\varepsilon)R]$) the same argument gives $Z_\zeta(X)\ll X(\log X)^{-s(1-\varepsilon)/4}$, which already suffices for density zero; letting $s$ grow gives Theorem~\ref{thm:upper}. The only arithmetic input is Lemma~\ref{lem:prim}; the choice of prime $r$ keeps the primitive part of $\alpha^r-1$ simple.
+\end{remark}
+
+\section{Lower bounds}\label{sec:lower}
+\begin{lemma}\label{lem:monoid}
+Let $t\notin E$. The zeros at $t$ are closed under concatenation, and if $c$ and $cc'$ are zeros then so is $c'$. Consequently every zero factors uniquely as $c_1c_2\cdots c_k$ with each $c_j$ an \emph{irreducible} zero (a zero with no proper nonempty prefix that is a zero), and if $I(x)=\sum_c x^{|c|}$ over irreducible zeros and $Z(x)=\sum_cx^{|c|}$ over all zeros (including the empty composition), then $Z(x)=1/(1-I(x))$ as formal power series.
+\end{lemma}
+\begin{proof}
+Both closure statements follow from~\eqref{eq:concat}, since $t\ne0$. Given a zero $c$, let $c_1$ be its shortest nonempty prefix that is a zero; then $c=c_1c'$ with $c'$ a zero, and induction on the size gives the factorization. Uniqueness: if $c=c_1\cdots c_k=c'_1\cdots c'_l$ with irreducible factors and, say, $|c_1|\le|c'_1|$, then $c_1$ is a prefix of $c_1'$ that is a zero, so $c_1=c_1'$ by irreducibility, and we cancel $c_1$ and continue. The generating function identity follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}, first part]
+Let $k\ge1$ with $d\nmid k$, and let $c$ be any composition of size $k$. By~\eqref{eq:concat}, $U_{c^d}(\zeta)=U_c(\zeta)\bigl(1+\zeta^k+\dots+\zeta^{(d-1)k}\bigr)=0$, since $\zeta^k\ne1=\zeta^{dk}$ (this is~\cite[Theorem~4.3]{Sch}, with the parts read in the opposite order). The $2^{k-1}$ compositions $c^d$ are distinct and have size $dk$, so they give $2^{k-1}$ elements of $Z_\zeta$ in $(2^{dk-1},2^{dk}]$. Given $X\ge2^{2d}$, let $k$ be the largest integer with $2^{dk}\le X$ and $d\nmid k$. Then $k\ge\lfloor\log_2X/d\rfloor-1\ge\log_2X/d-2\ge1$, so $Z_\zeta(X)\ge2^{k-1}\ge X^{1/d}/8$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}, second part]
+Let $z_M$ and $i_M$ be the numbers of zeros and of irreducible zeros of size $M$ at $t=-1$. By Lemma~\ref{lem:monoid}, $i_M=z_M-\sum_{j=1}^{M-1}i_jz_{M-j}$. We computed $z_M$ exactly for $M\le34$ (Section~\ref{sec:data}) and hence $i_M$ for $M\le34$; all are nonnegative, as they must be, and $i_2=i_3=1$. Put $I_{34}(x)=\sum_{M\le34}i_Mx^M$. Coefficientwise $I_{34}\le I$, so $z_M$ is at least the coefficient of $x^M$ in $1/(1-I_{34}(x))$. The polynomial $I_{34}$ has nonnegative coefficients, $I_{34}(0)=0$, and the gcd of the sizes in its support is $1$; so $1-I_{34}(x)$ has a unique positive root $x_0$, which is simple and is the only root of modulus $\le x_0$, and the coefficients of $1/(1-I_{34})$ are $\sim C x_0^{-M}$ with $C>0$. We find $x_0=0.55641\ldots$ and $-\log_2x_0=0.84574\ldots$. Hence $Z_{-1}(2^M)\ge z_M\gg x_0^{-M}$, i.e. $Z_{-1}(X)\gg X^{0.8457}$. For $d=3,4,6$ the same argument with the exact counts for $M\le30$ gives $x_0=0.61573\ldots$, $0.60537\ldots$, $0.61214\ldots$ (again all $i_M\ge0$ and the support has gcd $1$), hence the exponents $0.6996$, $0.7240$, $0.7080$. (The value of $Z_\zeta(X)$ depends only on the order of $\zeta$, since the Galois conjugates of $\zeta$ give the same zero set.)
+\end{proof}
+
+\section{Computations}\label{sec:data}
+The program \texttt{cnt.c} enumerates all compositions of size at most $L$ by depth-first search, maintaining $U_c(-1)$ modulo eight primes near $2^{61}$, and counts the compositions for which all residues vanish. This is rigorous: if $c$ has size at most $L$, then $|U_c(-1)|\le L$ (as $|\gamma_{-1}(\lambda)|\le1$), and $D\,U_c(-1)\in\Z$ for $D=\operatorname{lcm}_{\lambda\le L}(2^\lambda-(-1)^\lambda)$; for $L=34$, $\log_2(LD)<380$, while the product of the eight primes exceeds $2^{480}$, so a nonzero $U_c(-1)$ cannot vanish modulo all of them. The primes do not divide any $2^\lambda\pm1$ with $\lambda\le34$ (these are smaller than the primes), so the residues are well defined. (We also compared the counts for $L\le20$ with the exact rational computation of \texttt{cnt.py}.) The cumulative counts of zeros $n\le2^M$ at $t=-1$ are
+\[
+\begin{array}{c|cccccccc}
+M&5&10&15&20&25&30&34\\\hline
+Z_{-1}(2^M)&5&68&1057&20432&413586&9281561&114136756
+\end{array}
+\]
+and $z_M2^{-M}M^2$ stays between $3.3$ and $3.7$ for $20\le M\le34$. The program \texttt{cntz.c} does the same at a primitive $d$th root of unity, modulo $22$ prime ideals $\p_j=(p_j,\zeta-z_j)$ of degree one with $p_j\equiv1\pmod d$ near $2^{61}$. Here $\beta=D'U_c(\zeta)\in\cO$ with $D'=\operatorname{lcm}_{\lambda\le L}|N(\zeta^\lambda-2^\lambda)|$, every conjugate of $\beta$ has modulus at most $LD'$, and if $\beta\ne0$ lay in all $\p_j$ then $\prod_jp_j\le|N(\beta)|\le(LD')^{\varphi}$; for $L=30$ and $d\in\{3,4,6\}$, $\varphi\log_2(LD')<1120$ (computed by \texttt{dbound.py}), while $\prod p_j>2^{1340}$. The counts for $M\le30$ are in the supplement (\texttt{z3\_30.txt}, \texttt{z4\_30.txt}, \texttt{z6\_30.txt}); they were produced by \texttt{cntz 30 $d$ 22}, and for $d=2$, \texttt{cntz} and \texttt{cnt} agree for $M\le20$. Again no $p_j$ divides a norm $N(\zeta^\lambda-2^\lambda)$, $\lambda\le30$ (the program checks this and stops otherwise).
+
+\begin{remark}\label{rem:heur}
+The data for $M\le34$ look like $z_M\approx 3.5\cdot2^M/M^2$, which would contradict Theorem~\ref{thm:upper} if it persisted. We believe it does not. In the representation~\eqref{eq:runs} at $t=-1$, the primitive prime divisors of $2^r+1$ ($r$ odd) occur only in the $\gamma_{-1}(\lambda)$ with $r\mid\lambda$, so $U_c(-1)=0$ forces, for every such $r$, a signed count of the runs of length $\ge r$ to vanish modulo a number of size about $2^r/r$. For $r$ between $\frac12\log_2M$ and $\log_2M$ these are roughly independent exact conditions, each of probability about $(M2^{-r})^{-1/2}$, and their product is $\exp(-c(\log M)^2)$; this matches Theorem~\ref{thm:upper} up to the factor $\log\log M$ and suggests $Z_{\zeta}(X)=X\exp(-(c+o(1))(\log\log X)^2)$. For $M\le34$ only $r\le5$ is in play, which is why the data do not see it. Likewise, Theorem~\ref{thm:upper} is effective only for astronomically large $X$: Proposition~\ref{prop:anti} is nontrivial only when $B$, and hence $2^{r_1}/r_1$, is large, and needs words of length about $B2^{r_s}r_s$.
+\end{remark}
+
+\section*{Use of AI tools}
+The results, proofs, programs and text of this note were produced by Claude Opus~5.5 (Anthropic; model identifier \texttt{claude-opus-5-5}), used through Claude Code version 2.1.354, under the direction of the author, on 24 December 2026. A draft was read by a further instance of the same model, run as an independent sub-agent and asked to act as a referee: it checked the proofs by hand, recomputed all counts with its own programs (with different primes, and for small orders in exact arithmetic and directly from the Hankel determinants modulo large primes), found that three of the computed exponents had been rounded up instead of down (corrected) and suggested several points of exposition, which were adopted. The author is responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{Sch} S.~Schubr, \emph{Zero sets of binary-digit Hankel determinants: runs, infinitude and non-automaticity at roots of unity}, Zenodo, doi:10.5281/zenodo.25519836, 22 December 2026.
+\bibitem{SU} B.~Sobolewski and M.~Ulas, \emph{Hankel determinants of weighted binary sums of digits}, arXiv:2607.09376, 2026.
+\end{thebibliography}
+\end{document}

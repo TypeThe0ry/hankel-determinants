@@ -1,0 +1,58 @@
+\documentclass[10pt]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\newcommand{\rk}{\operatorname{rk}}
+\title{Shallit's Open Problem 9: status note}
+\author{Yutian Fu, UWCSEA Dover, Singapore}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\paragraph{Problem.} Let $a=(a_m)_{m\ge0}=1223231423141232\cdots$ be the fixed point of $\sigma:1\mapsto12,\ 2\mapsto23,\ 3\mapsto14,\ 4\mapsto32$, read as integers, and $K_n(k)=(a_{k+i+j})_{0\le i,j<n}$, $H=H_n(k)=\det K_n(k)$. Shallit (BCTCS 2014, Open Problem 9) asked whether $H_n(k)\ne0$ for all $n\ge1$, $k\ge0$. The problem is open. This note records what is proved, what is computed, and which lines of attack are refuted by data.
+
+\paragraph{Reduction.} Let $J$ be the all-ones matrix and $S=S_n(k)=\mathbf 1^{\mathsf T}\operatorname{adj}(K_n(k))\mathbf 1$. Since $J$ has rank one,
+\[
+\det K_n(k)(a+c)=H+cS\qquad(c\in\mathbb Q),
+\]
+which is the Uvarov (point-mass) transformation: $H(a+c)=H\,(1+c\,K_n(1,1))$ with $K_n(1,1)=S/H$ the Christoffel--Darboux kernel at $1$. Put $t_W=-H/S$ for a window $W=(n,k)$ with $S\ne0$. Then $H\ne0$ iff $t_W\ne0$, and the integer sequence $a+c$ has a vanishing Hankel determinant at $W$ iff $c=t_W$. Row differencing gives $H=\sum_j a_{k+j}C_j$, $S=\sum_jC_j$, where $C_j$ are the signed maximal minors of the $(n-1)\times n$ Hankel block of $\Delta a$; so $t_W$ is minus a weighted mean of the window's values, with weights that do not depend on $c$.
+
+Exact computation over all distinct windows with $n\le100$ shows that $t_W\in\mathbb Z$ only for $n\le15$. The integer values that occur are
+$n=2\colon -2$; $n=3\colon -3,-2,-1$; $n=4\colon -2,-3$; $n=5\colon -3,-2,-1$; $n=6,7,8\colon -2$; $n=10\colon -6$; $n=11\colon 2$ (at $k=189$); $n=15\colon -3$. The value $0$ never occurs. $S=0$ occurs only for $n\in\{2,3,8\}$. Hence the problem is equivalent to the finite check for $n\le15$ (done) together with
+\[
+\textbf{Claim.}\quad S_n(k)\nmid H_n(k)\quad\text{for all }n\ge16,\ k\ge0,
+\]
+a statement invariant under $a\mapsto a+c$ for integer $c$ (and supported by the data for $16\le n\le100$).
+
+\paragraph{The obstruction.} For the values $(3,4,5,6)=a+2$ one has $H_{11}(189)=0$ (here $H=-32$, $S=16$). Hence any argument that is valid for all integer translates $a+c$ — in particular anything using only the combinatorics of $\sigma$, its automatic structure, number-wall identities (Desnanot--Jacobi, Lunnon's frame theorem), differences $\Delta a$, or the affine letter relations such as $a_{2i}+a_{2i+1}=5-2[a_i=1]$ — proves a false statement for $n\le 11$. A proof of the full problem must use the values $1,2,3,4$, or else prove the Claim (which is translation invariant but needs $n\ge16$ and an arithmetic input). Treating the four values as variables does not help: for $5\le n\le12$ every window determinant is an irreducible form in $(v_1,\dots,v_4)$ times a power of $v_2-v_3$, and the order-$11$ form at $k=189$ (358 terms) is irreducible, equal to $-32$ at $(1,2,3,4)$ and $0$ at $(3,4,5,6)$.
+
+\paragraph{Verified range.} $H_n(k)\ne0$ for all $k$ and all $n\le131072$, by two independently written programs (Desnanot--Jacobi condensation modulo $2^{61}-1$; a quotient--difference recursion modulo $2^{64}-59$) over the $309\,237\,645\,312$ candidate windows; a nonzero residue implies a nonzero integer. Further runs of the condensation program alone give $n\le2\,097\,152$ modulo two primes and $n\le3\,145\,728$ modulo one prime.
+
+\paragraph{Best unconditional result (rank theorem).} For every $k$: $\rk K_n(k)\ge\max(131072,\rho(n))$ with $\rho(n)\ge\frac{80560}{131135}n>0.6143\,n$ for all $n$, and $\rk K_n(k)\ge0.97480\,n$ for $n\ge2^{48}$. Consequently consecutive nonsingular orders $r<R$ satisfy $R\le2.1834\,r+1$, and $R\le1.0518\,r+O(1)$. The method compresses the Hankel form by products of tile polynomials of $\sigma$ and needs eleven linear-independence certificates (sizes $16$ to $16384$), each checked by two programs. It is invariant under $a\mapsto a+c$, so by itself it cannot give more than corank $\le1$. (Previously published: $43\rk>13n$, unrefereed, GitHub ProofRush.) Paper and supplement: \texttt{rank\_bound\_paper.pdf}.
+
+\paragraph{Refuted mechanism classes.} Each line is a test on exact data; ``window'' means all distinct factor windows of the stated orders.
+\begin{center}\small
+\begin{tabular}{@{}p{0.36\textwidth}p{0.6\textwidth}@{}}
+\toprule
+Mechanism & Evidence against\\
+\midrule
+Size: $t_W$ near $-9/4$ (letter mean) & $|t_W+9/4|>9/4$ still occurs at $70\le n<100$; $t_W>0$ in 71 of 23\,325 windows.\\
+Gap of $t_W$ around $0$ & $\min_k|t_W|$ fluctuates (0.05, 1.66, 1.61, 1.93, 1.09, 1.99, 1.67, 2.17 at $n=10,\dots,80$).\\
+Positive weights in $t_W=-\sum a_jw_j$ & negative mass of $w$ unbounded (max 176 at $n=64$); $\ge1/3$ in 15--34\% of windows.\\
+One prime $p$ with $v_p(S)>v_p(H)$ & 8--12\% of windows have no such $p<1000$, for every $n\in[16,96]$.\\
+Fixed finite prime set in denominators & 19--30\% of denominators coprime to $2,3,5,7$.\\
+Structure of $\gcd(H,S)$ & distributed as for random pairs ($p\mid\gcd$ with frequency $\approx1/p^2$; 43$^2$ occurs).\\
+Primes inherited along desubstitution & 24--30\% share no prime with any of six parent windows.\\
+Primes shared with wall neighbours & only 24--30\% share a prime $>3$ with one of eight neighbours.\\
+2-adic separation of $t=0$ and $t=2$ & $v_2(t_W)\ge1$ in 20--30\% of windows at every $n$; $t_W$ is Haar-like in $\mathbb Q_2$.\\
+Size combined with primes & outside $(-3,-2)$ (0--2.5\% of windows) a prime $<1000$ exists up to $n=48$ but not at $n=64$.\\
+M\"obius transport of $t_W$ under $\sigma$ & child $t_W$ not a function of parent $t_W$ and boundary letters (130 groups).\\
+Exact recursions for $H_n$, $Q_n(1)$ & no finite-state rule for J-fraction coefficients; no multiplicative relation under $n\mapsto2n$ (PSLQ, $n\le79$).\\
+Propagation of zeros (other value vectors) & zeros isolated, at orders 8--9, 11, 16--17; none has a half-order parent zero.\\
+$(1,2,3,4)$ special among value vectors & 28\% of 3\,254 small integer vectors have no zero for $n\le20$, $k<200$; no congruence rule.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What is missing.} An arithmetic mechanism that forces $S_n(k)\nmid H_n(k)$ for $n\ge16$, or any use of the specific values $1,2,3,4$ that does not survive translation. None of the tests above finds a candidate. No literature result controls $H/S$ (equivalently the Christoffel function $1/K_n(1,1)$ of an integer moment sequence) arithmetically; the Uvarov/Geronimus literature gives identities valid for every $c$, and Hankel continued-fraction methods need explicit or periodic H-fractions, which this sequence does not have.
+
+\end{document}

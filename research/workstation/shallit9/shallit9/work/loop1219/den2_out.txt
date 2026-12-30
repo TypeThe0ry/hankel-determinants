@@ -1,0 +1,16 @@
+70 882 log10 min den 31.5
+76 942 log10 min den 35.8
+82 1002 log10 min den 39.9
+88 1062 log10 min den 40.8
+94 1122 log10 min den 44.6
+100 1182 log10 min den 52.3
+106 1242 log10 min den 56.9
+112 1302 log10 min den 59.6
+118 1362 log10 min den 65.2
+124 1572 log10 min den 67.5
+130 1674 log10 min den 68.2
+136 1734 log10 min den 75.6
+142 1794 log10 min den 80.9
+148 1854 log10 min den 83.5
+154 1914 log10 min den 85.3
+160 1974 log10 min den 85.3

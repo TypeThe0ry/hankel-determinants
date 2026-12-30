@@ -1,0 +1,17 @@
+rho'=2 formula OK
+rho'=2 r'+1 OK
+rho'=1 formula OK
+rho'=0 mu=2 OK
+rho'=0 mu=1 OK
+3p+2 rho'=1 mu=1 OK
+3p+2 rho'=1 mu=2 OK
+3p+2 rho'=0 mu=1 OK
+3p+2 rho'=0 mu=2 OK
+den rho'=1 OK
+den rho'=0 OK
+f2 identity OK
+f1 identity OK
+min f2+2den/2 on box: 8.0  min f1+4den/2: 7.0
+min tau^2(8-3tau)+17tau+7 on [0,3]: 7.0
+27/8 / (2*99/49) = 147/176 0.8352272727272727
+ALL OK

@@ -1,0 +1,81 @@
+==== b=6 a=3
+rho 0 
+  tau = 6*t0*(-d0 + 2*t0)*(d0**2 - d0*t0 + t0**2)*(d0**2 + 3*d0*t0 + 3*t0**2) 
+  C   = -(-d0 + 2*t0)*(d0**2 - d0*t0 + t0**2)*(d0**2 + 3*d0*t0 + 3*t0**2) 
+  x_new = x/6 
+  increment = -(x**4 - 2*x**2 + 2*x + 1)/((x - 2)*(x**2 - x + 1)*(x**2 + 3*x + 3))
+rho 1 
+  tau = -(-d0*t1 + d1*t0)*(-d0**4 - 9*d0**2*t0**2 + 2*d0*t0**3 + 9*t0**4) 
+  C   = -(-d0 + 2*t0)*(d0**2 - d0*t0 + t0**2)*(d0**2 + 3*d0*t0 + 3*t0**2) 
+  x_new = (2*x**3 - 2*x + 1)/(x**4 + 9*x**2 - 2*x - 9) 
+  increment = -(x**4 - 2*x**2 + 2*x + 1)/((x - 2)*(x**2 - x + 1)*(x**2 + 3*x + 3))
+rho 2 
+  tau = -(-d0*t1 + d1*t0)**2*(d0**2 + 4*d0*t0 + 10*t0**2) 
+  C   = t0*(3*d0**2 + t0**2)*(-d0*t1 + d1*t0) 
+  x_new = (2*x - 1)/(x**2 + 4*x + 10) 
+  increment = x/(3*x**2 + 1)
+rho 3 
+  tau = -6*(-d0*t1 + d1*t0)**3 
+  C   = (-d0 + 4*t0)*(-d0*t1 + d1*t0)**2 
+  x_new = 1/6 
+  increment = -1/(x - 4)
+rho 4 
+  tau = (-d0*t1 + d1*t0)**2*(d1**2 + 4*d1*t1 + 10*t1**2) 
+  C   = (-d1 + 4*t1)*(-d0*t1 + d1*t0)**2 
+  x_new = (2*y - 1)/(y**2 + 4*y + 10) 
+  increment = -1/(y - 4)
+rho 5 
+  tau = -(-d0*t1 + d1*t0)*(-d1**4 - 9*d1**2*t1**2 + 2*d1*t1**3 + 9*t1**4) 
+  C   = -t1*(3*d1**2 + t1**2)*(-d0*t1 + d1*t0) 
+  x_new = (2*y**3 - 2*y + 1)/(y**4 + 9*y**2 - 2*y - 9) 
+  increment = y/(3*y**2 + 1)
+  map x/6 : image of I =[-0.08333,0.02778] (critical points in I: 0) inside I: True
+  map (2*x**3 - 2*x + 1)/(x**4 + 9*x**2 - 2*x - 9) : image of I =[-0.3077,-0.07442] (critical points in I: 0) inside I: True
+  map (2*x - 1)/(x**2 + 4*x + 10) : image of I =[-0.2424,-0.06234] (critical points in I: 0) inside I: True
+  constant 1/6 in I: True
+==== b=8 a=5
+rho 0 
+  tau = -8*t0*(-d0 + 2*t0)*(d0**2 + 2*d0*t0 + 2*t0**2)*(d0**4 + 2*d0**2*t0**2 - 4*d0*t0**3 + 2*t0**4) 
+  C   = (-d0 + 2*t0)*(d0**2 + 2*d0*t0 + 2*t0**2)*(d0**4 + 2*d0**2*t0**2 - 4*d0*t0**3 + 2*t0**4) 
+  x_new = x/8 
+  increment = -(2*x**5 - 6*x**2 + 2*x + 1)/((x - 2)*(x**2 + 2*x + 2)*(x**4 + 2*x**2 - 4*x + 2))
+rho 1 
+  tau = (-d0*t1 + d1*t0)*(-d0**6 - 16*d0**3*t0**3 + 2*d0**2*t0**4 - 8*d0*t0**5 + 20*t0**6) 
+  C   = (-d0 + 2*t0)*(d0**2 + 2*d0*t0 + 2*t0**2)*(d0**4 + 2*d0**2*t0**2 - 4*d0*t0**3 + 2*t0**4) 
+  x_new = (3*x**4 + x**2 - 4*x + 1)/(x**6 + 16*x**3 - 2*x**2 + 8*x - 20) 
+  increment = -(2*x**5 - 6*x**2 + 2*x + 1)/((x - 2)*(x**2 + 2*x + 2)*(x**4 + 2*x**2 - 4*x + 2))
+rho 2 
+  tau = t0*(-d0*t1 + d1*t0)**2*(4*d0**3 + 5*d0**2*t0 - 8*d0*t0**2 + 21*t0**3) 
+  C   = -t0*(d0 + t0)*(-d0*t1 + d1*t0)*(d0**3 + 3*d0**2*t0 - 3*d0*t0**2 + t0**3) 
+  x_new = -(x**2 - 4*x + 1)/(4*x**3 + 5*x**2 - 8*x + 21) 
+  increment = -x*(2*x - 1)/((x + 1)*(x**3 + 3*x**2 - 3*x + 1))
+rho 3 
+  tau = t0*(-4*d0 + 15*t0)*(-d0*t1 + d1*t0)**3 
+  C   = -6*t0**2*(-d0 + t0)*(-d0*t1 + d1*t0)**2 
+  x_new = -1/(4*x - 15) 
+  increment = -1/(6*(x - 1))
+rho 4 
+  tau = -(-d0*t1 + d1*t0)**4 
+  C   = t0*(-d0*t1 + d1*t0)**3 
+  x_new = 0 
+  increment = 0
+rho 5 
+  tau = -t1*(-4*d1 + 15*t1)*(-d0*t1 + d1*t0)**3 
+  C   = t1*(-d0*t1 + d1*t0)**3 
+  x_new = -1/(4*y - 15) 
+  increment = 0
+rho 6 
+  tau = t1*(-d0*t1 + d1*t0)**2*(4*d1**3 + 5*d1**2*t1 - 8*d1*t1**2 + 21*t1**3) 
+  C   = 6*t1**2*(-d1 + t1)*(-d0*t1 + d1*t0)**2 
+  x_new = -(y**2 - 4*y + 1)/(4*y**3 + 5*y**2 - 8*y + 21) 
+  increment = -1/(6*(y - 1))
+rho 7 
+  tau = -(-d0*t1 + d1*t0)*(-d1**6 - 16*d1**3*t1**3 + 2*d1**2*t1**4 - 8*d1*t1**5 + 20*t1**6) 
+  C   = -t1*(d1 + t1)*(-d0*t1 + d1*t0)*(d1**3 + 3*d1**2*t1 - 3*d1*t1**2 + t1**3) 
+  x_new = (3*y**4 + y**2 - 4*y + 1)/(y**6 + 16*y**3 - 2*y**2 + 8*y - 20) 
+  increment = -y*(2*y - 1)/((y + 1)*(y**3 + 3*y**2 - 3*y + 1))
+  constant 0 in I: True
+  map (3*x**4 + x**2 - 4*x + 1)/(x**6 + 16*x**3 - 2*x**2 + 8*x - 20) : image of I =[-0.06769,-0.03178] (critical points in I: 0) inside I: True
+  map -(x**2 - 4*x + 1)/(4*x**3 + 5*x**2 - 8*x + 21) : image of I =[-0.06454,-0.03012] (critical points in I: 0) inside I: True
+  map -1/(4*x - 15) : image of I =[0.06493,0.06849] (critical points in I: 0) inside I: True
+  map x/8 : image of I =[-0.01250,0.01250] (critical points in I: 0) inside I: True

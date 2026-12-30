@@ -1,0 +1,556 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\emergencystretch=4em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sS}{\mathcal S}
+\title[Hankel determinants of the base-$b$ sum of digits]{The vanishing pattern of Hankel determinants\\ of the base-$b$ sum of digits}
+\author{Yutian Fu}
+\address{UWCSEA Dover, Singapore}
+\date{19 December 2026 (draft)}
+\subjclass[2020]{Primary 11A63; Secondary 11C20, 15A15, 11B85}
+\keywords{sum of digits, Hankel determinant, $b$-adic valuation, automatic sequence}
+\begin{document}
+\begin{abstract}
+Let $b\ge 3$ and let $s_b(m)$ be the sum of the base-$b$ digits of $m$. We determine exactly when the Hankel determinant $\det[s_b(i+j)]_{0\le i,j<n}$ vanishes: for $n\ge1$ it is nonzero if and only if $n\ge2$ and $n\in\{d,d+1,d+2\}$ for an integer $d$ all of whose base-$b$ digits are $0$ or $b-1$. Moreover the corank of the matrix equals the distance from $n$ to this set. This is a step towards the problem of Sobolewski and Ulas of extending their results on binary digit sums to base $b$: it settles the vanishing question for the unweighted sequence, and we show that for arbitrary weights the determinants vanish outside the same set and evaluate them, up to sign, inside it. The proof reduces a matrix of size $n$ to matrices of size about $n/b$ and is elementary. As a by-product we obtain the analogous statement for the Hankel matrices of $1+\nu_b(m)$, where $\nu_b$ is the $b$-adic valuation. The same reduction, now with a norm form of $\mathbb Z[e^{2\pi i/3}]$, shows that the Hankel determinant of order $n$ of the sequence counting the digit $2$ in ternary expansions vanishes if and only if $2n-1$ is a power of $3$, and that the one for the digit $1$ is nonzero for all $n\ge2$.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}
+For an integer $b\ge2$ let $s_b(m)$ denote the sum of the digits of $m$ in base $b$, and put
+\[ H_n=\bigl[s_b(i+j)\bigr]_{0\le i,j<n}. \]
+For $b=2$ Sobolewski and Ulas~\cite{SU} proved a recursion for $\det H_n$, which implies $\det H_n\ne0$ for all $n\ge2$, and they posed the problem (\cite[Problem 6.7]{SU}) of extending their results to weighted sum-of-digits functions in base $b$. We determine where the Hankel determinants of the unweighted base-$b$ sequence vanish, and show that for arbitrary weights they vanish at least there (Theorem~\ref{weighted}); the nonzero determinants are evaluated, up to sign, in Theorem~\ref{values}. For $b\ge3$ the behaviour is different: most of the determinants vanish.
+
+Let $\cD=\cD_b$ be the set of non-negative integers all of whose base-$b$ digits lie in $\{0,b-1\}$; thus $0\in\cD$, and $bq+\rho\in\cD$ if and only if $q\in\cD$ and $\rho\in\{0,b-1\}$.
+
+\begin{theorem}\label{main}
+Let $b\ge3$ and $n\ge0$. Then $\det H_n\ne0$ if and only if $n\ne1$ and $n\in\cD\cup(\cD+1)\cup(\cD+2)$.
+\end{theorem}
+\begin{corollary}\label{corank}
+Let $b\ge3$ and let $\mathcal N=(\cD\cup(\cD+1)\cup(\cD+2))\setminus\{1\}$. For every $n\ge0$ the corank $n-\operatorname{rank}H_n$ equals $\min_{m\in\mathcal N}|n-m|$.
+\end{corollary}
+For $b=3$ the nonsingular sizes are $0,2,3,4,\ 6,\dots,10,\ 18,\dots,22,\ 24,\dots,28,\ 54,\dots$; for $b=4$ they are $0,\ 2,\dots,5,\ 12,\dots,17,\ 48,\dots,53,\ 60,\dots,65,\dots$. The set $\mathcal N$ is $b$-automatic, and it has density zero.
+
+Let $\nu=\nu_b$ be the $b$-adic valuation and $w(m)=1+\nu_b(m)$ for $m\ge1$.
+\begin{theorem}\label{val}
+Let $b\ge3$, $n\ge0$ and $c>0$. Then $\det\bigl[c+\nu_b(i+j+1)\bigr]_{0\le i,j<n}\ne0$ if and only if $n\in\cD\cup(\cD+1)$.
+\end{theorem}
+
+For a sequence of weights $\mathbf w=(w_j)_{j\ge0}$ in a field $K$ let $s_{\mathbf w}(m)=\sum_j\varepsilon_jw_j$, where $m=\sum_j\varepsilon_jb^j$ with digits $0\le\varepsilon_j<b$, and $H_n(\mathbf w)=[s_{\mathbf w}(i+j)]_{0\le i,j<n}$.
+\begin{theorem}\label{weighted}
+Let $b\ge3$ and let $\mathcal N$ be as in Corollary~\ref{corank}. For every sequence of weights and every $n\notin\mathcal N$ we have $\det H_n(\mathbf w)=0$; more precisely the corank of $H_n(\mathbf w)$ is at least $\min_{m\in\mathcal N}|n-m|$. If the weights are algebraically independent over $\mathbb Q$, then $\det H_n(\mathbf w)\ne0$ exactly for $n\in\mathcal N$, and the corank equals this distance.
+\end{theorem}
+
+\subsection*{A digit-counting sequence} The method is not limited to sums of digits. In Section~\ref{sec:digit2} we prove, for the number $\gamma(m)$ of digits $2$ in the ternary expansion of $m$, that $\det[\gamma(i+j)]_{0\le i,j<n}=0$ if and only if $2n-1$ is a power of $3$ (Theorem~\ref{T:thmmain}); this is an instance of \cite[Problem~6.9]{SU}. Here the reduction leads to a norm form of $\mathbb Z[e^{2\pi i/3}]$. For the digit $1$ in base $3$ the determinants are nonzero for all $n\ge2$ (Theorem~\ref{T:thmone}). For these two statements a web search on 19 December 2026 found no earlier source, and we cannot exclude that they are known. Hankel determinants of related automatic sequences have been studied modulo primes: see \cite{WW} for the Cantor sequence modulo $3$ and \cite{HH} for $\pm1$-valued automatic sequences, including parities of digit counts, modulo $2$.
+
+\subsection*{Strategy} Split the indices $i<n$ into classes according to $i\bmod b$. The identity
+\begin{equation}\label{key}
+s_b(bi'+r+bj'+r')=s_b(i'+j')+r+r'-(b-1)\,[r+r'\ge b]\,w(i'+j'+1)\qquad(0\le r,r'<b)
+\end{equation}
+shows that after subtracting neighbouring classes $H_n$ becomes a copy of $H_{\lceil n/b\rceil}$ bordered by rank-one blocks and by a block-permutation matrix built from the matrices $[w(i+j+1)]$ (Proposition~\ref{redH}). The latter matrices satisfy a closed system of recursions of the same kind (Proposition~\ref{Wsys}). The only place where a cancellation between two nonzero terms could occur is controlled by a positivity argument: the ratio $\det H_n/(\one^{T}\adj(H_n)\one)$ only increases along the recursion.
+
+\subsection*{Relation to earlier work} The case $b=2$ is due to Sobolewski and Ulas~\cite{SU}; their recursion removes the leading binary digit, whereas the reduction here removes the last digit. We did not find Theorems~\ref{main} and~\ref{val} in the literature (web and repository searches on 19 December 2026); we cannot exclude that they are known. For $b=2$, Hankel matrices of the period-doubling sequence, which is $\nu_2$ modulo $2$, were studied by Fokkink, Kraaikamp and Shallit~\cite{FKS}. Corollary~\ref{corank} follows from Theorem~\ref{main} by a classical fact on ranks of Hankel matrices, see Lemma~\ref{rank} and \cite{Iohvidov}.
+
+\section{Preliminaries}
+Throughout, $b\ge3$, $U$ denotes an all-ones matrix and $\one$ an all-ones vector of the appropriate size, and $[P]$ is $1$ if $P$ holds and $0$ otherwise. For $k,l\ge0$ let
+\begin{gather*} W_{k\times l}=\bigl[w(i+j+1)\bigr]_{0\le i<k,\,0\le j<l},\qquad W_k=W_{k\times k},\\ N_k=\bigl[\nu(i+j+1)\bigr]_{0\le i,j<k}=W_k-U. \end{gather*}
+\begin{lemma}\label{digits}
+Let $i',j'\ge0$ and $0\le r,r'<b$. Then \eqref{key} holds, and
+\[ \nu\bigl(b(i'+j')+r+r'+1\bigr)=[r+r'=b-1]\;w(i'+j'+1). \]
+\end{lemma}
+\begin{proof}
+Since $1\le r+r'+1\le 2b-1$, the number $b(i'+j')+r+r'+1$ is divisible by $b$ only if $r+r'=b-1$, and then it equals $b(i'+j'+1)$. For \eqref{key} write $r+r'=cb+t$ with $c\in\{0,1\}$, $0\le t<b$; then $s_b(bi'+r+bj'+r')=s_b(i'+j'+c)+t$. As $s_b(m+1)=s_b(m)+1-(b-1)\nu(m+1)=s_b(m)+b-(b-1)w(m+1)$, the case $c=1$ gives $s_b(i'+j')+b-(b-1)w(i'+j'+1)+r+r'-b$.
+\end{proof}
+\begin{lemma}\label{la}
+\textup{(i)} For a square matrix $A$ and a scalar $c$, $\det(A+cU)=\det A+c\,\one^{T}\adj(A)\one$.\\
+\textup{(ii)} If $A=A_1\oplus A_2$ then $\adj A=\det(A_2)\adj(A_1)\oplus\det(A_1)\adj(A_2)$.\\
+\textup{(iii)} Let $R$ be a $(k+1)\times k$ matrix and $B=\begin{psmallmatrix}0&R\\ R^{T}&0\end{psmallmatrix}$, of size $2k+1$. Then $\det B=0$ and $\adj B=\pm\,(xx^{T}\oplus 0)$, where $x_i=(-1)^i\det R_{(i)}$ and $R_{(i)}$ is $R$ without row $i$. Moreover $\one^{T}x=\pm\det[\,R\mid\one\,]$.\\
+\textup{(iv)} Let $H,Z$ be square, and let $u,v$ be vectors of the size of $Z$. Then
+\begin{align*}
+\det\begin{pmatrix}H&\one v^{T}\\ u\one^{T}&Z\end{pmatrix}&=\det Z\det H-(v^{T}\adj(Z)u)\,(\one^{T}\adj(H)\one),\\
+\det\begin{pmatrix}H&\one v^{T}&\one\\ u\one^{T}&Z&0\\ \one^{T}&0&0\end{pmatrix}&=\det Z\cdot\det\begin{pmatrix}H&\one\\ \one^{T}&0\end{pmatrix}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+(i) and (ii) are standard. (iii) The first $k+1$ rows of $B$ are supported on $k$ columns, so $\det B=0$. Deleting row $i$ and column $i'$, both among the first $k+1$, leaves $\begin{psmallmatrix}0&R_{(i)}\\ R_{(i')}^{T}&0\end{psmallmatrix}$ with determinant $(-1)^k\det R_{(i)}\det R_{(i')}$. If the deleted row is among the last $k$, the first $k+1$ rows of the remaining matrix are supported on at most $k$ columns; if the deleted column is among the last $k$, the remaining rows among the first $k+1$, at least $k$ of them, are supported on $k-1$ columns. In both cases the minor vanishes. The last claim is the expansion of $\det[R\mid\one]$ along the last column. (iv) Both sides are polynomials in the entries, so we may assume $Z$ invertible. Taking the Schur complement of $Z$ gives $\det Z\det(H-\kappa U)$ with $\kappa=v^{T}Z^{-1}u$ in the first case, and (i) applies. In the second case the Schur complement is $\begin{psmallmatrix}H-\kappa U&\one\\ \one^{T}&0\end{psmallmatrix}$, whose determinant does not depend on $\kappa$.
+\end{proof}
+Recall that $\one^{T}\adj(H)\one=-\det\begin{psmallmatrix}H&\one\\ \one^{T}&0\end{psmallmatrix}$.
+
+\begin{lemma}\label{rank}
+Let $(h_m)_{m\ge0}$ be a sequence in a field, $H_n=[h_{i+j}]_{i,j<n}$, and let $\mathcal N$ be the set of $n\ge0$ with $\det H_n\ne0$. Then $n-\operatorname{rank}H_n=\min_{m\in\mathcal N}|n-m|$ for all $n$.
+\end{lemma}
+\begin{proof}
+This is classical (see \cite{Iohvidov}); we include a proof. Let $n_0\in\mathcal N$, let $L$ be the linear functional on polynomials with $L(x^m)=h_m$, and let $P$ be the monic polynomial of degree $n_0$ with $L(Px^m)=0$ for $m<n_0$. Put $\mu_m=L(Px^{n_0+m})$ and let $t$ be minimal with $\mu_t\ne0$ ($t=\infty$ if there is none). For $i\le t$ the polynomial $x^iP$ is orthogonal to all polynomials of degree less than $n_0$: indeed $L(x^iP\cdot x^m)=\mu_{i+m-n_0}$ if $i+m\ge n_0$ and $0$ otherwise, and $i+m-n_0<t$ for $m<n_0$. Hence, for $T\le t+1$, in the basis $1,\dots,x^{n_0-1},P,xP,\dots,x^{T-1}P$ the form $L(fg)$ on polynomials of degree less than $n_0+T$ has the Gram matrix $H_{n_0}\oplus\Gamma_T$ with $\Gamma_T=[L(x^iP\cdot x^jP)]_{i,j<T}$, and this basis is related to the monomials by a unitriangular matrix. Since $x^jP$ is monic of degree $n_0+j$, the entry $L(x^iP\cdot x^jP)$ is $\mu_{i+j}$ plus a combination of $\mu_l$ with $l<i+j$; so $\Gamma_T$ has zero entries for $i+j<t$ and the nonzero entry $\mu_t$ for $i+j=t$, and its rank is $\max(0,2T-t-1)$. Thus the next element of $\mathcal N$ after $n_0$ is $n_0+t+1$, and for $0\le T\le t+1$ the corank of $H_{n_0+T}$ is $\min(T,t+1-T)$. Since $0\in\mathcal N$, this covers all $n$.
+\end{proof}
+
+\section{The valuation matrices}\label{sec:val}
+For $n\ge0$ define
+\begin{gather*} D_n(c)=\det(N_n+cU),\qquad D_n=D_n(1)=\det W_n,\\ S_n=\one^{T}\adj(W_n)\one,\qquad G_n=\det\bigl[\,W_{(n+1)\times n}\mid\one\,\bigr], \end{gather*}
+so that $D_n(c)=D_n+(c-1)S_n$ by Lemma~\ref{la}(i), $D_0(c)=1$ and $G_0=1$.
+\begin{proposition}\label{Wsys}
+Let $n=bq+\rho$ with $0\le\rho<b$. Up to sign, where the sign does not depend on $c$,
+\begin{align*}
+D_{bq}(c)&=D_q^{\,b-1}\,D_q(1+bc), & G_{bq}&=D_q^{\,b-1}G_q,\\
+D_{bq+1}(c)&=c\,D_q^{\,b-2}G_q^2, & G_{bq+b-1}&=D_{q+1}^{\,b-1}G_q,\\
+D_{bq+b-1}(c)&=c\,D_{q+1}^{\,b-2}G_q^2,
+\end{align*}
+and $D_n(c)=0$ for $2\le\rho\le b-2$, $G_n=0$ for $1\le\rho\le b-2$.
+\end{proposition}
+\begin{proof}
+Order the indices $i<n$ by the residue $r=i\bmod b$ and then by $i'=\lfloor i/b\rfloor$; class $r$ has $n_r=q+[r<\rho]$ elements. By Lemma~\ref{digits} the block of $N_n$ in row class $r$ and column class $r'$ is $W_{n_r\times n_{r'}}$ if $r+r'=b-1$ and zero otherwise. So $N_n$ is the direct sum, over the pairs $\{r,b-1-r\}$, of $\begin{psmallmatrix}0&W_{n_r\times n_{b-1-r}}\\ W_{n_{b-1-r}\times n_r}&0\end{psmallmatrix}$ (and of $W_{n_r}$ if $2r=b-1$).
+
+$\rho=0$. All blocks are $W_q$, so $N_{bq}=\Pi\otimes W_q$ with a permutation matrix $\Pi$ of size $b$. For invertible $W_q$, $\det(\Pi\otimes W_q+cU)=\det(\Pi\otimes W_q)\,(1+c\,b\,\one^{T}W_q^{-1}\one)=\pm D_q^{\,b-1}(D_q+bcS_q)$, and $D_q+bcS_q$ is the value $D_q(1+bc)$ of the function $D_q(\cdot)$ at $1+bc$. Both sides are polynomials in the entries of $W_q$, so the identity holds in all cases.
+
+$\rho=1$. Only class $0$ has $q+1$ elements. The pair $\{0,b-1\}$ gives $B$ as in Lemma~\ref{la}(iii) with $R=W_{(q+1)\times q}$, and the classes $1,\dots,b-2$ give a block $C$ with $\det C=\pm D_q^{\,b-2}$. By Lemma~\ref{la}, $\det N_n=0$ and $\one^{T}\adj(N_n)\one=\det C\cdot\one^{T}\adj(B)\one=\pm D_q^{\,b-2}G_q^2$.
+
+$\rho=b-1$. Classes $0,\dots,b-2$ have $q+1$ elements and class $b-1$ has $q$. Again the pair $\{0,b-1\}$ gives $B$ with $R=W_{(q+1)\times q}$, and the remaining classes give $\det C=\pm D_{q+1}^{\,b-2}$.
+
+$2\le\rho\le b-2$. Then $n_0=n_1=q+1$ and $n_{b-2}=n_{b-1}=q$, so the two distinct pairs $\{0,b-1\}$ and $\{1,b-2\}$ both give singular blocks; hence $N_n$ has corank at least $2$ and $\det(N_n+cU)=0$.
+
+For $G_n$ we have $G_n=\det[\,N_{(n+1)\times n}\mid\one\,]$ with $N_{(n+1)\times n}=[\nu(i+j+1)]_{i\le n,j<n}$. Row class $r$ has $q+[r\le\rho]$ elements and is coupled to column class $b-1-r$. If $1\le\rho\le b-2$, the $q+1$ columns of class $0$ are supported on the $q$ rows of class $b-1$, so $G_n=0$. If $\rho=0$, row class $0$ and column class $b-1$ form $R=W_{(q+1)\times q}$, the other classes form a square block $C$ with $\det C=\pm D_q^{\,b-1}$ whose columns vanish outside the rows of $C$; the Laplace expansion along these columns gives $G_n=\pm\det C\cdot\det[R\mid\one]$. The case $\rho=b-1$ is the same with $W_{q+1}$ in place of $W_q$.
+\end{proof}
+\begin{corollary}\label{Wsets}
+\textup{(i)} $G_n\ne0$ if and only if $n\in\cD$. \textup{(ii)} For $c>0$, $D_n(c)\ne0$ if and only if $n\in\cD\cup(\cD+1)$. \textup{(iii)} For $n\in\cD\cup(\cD+1)$, $n\ge1$, the number $\sigma_n=S_n/D_n=\one^{T}W_n^{-1}\one$ equals $(b-1)b^k/(b^{k+1}-1)$ with $k=\nu_b(n)$; in particular $\sigma_n>0$.
+\end{corollary}
+\begin{proof}
+We use induction on $n$, the case $n=0$ being clear, and the following facts, valid because $b\ge3$: $bq\in\cD\cup(\cD+1)$ iff $q\in\cD\cup(\cD+1)$; $bq+1\in\cD\cup(\cD+1)$ iff $q\in\cD$; $bq+b-1\in\cD\cup(\cD+1)$ iff $q\in\cD$; and no $n$ with residue $2\le\rho\le b-2$ lies in $\cD\cup(\cD+1)$. (i) follows from the recursion for $G$ and (ii) for smaller indices. For (ii) with $\rho=0$ note that $1+bc>0$; for $\rho=1$ and $\rho=b-1$ the conditions $G_q\ne0$, i.e.\ $q\in\cD$, imply $D_q\ne0$ and $D_{q+1}\ne0$. (iii) If $\rho\in\{1,b-1\}$ then $D_n(c)$ is a multiple of $c$, so $D_n(0)=0$ and $S_n=D_n$, i.e.\ $\sigma_n=1$. If $\rho=0$, comparing coefficients in $D_{bq}(c)=\pm D_q^{\,b-1}(D_q+bcS_q)$ gives $\sigma_{bq}=b\sigma_q/(1+b\sigma_q)$, that is, $1/\sigma_{bq}=1+1/(b\sigma_q)$.
+\end{proof}
+Theorem~\ref{val} is Corollary~\ref{Wsets}(ii).
+
+\section{The digit-sum matrices}
+Let $\sS(n)=\one^{T}\adj(H_n)\one$; thus $\sS(0)=0$ and $\sS(1)=1$.
+\begin{proposition}\label{redH}
+Let $n=bq+\rho\ge1$ with $0\le\rho<b$ and $n_0=\lceil n/b\rceil$. Up to a nonzero factor of the form $\pm(b-1)^{e}$ in each formula:
+\begin{enumerate}
+\item if $\rho\in\{0,1\}$ then $\sS(n)=D_q^{\,b-1}\sS(n_0)$ and $2\det H_n=D_q^{\,b-2}\bigl(2D_q\det H_{n_0}+b\,S_q\,\sS(n_0)\bigr)$, where for $D_q\ne0$ the two formulas have the same factor (for $D_q=0$ all four quantities in them vanish);
+\item if $\rho=2\le b-2$ then $\sS(n)=0$ and $\det H_n=D_q^{\,b-3}G_q^2\,\sS(q+1)$;
+\item if $\rho=b-1$ then $\sS(n)=0$ and $\det H_n=D_{q+1}^{\,b-3}G_q^2\,\sS(q+1)$;
+\item if $3\le\rho\le b-2$ then $\sS(n)=0$ and $\det H_n=0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Write $i=bi'+r$, $j=bj'+r'$; class $r$ has $n_r=q+[r<\rho]$ elements, and $n_0\ge n_1\ge\dots\ge n_{b-1}$. Apply the following operations to $H_n$. First, for $r=b-1,\dots,1$ subtract row $bi'+r-1$ from row $bi'+r$. By \eqref{key} the rows of class $0$ are unchanged and a row of class $r\ge1$ gets the entries $1-(b-1)[r+r'=b]\,w(i'+j'+1)$. Second, do the same with columns: the entries in row class $0$ become $s_b(i'+j')$ for $r'=0$ and $1$ for $r'\ge1$, and those in row class $r\ge1$ become $1$ for $r'=0$ and $-(b-1)\bigl([r'=b-r]-[r'=b-r+1]\bigr)w(i'+j'+1)$ for $r'\ge1$. Third, for $r'=2,\dots,b-1$ in this order add column $bj'+r'-1$ to column $bj'+r'$. Then column class $r'\ge1$ has the entries $r'$ in row class $0$ and $-(b-1)[r+r'=b]\,w(i'+j'+1)$ in row class $r\ge1$. After putting class $0$ first we get
+\[ \det H_n=\det\begin{pmatrix}H_{n_0}&\one v^{T}\\ \one\one^{T}&Z\end{pmatrix},\]
+where $v$ has the entry $r'$ at the positions of class $r'$, and the block of $Z$ in row class $r$ and column class $r'$ ($1\le r,r'\le b-1$) is $-(b-1)W_{n_r\times n_{r'}}$ if $r+r'=b$ and zero otherwise. The same operations applied to $\begin{psmallmatrix}H_n&\one\\ \one^{T}&0\end{psmallmatrix}$ turn the border into the indicator vector of class $0$. Hence, by Lemma~\ref{la}(iv),
+\begin{equation}\label{rec}
+\det H_n=\det Z\det H_{n_0}-\bigl(v^{T}\adj(Z)\one\bigr)\sS(n_0),\qquad \sS(n)=\det Z\cdot\sS(n_0).
+\end{equation}
+Let $Z=-(b-1)Z_0$ and let $m=n-n_0$ be the size of $Z$. The matrix $Z_0$ is a direct sum over the pairs $\{r,b-r\}$, $1\le r\le b-1$.
+
+(1) Here $n_r=q$ for all $r\ge1$, so $Z_0=\Pi\otimes W_q$ with a symmetric permutation matrix $\Pi$ of size $b-1$, and $v=(1,\dots,b-1)^{T}\otimes\one$. If $D_q\ne0$ then $v^{T}Z^{-1}\one=-\frac{1}{b-1}\sum_{r'=1}^{b-1}r'\,\sigma_q=-\frac b2\sigma_q$, and \eqref{rec} gives the claim with the common factor $\det Z/D_q^{\,b-1}=\pm(b-1)^m$. If $D_q=0$ then $Z_0$ has corank at least $b-1\ge2$, so $\det Z=0$ and $\adj Z=0$, in agreement with the formulas.
+
+(2), (3) Here $n_1=q+1$ and $n_{b-1}=q$, so the pair $\{1,b-1\}$ gives a block $B$ as in Lemma~\ref{la}(iii) with $R=W_{(q+1)\times q}$, where the first $q+1$ rows and columns are those of class $1$. The classes $2,\dots,b-2$ all have $q$ elements in case (2) and $q+1$ elements in case (3), and give a block $C$ with $\det C=\pm D_q^{\,b-3}$, respectively $\pm D_{q+1}^{\,b-3}$. So $\det Z=0$, and since $v=\one$ on class $1$, Lemma~\ref{la}(ii),(iii) give $v^{T}\adj(Z)\one=\pm(b-1)^{m-1}\det C\cdot G_q^2$. Now use \eqref{rec} with $n_0=q+1$.
+
+(4) Now $n_1=n_2=q+1$ and $n_{b-2}=n_{b-1}=q$, and $\{1,b-1\}\ne\{2,b-2\}$ because this case occurs only for $b\ge5$. Two blocks of $Z_0$ are singular, so $\det Z=0$ and $\adj Z=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $\mathcal N=(\cD\cup(\cD+1)\cup(\cD+2))\setminus\{1\}$. We prove by induction on $n$:
+\begin{itemize}
+\item[(A)] $\sS(n)\ne0$ if and only if $n\in\cD+1$;
+\item[(B)] $\det H_n\ne0$ if and only if $n\in\mathcal N$;
+\item[(C)] if $n\in\cD+1$ then $\eta_n:=\det H_n/\sS(n)\ge0$, with equality only for $n=1$.
+\end{itemize}
+For $n\le1$ this is clear ($\det H_0=1$, $\sS(0)=0$, $H_1=[0]$, $\sS(1)=1$). Let $n=bq+\rho\ge2$; then $n_0<n$. We shall use that $\cD\cap(\cD+1)=\emptyset$ and the following memberships, which hold because the digits $1$, $b-2$ and, for $b\ge4$, $2$ and $b-3$ are not in $\{0,b-1\}$:
+\[ bq\in\cD+1\iff q\in\cD+1,\qquad bq+1\in\cD+1\iff q\in\cD,\qquad bq+\rho\notin\cD+1\ (\rho\ge2), \]
+\[ bq\in\mathcal N\iff q\in\cD\cup(\cD+1);\qquad bq+1\in\mathcal N\iff q\in\cD\cup(\cD+1)\quad(q\ge1); \]
+\[ bq+2\in\mathcal N\iff q\in\cD\ \ (b\ge4);\qquad bq+b-1\in\mathcal N\iff q\in\cD; \]
+\[ bq+\rho\notin\mathcal N\ \ (3\le\rho\le b-2). \]
+
+\emph{Case $\rho=0$} ($q\ge1$, $n_0=q$). By Proposition~\ref{redH}(1) and Corollary~\ref{Wsets}, $\sS(n)\ne0$ iff $q\in\cD\cup(\cD+1)$ and $q\in\cD+1$, which is (A). If $q\notin\cD\cup(\cD+1)$ then $D_q=0$ and $\det H_n=0$. If $q\in\cD$, then $q\ge2$, $\sS(q)=0$ by (A), and $\det H_n$ is a nonzero multiple of $D_q^{\,b-1}\det H_q$, which is nonzero by (B). If $q\in\cD+1$, then $\det H_n$ is a nonzero multiple of $D_q^{\,b-1}\sS(q)\bigl(\eta_q+\tfrac b2\sigma_q\bigr)$, and $\eta_q\ge0$, $\sigma_q>0$; this proves (B), and (C) follows from $\eta_n=\eta_q+\frac b2\sigma_q>0$.
+
+\emph{Case $\rho=1$} ($q\ge1$, $n_0=q+1$). Now $\sS(n)\ne0$ iff $D_q\ne0$ and $q+1\in\cD+1$, i.e.\ iff $q\in\cD$, which is (A). If $q\notin\cD\cup(\cD+1)$ then $\det H_n=0$. If $q\in\cD+1$ then $q+1\notin\cD+1$, so $\sS(q+1)=0$ and $\det H_n$ is a nonzero multiple of $D_q^{\,b-1}\det H_{q+1}$; here $q+1\in\cD+2$ and $q+1\ge2$, so this is nonzero by (B). If $q\in\cD$ (so $q\ge2$), then $\det H_n$ is a nonzero multiple of $D_q^{\,b-1}\sS(q+1)\bigl(\eta_{q+1}+\frac b2\sigma_q\bigr)\ne0$, and $\eta_n=\eta_{q+1}+\frac b2\sigma_q>0$.
+
+\emph{Cases $\rho=2\le b-2$ and $\rho=b-1$.} Then $\sS(n)=0$, as required by (A), and by Proposition~\ref{redH} and Corollary~\ref{Wsets}, $\det H_n\ne0$ iff $G_q\ne0$ and $\sS(q+1)\ne0$ and the relevant $D$ is nonzero, i.e.\ iff $q\in\cD$.
+
+\emph{Case $3\le\rho\le b-2$.} Both quantities vanish, as required.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{corank}] Combine Theorem~\ref{main} with Lemma~\ref{rank}.\end{proof}
+
+\begin{remark}\label{rem:values}
+The recursions also give the values. For example $\eta_n$ and $\sigma_n$ are explicit sums of positive rationals, and by Proposition~\ref{redH} the absolute value of $\det H_n$, $n\in\mathcal N$, is a product of a power of $b-1$, of powers of earlier $D_q$, $G_q$, and, when $n\in\cD+1$, of the number $\eta_n$. The sporadic primes in the factorisations come from the determinants $D_q$: for $b=3$ we have $D_9=2^4\cdot13$ and $\det H_{28}=2^{38}\cdot13^{2}$.
+\end{remark}
+
+\section{Arbitrary weights}
+We prove Theorem~\ref{weighted}. Let $\mathbf w'=(w_{j+1})_{j\ge0}$. Since $s_{\mathbf w}(bm+r)=s_{\mathbf w'}(m)+w_0r$, and since $s_{\mathbf w'}(m+1)-s_{\mathbf w'}(m)$ depends only on $\nu(m+1)$, the identity \eqref{key} becomes
+\begin{equation}\label{keyw}
+s_{\mathbf w}(bi'+r+bj'+r')=s_{\mathbf w'}(i'+j')+w_0(r+r')+[r+r'\ge b]\;g\bigl(\nu(i'+j'+1)\bigr),
+\end{equation}
+where $g(v)=w_{v+1}-(b-1)\sum_{j=1}^{v}w_j-bw_0$. For a function $h\colon\mathbb Z_{\ge0}\to K$ put $W^h_{k\times l}=[h(\nu(i+j+1))]_{i<k,j<l}$,
+\[ A^h_n(c)=\det\bigl(W^h_{n\times n}+cU\bigr),\qquad G^h_n=\det\bigl[\,W^h_{(n+1)\times n}\mid\one\,\bigr],\qquad \tilde h(v)=h(v+1)-h(0). \]
+\begin{lemma}\label{Wh}
+For every $h$ and every $c\in K$: $G^h_n=0$ unless $n\in\cD$, and $A^h_n(c)=0$ unless $n\in\cD\cup(\cD+1)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{digits}, $h(\nu(b(i'+j')+r+r'+1))=h(0)+[r+r'=b-1]\,\tilde h(\nu(i'+j'+1))$. Hence $W^h_{n\times n}+cU$ is $(c+h(0))U$ plus a matrix with exactly the block structure of $N_n$ in the proof of Proposition~\ref{Wsys}, with $W^{\tilde h}$ in place of $W$, and the same holds for $G$. That proof used nothing else, and gives, up to sign and with $\kappa=c+h(0)$,
+\begin{gather*} A^h_{bq}(c)=A^{\tilde h}_q(0)^{b-1}A^{\tilde h}_q(b\kappa),\qquad A^h_{bq+1}(c)=\kappa A^{\tilde h}_q(0)^{b-2}(G^{\tilde h}_q)^2,\\ A^h_{bq+b-1}(c)=\kappa A^{\tilde h}_{q+1}(0)^{b-2}(G^{\tilde h}_q)^2, \end{gather*}
+$G^h_{bq}=A^{\tilde h}_q(0)^{b-1}G^{\tilde h}_q$, $G^h_{bq+b-1}=A^{\tilde h}_{q+1}(0)^{b-1}G^{\tilde h}_q$, and zero for the other residues. The claim follows by induction on $n$, simultaneously for all $h$ and $c$, with the memberships listed in the proof of Corollary~\ref{Wsets}.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{weighted}]
+Let $\sS_{\mathbf w}(n)=\one^{T}\adj(H_n(\mathbf w))\one$. As before $\det H_0(\mathbf w)=1$, $\sS_{\mathbf w}(0)=0$, $H_1(\mathbf w)=[0]$ and $\sS_{\mathbf w}(1)=1$. The operations in the proof of Proposition~\ref{redH}, applied to $H_n(\mathbf w)$ and using \eqref{keyw}, give
+\[ \det H_n(\mathbf w)=\det\begin{pmatrix}H_{n_0}(\mathbf w')&w_0\one v^{T}\\ w_0\one\one^{T}&Z\end{pmatrix}
+=\det Z\det H_{n_0}(\mathbf w')-w_0^2\bigl(v^{T}\adj(Z)\one\bigr)\sS_{\mathbf w'}(n_0), \]
+and $\sS_{\mathbf w}(n)=\det Z\cdot\sS_{\mathbf w'}(n_0)$, where now the block of $Z$ in row class $r$ and column class $r'$ is $W^g_{n_r\times n_{r'}}$ if $r+r'=b$ and zero otherwise. The shape of $Z$ is as before. Therefore: for $3\le\rho\le b-2$ both quantities vanish; for $\rho\in\{0,1\}$ they vanish if $A^g_q(0)=0$, and otherwise $\sS_{\mathbf w}(n)$ is a multiple of $\sS_{\mathbf w'}(n_0)$; for $\rho=2\le b-2$ and for $\rho=b-1$ we have $\sS_{\mathbf w}(n)=0$ and $\det H_n(\mathbf w)$ is a multiple of $(G^g_q)^2\,\sS_{\mathbf w'}(q+1)$. With Lemma~\ref{Wh} and the memberships in the proof of Theorem~\ref{main}, induction on $n$, simultaneously for all weight sequences, shows that $\sS_{\mathbf w}(n)=0$ unless $n\in\cD+1$ and $\det H_n(\mathbf w)=0$ unless $n\in\mathcal N$.
+
+The set of $n$ with $\det H_n(\mathbf w)\ne0$ is thus contained in $\mathcal N$, and Lemma~\ref{rank} gives the bound for the corank. Finally $\det H_n(\mathbf w)$ is a polynomial in the weights with integer coefficients which, for $n\in\mathcal N$, is nonzero at $w_j=1$ by Theorem~\ref{main}; so it does not vanish at algebraically independent weights, and Lemma~\ref{rank} applies again.
+\end{proof}
+\begin{remark}
+For special weights further determinants may vanish, as happens already for $b=2$ \cite{SU}. For example, for $w_j=b^j$ we have $s_{\mathbf w}(m)=m$ and $H_n(\mathbf w)$ has rank $2$.
+\end{remark}
+
+\section{Values}\label{sec:values}
+The reduction also evaluates the determinants. For $k\ge0$ let $\mathbf w^{(k)}=(w_{k+j})_{j\ge0}$ and, for $r\ge1$ and $v\ge0$,
+\[ L(k,r)=w_{k+r}-b^{r}w_k,\qquad g_k(v)=w_{k+v+1}-(b-1)\sum_{j=k+1}^{k+v}w_j-bw_k, \]
+so that $g_k$ is the function $g$ of \eqref{keyw} for the weights $\mathbf w^{(k)}$, $g_k(0)=L(k,1)$ and $\tilde g_k=g_{k+1}$. Put
+\begin{gather*} P_k(n)=A^{g_k}_n(0)=\det W^{g_k}_{n\times n},\qquad T_k(n)=G^{g_k}_n,\\ H_k(n)=\det H_n(\mathbf w^{(k)}),\qquad \sS_k(n)=\sS_{\mathbf w^{(k)}}(n). \end{gather*}
+\begin{theorem}\label{values}
+Let $b\ge3$ and let the weights be indeterminates. All identities below hold up to sign, except \textup{(ii)} and \textup{(v)}, which are exact.
+\begin{enumerate}
+\item[\textup{(i)}] For $q\in\cD\cup(\cD+1)$, $q\ge1$, with $j=\nu_b(q)$, we have $P_k(bq)\,L(k+1,j+1)=P_{k+1}(q)^{b}\,L(k,j+2)$. For all $q\ge0$:
+\begin{gather*} P_k(bq+1)=L(k,1)\,P_{k+1}(q)^{b-2}\,T_{k+1}(q)^2,\\ P_k(bq+b-1)=L(k,1)\,P_{k+1}(q+1)^{b-2}\,T_{k+1}(q)^2,\end{gather*}
+\[ T_k(bq)=P_{k+1}(q)^{b-1}T_{k+1}(q),\qquad T_k(bq+b-1)=P_{k+1}(q+1)^{b-1}T_{k+1}(q). \]
+\item[\textup{(ii)}] For $q\in\cD\cup(\cD+1)$, $q\ge1$, with $j=\nu_b(q)$:\quad $\one^{T}\bigl(W^{g_k}_{q\times q}\bigr)^{-1}\one=b^{j}/L(k,j+1)$.
+\item[\textup{(iii)}] For $n=bq+\rho\ge2$ with $\rho\in\{0,1\}$:\quad $\sS_k(n)=P_k(q)^{b-1}\,\sS_{k+1}(\lceil n/b\rceil)$.
+\item[\textup{(iv)}] For $q\in\cD$:
+\begin{align*}
+H_k(bq)&=P_k(q)^{b-1}H_{k+1}(q)\quad(q\ge1), \\ H_k(bq+b+1)&=P_k(q+1)^{b-1}H_{k+1}(q+2),\\
+H_k(bq+b-1)&=w_k^2\,P_k(q+1)^{b-3}\,T_k(q)^2\,\sS_{k+1}(q+1),\\
+H_k(bq+2)&=w_k^2\,P_k(q)^{b-3}\,T_k(q)^2\,\sS_{k+1}(q+1)\quad(b\ge4).
+\end{align*}
+\item[\textup{(v)}] Let $d\in\cD$, $d\ge1$, with base-$b$ digits $\varepsilon_K\dots\varepsilon_0$, $\varepsilon_K=b-1$, and for $0\le i\le K$ let $r_i\ge1$ be maximal with $i+r_i-1\le K$ and $\varepsilon_i=\varepsilon_{i+1}=\dots=\varepsilon_{i+r_i-1}$. Then
+\[ \frac{H_k(d+1)}{\sS_k(d+1)}=-\frac{b(b-1)}2\sum_{i=0}^{K}\frac{b^{\,r_i-1}\,w_{k+i}^2}{w_{k+i+r_i}-b^{\,r_i}w_{k+i}}. \]
+\end{enumerate}
+Together with $P_k(0)=T_k(0)=1$, $P_k(1)=L(k,1)$, $H_k(0)=\sS_k(1)=1$ and $H_k(1)=0$, these relations determine $\det H_n(\mathbf w)$ for all $n\in\mathcal N$ up to sign: it is a product of powers of the weights, of the forms $L(k,r)$ and of their inverses, times the sum in \textup{(v)} if $n\in\cD+1$.
+\end{theorem}
+For $b=2$ and $n-1$ in place of $d$ the sum in (v) is the sum $\sum_kw_k^2/u_k$ that appears in the binary case \cite{SU}, where $u_k=(w_{k+r_k}-2^{r_k}w_k)/2^{r_k-1}$.
+\begin{proof}
+(i) The relations for $T_k$ and for $P_k(bq+1)$, $P_k(bq+b-1)$ are those of Lemma~\ref{Wh} with $h=g_k$, $\tilde h=g_{k+1}$, $c=0$ and $\kappa=L(k,1)$. In (ii) and (v) we divide by $P_k(q)$ and by $\sS_{k+1}(n_0)$; these are nonzero polynomials in the weights, because for $w_j=1$ for all $j$ we have $g_k(v)=-(b-1)(v+1)$, so $W^{g_k}=-(b-1)W$ and $P_k(q)\ne0$ for $q\in\cD\cup(\cD+1)$ by Corollary~\ref{Wsets}(ii), and $\sS_k(n)\ne0$ for $n\in\cD+1$ by the proof of Theorem~\ref{main}. Write $\sigma_k(q)$ for the left-hand side of (ii), so that $A^{g_k}_q(c)=P_k(q)(1+c\,\sigma_k(q))$. If $q\equiv\pm1\pmod b$ then $A^{g_k}_q(c)$ is a multiple of $c+L(k,1)$ by Lemma~\ref{Wh}, hence $\sigma_k(q)=1/L(k,1)$. Otherwise $q=bq'$ and $A^{g_k}_{q}(c)$ is a multiple, independent of $c$, of $A^{g_{k+1}}_{q'}(b(c+L(k,1)))$, which gives
+\[ \frac1{\sigma_k(bq')}=L(k,1)+\frac1{b\,\sigma_{k+1}(q')}. \]
+Since $L(k,1)+L(k+1,r)/b^{r}=L(k,r+1)/b^{r}$, induction on $\nu_b(q)$ gives (ii). The first relation of (i) follows: $P_k(bq)=\pm P_{k+1}(q)^{b}\bigl(1+bL(k,1)\sigma_{k+1}(q)\bigr)$ and $1+bL(k,1)\sigma_{k+1}(q)=L(k,j+2)/L(k+1,j+1)$.
+
+(iii), (iv) In the proof of Theorem~\ref{weighted}, for the weights $\mathbf w^{(k)}$, the matrix $Z$ is built from the blocks $W^{g_k}$. For $\rho\in\{0,1\}$ we have $\det Z=\pm P_k(q)^{b-1}$, which is (iii); if moreover $\sS_{k+1}(n_0)=0$, then $H_k(n)=\det Z\cdot H_{k+1}(n_0)$, which gives the first two relations of (iv) (for the second one replace $q$ by $q+1\in\cD+1$, so that $n=b(q+1)+1$ and $n_0=q+2$). The last two relations are cases (3) and (2) of Proposition~\ref{redH} in the weighted form: $H_k(n)=\mp w_k^2\bigl(v^{T}\adj(Z)\one\bigr)\sS_{k+1}(q+1)$ with $v^{T}\adj(Z)\one=\pm\det C\cdot T_k(q)^2$.
+
+(v) For $n\in\cD+1$, $n\ge2$, we have $\rho\in\{0,1\}$, $Z=\Pi\otimes W^{g_k}_{q\times q}$ and $v^{T}Z^{-1}\one=\frac{b(b-1)}2\sigma_k(q)$, so the two formulas in the proof of Theorem~\ref{weighted} give the exact relation
+\[ \frac{H_k(n)}{\sS_k(n)}=\frac{H_{k+1}(n_0)}{\sS_{k+1}(n_0)}-\frac{b(b-1)}2\,w_k^2\,\sigma_k(q). \]
+Let $n=d+1$. If $\varepsilon_0=0$ then $q=\lfloor d/b\rfloor$ and $\nu_b(q)=r_0-1$; if $\varepsilon_0=b-1$ then $q=\lfloor d/b\rfloor+1$ and again $\nu_b(q)=r_0-1$ (for $d=b-1$ we have $q=1$). In both cases $n_0=\lfloor d/b\rfloor+1$ and, by (ii), $\sigma_k(q)=b^{r_0-1}/L(k,r_0)$. Induction on $K$, with $H_{k}(1)/\sS_k(1)=0$, gives (v).
+\end{proof}
+\begin{corollary}\label{zeroset}
+Let $b\ge3$, let the weights lie in a field of characteristic zero, and suppose that $w_k\ne0$ and $w_{k+r}\ne b^{r}w_k$ for all $k\ge0$, $r\ge1$. Then $\det H_n(\mathbf w)\ne0$ for all $n\in\cD\cup(\cD+2)$, $n\ge2$, and for $d\in\cD$, $d\ge1$, we have $\det H_{d+1}(\mathbf w)=0$ if and only if the sum in Theorem~\ref{values}\textup{(v)} (with $k=0$) vanishes.
+\end{corollary}
+\begin{proof}
+Under the hypothesis all $L(k,r)$ are nonzero, so by Theorem~\ref{values}(i),(iii),(iv) and induction, and by (v) for the last statement, $P_k(n)\ne0$ for $n\in\cD\cup(\cD+1)$, $T_k(n)\ne0$ for $n\in\cD$, $\sS_k(n)\ne0$ for $n\in\cD+1$ and $H_k(n)\ne0$ for $n\in\cD\cup(\cD+2)$, $n\ge2$.
+\end{proof}
+For instance, for real weights with $0<w_{k+1}<bw_k$ for all $k$, every term of the sum in (v) is negative, so $\det H_n(\mathbf w)\ne0$ exactly for $n\in\mathcal N$; this includes $w_j=t^j$ with $0<t<b$.
+
+\section{A digit-counting sequence in base $3$}\label{sec:digit2}
+
+For an integer $m\ge0$ let $\gamma(m)$ be the number of digits $2$ in the base-$3$ expansion of $m$, and put
+\[
+\widehat H_n=\bigl[\gamma(i+j)\bigr]_{0\le i,j<n}\qquad(n\ge0).
+\]
+Problem~6.9 of \cite{SU} asks for results on Hankel determinants of other regular sequences defined by digits, such as sequences counting the occurrences of a block of digits in base $b$.
+The last-digit reduction of this paper also settles the following instance. The notation of this section is independent of that of Sections~\ref{sec:val}--\ref{sec:values}.
+
+\begin{theorem}\label{T:thmmain}
+For $n\ge1$, $\det \widehat H_n=0$ if and only if $2n-1$ is a power of $3$, i.e.\ $n=(3^k+1)/2$ with $k\ge0$.
+\end{theorem}
+
+Thus the singular orders are $1,2,5,14,41,122,\dots$; they are isolated, in contrast with the base-$3$ sum of digits, whose Hankel determinants vanish on long intervals.
+The proof gives more. Let $\one$ be an all-ones vector, $\adj$ the adjugate, and
+\[
+\widehat{\sS}_n=\one^T\adj(\widehat H_n)\one,\qquad d(m)=\gamma(m+1)-\gamma(m),\qquad \Delta_q=\bigl[d(i+j)\bigr]_{0\le i,j<q},
+\]
+\[
+\delta_q=\det \Delta_q,\qquad \tau_q=\one^T\adj(\Delta_q)\one,\qquad \Lambda_q=\delta_q^2-3\delta_q\tau_q+3\tau_q^2 .
+\]
+For $q=0$ the matrices are empty and $\delta_0=1$, $\tau_0=0$, $\Lambda_0=1$. Note that $\Lambda_q=|\delta_q+(\omega-1)\tau_q|^2$ with $\omega=e^{2\pi i/3}$, so $\Lambda_q>0$ unless $\delta_q=\tau_q=0$.
+
+\begin{theorem}\label{T:thmtheta}
+For all $n\ge1$ we have $\widehat{\sS}_n\ne0$, and for all $q\ge1$ we have $\tau_q\ne0$. The numbers $\theta_n=\det \widehat H_n/\widehat{\sS}_n$ satisfy $\theta_1=0$ and, for $n=3q+\rho\ge2$ with $\rho\in\{0,1,2\}$,
+\[
+\theta_n=\theta_{\lceil n/3\rceil}+\frac{\tau_q^2}{\Lambda_q}\quad(\rho\in\{0,1\}),\qquad\qquad \theta_n=\theta_{\lceil n/3\rceil}\quad(\rho=2).
+\]
+In particular $\theta_n\ge0$, with equality exactly when $2n-1$ is a power of $3$.
+\end{theorem}
+
+Theorem~\ref{T:thmmain} follows at once: $\theta_n=0$ if and only if every step of the chain $n\mapsto\lceil n/3\rceil\mapsto\cdots\mapsto1$ starts from a number $\equiv2\pmod 3$ (the case $\rho\in\{0,1\}$ occurs only with $q\ge1$ when $n\ge2$, and then adds a positive term), and the numbers with this property are obtained from $1$ by iterating $m\mapsto3m-1$.
+
+\subsection*{Strategy}
+Sorting the indices by their last ternary digit and subtracting neighbouring classes turns $\widehat H_n$ into $\widehat H_{\lceil n/3\rceil}$ bordered by a matrix $Z$ built from $\Delta_q$ and all-ones blocks (Section~\ref{T:secred}).
+A rank-two update computes $\det Z$ and the relevant entry of $\adj Z$ in terms of $\delta_q$, $\tau_q$ and a bordered determinant $\Gamma_q$ (Section~\ref{T:secZ}); this gives the recursion for $\theta_n$.
+It remains to show $\tau_q\ne0$. The sequence $d$ satisfies $d(3m)=0$, $d(3m+1)=1$, $d(3m+2)=d(m)-1$, so $\Delta_{3q}$ is a block circulant, which is where the cube roots of unity enter, and a rank-three update handles the other two residues (Section~\ref{T:secD}).
+The inequality $|\delta_q|\le|\tau_q|$ is preserved by the resulting recursion and keeps all quantities away from zero.
+
+\subsection{A determinant expansion}
+\begin{lemma}\label{T:lemupd}
+Let $B$ be an $m\times m$ matrix, $V$ an $m\times k$ matrix with columns $v_1,\dots,v_k$, and $K$ a $k\times k$ matrix. Then
+\[
+\det(B+VKV^T)=\sum_{S,T}(-1)^{|S|}\det K[S,T]\,\det\begin{pmatrix}B&V_S\\ V_T^T&0\end{pmatrix},
+\]
+where the sum is over all pairs of subsets $S,T\subseteq\{1,\dots,k\}$ with $|S|=|T|$ (including $S=T=\emptyset$), $K[S,T]$ is the submatrix with rows $S$ and columns $T$, and $V_S$ consists of the columns $v_s$, $s\in S$.
+\end{lemma}
+\begin{proof}
+We have $\det(B+VKV^T)=\det\left(\begin{smallmatrix}B&VK\\ -V^T&I_k\end{smallmatrix}\right)$. The $j$th of the last $k$ columns is the sum of $\binom{VKe_j}{0}$ and $\binom{0}{e_j}$.
+Expand by multilinearity, and let $T$ be the set of $j$ for which the first summand is taken. Expanding along the columns $\binom0{e_j}$, $j\notin T$, leaves
+$\det\left(\begin{smallmatrix}B&VK_{\cdot T}\\ -V_T^T&0\end{smallmatrix}\right)$, where $K_{\cdot T}$ consists of the columns $T$ of $K$. The columns of $VK_{\cdot T}$ are linear combinations of $v_1,\dots,v_k$, and
+by multilinearity and antisymmetry in these $|T|$ columns the determinant equals $\sum_{|S|=|T|}\det K[S,T]\det\left(\begin{smallmatrix}B&V_S\\ -V_T^T&0\end{smallmatrix}\right)$; taking the factor $-1$ out of the last $|T|=|S|$ rows gives the sign $(-1)^{|S|}$.
+\end{proof}
+
+For $q\ge0$ let $R_q=[d(i+j)]_{0\le i\le q,\,0\le j<q}$, a $(q+1)\times q$ matrix, and
+\[
+\Gamma_q=\det\bigl[\,R_q\mid\one\,\bigr],\qquad \Gamma_0=1 .
+\]
+
+\begin{lemma}\label{T:lemG}
+For $n\ge1$, $\widehat{\sS}_n=\pm \Gamma_{n-1}$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{la}(i), $\widehat{\sS}_n$ is the coefficient of $t$ in $\det[\gamma(i+j)+t]_{i,j<n}$. Subtract row $i-1$ from row $i$ for $i=n-1,\dots,1$: the rows $i\ge1$ become $(d(i-1+j))_{j<n}$ and do not depend on $t$, while row $0$ is $(\gamma(j)+t)_j$. The coefficient of $t$ is the determinant with row $0$ replaced by $\one^T$, which is $\pm\det[R_{n-1}\mid\one]$ because $d(i-1+j)$ is symmetric in $(i-1,j)$.
+\end{proof}
+
+\subsection{Removing the last digit}\label{T:secred}
+
+\begin{lemma}\label{T:lemdigits}
+For $m\ge0$: $\gamma(3m)=\gamma(3m+1)=\gamma(m)$, $\gamma(3m+2)=\gamma(m)+1$, and $d(3m)=0$, $d(3m+1)=1$, $d(3m+2)=d(m)-1$.
+\end{lemma}
+\begin{proof}
+The first three are clear, and $d(3m+2)=\gamma(3(m+1))-\gamma(3m+2)=\gamma(m+1)-\gamma(m)-1$.
+\end{proof}
+
+Write $n=3q+\rho$ with $0\le\rho\le2$. The indices $i<n$ with $i\equiv r\pmod 3$ form the class $r$, of size $n_r=q+[r<\rho]$; we write $i=3i'+r$. Thus $n_0=\lceil n/3\rceil\ge n_1\ge n_2$.
+For $k,l\ge0$ let $\Delta_{k\times l}=[d(i'+j')]_{i'<k,\,j'<l}$, and define the symmetric matrix of size $n_1+n_2$
+\[
+Z=Z_{n_1,n_2}=\begin{pmatrix}U&\Delta_{n_1\times n_2}-2U\\ \Delta_{n_2\times n_1}-2U&U-\Delta_{n_2\times n_2}\end{pmatrix},\qquad u=\binom{0}{\one}
+\]
+(the vector $u$ is $0$ on the first $n_1$ coordinates and $1$ on the last $n_2$).
+
+\begin{proposition}\label{T:propred}
+For $n\ge1$, with $n_0=\lceil n/3\rceil$,
+\[
+\det \widehat H_n=\det Z\cdot\det \widehat H_{n_0}-\bigl(u^T\adj(Z)u\bigr)\,\widehat{\sS}_{n_0},\qquad \widehat{\sS}_n=\det Z\cdot\widehat{\sS}_{n_0}.
+\]
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{T:lemdigits}, for $i=3i'+r$, $j=3j'+r'$ and $s=r+r'$, the entry $\gamma(i+j)$ equals $\gamma(i'+j')$ if $s\le1$, $\gamma(i'+j')+1$ if $s=2$, and $\gamma(i'+j'+1)$ if $s\in\{3,4\}$.
+Order the indices by classes. With $C=[\gamma(i'+j')]$ and $C^+=[\gamma(i'+j'+1)]$ (of the shapes $n_r\times n_{r'}$), $\widehat H_n$ becomes
+\[
+\begin{pmatrix}C&C&C+U\\ C&C+U&C^+\\ C+U&C^+&C^+\end{pmatrix}.
+\]
+For $r=2$ and then $r=1$ subtract the row $3i'+r-1$ from the row $3i'+r$ (possible since $n_{r-1}\ge n_r$), and then do the same with columns. Since $C^+-C=[d(i'+j')]$, the result is
+\[
+\begin{pmatrix}C&0&U\\ 0&U&\Delta-2U\\ U&\Delta-2U&U-\Delta\end{pmatrix}=\begin{pmatrix}\widehat H_{n_0}&\one u^T\\ u\one^T&Z\end{pmatrix},
+\]
+where $\Delta$ stands for the blocks $\Delta_{n_r\times n_{r'}}$. The same operations applied to $\left(\begin{smallmatrix}\widehat H_n&\one\\ \one^T&0\end{smallmatrix}\right)$ turn the border $\one$ into the indicator vector of class $0$.
+Now apply Lemma~\ref{la}(iv) and the remark following it.
+\end{proof}
+
+\subsection{The matrix \texorpdfstring{$Z$}{Z}}\label{T:secZ}
+
+If $\rho\in\{0,1\}$ then $(n_1,n_2)=(q,q)$, and if $\rho=2$ then $(n_1,n_2)=(q+1,q)$.
+
+\begin{proposition}\label{T:propZ}
+For $q\ge0$ and an indeterminate $t$,
+\[
+\det\bigl(Z_{q,q}+t\,uu^T\bigr)=(-1)^q\bigl(\Lambda_q-t\,\tau_q^2\bigr),\qquad \det\bigl(Z_{q+1,q}+t\,uu^T\bigr)=(-1)^q\,\Gamma_q^2 .
+\]
+Consequently $\det Z_{q,q}=(-1)^q\Lambda_q$, $u^T\adj(Z_{q,q})u=-(-1)^q\tau_q^2$, $\det Z_{q+1,q}=(-1)^q\Gamma_q^2$ and $u^T\adj(Z_{q+1,q})u=0$.
+\end{proposition}
+\begin{proof}
+\emph{Square case.} We prove the identity for an arbitrary symmetric $q\times q$ matrix $\Delta$ in place of $\Delta_q$, with $\delta=\det \Delta$, $\tau=\one^T\adj(\Delta)\one$; both sides are polynomials in the entries of $\Delta$, so we may assume $\Delta$ invertible, and put $s=\one^T\Delta^{-1}\one=\tau/\delta$. We have
+\[
+Z_{q,q}+t\,uu^T=A+VKV^T,\qquad A=\begin{pmatrix}0&\Delta\\ \Delta&-\Delta\end{pmatrix},\quad V=\begin{pmatrix}\one&0\\ 0&\one\end{pmatrix},\quad K=\begin{pmatrix}1&-2\\ -2&1+t\end{pmatrix}.
+\]
+Here $\det A=(-1)^q\delta^2$, $A^{-1}=\left(\begin{smallmatrix}\Delta^{-1}&\Delta^{-1}\\ \Delta^{-1}&0\end{smallmatrix}\right)$ and $V^TA^{-1}V=s\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$, so
+\[
+\begin{aligned}
+\det(A+VKV^T)&=\det A\cdot\det\bigl(I_2+KV^TA^{-1}V\bigr)=(-1)^q\delta^2\det\begin{pmatrix}1-s&s\\ s(t-1)&1-2s\end{pmatrix}\\
+&=(-1)^q\delta^2\bigl(1-3s+3s^2-ts^2\bigr)=(-1)^q\bigl(\delta^2-3\delta\tau+3\tau^2-t\tau^2\bigr).
+\end{aligned}
+\]
+\emph{Rectangular case.} Write $R=R_q$. Now $Z_{q+1,q}+t\,uu^T=B+VKV^T$ with the same $K$ and $B=\left(\begin{smallmatrix}0&R\\ R^T&-\Delta_q\end{smallmatrix}\right)$, of size $2q+1$; let $v_1$, $v_2$ be the indicator vectors of the first $q+1$ and of the last $q$ coordinates.
+We use Lemma~\ref{T:lemupd}. The first $q+1$ rows of $B$ are supported on the last $q$ columns. Hence $\det B=0$, and a bordered determinant $\det\left(\begin{smallmatrix}B&V_S\\ V_T^T&0\end{smallmatrix}\right)$ vanishes unless $1\in S$ (otherwise $q+1$ rows are supported on $q$ columns) and, by symmetry, $1\in T$.
+For $S=T=\{1,2\}$ the first $q+1$ rows and the border row $v_2^T$ are $q+2$ rows supported on the last $q$ columns of $B$ and the border column $v_1$, so the determinant vanishes. There remains $S=T=\{1\}$:
+\[
+\det\begin{pmatrix}0&R&\one\\ R^T&-\Delta_q&0\\ \one^T&0&0\end{pmatrix}=\det\begin{pmatrix}0&[R\mid\one]\\ [R\mid\one]^T&*\end{pmatrix}=(-1)^{q+1}\Gamma_q^2
+\]
+after moving the border row and column next to the first block. With the factor $(-1)^{|S|}K_{11}=-1$ this gives $(-1)^q\Gamma_q^2$, and $t$ does not occur.
+\end{proof}
+
+\begin{corollary}\label{T:cortheta}
+Let $n=3q+\rho\ge2$ and $n_0=\lceil n/3\rceil$, and assume $\widehat{\sS}_{n_0}\ne0$. If $\rho\in\{0,1\}$ and $\Lambda_q\ne0$, then $\widehat{\sS}_n=(-1)^q\Lambda_q\,\widehat{\sS}_{n_0}\ne0$ and $\theta_n=\theta_{n_0}+\tau_q^2/\Lambda_q$.
+If $\rho=2$ and $\Gamma_q\ne0$, then $\widehat{\sS}_n=(-1)^q\Gamma_q^2\,\widehat{\sS}_{n_0}\ne0$ and $\theta_n=\theta_{n_0}$.
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{T:propred}, $\theta_n=\theta_{n_0}-u^T\adj(Z)u/\det Z$; insert Proposition~\ref{T:propZ}.
+\end{proof}
+
+\subsection{The difference sequence}\label{T:secD}
+
+\begin{proposition}\label{T:propD}
+Let $q\ge0$ and let $c$ be an indeterminate. There are signs $\varepsilon,\varepsilon_1,\varepsilon_2\in\{1,-1\}$, depending only on $q$ and on the case and not on $c$, such that
+\begin{align*}
+\det\bigl(\Delta_{3q}+cU\bigr)&=\varepsilon\,\Lambda_q\,(\delta_q+3c\,\tau_q),\\
+\det\bigl(\Delta_{3q+1}+cU\bigr)&=\Gamma_q^2\bigl(\varepsilon_1c\,\delta_q+\varepsilon_2(3c+1)\tau_q\bigr),\\
+\det\bigl(\Delta_{3q+2}+cU\bigr)&=\Gamma_q^2\bigl(\varepsilon_1c\,\delta_{q+1}+\varepsilon_2(3c+1)\tau_{q+1}\bigr).
+\end{align*}
+\end{proposition}
+\begin{proof}
+Let $m=3q+\rho$ and sort the indices $i<m$ into classes as before, of sizes $m_r=q+[r<\rho]$. By Lemma~\ref{T:lemdigits}, for $i=3i'+r$, $j=3j'+r'$, $s=r+r'$, the number $d(i+j)$ is $0,1,d(i'+j')-1,0,1$ for $s=0,1,2,3,4$. Hence $\Delta_m+cU$ becomes
+\begin{equation}\label{T:eqblocks}
+\begin{pmatrix}cU&(1+c)U&\Delta'+(c-1)U\\ (1+c)U&\Delta'+(c-1)U&cU\\ \Delta'+(c-1)U&cU&(1+c)U\end{pmatrix},\qquad \Delta'=[d(i'+j')],
+\end{equation}
+with blocks of the shapes $m_r\times m_{r'}$.
+
+\emph{Case $\rho=0$.} All blocks are $q\times q$. After interchanging the last two block rows, \eqref{T:eqblocks} is a block circulant with first block row $(P_0,P_1,P_2)=(cU,(1+c)U,\Delta_q+(c-1)U)$,
+which is similar to the direct sum of $P_0+\zeta P_1+\zeta^2P_2$ over the cube roots of unity $\zeta$. For $\zeta=1$ this is $\Delta_q+3cU$, with determinant $\delta_q+3c\tau_q$.
+For $\zeta=\omega$ it is $\omega^2\bigl(\Delta_q+(\omega^2-1)U\bigr)$, because $c(1+\omega+\omega^2)=0$ and $(\omega-\omega^2)/\omega^2=\omega^2-1$; its determinant is $\omega^{2q}(\delta_q+(\omega^2-1)\tau_q)$, and $\zeta=\omega^2$ gives the complex conjugate.
+The product of the last two is $|\delta_q+(\omega^2-1)\tau_q|^2=\Lambda_q$.
+
+\emph{Cases $\rho=1,2$.} The classes have sizes $(q+1,p,q)$, where $p=q$ if $\rho=1$ and $p=q+1$ if $\rho=2$, and \eqref{T:eqblocks} equals $B+VKV^T$ with
+\[
+B=\begin{pmatrix}0&0&R_q\\ 0&\Delta_p&0\\ R_q^T&0&0\end{pmatrix},\qquad K=\begin{pmatrix}c&1+c&c-1\\ 1+c&c-1&c\\ c-1&c&1+c\end{pmatrix},
+\]
+and $V=(v_1,v_2,v_3)$ the indicator vectors of the three classes. We use Lemma~\ref{T:lemupd}.
+The $q+1$ rows of the first class are supported on the $q$ columns of the third class, so $\det B=0$ and a bordered determinant vanishes unless $1\in S\cap T$.
+If $3\in T$ (and $1\in S$), then the rows of the first class together with the border row $v_3^T$ are $q+2$ rows supported on the $q$ columns of the third class and the border column $v_1$; so the determinant vanishes, and likewise if $3\in S$.
+There remain $S=T=\{1\}$ and $S=T=\{1,2\}$. In both, the rows and columns of the second class (with its border, if present) decouple from the rest, and
+\[
+\det\begin{pmatrix}B&v_1\\ v_1^T&0\end{pmatrix}=\pm\,\delta_p\,\Gamma_q^2,\qquad
+\det\begin{pmatrix}B&v_1&v_2\\ v_1^T&0&0\\ v_2^T&0&0\end{pmatrix}=\pm\det\begin{pmatrix}\Delta_p&\one\\ \one^T&0\end{pmatrix}\Gamma_q^2=\mp\,\tau_p\,\Gamma_q^2 ,
+\]
+as in the proof of Proposition~\ref{T:propZ}. Finally $K[\{1\},\{1\}]=c$ and $\det K[\{1,2\},\{1,2\}]=c(c-1)-(1+c)^2=-(3c+1)$.
+\end{proof}
+
+By Lemma~\ref{la}(i), the constant term and the coefficient of $c$ in Proposition~\ref{T:propD} are $\delta_m$ and $\tau_m$. Hence, for $q\ge0$ and with $p$ as in the proof,
+\begin{equation}\label{T:eqDsys}
+\begin{gathered}
+(\delta_{3q},\tau_{3q})=\varepsilon \Lambda_q\,(\delta_q,\,3\tau_q),\\
+(\delta_{3q+\rho},\tau_{3q+\rho})=\Gamma_q^2\,\bigl(\varepsilon_2\tau_p,\ 3\varepsilon_2\tau_p+\varepsilon_1\delta_p\bigr)\qquad(\rho=1,2).
+\end{gathered}
+\end{equation}
+
+\subsection{Proof of Theorem \ref{T:thmtheta}}
+
+We prove by induction on $n\ge1$ the two statements
+\[
+\textup{(A)}\ \ \widehat{\sS}_n\ne0;\qquad\qquad \textup{(B)}\ \ \tau_n\ne0\ \text{ and }\ |\delta_n|\le|\tau_n| .
+\]
+For $n=1$: $\widehat H_1=[0]$, $\widehat{\sS}_1=1$, $\Delta_1=[0]$, $\delta_1=0$, $\tau_1=1$. Let $n\ge2$, $n=3q+\rho$, and assume (A) and (B) below $n$.
+Recall $\Gamma_k=\pm\widehat{\sS}_{k+1}$ (Lemma~\ref{T:lemG}) and $\Gamma_0=1$, so $\Gamma_k\ne0$ whenever $k+1<n$; and $\Lambda_k>0$ for $1\le k<n$ by (B), while $\Lambda_0=1$.
+
+(A) Here $n_0=\lceil n/3\rceil<n$ and $q<n$. If $\rho\in\{0,1\}$ then $\Lambda_q\ne0$, and if $\rho=2$ then $\Gamma_q\ne0$ because $q+1<n$. Corollary~\ref{T:cortheta} gives $\widehat{\sS}_n\ne0$.
+
+(B) If $\rho=0$ then $q\ge1$, and \eqref{T:eqDsys} gives $|\tau_n|=3\Lambda_q|\tau_q|\ne0$ and $|\delta_n|=\Lambda_q|\delta_q|\le|\tau_n|$.
+If $\rho\in\{1,2\}$, let $p=q$ or $q+1$ as above. For $n\ge3$ we have $1\le p<n$ and $q+1<n$; for $n=2$ we have $q=0$, $p=1$ and $\Gamma_0=1$. In both cases $\Gamma_q\ne0$, $\tau_p\ne0$ and $|\delta_p|\le|\tau_p|$, so by \eqref{T:eqDsys}
+\[
+|\delta_n|=\Gamma_q^2|\tau_p|,\qquad |\tau_n|=\Gamma_q^2\,|3\tau_p\pm\delta_p|\ \ge\ 2\,\Gamma_q^2|\tau_p|\ >\ |\delta_n|>0 .
+\]
+This completes the induction. Now Corollary~\ref{T:cortheta} applies to every $n\ge2$ and gives the recursion for $\theta_n$; moreover $\theta_1=\det \widehat H_1/\widehat{\sS}_1=0$.
+For $n\ge2$ and $\rho\in\{0,1\}$ we have $q\ge1$, hence $\tau_q^2/\Lambda_q>0$. Therefore $\theta_n\ge0$ for all $n$, and $\theta_n=0$ if and only if $n=1$, or $n\equiv2\pmod3$ and $\theta_{(n+1)/3}=0$.
+The set of such $n$ is $\{1,2,5,14,\dots\}=\{(3^k+1)/2:k\ge0\}$, since $3\cdot\frac{3^k+1}{2}-1=\frac{3^{k+1}+1}{2}$. \qed
+
+\begin{remark}
+The proof also evaluates the determinants: $|\widehat{\sS}_n|$ is a product of numbers $\Lambda_q$ and $\Gamma_q^2$, and $\det \widehat H_n=\theta_n\widehat{\sS}_n$ with $\theta_n$ a sum of terms $\tau_q^2/\Lambda_q$.
+The norms $\Lambda_q$ explain the prime factors $\equiv1\pmod3$ that appear, for example $\det \widehat H_{16}=-2377$.
+Numerically $|\det \widehat H_n|=|\det \widehat H_{2\cdot3^k+1-n}|$ for $(3^k+1)/2\le n\le(3^{k+1}+1)/2$; we have not tried to derive this from the recursion.
+\end{remark}
+
+\begin{remark}
+For other digits and bases the singular orders found numerically are sometimes of the same kind (for the digit $1$ in base $5$: $n=(5^k+1)/2$, $n\le300$) and sometimes not (for the digits $1$ and $2$ in base $4$ only $n=1$, respectively $n\in\{1,2\}$, are singular for $n\le300$; for the digit $3$ in base $4$ and for most digits in bases $5$ to $8$ there are long singular intervals). We have not attempted these cases.
+\end{remark}
+
+
+\subsection{The digit $1$}\label{T:secone}
+
+Let $\gamma_1(m)$ be the number of digits $1$ in the ternary expansion of $m$ and $\widehat H^{(1)}_n=[\gamma_1(i+j)]_{0\le i,j<n}$.
+
+\begin{theorem}\label{T:thmone}
+For all $n\ge2$, $\det \widehat H^{(1)}_n\ne0$ (and $\det \widehat H^{(1)}_1=0$).
+\end{theorem}
+
+The proof is parallel to that of Theorem~\ref{T:thmtheta}, and we only indicate the changes. \emph{In this subsection} $d(m)=\gamma_1(m+1)-\gamma_1(m)$, and $\Delta_{k\times l}$, $\Delta_q$, $R_q$, $\delta_q$, $\tau_q$, $\Gamma_q$ are defined from this sequence $d$ as before;
+$\widehat{\sS}_n=\one^T\adj(\widehat H^{(1)}_n)\one$ and $\theta_n=\det \widehat H^{(1)}_n/\widehat{\sS}_n$. Lemma~\ref{T:lemG} and its proof hold verbatim.
+
+\emph{Digits.} We have $\gamma_1(3m)=\gamma_1(3m+2)=\gamma_1(m)$ and $\gamma_1(3m+1)=\gamma_1(m)+1$, hence $d(3m)=1$, $d(3m+1)=-1$, $d(3m+2)=d(m)$.
+
+\emph{Reduction.} With the classes and the notation of Proposition~\ref{T:propred}, $\widehat H^{(1)}_n$ becomes the first matrix below, and the same row and column operations give the second:
+\[
+\begin{pmatrix}C&C+U&C\\ C+U&C&C^+\\ C&C^+&C^++U\end{pmatrix},\qquad
+\begin{pmatrix}C&U&-U\\ U&-2U&\Delta+U\\ -U&\Delta+U&U-\Delta\end{pmatrix}=\begin{pmatrix}\widehat H^{(1)}_{n_0}&\one v^T\\ v\one^T&Z'\end{pmatrix},
+\]
+where $v$ is $1$ on the first $n_1$ coordinates and $-1$ on the last $n_2$, and $Z'=Z'_{n_1,n_2}=\left(\begin{smallmatrix}-2U&\Delta+U\\ \Delta+U&U-\Delta\end{smallmatrix}\right)$. As before,
+\[
+\det \widehat H^{(1)}_n=\det Z'\cdot\det \widehat H^{(1)}_{n_0}-\bigl(v^T\adj(Z')v\bigr)\widehat{\sS}_{n_0},\qquad \widehat{\sS}_n=\det Z'\cdot\widehat{\sS}_{n_0}.
+\]
+
+\emph{The matrix $Z'$.} For $q\ge0$,
+\begin{equation}\label{T:eqZone}
+\det\bigl(Z'_{q,q}+t\,vv^T\bigr)=(-1)^q\bigl(\delta_q^2+3\tau_q^2-t\,\tau_q(\delta_q+\tau_q)\bigr),\qquad
+\det\bigl(Z'_{q+1,q}+t\,vv^T\bigr)=(-1)^q(t-2)\,\Gamma_q^2 .
+\end{equation}
+Indeed $Z'+t\,vv^T=A+VKV^T$, respectively $B+VKV^T$, with $A$, $B$, $V$ as in the proof of Proposition~\ref{T:propZ} and $K=\left(\begin{smallmatrix}t-2&1-t\\ 1-t&1+t\end{smallmatrix}\right)$.
+In the square case $\det\bigl(I_2+sK\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)\bigr)=\det\left(\begin{smallmatrix}1-s&s(t-2)\\ 2s&1+s(1-t)\end{smallmatrix}\right)=1+3s^2-ts(1+s)$;
+in the rectangular case only $S=T=\{1\}$ contributes, with the factor $-K_{11}=2-t$ and the bordered determinant $(-1)^{q+1}\Gamma_q^2$.
+Consequently, for $n=3q+\rho\ge2$, if $\widehat{\sS}_{n_0}\ne0$ then
+\begin{equation}\label{T:eqthetaone}
+\theta_n=\theta_{n_0}+\frac{\tau_q(\delta_q+\tau_q)}{\delta_q^2+3\tau_q^2}\quad(\rho\in\{0,1\},\ (\delta_q,\tau_q)\ne(0,0)),\qquad
+\theta_n=\theta_{n_0}+\frac12\quad(\rho=2,\ \Gamma_q\ne0),
+\end{equation}
+and $\widehat{\sS}_n$ equals $(-1)^q(\delta_q^2+3\tau_q^2)\widehat{\sS}_{n_0}$, respectively $-2(-1)^q\Gamma_q^2\,\widehat{\sS}_{n_0}$.
+
+\emph{The difference sequence.} For $m=3q+\rho$ the matrix $\Delta_m+cU$ has the block form \eqref{T:eqblocks} with $\Delta'$ in the same places and with the coefficients of $U$ given by
+$K=\left(\begin{smallmatrix}1+c&c-1&c\\ c-1&c&1+c\\ c&1+c&c-1\end{smallmatrix}\right)$.
+For $\rho=0$ the three diagonal blocks of the block circulant are $\Delta_q+3cU$ and $\omega^{\pm2}\bigl(\Delta_q\pm(\omega-\omega^2)U\bigr)$, and $|\delta_q+(\omega-\omega^2)\tau_q|^2=\delta_q^2+3\tau_q^2$.
+For $\rho\in\{1,2\}$ the argument in the proof of Proposition~\ref{T:propD} applies, and here we need the signs. The two bordered determinants that occur there are, after symmetric permutations of rows and columns, direct sums:
+\[
+\det\begin{pmatrix}B&v_1\\ v_1^T&0\end{pmatrix}=\delta_p\cdot\det\begin{pmatrix}0&[R_q\mid\one]\\ [R_q\mid\one]^T&0\end{pmatrix}=(-1)^{q+1}\delta_p\,\Gamma_q^2,
+\]
+\[
+\det\begin{pmatrix}B&v_1&v_2\\ v_1^T&0&0\\ v_2^T&0&0\end{pmatrix}=(-1)^{q}\,\tau_p\,\Gamma_q^2 ,
+\]
+the second because $\det\left(\begin{smallmatrix}\Delta_p&\one\\ \one^T&0\end{smallmatrix}\right)=-\tau_p$. With $K_{11}=1+c$ and $\det K[\{1,2\},\{1,2\}]=c(1+c)-(c-1)^2=3c-1$, Lemma~\ref{T:lemupd} gives
+\begin{equation}\label{T:eqDone}
+\begin{gathered}
+\det(\Delta_{3q}+cU)=\varepsilon\,(\delta_q^2+3\tau_q^2)(\delta_q+3c\,\tau_q),\qquad \varepsilon=\pm1,\\
+\det(\Delta_{3q+\rho}+cU)=(-1)^q\Gamma_q^2\bigl((1+c)\delta_p+(3c-1)\tau_p\bigr)\qquad(\rho=1,2;\ p=q,\,q+1).
+\end{gathered}
+\end{equation}
+Thus $(\delta_{3q},\tau_{3q})=\varepsilon(\delta_q^2+3\tau_q^2)(\delta_q,3\tau_q)$ and $(\delta_{3q+\rho},\tau_{3q+\rho})=(-1)^q\Gamma_q^2(\delta_p-\tau_p,\ \delta_p+3\tau_p)$.
+
+\begin{proof}[Proof of Theorem~\ref{T:thmone}]
+We show by induction on $n\ge1$: (A) $\widehat{\sS}_n\ne0$; (B) $\tau_n\ne0$ and $-1<\delta_n/\tau_n\le1$. For $n=1$: $\widehat H^{(1)}_1=[0]$, $\widehat{\sS}_1=1$, $\Delta_1=[1]$, $\delta_1=\tau_1=1$.
+Let $n=3q+\rho\ge2$. As in the proof of Theorem~\ref{T:thmtheta}, $\Gamma_k=\pm\widehat{\sS}_{k+1}\ne0$ for $k+1<n$, and (A) follows from the formulas for $\widehat{\sS}_n$ after \eqref{T:eqthetaone}, since $\delta_q^2+3\tau_q^2>0$ for $1\le q<n$ and this number is $1$ for $q=0$.
+For (B) put $x=\delta_q/\tau_q$ if $\rho=0$ (then $q\ge1$) and $x=\delta_p/\tau_p$ if $\rho\in\{1,2\}$ (then $1\le p<n$); so $-1<x\le1$. By the formulas after \eqref{T:eqDone},
+if $\rho=0$ then $\tau_n\ne0$ and $\delta_n/\tau_n=x/3$; if $\rho\in\{1,2\}$ then $\tau_n=\pm \Gamma_q^2\tau_p(x+3)\ne0$ and $\delta_n/\tau_n=(x-1)/(x+3)\in(-1,0]$.
+This proves (A) and (B). Now \eqref{T:eqthetaone} holds for all $n\ge2$. If $\rho\in\{0,1\}$ then $q\ge1$ and the increment is $(x+1)/(x^2+3)>0$ with $x=\delta_q/\tau_q>-1$; if $\rho=2$ it is $\tfrac12$.
+Since $\theta_1=0$, we get $\theta_n>0$ for all $n\ge2$.
+\end{proof}
+
+\section{Numerical checks}
+The supplement contains six Python programs (python-flint 0.9.0).
+
+{\sloppy The program \texttt{verify\_recursions.py} checks every identity of Propositions~\ref{Wsys} and~\ref{redH} up to sign, and, with signs, the relations $\eta_n=\eta_{n_0}+\frac b2\sigma_q$, the formula for $\sigma_n$, and $\eta_n>0$, with exact integer determinants, for $b=3,\dots,7$ and $n$ up to between $60$ and $100$.\par}
+
+The program \texttt{check\_corank.py} compares the corank of $H_n$, computed modulo the prime $2^{61}-1$, with Corollary~\ref{corank} for $b=3$ ($n\le420$), $4$ ($n\le400$), $5$ ($n\le330$), $6$ ($n\le260$), $7$ ($n\le320$) and $10$ ($n\le220$). The program \texttt{check\_weighted.py} checks Theorem~\ref{weighted} for three random weight sequences modulo $2^{61}-1$ and $b=3,4,5$ ($n\le130$), $b=6$ ($n\le100$). The program \texttt{check\_values.py} checks Theorem~\ref{values} with exact integer determinants for random integer weights, $b=3,4,5$, $n\le60$ or $70$ and $k\le2$. No discrepancy was found. These checks are not part of the proof.
+
+For Section~\ref{sec:digit2}, the program \texttt{check\_digit2.py} verifies with exact integer arithmetic, for $n\le100$: Theorem~\ref{T:thmmain}; $|\widehat{\sS}_n|=|\Gamma_{n-1}|$; the recursions of Corollary~\ref{T:cortheta} including the signs; Proposition~\ref{T:propD} at $c=0,1,2$ with one common choice of signs for each index up to $35$; and the inequality $|\delta_q|\le|\tau_q|$. The program \texttt{check\_digit1.py} does the same for Theorem~\ref{T:thmone}.
+
+\section*{Use of AI tools}
+This work was carried out with substantial assistance from an AI system: Claude Mythos 5.2 (Anthropic; model identifier \texttt{claude-mythos-5-2}), used through Claude Code version 2.1.348. The AI system found the statement experimentally, devised the proof, wrote and ran the programs, searched for prior work, and drafted this text. A second AI system, OpenAI Codex (codex-cli 0.177.4, model \texttt{gpt-6.1-sol}), was used four times as a referee of drafts (Sections 2--4, Section 5, Section 6, and a standalone version of Sections~7.1--7.5; Section~7.6 was added afterwards and was not read by it); three of its remarks on Sections 2--4 led to changes of wording. Finally a separate instance of the first system, which had not seen the proofs, read the complete draft as a referee; it found no error in any theorem, proposition, lemma or corollary; one remark (Remark~\ref{rem:values}) was incorrect and was corrected, one omitted step was added to the proof of Theorem~\ref{values}, and several wordings were changed. The author directed the project and is responsible for the content.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{FKS} R.~Fokkink, C.~Kraaikamp and J.~Shallit, \emph{Hankel matrices for the period-doubling sequence}, Indag.\ Math.\ \textbf{28} (2017), 108--119.
+\bibitem{HH} Y. Hu and G.-N. Han, \emph{On the automaticity of the Hankel determinants of a family of automatic sequences}, preprint, arXiv:1806.05864, 2018.
+\bibitem{Iohvidov} I.~S. Iohvidov, \emph{Hankel and Toeplitz Matrices and Forms: Algebraic Theory}, Birkh\"auser, 1982.
+\bibitem{SU} B.~Sobolewski and M.~Ulas, \emph{Hankel determinants of weighted binary sums of digits}, preprint, arXiv:2607.09376v1, 2026.
+\bibitem{WW} Z.-X. Wen and W. Wu, \emph{Hankel determinants of the Cantor sequence}, preprint, arXiv:1407.3578, 2014.
+\end{thebibliography}
+\end{document}

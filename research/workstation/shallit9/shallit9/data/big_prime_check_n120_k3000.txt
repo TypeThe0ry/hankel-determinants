@@ -1,0 +1,7 @@
+p=1000000007: 0 zeros for 1<=n<=120, 0<=k<=3000 (direct-det fallbacks 0); first (n,k): []
+p=998244353: 0 zeros for 1<=n<=120, 0<=k<=3000 (direct-det fallbacks 0); first (n,k): []
+common zeros of all [1000000007, 998244353]: 0; first: []
+
+real	0m1.104s
+user	0m1.053s
+sys	0m0.024s

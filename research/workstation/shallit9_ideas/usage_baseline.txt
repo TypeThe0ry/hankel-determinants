@@ -1,0 +1,2 @@
+2026-12-13T21:32:02+08:00 baseline lead tokens avg=2795162 n=24 effort=low
+2026-12-14T11:07:42+08:00 fresh baseline pre-resume: last-60-dirs finished rounds n=6 avg lead tokens 114988 (mixed efforts); resume config A/C/D/E low, M medium, max_leads 2

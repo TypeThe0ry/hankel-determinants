@@ -1,0 +1,11 @@
+command: python -B codex/report8/analyze.py codex/report8 --cross-report2
+exit=1
+Traceback (most recent call last):
+  File "/data/projects/shallit9/shallit9/codex/report8/analyze.py", line 261, in <module>
+    main()
+    ~~~~^^
+  File "/data/projects/shallit9/shallit9/codex/report8/analyze.py", line 229, in main
+    assert list(moments_jacobi(bm,cm,p))==[x%p for x in a[k:k+2*J+2]]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+correction: the Jacobi matrix computes normalized moments; multiply by a_k before comparing.

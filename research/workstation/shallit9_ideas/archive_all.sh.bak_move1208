@@ -1,0 +1,7 @@
+#!/bin/bash
+cd /data/scratch
+for d in s9codex_*; do
+  case "$d" in s9codex_r68|s9codex_r71|s9codex_r72) /data/projects/shallit9_ideas/archive_round.sh /data/scratch/$d keep;; *) /data/projects/shallit9_ideas/archive_round.sh /data/scratch/$d delete;; esac
+  df -h /data | tail -1 | awk '{print "  /data free:", $4}'
+done
+echo ALLDONE

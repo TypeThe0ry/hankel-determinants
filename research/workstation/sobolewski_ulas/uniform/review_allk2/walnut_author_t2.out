@@ -1,0 +1,44 @@
+Welcome to Walnut v8.0-alpha! Type "help;" to see all available commands.
+Starting Walnut session: Session/2026_12_24_00_35_04/
+
+[Walnut]$ reg gd msd_3 msd_3 "([0,0]|[1,0]|[2,0])*[1,1]([0,0]|[1,0]|[2,0])*";
+Set from brics:2 states - 61ms
+def idd "?msd_3 $gd(x,p) & (E y y+1=x & $gd(y,p))";
+Converted from brics:2 states - 3ms
+def itt "?msd_3 E y y+1=x & $gd(y,p)";
+def ihh "?msd_3 $idd(p,x) & (E y y+1=x & $idd(p,y))";
+def gg "?msd_3 E p $gd(a,p) & $gd(b,p)";
+def dd "?msd_3 E p $idd(p,a) & $idd(p,b)";
+def tt "?msd_3 E p $itt(p,a) & $itt(p,b)";
+def hh "?msd_3 E p $ihh(p,a) & $ihh(p,b)";
+
+[Walnut]$ Converted from brics:1 states - 1ms
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ 

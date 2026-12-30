@@ -1,0 +1,34 @@
+Supplement to "Roots and zero sets of Hankel determinants of weighted binary sums of digits"
+==========================================================================================
+
+Requirements: Python 3.12, python-flint 0.9.0, mpmath 1.3.0, sympy 1.14, numpy.
+All programs are deterministic (check_run_formula_modp.py uses fixed seeds).  Run them from this directory.
+
+Library modules
+  closed.py    levels(n): the data (k, r_k, type, E_k, c_k) of Definition 2.2; H_closed(n,t): run formula for w_j = t^j.
+  roots.py     rk(n): run positions r_k; numer(n): numerator of R_n(z) in Z[z].
+  su.py        direct determinants and the Sobolewski-Ulas recursion with polynomial weights.
+
+Checks, in the order of the paper
+  check_base_symbolic.py        Prop. 2.3, base cases: symbolic identity for n = 2,...,5, general weights.   (about 2 s)
+  check_run_formula_modp.py A B SEED
+                                Prop. 2.3 against direct determinants, random weights mod 2^61-1, n in [A,B].
+                                Used: (2,400,1) (401,600,2) (601,760,3) (761,900,4) (901,1030,5).
+  check_conj47.py               Theorem 1.4: exact H(n,1), n = 22..33, and comparison with the run formula.
+  check_monic.py                Lemma 4.1 for n <= 2048 (illustration; the lemma is proved by hand).
+  box_check_arb.py              Lemma 5.5, first implementation (FLINT/Arb balls, Lambda = 30).  No arguments.
+                                Prints "VERIFIED ..." on success, "FAIL ..." and exit code 1 otherwise.   (about 2 min)
+  box_check_mpmath.py XA XB     Lemma 5.5, second implementation (mpmath intervals, Lambda = 26) on x in [XA,XB].
+                                Used slices: 1.30901699437494 1.3095 1.311 1.315 1.325 1.35 1.4 1.5 1.7 2.0
+                                (nine consecutive intervals; a few minutes each on a loaded machine).  Outputs of our runs are in logs/.
+  check_endpoints.py             The starting rectangle of both box programs contains [x0,2] x [0,pi].
+  check_nonautomatic.py         Theorem 1.3: H(N(a,b)+1,-1) = 0 iff b = a+1, for a <= 12, b <= 14 (exact).
+  check_roots_numeric.py [NMAX] Non-rigorous: largest |t| among roots for n <= NMAX.
+
+What is and is not computer-assisted
+  Theorem 1.1 (upper bound) uses Lemma 5.5, which is proved by box_check_arb.py and, independently, box_check_mpmath.py.
+  Theorems 1.2, 1.3 and the sharpness in 1.1 are proved by hand; the programs only confirm them.
+  Theorem 1.4 is an exact integer determinant computation.
+
+All other checks finish in seconds; check_run_formula_modp.py takes about 4 s for n <= 200 and a few minutes per range near n = 1000.
+Logs of our runs (19 December 2026) are in logs/.

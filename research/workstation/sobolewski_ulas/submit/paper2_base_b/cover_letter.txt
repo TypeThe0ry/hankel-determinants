@@ -1,0 +1,23 @@
+[Date]
+
+To the Editors
+
+Dear Editors,
+
+I submit the manuscript "The vanishing pattern of Hankel determinants of the base-b sum of digits".
+
+Content.  For b >= 3 the manuscript determines exactly when the Hankel determinant det[s_b(i+j)]_{0<=i,j<n} of the base-b sum of digits vanishes: for n >= 1 it is nonzero if and only if n >= 2 and n lies in {d, d+1, d+2} for an integer d all of whose base-b digits are 0 or b-1; the corank is the distance to this set.  For arbitrary weights the determinants vanish outside the same set, and inside it they are evaluated up to sign.  This answers, for the vanishing pattern and partly for the values, Problem 6.7 of B. Sobolewski and M. Ulas (arXiv:2607.09376), who treated b = 2.  The same last-digit reduction settles two instances of their Problem 6.9: for the number of digits 2 in ternary expansions the Hankel determinant of order n vanishes if and only if 2n-1 is a power of 3, and for the number of digits 1 it is nonzero for all n >= 2.  The proofs are elementary and are not computer-assisted; exact numerical checks are supplied as supplementary material.
+
+Relation to other work.  The case b = 2 is due to Sobolewski and Ulas, whose recursion removes the leading digit; the reduction here removes the last digit.  I did not find the results in the literature (searches on 19 December 2026) but cannot exclude that some are known.  A companion manuscript of mine on the binary case (roots and zero sets) is being submitted separately; the present manuscript does not depend on it and does not cite it.
+
+MSC 2020: Primary 11A63; Secondary 11C20, 15A15, 11B85.
+Keywords: sum of digits, Hankel determinant, b-adic valuation, automatic sequence.
+
+Use of AI tools.  I state this plainly because it goes beyond language editing.  The work was carried out with substantial assistance from an AI system, Claude Mythos 5.2 (Anthropic, model identifier claude-mythos-5-2, used through Claude Code 2.1.348): it found the statements experimentally, devised and wrote the proofs, wrote and ran the programs, searched for prior work, and drafted the text.  A second AI system, OpenAI Codex (codex-cli 0.177.4, model gpt-6.1-sol), was used four times as a referee of drafts (Sections 2-4, 5, 6 and 7.1-7.5); Section 7.6 was not read by it. A separate instance of the first system proof-read the complete draft.  The same statement is at the end of the manuscript.  I directed the project and take responsibility for the content.
+
+The manuscript is not under consideration elsewhere.  [A preprint has / has not been posted on ...]
+
+Sincerely,
+Yutian Fu
+UWCSEA Dover, Singapore
+[email address]

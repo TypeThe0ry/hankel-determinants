@@ -1,0 +1,18 @@
+b=4 (1) table: 24 cases, 0 failures
+b=4 (2) D-sets q<=25000: 0 / 0 disagreements, |Z|=14071
+b=4 (3) recursion n<=100000: 0 disagreements; direct n<=400: 245 zeros, 0 disagreements
+b=5 (1) table: 30 cases, 0 failures
+b=5 (2) D-sets q<=20000: 0 / 0 disagreements, |Z|=16358
+b=5 (3) recursion n<=100000: 0 disagreements; direct n<=400: 349 zeros, 0 disagreements
+b=6 (1) table: 36 cases, 0 failures
+b=6 (2) D-sets q<=16666: 0 / 0 disagreements, |Z|=15755
+b=6 (3) recursion n<=100000: 0 disagreements; direct n<=400: 365 zeros, 0 disagreements
+b=7 (1) table: 42 cases, 0 failures
+b=7 (2) D-sets q<=14285: 0 / 0 disagreements, |Z|=13758
+b=7 (3) recursion n<=100000: 0 disagreements; direct n<=400: 365 zeros, 0 disagreements
+b=8 (1) table: 48 cases, 0 failures
+b=8 (2) D-sets q<=12500: 0 / 0 disagreements, |Z|=12272
+b=8 (3) recursion n<=100000: 0 disagreements; direct n<=400: 387 zeros, 0 disagreements
+b=9 (1) table: 54 cases, 0 failures
+b=9 (2) D-sets q<=11111: 0 / 0 disagreements, |Z|=10883
+b=9 (3) recursion n<=100000: 0 disagreements; direct n<=400: 393 zeros, 0 disagreements

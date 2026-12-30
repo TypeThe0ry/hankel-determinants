@@ -1,0 +1,4 @@
+load book.txt;
+eval z00 "?msd_3 A q (q>=1 & ~$hh(3*q,3*q)) => (~$dd(q,q) & (~$tt(q,q) | ~$hh(q,q)))";
+eval z01 "?msd_3 A q (q>=1 & ~$hh(3*q+1,3*q+1)) => (~$dd(q,q) & (~$tt(q+1,q+1) | ~$hh(q+1,q+1)))";
+eval z02 "?msd_3 A q (~$hh(3*q+2,3*q+2)) => (~$tt(q+1,q+1) & ~$gg(q,q))";

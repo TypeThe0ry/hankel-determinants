@@ -1,0 +1,12 @@
+(a) maximum over n <= 2^k+1 attained at n = 2^k+1 for all k <= 12
+(b) k =  1: 0 violations 
+(b) k =  2: 0 violations 
+(b) k =  3: 0 violations 
+(b) k =  4: 1 violations first: 25
+(b) k =  5: 2 violations first: 49
+(b) k =  6: 8 violations first: 89
+(b) k =  7: 15 violations first: 177
+(b) k =  8: 43 violations first: 345
+(b) k =  9: 79 violations first: 689
+(b) k = 10: 195 violations first: 1369
+python3 check_conj47_extended.py  1.25s user 0.07s system 78% cpu 1.687 total

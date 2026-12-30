@@ -1,0 +1,8 @@
+b=3 q=6: r_q=-12.0000, signs of the three terms [-1, -1, -1], leading terms of opposite sign: True, all checks: True
+b=3 q=18: r_q=-143.0000, signs of the three terms [-1, -1, -1], leading terms of opposite sign: True, all checks: True
+b=3 q=24: r_q=-12.6667, signs of the three terms [-1, -1, -1], leading terms of opposite sign: True, all checks: True
+b=3 q=54: r_q=-1420.0000, signs of the three terms [-1, -1, -1], leading terms of opposite sign: True, all checks: True
+b=4 q=12: r_q=-20.0000, signs of the three terms [-1, -1, -1], leading terms of opposite sign: True, all checks: True
+b=4 q=48: r_q=-399.0000, signs of the three terms [-1, -1, -1], leading terms of opposite sign: True, all checks: True
+b=5 q=20: r_q=-30.0000, signs of the three terms [-1, -1, -1], leading terms of opposite sign: True, all checks: True
+b=7 q=42: r_q=-56.0000, signs of the three terms [-1, -1, -1], leading terms of opposite sign: True, all checks: True

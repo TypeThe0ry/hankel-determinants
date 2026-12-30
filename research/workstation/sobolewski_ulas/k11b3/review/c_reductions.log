@@ -1,0 +1,3 @@
+n=1..240: checked {'k11 3q+1': 50, 'k11 3q+1 polyform': 80, 'k12 3p+rho': 160, 'k11 3q+2': 47, 'k11 3q+2 polyform': 80, 'k12 3p+2': 80, 'k11 3p': 47, 'k11 3p polyform': 80}
+errors: [] 0
+time 52.4s

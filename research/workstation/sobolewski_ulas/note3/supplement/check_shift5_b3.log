@@ -1,0 +1,15 @@
+=== Part 1: Proposition Wt ===
+b 3 N 90 ok 0.6 s
+b 4 N 90 ok 1.5 s
+b 5 N 80 ok 2.2 s
+b 6 N 70 ok 3.0 s
+b 7 N 70 ok 3.8 s
+b 8 N 60 ok 4.4 s
+b 9 N 60 ok 5.2 s
+all checks passed
+=== Part 2: base 3, shift 5 ===
+1 residue formulas ok 1
+2 theta2 formulas ok 1
+3-5 closed form and sign facts ok 2
+6 theorem n<400 ok (mod p) 23
+all checks passed

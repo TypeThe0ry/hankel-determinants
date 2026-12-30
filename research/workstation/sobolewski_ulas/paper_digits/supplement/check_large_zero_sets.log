@@ -1,0 +1,3 @@
+(4, 3) recursion n<=200000: 0 disagreements; direct n<=700: 373 zeros, 0 disagreements
+(5, 3) recursion n<=200000: 0 disagreements; direct n<=700: 236 zeros, 0 disagreements
+(5, 4) recursion n<=200000: 0 disagreements; direct n<=700: 545 zeros, 0 disagreements

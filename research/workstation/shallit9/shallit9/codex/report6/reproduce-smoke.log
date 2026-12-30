@@ -1,0 +1,32 @@
+tools/__pycache__/seq.cpython-314.pyc: OK
+tools/exact_check.py: OK
+tools/kernel_probe.py: OK
+tools/maxval.py: OK
+tools/seq.py: OK
+tools/test_tools.py: OK
+tools/valuations.py: OK
+tools/wall.py: OK
+tools/wallscan: OK
+tools/wallscan.c: OK
+Run directory /data/projects/shallit9/shallit9/codex/report6/reproduce.OkEgah
+n=8 B=16 depth=4 pairs=9 strips=9 primary=2 alternate=3
+candidate_cells=1152 recurrence_cells=1386 zero_p=472 zero_both=94 zero_exact=0 zero_denom=496 certified_N=8
+rational_gaussian_cells=1152 exact_fallback_matches=94
+n=1024 B=2048 depth=11 pairs=9 strips=72 primary=2305843009213693951 alternate=2147483647
+candidate_cells=18874368 recurrence_cells=94132368 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 certified_N=1024
+candidate_suffixes=18432 automaton_terms=51198 factors_length_1=4 factors_length_2047=14322
+parity_fixed_at_length=4 even=9 odd=13
+endpoint_injectivity_on_length_5=28/28 each map
+factor_counts_length_1_to_9=4,9,15,22,28,35,42,49,56
+exhaustive_count_table_rows=2047 sum_of_odd_length_counts=7332869
+prime=1000000007 starts=144 nonzero_order_start_cells=147456 max_order=1024 max_order_starts=144 primary_residue_matches=73728
+tools/__pycache__/seq.cpython-314.pyc: OK
+tools/exact_check.py: OK
+tools/kernel_probe.py: OK
+tools/maxval.py: OK
+tools/seq.py: OK
+tools/test_tools.py: OK
+tools/valuations.py: OK
+tools/wall.py: OK
+tools/wallscan: OK
+tools/wallscan.c: OK

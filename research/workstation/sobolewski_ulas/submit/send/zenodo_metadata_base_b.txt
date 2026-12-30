@@ -1,0 +1,17 @@
+Zenodo deposit metadata (prepared, NOT uploaded)
+
+Resource type:       Publication / Preprint
+Title:               The vanishing pattern of Hankel determinants of the base-b sum of digits
+Creator:             Fu, Yutian  (affiliation: UWCSEA Dover, Singapore)   [ORCID: fill in if you have one]
+Publication date:    the day of upload
+Language:            English
+Licence:             CC BY 4.0 (suggested; TT to confirm)
+Keywords:            sum of digits; Hankel determinant; b-adic valuation; automatic sequence; digit counting
+Related identifier:  arXiv:2607.09376  (relation: References; scheme: arXiv)
+Files:               fu_base_b_hankel.pdf, fu_base_b_hankel_supplement.zip (programs, logs, README; optional, the proofs are not computer-assisted)
+
+Description (plain text, paste as is; it is the abstract of the paper with the formulas written out, followed by the AI statement):
+
+Let b >= 3 and let s_b(m) be the sum of the base-b digits of m. We determine exactly when the Hankel determinant det[s_b(i+j)], 0 <= i,j < n, vanishes: for n >= 1 it is nonzero if and only if n >= 2 and n is one of d, d+1, d+2 for an integer d all of whose base-b digits are 0 or b-1. Moreover the corank of the matrix equals the distance from n to this set. This is a step towards the problem of Sobolewski and Ulas of extending their results on binary digit sums to base b: it settles the vanishing question for the unweighted sequence, and we show that for arbitrary weights the determinants vanish outside the same set and evaluate them, up to sign, inside it. The proof reduces a matrix of size n to matrices of size about n/b and is elementary. As a by-product we obtain the analogous statement for the Hankel matrices of 1 + v_b(m), where v_b is the b-adic valuation. The same reduction, now with a norm form of Z[exp(2 pi i/3)], shows that the Hankel determinant of order n of the sequence counting the digit 2 in ternary expansions vanishes if and only if 2n-1 is a power of 3, and that the one for the digit 1 is nonzero for all n >= 2.
+
+AI use: this work was carried out with substantial assistance from AI systems. Claude Mythos 5.2 (Anthropic, model identifier claude-mythos-5-2, used through Claude Code 2.1.348) found the statements experimentally, devised the proofs, wrote and ran the programs, searched for prior work and drafted the text; a separate instance of it proof-read the complete draft. OpenAI Codex (codex-cli 0.177.4, model gpt-6.1-sol) was used four times as a referee of drafts (Sections 2-4, 5, 6 and 7.1-7.5; Section 7.6 was not read by it). The author directed the project and is responsible for the content. The full statement is in the section "Use of AI tools" of the paper.

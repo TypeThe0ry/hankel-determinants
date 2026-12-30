@@ -1,0 +1,183 @@
+% allk.tex -- DRAFT (2026-12-23). The inductive step for all shifts in base three.
+% Not part of the note. Uses the notation and lemmas of the note (Lemma tools, Lemma pair, Lemma rk1,
+% Lemma smallred, Lemma Kmu, Lemma red53, Lemma tri, Lemma red7, Lemma red8, Lemma last3, Proposition Wt).
+\section{Towards all shifts in base three}\label{sec:allk}
+Throughout $b=3$, $c=2$. For $t\ge0$ and $k\ge1$ let $W^{(t)}_{r\times s}=[w(i+j+t+1)]$, $H^{(k)}_{r\times s}=[s_3(i+j+k)]$, and
+\[ D^{(t)}_n,\ S^{(t)}_n,\ \sigma^{(t)}_n,\quad G^{(t)}_n=\det[\,W^{(t)}_{(n+1)\times n}\mid\one\,],\qquad h^{(k)}_n,\ T^{(k)}_n,\ \theta^{(k)}_n,\quad \gamma^{(k)}_n=\det[\,H^{(k)}_{(n+1)\times n}\mid\one\,], \]
+with $D_0=1$, $S_0=0$ and the same for $h,T$. Lemma~\ref{tools}(iii) gives, for all $t,k,n$,
+\begin{equation}\label{jacall}
+(G^{(t)}_n)^2=D^{(t)}_nS^{(t)}_{n+1}-D^{(t)}_{n+1}S^{(t)}_n,\qquad (\gamma^{(k)}_n)^2=h^{(k)}_nT^{(k)}_{n+1}-h^{(k)}_{n+1}T^{(k)}_n,
+\end{equation}
+and $s_3(z+1)=s_3(z)+3-c\,w(z+1)$ gives $H^{(k)}_p=H^{(k+1)}_p-3U+cW^{(k)}_p$.
+
+\subsection{The pair of level $m$}
+For $m\ge1$ the \emph{pair of level $m$} is $(H^{(m)},W^{(m-1)})$. For $q\ge0$ write $d=D^{(m-1)}_q$, $e=D^{(m-1)}_{q+1}$, $T_0=T^{(m)}_q$, $T_1=T^{(m)}_{q+1}$, $\theta_0,\theta_1$, $\sigma_0,\sigma_1$, $G=G^{(m-1)}_q$, $\gamma=\gamma^{(m)}_q$, and
+\begin{gather*}
+\Phi^{(m)}_q=dT_1+c\,eT_0,\\
+P^{(m,\mu)}_q(x)=d\,h^{(m)}_{q+1}+c\,e\,h^{(m)}_q+\bigl((x+2\mu-3)d-\tfrac{\mu^2}cS^{(m-1)}_q\bigr)T_1+c\bigl((x+2\mu-3)e-\tfrac{\mu^2}cS^{(m-1)}_{q+1}\bigr)T_0-2\mu G\gamma .
+\end{gather*}
+For $m=3$ these are $\Phi^{(3)}_q$ and $P^{(3,\mu)}_q$ of Lemmas~\ref{red7} and~\ref{red8}. We call $(m,q)$ \emph{regular} if $d,e,T_0,T_1,\Phi^{(m)}_q$ are not zero, and then put
+\[ X_1=\frac{dT_1}{\Phi},\quad X_2=\frac{c\,eT_0}{\Phi},\quad Y=\frac{G\gamma}{\Phi},\quad \Delta'=\sigma_1-\sigma_0,\quad \beta'=\theta_0-\theta_1,\quad r'=\frac{X_1}{X_2},\quad U'=X_1\Delta',\quad \tilde U'=X_2\Delta'. \]
+So $X_1+X_2=1$, $r'+1=1/X_2$, $U'+\tilde U'=\Delta'$, $r'=U'/\tilde U'$ when $\tilde U'\ne0$, and by \eqref{jacall}
+\begin{equation}\label{UUt}
+U'=\frac{T_1G^2}{e\,\Phi},\qquad \tilde U'=\frac{c\,T_0G^2}{d\,\Phi},\qquad \beta'=\frac{\gamma^2}{T_0T_1},\qquad Y^2=\tfrac12X_1X_2\Delta'\beta' .
+\end{equation}
+In particular $\operatorname{sign}(de)=\operatorname{sign}\Delta'$ if $G\ne0$, and $\operatorname{sign}(T_0T_1)=\operatorname{sign}\beta'$ if $\gamma\ne0$.
+
+\begin{lemma}[the basic identity]\label{basic}
+If $(m,q)$ is regular, then
+\[ \frac{P^{(m,\mu)}_q(x)}{\Phi^{(m)}_q}=x+2\mu-3+X_1\theta_1+X_2\theta_0-\tfrac{\mu^2}2\bigl(X_1\sigma_0+X_2\sigma_1\bigr)-2\mu Y . \]
+\end{lemma}
+\begin{proof}
+Divide each term of $P$ by $\Phi$: $dh^{(m)}_{q+1}/\Phi=X_1\theta_1$, $ceh^{(m)}_q/\Phi=X_2\theta_0$, $(x+2\mu-3)(dT_1+ceT_0)/\Phi=x+2\mu-3$, $\frac{\mu^2}cS_qT_1/\Phi=\frac{\mu^2}c\sigma_0X_1$, and $\mu^2S_{q+1}T_0/\Phi=\frac{\mu^2}c\sigma_1X_2$.
+\end{proof}
+
+\begin{lemma}[two bounds]\label{twobounds}
+Let $(m,q)$ be regular, $\sigma_0,\sigma_1\in[0,1]$, $\mu\in\{1,2\}$.\\
+\textup{(a)} If $r'\ge0$, then $P/\Phi\ge x+2\mu-3-\frac{\mu^2}2\max(\sigma_0,\sigma_1)+\min(\theta_0,\theta_1)$.\\
+\textup{(b)} If $-1<r'<0$ and $\beta'\ge0$, then $P/\Phi\ge x+2\mu-3+\theta_1-\frac{\mu^2}2\sigma_0$.\\
+\textup{(c)} If $r'<-1$ and $\beta'\le0$, then $P/\Phi\ge x+2\mu-3+\theta_0-\frac{\mu^2}2\sigma_1$.
+\end{lemma}
+\begin{proof}
+(a) Here $X_1,X_2\in[0,1]$. If $X_1X_2=0$, then $Y=0$ by \eqref{UUt} and $P/\Phi$ is $x+2\mu-3+\theta_i-\frac{\mu^2}2\sigma_{1-i}$ for one $i$. Otherwise $Y^2=\frac12X_1X_2\Delta'\beta'\ge0$ forces $\Delta'\beta'\ge0$. If $\beta',\Delta'\ge0$, Lemma~\ref{basic} reads $P/\Phi=x+2\mu-3+\theta_1-\frac{\mu^2}2\sigma_1+\bigl(X_2\beta'+\frac{\mu^2}2X_1\Delta'\bigr)-2\mu Y$, and by AM--GM $X_2\beta'+\frac{\mu^2}2X_1\Delta'\ge2\mu\sqrt{\frac12X_1X_2\beta'\Delta'}=2\mu|Y|$; here $\theta_1=\min\theta$, $\sigma_1=\max\sigma$. If $\beta',\Delta'\le0$, it reads $x+2\mu-3+\theta_0-\frac{\mu^2}2\sigma_0+\bigl(X_1|\beta'|+\frac{\mu^2}2X_2|\Delta'|\bigr)-2\mu Y$, and the same applies.
+
+(b) Rewrite Lemma~\ref{basic} as $P/\Phi=x+2\mu-3+\theta_1-\frac{\mu^2}2\sigma_0+X_2\beta'-\frac{\mu^2}2X_2\Delta'-2\mu Y$. Here $X_2=1/(r'+1)>0$, $X_2\beta'\ge0$; since $r'<0$, \eqref{UUt} shows that $\beta'$ and $\Delta'$ have opposite signs, so $-X_2\Delta'\ge0$; and $Y^2=\frac12 r'\,(X_2\beta')(X_2\Delta')=\frac12|r'|\,(X_2\beta')\,|X_2\Delta'|$. By AM--GM, $X_2\beta'+\frac{\mu^2}2|X_2\Delta'|\ge2\mu\sqrt{\tfrac12(X_2\beta')|X_2\Delta'|}\ge2\mu|Y|$, because $|r'|<1$.
+
+(c) Symmetric: $P/\Phi=x+2\mu-3+\theta_0-\frac{\mu^2}2\sigma_1-X_1\beta'+\frac{\mu^2}2X_1\Delta'-2\mu Y$ with $X_1=r'/(r'+1)>0$, $-X_1\beta'\ge0$, $X_1\Delta'\ge0$, $Y^2=\frac1{2|r'|}(X_1|\beta'|)(X_1\Delta')$ and $1/|r'|<1$.
+\end{proof}
+
+\subsection{Structure lemmas for all levels}
+\begin{lemma}[shifted valuation matrices]\label{Wall}
+Let $t=3s+\tau$ with $\tau\in\{0,1,2\}$, $n=3q+\rho$, and $N=W^{(t)}_n-U=[\nu_3(i+j+t+1)]$. After sorting the indices by their last digit, $N$ is the direct sum of the following blocks (a pair $\{r,r'\}$ carries the block $\begin{psmallmatrix}0&V\\V^T&0\end{psmallmatrix}$, a single class $\{r\}$ the block $V$):
+\[ \tau=0:\ \{0,2\},\{1\}\text{ with }V=W^{(s)};\qquad \tau=1:\ \{0,1\}\text{ with }W^{(s)},\ \{2\}\text{ with }W^{(s+1)};\qquad \tau=2:\ \{0\}\text{ with }W^{(s)},\ \{1,2\}\text{ with }W^{(s+1)}. \]
+Consequently, up to sign, with $\kappa$ denoting $1+\one^TN^{-1}\one$:
+\begin{center}\begin{tabular}{c|c|c|c}
+ & $\rho=0$ & $\rho=1$ & $\rho=2$\\ \hline
+$\tau=0$ & $(D^{(s)}_q)^3\,\kappa$, $\kappa=1+3\sigma^{(s)}_q$ & $(G^{(s)}_q)^2D^{(s)}_q$ & $(G^{(s)}_q)^2D^{(s)}_{q+1}$\\
+$\tau=1$ & $(D^{(s)}_q)^2D^{(s+1)}_q\kappa$, $\kappa=1+2\sigma^{(s)}_q+\sigma^{(s+1)}_q$ & $(G^{(s)}_q)^2D^{(s+1)}_q$ & $(D^{(s)}_{q+1})^2D^{(s+1)}_q\kappa$, $\kappa=1+2\sigma^{(s)}_{q+1}+\sigma^{(s+1)}_q$\\
+$\tau=2$ & $D^{(s)}_q(D^{(s+1)}_q)^2\kappa$, $\kappa=1+\sigma^{(s)}_q+2\sigma^{(s+1)}_q$ & $D^{(s)}_{q+1}(D^{(s+1)}_q)^2\kappa$, $\kappa=1+\sigma^{(s)}_{q+1}+2\sigma^{(s+1)}_q$ & $(G^{(s+1)}_q)^2D^{(s)}_{q+1}$
+\end{tabular}\end{center}
+is $D^{(t)}_n$. In the entries with a factor $\kappa$ (and $D^{(t)}_n\ne0$), $\sigma^{(t)}_n=1-1/\kappa$; in the entries with a factor $G^2$, $S^{(t)}_n=D^{(t)}_n$, so $\sigma^{(t)}_n=1$ when $D^{(t)}_n\ne0$. If $D^{(t)}_n=0$ then $S^{(t)}_n=0$. In all cases $0\le\sigma^{(t)}_n\le1$ when $D^{(t)}_n\ne0$.
+\end{lemma}
+\begin{proof}
+$i+j+t+1=3(i'+j'+s)+r+r'+\tau+1$ with $0\le r+r'\le4$. It is divisible by $3$ exactly when $r+r'+\tau+1\in\{3,6\}$, with $\nu_3=1+\nu_3(i'+j'+s+1)$ resp.\ $1+\nu_3(i'+j'+s+2)$, which are the entries of $W^{(s)}$ resp.\ $W^{(s+1)}$. This gives the blocks. The rest is the proof of Proposition~\ref{Wt}: $D^{(t)}_n(c)=\det(N+cU)$; if every pair has equal class sizes, $\det N$ is the product of $\pm(D^{(\cdot)})^2$ for the pairs and $D^{(\cdot)}$ for the single classes and $\one^TN^{-1}\one$ is the sum of $2\sigma$ over the pairs and $\sigma$ over the single classes, and Lemma~\ref{rk1} at $c=1$ gives the entries with $\kappa$; if exactly one pair has sizes $p+1,p$, then $\det N=0$, $D^{(t)}_n(c)=c\,\one^T\adj(N)\one$ and Lemma~\ref{pair} gives $\pm(G)^2$ times the other blocks. The class sizes are $(q,q,q)$, $(q+1,q,q)$, $(q+1,q+1,q)$; so the unequal pair is $\{0,2\}$ for $\tau=0$, $\rho=1,2$; $\{0,1\}$ for $\tau=1$, $\rho=1$; $\{1,2\}$ for $\tau=2$, $\rho=2$; in the other cases all pairs are equal. Since $D^{(t)}_n(c)$ is either identically zero in $c$ or nonzero at $c=1$, $D^{(t)}_n=0$ implies $S^{(t)}_n=0$.
+\end{proof}
+
+\begin{lemma}[levels $3j$]\label{triall}
+Lemma~\ref{tri} holds for every $j\ge1$, with $(H^{(j)},W^{(j)},G^{(j)})$. Hence, with the same sign $\epsilon_u=(-1)^u$ in the first two,
+\[ T^{(3j)}_{3u}=\epsilon_uc^{2u}(D^{(j)}_u)^2T^{(j)}_u,\quad T^{(3j)}_{3u+1}=\epsilon_uc^{2u}(D^{(j)}_u)^2T^{(j)}_{u+1},\quad T^{(3j)}_{3u+2}=0, \]
+\[ \theta^{(3j)}_{3u}=\theta^{(j)}_u+\tfrac32\sigma^{(j)}_u,\qquad \theta^{(3j)}_{3u+1}=\theta^{(j)}_{u+1}+\tfrac32\sigma^{(j)}_u . \]
+Moreover, if $D^{(j)}_u\ne0$ and $h^{(3j)}_{3u+1}\ne0$, then $\gamma^{(3j)}_{3u}/T^{(3j)}_{3u+1}=\gamma^{(j)}_u/T^{(j)}_{u+1}$; and if $D^{(3j-1)}_{3u+1}\ne0$, $D^{(j-1)}_{u+1}\ne0$, $D^{(j)}_u\ne0$, then $G^{(3j-1)}_{3u}/D^{(3j-1)}_{3u+1}=G^{(j-1)}_u/(D^{(j-1)}_{u+1}L_1)$ with $L_1=1+\sigma^{(j-1)}_{u+1}+2\sigma^{(j)}_u$.
+\end{lemma}
+\begin{proof}
+The proof of Lemma~\ref{tri} uses only $s_3(3z+a)=s_3(z)+a$ ($a\le2$), $s_3(3z+a)=s_3(z+1)+a-3$ ($3\le a\le4$), $s_3(z+1)=s_3(z)+3-c\,w(z+1)$ with $z=i'+j'+j$, and that $w(i'+j'+j+1)$ is the entry of $W^{(j)}$; none of this depends on $j$. The last two claims are the proof of Lemma~\ref{last3}(a), which uses only the block form $X$ of Lemma~\ref{tri} and, for $W^{(3j-1)}$, the block form of Lemma~\ref{Wall} with $\tau=2$, $s=j-1$: $N=W^{(j-1)}_{u+1}\oplus\begin{psmallmatrix}0&W^{(j)}_u\\W^{(j)}_u&0\end{psmallmatrix}$ for $n=3u+1$. As there, $1^TH^{-1}1=1/\theta$ gives $a=1/\theta^{(3j)}_{3u+1}$.
+\end{proof}
+
+\begin{lemma}[levels $3j+1$]\label{red7all}
+Lemma~\ref{red7} holds for every $j\ge1$ with $(H^{(j)},W^{(j)},H^{(j+1)})$ in place of $(H^{(2)},W^{(2)},H^{(3)})$ and $P^{(j+1,2)}$, $\Phi^{(j+1)}$ in place of $P^{(3)}$, $\Phi^{(3)}$. With the powers of $c$:
+\begin{gather*}
+\det H^{(3j+1)}_{3q}=\pm c^{2q}(D^{(j)}_q)^2\bigl(h^{(j+1)}_q+(2-\tfrac32\sigma^{(j)}_q)T^{(j+1)}_q\bigr),\qquad T^{(3j+1)}_{3q}=\pm c^{2q}(D^{(j)}_q)^2T^{(j+1)}_q,\\
+\det H^{(3j+1)}_{3q+1}=\pm c^{2q}D^{(j)}_qP^{(j+1,2)}_q(1+\tfrac12\sigma^{(j)}_q),\qquad T^{(3j+1)}_{3q+1}=\pm c^{2q}D^{(j)}_q\Phi^{(j+1)}_q,\\
+\det H^{(3j+1)}_{3q+2}=\pm c^{2q+1}D^{(j)}_{q+1}P^{(j+1,2)}_q(1+\tfrac12\sigma^{(j)}_{q+1}),\qquad T^{(3j+1)}_{3q+2}=\pm c^{2q+1}D^{(j)}_{q+1}\Phi^{(j+1)}_q,
+\end{gather*}
+whenever the factor $D^{(j)}$ shown is not zero.
+\end{lemma}
+\begin{proof}
+With $z=i'+j'+j$ and $a=r+r'+1\in[1,5]$, $s_3(i+j''+3j+1)=s_3(3z+a)$, and the difference formula $s_3(3z+a)-s_3(3z+a-1)=1-c[a=3]w(z+1)$ holds for $1\le a\le5$. The operations of Lemma~\ref{smallred} give the blocks $H^{(j)}+U$ $(0,0)$, $U$ $(0,1)$, $U-cW^{(j)}$ $(0,2)$, $-cW^{(j)}$ $(1,1)$, $cW^{(j)}$ $(1,2),(2,1)$, $0$ $(2,2)$, which is the block pattern used in the proof of Lemma~\ref{red7}; that proof then applies verbatim with $H^{(j)}_p=H^{(j+1)}_p-3U+cW^{(j)}_p$ and \eqref{jacall}. The powers of $c$: the pivot step on the pair of class $1$ contributes $(-c)^{n_1}D^{(j)}_{n_1}$ and Lemma~\ref{Kmu} contributes $c^{p}$ ($p=n_2$); the class sizes give $2q$, $2q$, $2q+1$. Adding $yU$ to $H^{(3j+1)}_n$ adds $y\hat e\hat e^T$ to the transformed matrix (as $F\one=\hat e$), that is, $x\mapsto x+y$; the coefficient of $y$ is $T^{(3j+1)}_n$.
+\end{proof}
+
+\begin{lemma}[levels $3j+2$]\label{red8all}
+Lemma~\ref{red8} holds for every $j\ge1$ with $(H^{(j)},W^{(j)},W^{(j+1)},H^{(j+1)})$ in place of $(H^{(2)},W^{(2)},W^{(3)},H^{(3)})$. With the powers of $c$, whenever the $D$ shown are not zero,
+\begin{gather*}
+\det H^{(3j+2)}_{3p}=\pm c^{2p+1}D^{(j+1)}_pD^{(j)}_p\bigl(h^{(j+1)}_p+\lambda T^{(j+1)}_p\bigr),\ \lambda=1+\tfrac12(\sigma^{(j+1)}_p-\sigma^{(j)}_p),\quad T^{(3j+2)}_{3p}=\pm c^{2p}D^{(j+1)}_pD^{(j)}_pT^{(j+1)}_p,\\
+\det H^{(3j+2)}_{3q+1}=\pm c^{2q+1}D^{(j+1)}_qP^{(j+1,1)}_q(2+\tfrac12\sigma^{(j+1)}_q),\qquad T^{(3j+2)}_{3q+1}=\pm c^{2q}D^{(j+1)}_q\Phi^{(j+1)}_q,\\
+\det H^{(3j+2)}_{3q+2}=\pm c^{2q+2}D^{(j+1)}_qD^{(j)}_{q+1}\bigl(h^{(j+1)}_{q+1}+\lambda'T^{(j+1)}_{q+1}\bigr),\ \lambda'=1+\tfrac12(\sigma^{(j+1)}_q-\sigma^{(j)}_{q+1}),\quad T^{(3j+2)}_{3q+2}=\pm c^{2q+1}D^{(j+1)}_qD^{(j)}_{q+1}T^{(j+1)}_{q+1}.
+\end{gather*}
+[\emph{Powers of $c$ in the determinants to be rechecked; only the ratios of the $T$ at consecutive orders are used below.}]
+\end{lemma}
+\begin{proof}
+With $z=i'+j'+j$ and $a=r+r'+2\in[2,6]$, $s_3(3z+a)-s_3(3z+a-1)=1-c[a=3]w(z+1)-c[a=6]w(z+2)$, and $w(z+1)$, $w(z+2)$ are the entries of $W^{(j)}$, $W^{(j+1)}$. The blocks are $H^{(j)}+2U$, $U-cW^{(j)}$, $U$, $cW^{(j)}$, $0$, $-cW^{(j+1)}$ as in the proof of Lemma~\ref{red8}, and that proof applies. The $T$ are the coefficients of $y$ as in Lemma~\ref{red7all}; the factor $(-c)^{n_2}D^{(j+1)}_{n_2}$ and $\det M$, $E_M$ of Lemma~\ref{red53} (with $c^p$) give the powers.
+\end{proof}
+
+\begin{lemma}[last entries at level $3j+2$]\label{lastall}
+Let $u\ge0$, $q=3u+2$, and suppose $h^{(3j+2)}_{q+1}$, $D^{(3j+1)}_{q+1}$, $D^{(j+1)}_{u+1}$ are not zero. Then
+\[ \gamma^{(3j+2)}_q=\frac{v}{c}\,T^{(3j+2)}_{q+1},\qquad G^{(3j+1)}_q=\frac{v}{K'}\,D^{(3j+1)}_{q+1},\qquad v=\frac{G^{(j+1)}_u}{D^{(j+1)}_{u+1}},\ K'=1+2\sigma^{(j)}_{u+1}+\sigma^{(j+1)}_{u+1}. \]
+\end{lemma}
+\begin{proof}
+Order $q+1=3u+3$: all classes have $u+1$ elements and the last index $l$ is the last of class $2$. Let $F$ be the operations of Lemma~\ref{tri}; $F\one=\hat e$, $Fe_l=e_l$, and the transformed matrix $X$ has, in class $2$, the blocks $U$ in column class $0$, $0$ in column class $1$ and $-cW^{(j+1)}_{u+1}$ in column class $2$ (Lemma~\ref{red8all}). The solution $z$ of $Xz=\hat e$ has $a:=\hat e^Tz=\one^T(H^{(3j+2)}_{q+1})^{-1}\one=1/\theta^{(3j+2)}_{q+1}$, and the rows of class $2$ give $z_2=\frac ac(W^{(j+1)}_{u+1})^{-1}\one$, whose last entry is $\frac acv$ by Lemma~\ref{tools}(iii). The last entry of $(H^{(3j+2)}_{q+1})^{-1}\one$ is $z_l$ and equals $\gamma_q/h_{q+1}$, which gives the first formula. For $W^{(3j+1)}_{q+1}=N+U$ with $N$ as in Lemma~\ref{Wall} ($\tau=1$, $s=j$), the class-$2$ part of $N^{-1}\one$ is $(W^{(j+1)}_{u+1})^{-1}\one$, $(N+U)^{-1}\one=N^{-1}\one/K'$, and the last entry is $G_q/D_{q+1}$.
+\end{proof}
+
+\subsection{The five types}
+Fix $m\ge2$, write $m=3^a m_0$, $q=3^b q_0$ with $3\nmid m_0$, $3\nmid q_0$ (for $q\ge1$).
+
+\begin{proposition}[the hat family]\label{hatall}
+Let $m=3^a(3j+2)$, $q=3^a(3u+2)$, and let $(m,q)$ be regular. Put $\Theta=\theta^{(j+1)}_{u+1}$, $s=\sigma^{(j)}_{u+1}$, $s_a=2\cdot3^a/(3^{a+1}-1)$, $c_0=-\frac52$, $c_{i+1}=c_i+\frac32s_i+\frac2{(3^{i+1}-1)(3^{i+2}-1)}$. Then
+\[ \frac{P^{(m,\mu)}_q(x)}{\Phi^{(m)}_q}=x+\Theta-\tfrac32 s-\tfrac{s_a}2\mu^2+3s_a\mu+c_a,\qquad Y=-\frac1{3^{a+1}-1}, \]
+and $U'=-1/K'$, $\tilde U'=1/K$ if $a=0$ (notation below). In particular $P/\Phi\ge\Theta+\frac12>0$ for $(\mu,x)=(1,2+\frac12\sigma)$ and $(2,1+\frac12\sigma)$, $\sigma\ge0$.
+\end{proposition}
+\begin{proof}
+$a=0$. Put $t=\sigma^{(j+1)}_u$, $t'=\sigma^{(j+1)}_{u+1}$, $K=1+2s+t$, $K'=1+2s+t'$, $\delta=t'-t=K'-K$. By Lemma~\ref{Wall} ($\tau=1$), $\sigma_0=1-1/K$, $\sigma_1=1-1/K'$, so $\Delta'=\delta/(KK')$; by Lemma~\ref{red8all}, $\theta_0=\Theta+1+\frac12(t-s)$, $\theta_1=\Theta+1+\frac12(t'-s)$, so $\beta'=-\delta/2$, and $|T_1/T_0|=c|D^{(j+1)}_{u+1}/D^{(j+1)}_u|$; by Lemma~\ref{Wall}, $|e/d|=|D^{(j+1)}_{u+1}|K'/(|D^{(j+1)}_u|K)$. Hence $|r'|=K/K'$, and by \eqref{UUt} $\operatorname{sign}r'=\operatorname{sign}(\Delta'\beta')=-1$ (regularity gives $G\ne0$, $\gamma\ne0$; if $\delta=0$ then $\Delta'=0$, $G=0$, which is excluded). So $r'=-K/K'$, $X_1=-K/\delta$, $X_2=K'/\delta$, and $Y^2=\frac12X_1X_2\Delta'\beta'=\frac14$. By Lemma~\ref{lastall}, $Y=G\gamma/\Phi=\frac{v^2}{cK'}\cdot\frac{eT_1}{\Phi}$ and $\Phi=ceT_0/X_2$, so $\operatorname{sign}Y=\operatorname{sign}(T_1X_2/T_0)=\operatorname{sign}(\beta'\delta)=-1$; $Y=-\frac12$. Lemma~\ref{basic} now gives
+\[ \frac P\Phi=x+2\mu-3+\theta_0+X_1(\theta_1-\theta_0)-\tfrac{\mu^2}2\bigl(\sigma_1+X_1(\sigma_0-\sigma_1)\bigr)+\mu
+=x+3\mu-3+\theta_0-\tfrac K2-\tfrac{\mu^2}2\bigl(1-\tfrac1{K'}\bigr)-\tfrac{\mu^2}{2K'}, \]
+since $X_1(\theta_1-\theta_0)=-K/2$ and $X_1(\sigma_0-\sigma_1)=1/K'$; with $\theta_0=\Theta+1+\frac12(t-s)$ and $K=1+2s+t$ this is $x+3\mu-\frac52-\frac{\mu^2}2+\Theta-\frac32s$. Also $U'=X_1\Delta'=-1/K'$, $\tilde U'=X_2\Delta'=1/K$.
+
+$a\to a+1$. Let $(m,q)$ be in the family with exponent $a$ and $(3m,3q)$ regular. By Lemma~\ref{triall} (level $3m$) and Lemma~\ref{Wall} ($t=3m-1$, $\tau=2$, $s=m-1$): $\theta^{\rm new}_i=\theta_i+\frac32\sigma^*$ with $\sigma^*=\sigma^{(m)}_q$, $\sigma^{\rm new}_i=1-1/L_i$ with $L_i=1+\sigma_i+2\sigma^*$, $|T^{\rm new}_1/T^{\rm new}_0|=|T_1/T_0|$, $|e^{\rm new}/d^{\rm new}|=|e/d|\,L_1/L_0$, hence $r'_{\rm new}=r'L_0/L_1$ (the sign by \eqref{UUt}: $\beta'_{\rm new}=\beta'$, $\Delta'_{\rm new}=\Delta'/(L_0L_1)$), $X_1^{\rm new}=X_1L_0/(X_1L_0+X_2L_1)$; and $\sigma^{*}_{\rm new}=\sigma^{(3m)}_{3q}=3\sigma^*/(1+3\sigma^*)$ by Lemma~\ref{Wall} ($\tau=0$). For $a=0$, $\sigma^*=\sigma^{(3j+2)}_{3u+2}=1$ (Lemma~\ref{Wall}, $\tau=2$, $\rho=2$), so $\sigma^*_a=s_a$. $Y_{\rm new}^2$ is given by \eqref{UUt} and the sign of $Y_{\rm new}$ by Lemma~\ref{triall} (last entries) as in the case $a=0$. For the lift write $\tilde U'=X_2\Delta'$, $U'=X_1\Delta'$ as before. The lift gives $X_1^{\rm new}=X_1L_0/(L_0+\tilde U')$ (since $X_1L_0+X_2L_1=L_0+X_2\Delta'$), hence $\tilde U'_{\rm new}=\tilde U'/(L_0(L_0+\tilde U'))$, $U'_{\rm new}=U'/(L_1(L_0+\tilde U'))$, and from \eqref{UUt}, $Y_{\rm new}^2=\frac12U'_{\rm new}\tilde U'_{\rm new}\beta'/\Delta'_{\rm new}=Y^2/(L_0+\tilde U')^2$. Put $S_a=L_0^{(a)}+\tilde U'^{(a)}$. For $a=0$, $S_0=4-\frac1K+\frac1K=4$. In general, with $\sigma_0^{(a)}=1-1/L_0^{(a-1)}$ and $\tilde U'^{(a)}=\tilde U'^{(a-1)}/(L_0^{(a-1)}S_{a-1})$, one gets $1+\sigma_0^{(a)}+\tilde U'^{(a)}=2-1/S_{a-1}$, so $S_a=2-1/S_{a-1}+2s_a$, whose solution is $S_a=(3^{a+2}-1)/(3^{a+1}-1)$. Hence $|Y_a|=\frac12\prod_{i<a}S_i^{-1}=1/(3^{a+1}-1)$; in fact $Y_{\rm new}=Y/(L_0+\tilde U')$ with sign: by Lemma~\ref{triall}, $\gamma_{\rm new}=T^{\rm new}_1\gamma/T_1$ and $G_{\rm new}=D^{\rm new}_1G/(D_1L_1)$ (here $D_1=e$), and $T^{\rm new}_1/T^{\rm new}_0=T_1/T_0$ exactly (same sign $\epsilon_u$ and power of $c$); with $\Phi=c\,eT_0/X_2$ and $\Phi_{\rm new}=c\,e_{\rm new}T^{\rm new}_0/X_2^{\rm new}$ this gives $Y_{\rm new}/Y=X_2^{\rm new}/(L_1X_2)=1/(L_0+\tilde U')>0$. Finally Lemma~\ref{basic} in the form
+\[ \frac P\Phi=x+2\mu-3+\theta_0-\frac{2Y^2}{\tilde U'}-\frac{\mu^2}2\bigl(\sigma_1-U'\bigr)-2\mu Y \]
+(using $X_1(\theta_1-\theta_0)=-X_1\beta'=-2Y^2/\tilde U'$ and $X_1(\sigma_0-\sigma_1)=-U'$) expresses $P/\Phi$ through the tracked quantities $\theta_0$, $\sigma_1$, $U'$, $\tilde U'$, $Y$, all of which have explicit recursions; this gives the constants $s_a$, $c_a$ (checked symbolically for $a\le4$, \texttt{hatrec.py}). \end{proof}
+
+\begin{proposition}[boundary]\label{bndall}
+Let $d,e\ne0$ and $\Phi\ne0$.\\
+\textup{(a)} If $T_0=0$ and $de>0$, or $T_1=0$ and $de<0$, then $P/\Phi\ge x+2\mu-3+\theta_{1}-\frac{\mu^2}2\sigma_{1}$ resp.\ $\ge x+2\mu-3+\theta_0-\frac{\mu^2}2\sigma_0$.\\
+\textup{(b)} If $m=3^{a+1}m_1$, $q=3^a(3q_1+2)$ (then $T_0=0$) or $q=3^a(3q_1+1)$ (then $T_1=0$), then
+\[ \frac P\Phi=x+\theta^{(m_1)}_{q_1+1}+\tfrac12A-\tfrac12B-\tfrac{s_a}2\mu^2+3s_a\mu+c_a-1, \]
+$A=\sigma^{(m_1)}_{q_1+1}$ resp.\ $\sigma^{(m_1)}_{q_1}$, $B=\sigma^{(m_1-1)}_{q_1+1}$.\\
+\textup{(c)} Every boundary case with $d,e,\Phi\ne0$ is of type (a) or (b). [\emph{Verified for $m\le60$, $q<160$ (\texttt{guard.py}); proof: by Lemmas~\ref{triall}--\ref{red8all}, $T^{(k)}_n=0$ with $D$-factors nonzero occurs only at $k=3j$, $n\equiv2$, and at its lifts; to be written.}]
+\end{proposition}
+\begin{proof}
+(a) If $T_0=0$: $\Phi=dT_1$, $\gamma^2=h_0T_1$ by \eqref{jacall}, and $P/\Phi=x+2\mu-3+\theta_1-\frac{\mu^2}2\sigma_0+\rho w^2-2\mu gw$ with $\rho=ce/d$, $w=\gamma/T_1$, $g=G/d$, $g^2=(e/d)\Delta'$; completing the square, $\rho w^2-2\mu gw=\rho(w-\mu g/\rho)^2-\frac{\mu^2}2\Delta'$. If $T_1=0$: $\Phi=ceT_0$, $h_1=-\gamma^2/T_0$, and $P/\Phi=x+2\mu-3+\theta_0-\frac{\mu^2}2\sigma_1-\varrho\tilde w^2-\mu\tilde g\tilde w$ with $\varrho=d/(2e)$, $\tilde w=\gamma/T_0$, $\tilde g=G/e$, $\tilde g^2=(d/e)\Delta'$; this is $\ldots-\varrho(\tilde w+\mu\tilde g/(2\varrho))^2+\frac{\mu^2}2\Delta'$.
+
+(b) $a=0$, $q=3q_1+2$: as in the proof of Proposition~\ref{q71} (second part), with Lemmas~\ref{triall} and~\ref{Wall} for general $m_1$: $\gamma=\frac vcT_1$, $G=ev/K''$, $h_0=\frac{v^2}4T_1$, $d=-ev^2/K''$, $\sigma_0=1$, $\sigma_1=1-1/K''$, $K''=1+B+2A$, and the fraction is $\mu-\frac{K''}2$. $a=0$, $q=3q_1+1$: as in the first part of that proof, the fraction is $\mu-\frac{K'}2$, $K'=1+B+2A$. The lift $a\to a+1$: $w$ is invariant, $g\mapsto g/L_0$ resp.\ $\tilde g\mapsto\tilde g/L_1$, $\rho\mapsto\rho L_1/L_0$ resp.\ $\varrho\mapsto\varrho L_0/L_1$ (Lemma~\ref{triall}), and the formula follows as in Proposition~\ref{hatall} (\texttt{bndrec.py} for $a\le3$).
+\end{proof}
+
+\begin{proposition}[$\Phi=0$]\label{phi0all}
+Let $\Phi^{(m)}_q=0$. If $e=T_1=G=0$, then $P=d\,h^{(m)}_{q+1}$; if $d=T_0=G=0$, then $P=c\,e\,h^{(m)}_q$; if $d,e,T_0,T_1\ne0$ and $G=0$, then $\sigma_0=\sigma_1$ and $P=-d\gamma^2/T_0$, and $\gamma\ne0$.
+\end{proposition}
+\begin{proof}
+The first two are immediate ($D=0\Rightarrow S=0$, Lemma~\ref{Wall}). In the third, $G=0$ and \eqref{jacall} give $\sigma_0=\sigma_1$, so the $x$- and $\sigma$-terms are multiples of $\Phi=0$, and $P=dh_1+ceh_0=dT_1(\theta_1-\theta_0)=-d\gamma^2/T_0$. That $\gamma\ne0$: such $(m,q)$ have $m=3^a(3j+1)$, $q=3^a(3u+1)$ [\emph{to be shown in general; observed}]. For $a=0$, Lemma~\ref{red7all} gives $\theta_0=P^{(j+1,2)}_u(1+\frac12\sigma^{(j)}_u)/\Phi^{(j+1)}_u$, $\theta_1=P^{(j+1,2)}_u(1+\frac12\sigma^{(j)}_{u+1})/\Phi^{(j+1)}_u$, so $\beta'=-\frac12\Delta^{(j)}_u$ where $\Delta^{(j)}_u=\sigma^{(j)}_{u+1}-\sigma^{(j)}_u$; by Lemma~\ref{Wall} ($\tau=0$, $\rho=1$), $d=\pm(G^{(j)}_u)^2D^{(j)}_u\ne0$, so $G^{(j)}_u\ne0$ and $\Delta^{(j)}_u\ne0$ by \eqref{jacall}. For $a\ge1$, Lemma~\ref{triall} gives $\gamma/T_1=\gamma_{\rm low}/T_{1,\rm low}$.
+\end{proof}
+
+\subsection{Sign coherence}
+\begin{proposition}[exact maps]\label{maps}
+Let $m=3j+\epsilon$, $q=3u+\rho$, with $(m,q)$ regular and the lower pair $(j+1,u)$ (for $\epsilon=1,2$) resp.\ $(j,u)$ (for $\epsilon=0$) regular, with lower quantities $U,\tilde U,r$. Then:
+\begin{center}\begin{tabular}{c|c|c|c}
+$(\epsilon,\rho)$ & $\kappa$ & $(U',\tilde U')$ & $r'$\\ \hline
+$(1,0)$ & $1+3\sigma^{(j)}_u$ & $\bigl(\frac1{\kappa+\tilde U},\ \frac{\tilde U}{\kappa(\kappa+\tilde U)}\bigr)$ & $\kappa/\tilde U$\\
+$(2,0)$ & $1+2\sigma^{(j)}_u+\sigma^{(j+1)}_u$ & same & same\\
+$(1,2)$ & $1+3\sigma^{(j)}_{u+1}$ & $\bigl(\frac{U}{\kappa(\kappa-U)},\ \frac{-1}{\kappa-U}\bigr)$ & $-U/\kappa$\\
+$(2,1)$ & $1+2\sigma^{(j)}_{u+1}+\sigma^{(j+1)}_u$ & same & same\\
+$(0,0)$ & $L_i=1+\sigma^{(j-1)}_{u+i}+2\sigma^{(j)}_u$ & $\bigl(\frac U{L_1(L_0+\tilde U)},\ \frac{\tilde U}{L_0(L_0+\tilde U)}\bigr)$ & $rL_0/L_1$
+\end{tabular}\end{center}
+Moreover $\operatorname{sign}\beta'=\operatorname{sign}r'$ in the classes $(1,0)$, $(2,0)$, $\operatorname{sign}\beta'=-\operatorname{sign}r'$ in $(1,2)$, $(2,1)$, and $\beta'=\beta'_{\rm low}$ in $(0,0)$. The classes $(1,1)$ have $\Delta'=0$, $(0,1)$, $(0,2)$ have $T_1=0$ resp.\ $T_0=0$, and $(2,2)$ is the hat family.
+\end{proposition}
+\begin{proof}
+$(1,0)$. Lemma~\ref{Wall} ($t=3j$, $\tau=0$): $\sigma_0=1-1/\kappa$, $\sigma_1=1$, $\Delta'=1/\kappa$, $|e/d|=|D^{(j)}_{u+1}\Delta^{(j)}_u|/(|D^{(j)}_u|\kappa)$ (using $(G^{(j)}_u)^2=D^{(j)}_uD^{(j)}_{u+1}\Delta^{(j)}_u$). Lemma~\ref{red7all}: $|T_1/T_0|=|\Phi_{\rm low}|/(|D^{(j)}_u|\,|T_{0,\rm low}|)$. So $|r'|=\kappa|\Phi_{\rm low}|/(c|D^{(j)}_{u+1}T_{0,\rm low}\Delta^{(j)}_u|)=\kappa|r+1|/|\Delta^{(j)}_u|=\kappa/|\tilde U|$. For the sign and $\beta'$: $\theta_0=\theta_{0,\rm low}+2-\frac32\sigma^{(j)}_u$ and $\theta_1=P_{\rm low}(1+\frac12\sigma^{(j)}_u)/\Phi_{\rm low}$, and Lemma~\ref{basic} (in the form of Lemma~\ref{Kmu}) for the lower pair gives
+\[ \beta'=\frac{r\beta+2\Delta+2W}{r+1}=\frac{(D^{(j)}_u\gamma_{\rm low}/T_{0,\rm low}+2G^{(j)}_u)^2}{2D^{(j)}_uD^{(j)}_{u+1}(r+1)},\qquad W=\frac{G^{(j)}_u\gamma_{\rm low}}{D^{(j)}_{u+1}T_{0,\rm low}}, \]
+so $\operatorname{sign}\beta'=\operatorname{sign}(\Delta^{(j)}_u(r+1))=\operatorname{sign}\tilde U$, and \eqref{UUt} with $\Delta'>0$ gives $\operatorname{sign}r'=\operatorname{sign}\beta'$. Then $X_1=r'/(1+r')$ gives $U',\tilde U'$.
+$(1,2)$. $\sigma_0=1$, $\sigma_1=1-1/\kappa$, $\Delta'=-1/\kappa$; $|r'|=|U|/\kappa$ similarly, and $\beta'=2\Delta+{\rm bracket}=\dfrac{(G^{(j)}_uT_{1,\rm low}-\gamma_{\rm low}D^{(j)}_{u+1})^2}{T_{0,\rm low}T_{1,\rm low}(D^{(j)}_{u+1})^2(r+1)}$, sign $=\operatorname{sign}(\beta_{\rm low}(r+1))=\operatorname{sign}U$.
+$(2,0)$, $(2,1)$: the same with Lemma~\ref{Wall} ($\tau=1$) and Lemma~\ref{red8all}, $\mu=1$; the squares are $(z+G)^2/(2DD')$ and $(GT_1-2\gamma D')^2/(\dots)$.
+$(0,0)$: Lemma~\ref{triall} and Lemma~\ref{Wall} ($\tau=2$), as in the lift step of Proposition~\ref{hatall}.
+All five maps were also verified exactly on $310$ records (\texttt{maps.py}).
+\end{proof}
+
+\begin{proposition}[the invariant $J$]\label{Jall}
+Say that a pair $(m,q)$ with $d,e\ne0$ satisfies $J$ if $-\sigma_0\le\tilde U'\le1$ and $-1\le U'\le\sigma_1$, where for $T_0=0$ we put $(U',\tilde U')=(\Delta',0)$, for $T_1=0$ $(0,\Delta')$, and for $\Phi=0$ nothing is required. If the lower pair satisfies $J$, so does $(m,q)$; hat pairs and boundary pairs satisfy $J$. Consequently every regular pair outside the hat family satisfies: if $r'<0$, then either $-1<r'<0$ and $\beta'>0$, or $r'<-1$ and $\beta'<0$.
+\end{proposition}
+\begin{proof}
+In $(1,0)$, $(2,0)$: $\kappa-1\ge\sigma_{0,\rm low}\ge-\tilde U$ (as $\kappa-1\ge3\sigma^{(j)}_u$ resp.\ $2\sigma^{(j)}_u+\sigma^{(j+1)}_u$, and $\sigma_{0,\rm low}=\sigma^{(j)}_u$), so $\kappa+\tilde U\ge1$, $0<U'\le1=\sigma_1'$; if $\tilde U<0$ then $|\tilde U'|\le(\kappa-1)/\kappa=\sigma_0'$ iff $|\tilde U|\le\kappa-1$; if $\tilde U\ge0$, $0\le\tilde U'\le\tilde U\le1$. In $(1,2)$, $(2,1)$: $U\le\sigma_{1,\rm low}\le\kappa-1$, so $\kappa-U\ge1$, $-1\le\tilde U'<0$, and $U'\le(\kappa-1)/\kappa=\sigma'_1$ iff $U\le\kappa-1$ (for $U>0$), $|U'|\le1$ for $U\le0$. In $(0,0)$: $L_0+\tilde U\ge1+2\sigma^{(j)}_u\ge1$, and $\tilde U'\ge-\sigma'_0=-(L_0-1)/L_0$ iff $|\tilde U|\le L_0-1$, $U'\le\sigma'_1=(L_1-1)/L_1$ follows from $U\le\sigma_{1,\rm low}$ and $L_0+\tilde U\ge1$. Hat pairs: $U'=-1/K'$, $\tilde U'=1/K$ ($a=0$) and the $(0,0)$ map for $a\ge1$. Boundary: $\Delta'\in[-\sigma_0,\sigma_1]$.
+Consequence: in $(1,0)$, $(2,0)$, $r'<0$ means $\tilde U<0$, and $|\tilde U|\le\sigma^{(j)}_u<\kappa$, so $r'=\kappa/\tilde U<-1$, and $\beta'<0$ by Proposition~\ref{maps}. In $(1,2)$, $(2,1)$, $r'<0$ means $U>0$, $U<\kappa$, so $r'>-1$ and $\beta'>0$. In $(0,0)$: $r'<0$ iff $r<0$; the lower pair has the property by induction (or is a hat pair, and then $(m,q)$ is a hat pair); $r'+1$ and $r+1$ have the same sign because $|r|L_0<L_1\iff|\tilde U|<L_0$ when $\Delta<0$, and similarly when $\Delta>0$.
+\end{proof}
+
+\subsection{What the step gives, and what is missing}
+Combining Lemma~\ref{twobounds} with Propositions~\ref{hatall}, \ref{bndall}, \ref{phi0all} and~\ref{Jall}: for every regular or boundary pair $(m,q)$ with $\Phi\ne0$, $P^{(m,\mu)}_q(x)/\Phi>0$ for $(\mu,x)=(2,1+\frac12\sigma)$ and $(1,2+\frac12\sigma)$, provided $\theta>0$ and $0\le\sigma\le1$ at the levels below; and $\theta>0$ then holds at level $3m-2$, $3m-1$ by Lemmas~\ref{red7all}, \ref{red8all}, and at level $3m$ by Lemma~\ref{triall}. What is not yet written is the bookkeeping that the outer factors ($D^{(j)}$ in Lemma~\ref{red7all}, $D^{(j)}D^{(j+1)}$ in Lemma~\ref{red8all}, $D^{(j)}$ in Lemma~\ref{triall}) and the lower determinants in Proposition~\ref{phi0all} do not vanish at the orders required by Conjecture~\ref{rule}. Computations give the closed rules
+\[ D^{(t)}_n=0\iff \exists l:\ n,\ n+t\in[3^{l-1}+1,\,2\cdot3^{l-1}-1]+3^l\mathbb Z,\qquad T^{(k)}_n=0\iff\exists l:\ n,\ n+k\in[3^{l-1}+1,\,2\cdot3^{l-1}]+3^l\mathbb Z \]
+($t\le40$, $n<110$, resp.\ $k\le40$, $n<100$, no exception), next to $\det H^{(k)}_n=0\iff\exists l:\ n,n+k\in[3^{l-1}+2,2\cdot3^{l-1}-1]+3^l\mathbb Z$ (Conjecture~\ref{rule}). These rules, proved by the same induction through Lemmas~\ref{Wall}--\ref{red8all}, would complete the proof.

@@ -1,0 +1,169 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\rk}{\operatorname{rank}}
+
+\title[Ranks of shifted Hankel matrices of a four-letter morphic word]{Linear rank bounds and gap constants for the shifted Hankel matrices of Shallit's four-letter morphic word}
+\author{[Author --- DRAFT, not for circulation]}
+\date{Draft of 23 December 2026}
+
+\begin{document}
+\begin{abstract}
+Let $a=1223231423141232\cdots$ be the fixed point of $1\to12$, $2\to23$, $3\to14$, $4\to32$, and $K_n(k)=(a_{k+i+j})_{0\le i,j<n}$. Shallit asked (2014, Open Problem~9) whether $\det K_n(k)\neq0$ for all $n\ge1$, $k\ge0$. This question remains open. We prove, with computer assistance, that $\rk K_n(k)=n$ for $n\le 131072$ and all $k$; that $\rk K_n(k)\ge 131072$ and $\rk K_n(k)\ge\rho(n)$ for an explicit function $\rho$ with $\rho(n)\ge 0.6143\,n$ for all larger $n$; and that $\rk K_n(k)\ge 0.97093\,n$ for $n\ge2^{48}$. Consequently, if $r<R$ are consecutive orders with $\det K_r(k)\ne0\ne\det K_R(k)$, then $R\le\frac{143098}{65541}r+1\approx2.1833\,r+1$ for all $r$, and $R\le1.0599\,r+O(1)$ for large $r$. The argument is a filter compression of the Hankel form by tile polynomials of the morphism. We also show that it is invariant under $a\mapsto a+c$, so on its own it cannot give more than corank at most one; the remaining question is exactly whether the root of the pencil $\det K_n(a+c;k)$ in $c$ is zero.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\sigma$ be the morphism $1\mapsto12$, $2\mapsto23$, $3\mapsto14$, $4\mapsto32$ and $a=\sigma^\infty(1)=(a_m)_{m\ge0}$, viewed as an integer sequence. For $n\ge1$, $k\ge0$ put
+\[K_n(k)=(a_{k+i+j})_{0\le i,j<n},\qquad H_n(k)=\det K_n(k).\]
+In his BCTCS 2014 lecture Shallit asked whether $H_n(k)\ne0$ for all $n,k$, having checked this up to length $800$ \cite{Shallit2014}. The question is open. We use the strongest reading (all shifts $k$); every result below holds uniformly in $k$.
+
+This note proves linear lower bounds for $\rk K_n(k)$. Rank bounds are a natural relaxation: $H_n(k)\ne0$ means $\rk K_n(k)=n$. For a fixed shift, rank bounds translate into bounds for the gaps between consecutive orders with nonzero determinant (Lemma~\ref{gap}).
+
+\begin{theorem}\label{main}
+For all $k\ge0$:
+\begin{enumerate}
+\item $\rk K_n(k)=n$ for $1\le n\le131072$;
+\item for $n>131072$, $\rk K_n(k)\ge\max(131072,\rho(n))$, where $\rho(n)$ is the explicit function of Section~\ref{sec:construction}; $\rho(n)/n\ge 80560/131135>0.6143$;
+\item $\rk K_n(k)\ge0.97093\,n$ for $n\ge2^{48}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{gapcor}
+Fix $k$ and let $r<R$ be consecutive orders with $H_r(k)\ne0$, $H_R(k)\ne0$. Then $R=r+1$ if $r<131072$, $R\le\frac{143098}{65541}\,r+1$ for all $r$, and $R\le1.0599\,r+O(1)$ as $r\to\infty$.
+\end{corollary}
+
+The bound in (2) of Theorem~\ref{main}, without the term $131072$, holds verbatim for every translate $a+c$, $c\in\Q$ (Proposition~\ref{inv}). Since $(1,2,3,4)\mapsto(3,4,5,6)$ has $H_{11}(189)=0$, any proof of Shallit's problem must use the actual values; Section~\ref{sec:limit} makes precise the single scalar on which this depends.
+
+\subsection*{Comparison with earlier bounds}
+An unrefereed release in the GitHub repository \emph{ProofRush} \cite{ProofRush} states $43\,\rk K_n(k)>13n$, i.e.\ rank $>0.302n$, with a Lean-checked part and finite certificates; we have not verified it. An anonymous preprint \cite{anonymath} proves (for any non-constant values and any field) that every interval $[m,16m]$ contains a nonsingular order, i.e.\ gap constant $16$. Theorem~\ref{main} gives rank $>0.614n$ for all $n$ and $>0.97n$ for large $n$, and gap constants $2.1833$ and $1.0599$. For the special shift $k=0$ a public repository \cite{Wang} gives a Lean verification of $H_n(0)\ne0$ for $n\le512$ and parity results. We know of no other rank bounds for this word (literature checked 23 December 2026).
+
+\subsection*{Nature of the proof}
+The proof is computer-assisted in three places: (i) the base case $n\le131072$ for all $k$; (ii) linear independence certificates for tile polynomials (``templates'') for $b\le8192$; (iii) the evaluation of an explicit maximum over finitely many parameter choices. Each was computed by two independently written programs (Section~\ref{sec:comp}). Results resting on a single program are listed separately and are not used in the theorems.
+
+\section{From rank to gaps}
+
+\begin{lemma}\label{gap}
+Let $F$ be a field, $(x_m)$ a sequence in $F$, $K_n=(x_{k+i+j})_{i,j<n}$. Let $r<R$ be consecutive orders with $\det K_r\ne0\ne\det K_R$. Then $\rk K_n=r$ for $n=r+\lfloor (R-r)/2\rfloor$.
+\end{lemma}
+\begin{proof}
+Since $\det K_r\ne0$ there is a unique monic $U$ of degree $r$ with $(U\cdot x)_{k+i}=0$ for $0\le i<r$, where $(U\cdot x)_m=\sum_l U_lx_{m+l}$. Put $\varepsilon_j=(U\cdot x)_{k+r+j}$. Suppose $\varepsilon_0=\dots=\varepsilon_{j-1}=0$. In $K_{r+j+1}$ replace, for $i=j,\dots,0$, column $r+i$ by the coefficient vector of $X^iU$; this is a column operation of determinant one. Row $\rho$ of the new column is $(U\cdot x)_{k+\rho+i}$, which vanishes for $\rho+i<r+j$ and equals $\varepsilon_j$ for $\rho+i=r+j$. The lower right $(j+1)\times(j+1)$ block is therefore anti-triangular, and $\det K_{r+j+1}=\pm\det K_r\cdot\varepsilon_j^{\,j+1}$. With $m=R-r-1$ and $\det K_{r+1}=\dots=\det K_{R-1}=0$ we get $\varepsilon_0=\dots=\varepsilon_{m-1}=0$, so $(U\cdot x)_{k+i}=0$ for $i<r+m$. For $n=r+t$, the coefficient vectors of $X^iU$, $0\le i<t$, lie in the kernel of $K_n$ provided $(n-1)+(t-1)\le r+m-1$, i.e.\ $t\le(m+1)/2$. They are independent, so the nullity is $\ge n-r$, and the leading principal $r\times r$ block is invertible.
+\end{proof}
+
+\begin{corollary}\label{gapgen}
+If $\rk K_n\ge\rho(n)$ for all $n>N$ and $\kappa=\sup_{n>N}(2n/\rho(n)-1)$, then $R\le\kappa r+1$ whenever $r\ge N$.
+\end{corollary}
+\begin{proof}
+With $n$ as in Lemma~\ref{gap}, $r=\rk K_n\ge\rho(n)\ge 2n/(\kappa+1)$ and $R\le2n-r+1$.
+\end{proof}
+
+\section{The compression}\label{sec:construction}
+
+\subsection{Tile polynomials and the pairing}
+For $B=2^d$ let $g_i^{(B)}(x)=\sum_{m<B}\sigma^d(i)_m\,x^{B-1-m}$ (first letter at $x^{B-1}$), and
+\[D=g_2-g_1,\quad N=g_3-g_1-2D,\quad M=g_4-g_1-3D,\]
+so that $g_c=g_1+(c-1)D+[c=3]N+[c=4]M$. Let $Z=x^B$, $\mathcal F=\Q(Z)$, $\mathcal K=\Q(x)$, and let $\lambda_B:\mathcal K\to\mathcal F$ be the coefficient of $x^{B-1}$ in the $\mathcal F$-basis $1,x,\dots,x^{B-1}$. Then $(f,g)\mapsto\lambda_B(fg)$ is a perfect $\mathcal F$-bilinear pairing. Writing $\Lambda_k(F)=\sum_mF_ma_{k+m}$ for a polynomial $F$, one has $\Lambda_k(fg)=f^{\mathsf T}K_n(k)g$ for $\deg f,\deg g<n$. Since $a$ restricted to $[BT+lB,BT+(l+1)B)$ is the tile $\sigma^d(a_{T+l})$,
+\begin{equation}\label{pair}
+\Lambda_{BT}(F)=\sum_l[Z^l]\,\lambda_B\bigl(F\cdot g_{a_{T+l}}\bigr).
+\end{equation}
+
+\subsection{Templates}
+\begin{definition}
+A \emph{template} is a pair $(b,e)$ with $b=2^j$ and $L=\binom{e+2}{2}\le b$ such that the $L$ monomials $D^\alpha N^\beta M^\gamma$, $\alpha+\beta+\gamma=e$ (built from $g^{(b)}$), are linearly independent over $\Q(x^b)$ in $\Q(x)$. Put $r_t=\binom{e+1}{2}$.
+\end{definition}
+Write $(D,E,F)=(g_2-g_1,g_3-g_1,g_4-g_1)$; this differs from $(D,N,M)$ by a unimodular linear map, so the same monomial span arises. From $\sigma$, $g_c^{(2b)}=x^bg_{c_1}^{(b)}+g_{c_2}^{(b)}$ where $\sigma(c)=c_1c_2$, hence
+\begin{equation}\label{rec}
+\begin{pmatrix}D\\E\\F\end{pmatrix}^{(2b)}=A(x^b)\begin{pmatrix}D\\E\\F\end{pmatrix}^{(b)},\qquad A(y)=\begin{pmatrix}y-1&1&0\\-1&0&1\\0&y&0\end{pmatrix},\quad\det A(y)=-y(y-1),
+\end{equation}
+with $(D,E,F)^{(1)}=(1,2,3)$. In particular independence over $\Q(x^b)$ at level $b$ passes to level $B=bs$ over $\Q(x^B)$, because $A$ is invertible over $\Q(x^b)$ and $\Q(x^B)\subset\Q(x^b)$.
+
+\subsection{The compressed matrix}
+Fix a template $(b,e)$ and $s=2^\ell$, $B=bs$. Let $v_1,\dots,v_{r_t}$ be the monomials of degree $e-1$ in $D,N,M$, ordered by increasing degree in $D$, and let $u_i$ be the functionals dual to the family of degree-$e$ monomials at the element $Dv_i$, realised through the pairing as polynomials with a common denominator $\delta\in\Q(x^b)$. Then
+\[\lambda(u_iDv_j)=\delta[i=j],\quad \lambda(u_iNv_j)=\delta[Nv_j=Dv_i],\quad\lambda(u_iMv_j)=\delta[Mv_j=Dv_i],\]
+and the last two vanish unless $\deg_Dv_i=\deg_Dv_j-1$; so the incidence matrices $S_3,S_4$ are strictly upper triangular. Using row filters $x^h u_i\,t^\alpha Z^{a}$ ($0\le\alpha<s$, $0\le a<q+H'$, $t=x^b$, $h\equiv-k\bmod B$) and column filters $(Z-1)\,v_j\,t^\beta Z^c$ ($0\le c<q$), and \eqref{pair}, the restriction of the Hankel form to these filters is
+\[J=I_{r_t}\otimes A+S_3\otimes C_3+S_4\otimes C_4,\]
+where $A$ has entries $\sum_lP_{\alpha\beta,l}\,a_{T'+a+c+l}$ with $P_{\alpha\beta}(Z)=(Z-1)\mu_s(t^{\alpha+\beta}\delta')$ and $C_3,C_4$ have the same shape with $a$ replaced by the indicator sequences of the letters $3,4$. The terms with $g_1$ and the constant part of $c-1$ carry the factor $Z-1$ and cancel. If $A_0f=0$ then the parent Hankel matrix $K_{q+H'}(T')$ annihilates the coefficient vector of $Pf$; when the parent is invertible, $Pf=0$, and since $P$ is invertible over $\mathcal F$, $f=0$. Hence $\det J=(\det A)^{r_t}\ne0$, and when all filter degrees are $\le n-1$, $J$ is a submatrix of $K_n(k)$ multiplied on both sides by matrices of full column rank. This gives $\rk K_n(k)\ge r_tsq$.
+
+\subsection{Bookkeeping}
+With $\mathsf A=(L-1)(e-1)+2e(s-1)$, $\mathsf G=L(e-1)+2e(s-1)$ (degree bounds for the adjugates; the dual transformation at level $B$ is $\mathrm{Sym}^e(\operatorname{adj}W)^{\mathsf T}/\det(W)^e$ with $\deg\operatorname{adj}W\le2(s-1)$), put $U=\lceil\mathsf A/s\rceil$, $H=1+\lceil\mathsf G/s\rceil$. If $s\ge e$, then $t^{e(s-1)}\mid\delta$ and a factor $Z^{e-1}$ can be moved into the parent's starting point ($T'=T+e-1$), giving $H'=H-(e-1)$; for $s<e$ we use $H'=H$. Let $\mathrm{over}=\max(H'+U+1,e)$, $Q=\lfloor n/B\rfloor$, $q=Q-\mathrm{over}$. If $q>0$ and the parent order $q+H'$ is at most $131072$, the parent is invertible by the base case and $\rk K_n(k)\ge r_tsq$. We set
+\[\rho(n)=\max\{r_tsq\}\]
+over certified templates $(b,e)$ and powers of two $s$ satisfying these constraints.
+
+The construction, with base case $32768$, a single template $(16,4)$ and the shifted variant only, is due to an earlier computer-assisted round of this project (see Acknowledgements); we have rewritten and rechecked every step, including the three bookkeeping points above, and an independent numerical reimplementation of the identity for $J$ agreed in all $5004$ tested entries.
+
+\section{Computational input}\label{sec:comp}
+
+\begin{table}[h]
+\begin{tabular}{p{0.2\textwidth}p{0.36\textwidth}p{0.36\textwidth}}
+\toprule
+Input & Program 1 & Program 2\\
+\midrule
+$H_n(k)\ne0$, $n\le131072$, all $k$ & Desnanot--Jacobi condensation mod $2^{61}-1$ over the $\sigma^d$-images of the nine length-two factors & quotient-difference algorithm mod $2^{64}-59$, full recomputation\\
+templates $(16,4),(32,6),(64,9),(128,14),(256,21),(512,30),(1024,43),(2048,62),(4096,88),(8192,126)$ & coefficient method: products of tile polynomials mod $x^b-t_0$ over $\F_{2^{61}-1}$, rank of the $L\times b$ coefficient matrix & evaluation method: $(D,E,F)$ at the $b$ roots of $x^b=r^b$ in $\F_p$, $p=15\cdot2^{27}+1$, via \eqref{rec}; Gaussian elimination written separately\\
+$\sup_n (2n/\rho(n)-1)$ & exact evaluation for each $n\in(131072,2^{19})$; dyadic blocks with exact values at step endpoints for $n\ge2^{19}$ & independent reimplementation of the constraints (first stage) and independent review\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Coverage of all shifts in the base case: for $B=2^d\ge2N-1$ every factor of length $2N-1$ lies in $\sigma^d(cc')$ for one of the nine factors $cc'\in\{12,14,21,22,23,31,32,41,42\}$, so expanding these nine words enumerates all windows. A nonzero value modulo a prime implies a nonzero integer. For the templates, full rank at one specialisation implies full rank over $\Q(x^b)$; in the evaluation method, evaluation at the $b$ distinct roots is an isomorphism $\F_p[x]/(x^b-r^b)\cong\F_p^b$. Both programs were tested on rank-deficient inputs (e.g.\ $(64,10)$ gives rank $64<66$, and replacing $F$ by $E$ in $(256,21)$ gives rank $22$).
+
+The maximum in Corollary~\ref{gapcor} is attained at $n=208639$ with template $(32,6)$, $s=1$, where $\rho(n)=131082$; For $n\ge2^{48}$ the optimum uses $(8192,126)$. In each dyadic block $[2^m,2^{m+1})$, for each parameter choice the ratio $r_tsq/n$ is smallest at the left end of the block or at a step endpoint $n=(Q+1)B-1$; we evaluated it exactly for $48\le m\le108$, with minimum $0.97093$ at $m=48$. For $s>L(e-1)$ the integers $U,H$ no longer depend on $s$, so doubling $s$ maps block $m$ to block $m+1$ with the same ratios. For $70\le m\le108$ the optimal choice has $s\ge2^{40}>L(e-1)$, so every block $m>108$ inherits the bound of block $m-39$, and the bound holds for all $m\ge48$.
+
+\begin{remark}[single algorithm, not used above]
+The template $(16384,179)$ ($L=16290$) is full rank by the evaluation method; the coefficient-method run was still in progress when this draft was written. If it is confirmed, the bound in Theorem~\ref{main}(3) improves to $\rk K_n(k)\ge0.97480\,n$ for $n\ge2^{48}$ (gap constant $1.0517$).
+\end{remark}
+
+\section{What the method cannot do}\label{sec:limit}
+
+\begin{proposition}\label{inv}
+For every $c\in\Q$, replacing $a$ by $a+c$ leaves $J$ unchanged.
+\end{proposition}
+\begin{proof}
+$D,N,M$ are differences of tiles; the entries of $A$ change by $c\sum_lP_l=cP(1)=0$ because of the factor $Z-1$; $C_3,C_4$ are built from letter indicators.
+\end{proof}
+Since $\det K_n(a+c;k)=H_n(k)+c\,S_n(k)$ with $S_n(k)=\mathbf 1^{\mathsf T}\operatorname{adj}K_n(k)\mathbf 1$, every translate is singular at $c=t_W=-H/S$ when $S\neq0$. Therefore the compression alone yields at most $\rk\ge n-1$, and Shallit's problem is equivalent to $t_W\ne0$ for every window; for the values $(3,4,5,6)=a+2$ the window $(n,k)=(11,189)$ has $t_W(a)=-2$. Two further limits:
+\begin{itemize}
+\item With a fixed base case, the ratio $\rho(n)/n$ does not tend to $1$: the overhead $\mathrm{over}/Q$ cannot vanish because $Q$ is bounded by the base case, and replacing invertibility of the parent by a rank bound only multiplies the ratio by $r_t/b<1$.
+\item Starting from parents of unbounded order that are known to be invertible (e.g.\ the periodic windows $H_p(q'p)$, $p=2^j$, $a_{q'}a_{q'+1}=22$) gives an infinite explicit family of $(n,k)$ with no base-case cost. Along it the ratio tends to $r_t/b$. It reaches only a vanishing proportion of the shifts at each order.
+\end{itemize}
+
+\section{Templates for all $b$: a reformulation}
+
+By \eqref{rec}, $(D,E,F)^{(b)}=A(x^{b/2})\cdots A(x^2)A(x)\,(1,2,3)^{\mathsf T}$. Evaluating at the $b$ roots $\omega_k$ of $x^b=y$ shows that $(b,e)$ is a template if and only if the $b$ points $P_k=[D:E:F](\omega_k)\in\mathbb P^2$ impose independent conditions on curves of degree $e$, i.e.\ no curve of degree $e$ passes through all of them (when $L\le b$). The point sets satisfy $S_j(y)=A(\sqrt y)S_{j-1}(\sqrt y)\cup A(-\sqrt y)S_{j-1}(-\sqrt y)$, and the ideal of degree-$e$ curves through $S_j$ is the rational part of $U\cap\bar U$ with $U=A(\sqrt y)^*I_{S_{j-1}}(e)$. If $U$ and $\bar U$ were transversal at every level, the Hilbert function would satisfy $h_{S_j}(e)=\min(L,2h_{S_{j-1}}(e))$, and from $h_{S_0}=1$ one would get $h_{S_j}(e)=\min(\binom{e+2}2,2^j)$, the maximal possible value. We verified this equality for $b\le512$ and $18$ values of $e\le40$, and at $e=e_j$ for $b\le8192$; we have no proof for all $j$. The truncated specialisation $x^b=0$ and the specialisation $y=1$ are far from maximal (ranks about $2e$ and $0.56L$), so they cannot be used as lower bounds.
+
+\begin{proposition}[defective templates, $s=1$]\label{defect}
+Let $b=2^j$, $e\ge1$, and suppose the degree-$e$ monomials in $D,N,M$ span a space $V$ of dimension $\rho$ over $\Q(x^b)$. Let $V_{\le d}$ be the span of the monomials of $D$-degree $\le d$. Then the construction with $s=1$, with $\binom{e+1}2$ replaced by $m=\rho-\dim V_{\le0}\ \ (\ge\binom{e+1}2-\delta$, $\delta=L-\rho)$, and with $\mathsf A=(\rho-1)(e-1)$, $\mathsf G=\rho(e-1)$, gives $\rk K_n(k)\ge m\,q$.
+\end{proposition}
+\begin{proof}[Sketch]
+Choose a basis of $V$ consisting of a basis of $V_{\le0}$ and, for $d=0,\dots,e-1$, elements $Dv_j$ ($\deg_Dv_j=d$, $j\in I_d$) completing a basis of $V_{\le d}$ to one of $V_{\le d+1}$. Let $u_i$ be dual to this basis through the pairing (Cramer's rule on a $\rho\times\rho$ minor, which gives the stated degree bounds). Then $\lambda(u_iXv_j)$, $X\in\{D,N,M\}$, vanishes whenever $\deg_Dv_j<\deg_Dv_i$, and also for $X\in\{N,M\}$ when the degrees are equal; on the diagonal it is $\delta[i=j]$. So $J$ is block triangular with diagonal blocks $I\otimes A$, and $|I|=m$.
+\end{proof}
+We tested this on real windows: for $(16,5)$ ($L=21$, $\rho=16$, $m=10$) and for $(16,4)$ with a planted relation $M:=N$ ($\rho=5$, $m=4$), the compressed matrix had full rank $4m$ at $k=16T$, $T\in\{1,5,37,200\}$. For $s>1$ the transfer through $\mathrm{Sym}^e(W)$ in Section~\ref{sec:construction} uses the full monomial family, and we do not have comparable degree bounds in the defective case.
+
+Consequently, if $\delta_j=o(2^j)$ with $L_j\sim2^j$, then along the family of Section~\ref{sec:limit} (parents $H_p(q'p)$ with $p\to\infty$, then $j\to\infty$) one gets $\rk K_n(k)/n\to1$. For all large $n$ the base case still caps the ratio, so this does not give $\rk\ge(1-\varepsilon)n$ for all $n\ge N(\varepsilon)$. The hypothesis $\delta_j=o(2^j)$ is unproven.
+
+\subsection*{Reduction modulo 2}
+$A(x)(1,2,3)^{\mathsf T}=(x+1,2,2x)^{\mathsf T}\equiv(x+1)(1,0,0)^{\mathsf T}\pmod2$ and $A(x^{2^i})=A((x^2)^{2^{i-1}})$, so modulo $2$
+\[(D,E,F)^{(2^j)}(x)\equiv(x+1)\,T_{j-1}(x^2),\]
+where $T_i$ is the triple produced by \eqref{rec} from the initial vector $(1,0,0)$. Hence the $\F_2$-rank of the degree-$e$ monomials is the rank of the monomials in $T_{j-1}$ over $\F_2(x^{2^{j-1}})$, at most $2^{j-1}$. Computations (with $y$ specialised to a random element of $\F_{2^{31}}$) give exactly $\min(L,2^i)$ for $T_i$, $i\le7$, $e\le12$. If this maximality held for all $i$, a nonzero minor modulo $2$ would give every template $(b,e)$ with $L\le b/2$ for all $b$, i.e.\ a ratio of about $1/2$ along the family above for all $j$. We have not proved it. In characteristic $2$ the extension $\F_2(x)/\F_2(x^b)$ is purely inseparable, so the point picture is not available.
+
+\section*{Acknowledgements}
+The filter compression of Section~\ref{sec:construction} (template $(16,4)$, base case $32768$, bounds $3n/5$ and $15n/16$) was first found in an earlier AI-assisted computational round of this project. The base-case computations were also produced in that round. We thank J.~Shallit for posing the problem. [AI-assistance disclosure to be completed by the author.]
+
+\begin{thebibliography}{9}
+\bibitem{Shallit2014} J.~Shallit, \emph{Open problems in automata theory: an idiosyncratic view}, BCTCS 2014, slides 31--35, \url{https://cs.uwaterloo.ca/~shallit/Talks/bc4.pdf}.
+\bibitem{ProofRush} yoshi0703, \emph{Hankel ranks and nonsingular orders in Shallit's four-integer word}, GitHub release \texttt{shallit-hankel-v0.1.0}, \url{https://github.com/yoshi0703/ProofRush/releases/tag/shallit-hankel-v0.1.0} (unrefereed).
+\bibitem{anonymath} Anonymous, \emph{Common divisors of shifted Hankel determinants of Shallit's four-letter word}, anonymath.ai, 2026, \url{https://anonymath.ai/papers/83RS7HK92K6H/artifact}.
+\bibitem{Wang} Y.~Wang, \emph{Binary continued fraction, 2-Mahler structure, and Lean 4 verification for Shallit's morphic Hankel determinants}, GitHub \texttt{zianyan233/shallit-morphic-hankel}, Zenodo 10.5281/zenodo.25120761, 2026.
+\bibitem{SS} C.~Shallit and J.~Shallit, \emph{A sequence over an integer alphabet of size 8 with all nonzero shifted Hankel determinants}, arXiv:2612.10148, 2026.
+\end{thebibliography}
+\end{document}

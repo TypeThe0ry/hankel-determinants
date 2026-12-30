@@ -1,0 +1,151 @@
+
+\section{Removing the last digit}\label{sec:red}
+Let $j\ge0$, $k=bj+\tau$ and $n=bq+\rho\ge1$ with $0\le\tau,\rho<b$, and let $\mu=b-\tau$. As in Section~\ref{sec:W} we sort the indices $i<n$ by their class $r=i\bmod b$ and then by $i'=\lfloor i/b\rfloor$; class $r$ has $n_r=q+[r<\rho]$ elements, so $n_0\ge n_1\ge\dots\ge n_{b-1}$. Let $F=I-E$, where $E$ has the entry $1$ in the position (index $bi'+r$, index $bi'+r-1$) for $1\le r\le b-1$ and $bi'+r<n$. Then $\det F=1$, and $F\one=\hat e$ is the indicator vector of class $0$. Multiplying by $F$ on the left subtracts from each row of class $r\ge1$ the row of class $r-1$ with the same $i'$ (this row exists, as $n_{r-1}\ge n_r$), using the original rows. We write $W=W^{(j)}$, $W'=W^{(j+1)}$ (of the sizes given by the classes), $D=D^{(j)}$, $S=S^{(j)}$, $\sigma=\sigma^{(j)}$, $G=G^{(j)}$, $D'=D^{(j+1)}$, $\sigma'=\sigma^{(j+1)}$, $G'=G^{(j+1)}$, $h'=h^{(j+1)}$, $T'=T^{(j+1)}$.
+
+\begin{lemma}\label{ops}
+$FH^{(k)}_nF^T$ is the matrix $X_\tau$ whose block in row class $r$ and column class $r'$ is, with $a=\tau+r+r'$,
+\[ H^{(j)}_{n_0}+\tau U\ \ (r=r'=0),\qquad U-c\,[a=b]\,W\ \ (r=0<r'\text{ or }r'=0<r), \]
+\[ -c\bigl([a=b]-[a=b+1]\bigr)W-c\bigl([a=2b]-[a=2b+1]\bigr)W'\qquad(r,r'\ge1), \]
+each of the size $n_r\times n_{r'}$. Moreover $F(H^{(k)}_n+yU)F^T=X_\tau+y\,\hat e\hat e^T$, so $h^{(k)}_n=\det X_\tau$ and $T^{(k)}_n=\hat e^T\adj(X_\tau)\hat e$ is the coefficient of $y$ in $\det(X_\tau+y\hat e\hat e^T)$.
+\end{lemma}
+\begin{proof}
+For $i=bi'+r$, $j''=bj'+r'$ and $z=i'+j'+j$ we have $s_b(i+j''+k)=s_b(bz+a)$, and $s_b(z)$ is the entry of $H^{(j)}$ in the position $(i',j')$, while $w(z+1)$ and $w(z+2)$ are those of $W^{(j)}$ and $W^{(j+1)}$. For $0\le a\le3b-3$ we have $s_b(bz+a)=s_b(z+\lfloor a/b\rfloor)+(a\bmod b)$, and $s_b(z+1)=s_b(z)+b-c\,w(z+1)$ gives
+\[ s_b(bz+a)-s_b(bz+a-1)=1-c\,[a=b]\,w(z+1)-c\,[a=2b]\,w(z+2)\qquad(1\le a\le3b-3). \]
+The block $(0,0)$ is $[s_b(bz+\tau)]=H^{(j)}+\tau U$. The block $(0,r')$ with $r'\ge1$ becomes the difference of the last display at $a=\tau+r'$, and symmetrically. The block $(r,r')$ with $r,r'\ge1$ becomes the difference of the last display at $a$ and at $a-1$ ($a\ge2$ since $r,r'\ge1$). The last claims hold because $F\one=\hat e$, and by Lemma~\ref{tools}(ii).
+\end{proof}
+
+\subsection{The structure of \texorpdfstring{$X_\tau$}{X\_tau}}
+For $\tau=0$ the blocks of row class $0$ are $H^{(j)}_{n_0}$ and $U$, and the blocks with $r,r'\ge1$ are $c([r+r'=b+1]-[r+r'=b])W$ (here $a\le 2b-2$). So
+\begin{equation}\label{X0}
+X_0+y\hat e\hat e^T=\begin{pmatrix}H^{(j)}_{n_0}+yU&\one\one^T\\ \one\one^T&C\end{pmatrix},
+\end{equation}
+where $C$ is the matrix on the classes $1,\dots,b-1$ with the blocks $c([r+r'=b+1]-[r+r'=b])W_{n_r\times n_{r'}}$.
+
+Let $\tau\ge1$, so $1\le\mu\le b-1$, and let $A=\{0,1,\dots,\mu\}$ and $B=\{\mu+1,\dots,b-1\}$ (empty if $\tau=1$). For a parameter $x$ let $M_A(x)$ be the matrix on the classes in $A$ with the blocks
+\[ H^{(j)}_{n_0}+xU\ \ (r=u=0),\qquad U-c\,[u=\mu]\,W\ \ (r=0<u),\qquad U-c\,[r=\mu]\,W\ \ (u=0<r), \]
+\[ c\,\bigl([r+u=\mu+1]-[r+u=\mu]\bigr)W\qquad(r,u\ge1), \]
+and let $L$ be the matrix on the classes in $B$ with the blocks $c([r+u=b+\mu+1]-[r+u=b+\mu])W'_{n_r\times n_u}$. With $a=\tau+r+u$ we have $a=b\iff r+u=\mu$ and $a=2b\iff r+u=b+\mu$. For $r,u\in A\setminus\{0\}$, $r+u\le2\mu<b+\mu$; for $r\in A\setminus\{0\}$, $u\in B$, $\mu+2\le r+u\le b+\mu-1$; for $r,u\in B$, $r+u\ge2\mu+2$; and the blocks of row class $0$ in the columns of $B$ are $U$. Hence, by Lemma~\ref{ops},
+\begin{equation}\label{Xtau}
+X_\tau+y\hat e\hat e^T=\begin{pmatrix}M_A(\tau+y)&\hat e\one^T\\ \one\hat e^T&L\end{pmatrix},
+\end{equation}
+and by Lemma~\ref{tools}(i),(ii), with $E_A=\hat e^T\adj(M_A(x))\hat e$, the coefficient of $x$ in $\det M_A(x)$, which does not depend on $x$,
+\begin{equation}\label{hXtau}
+\det(X_\tau+y\hat e\hat e^T)=\det L\cdot\det M_A(\tau+y)-\bigl(\one^T\adj(L)\one\bigr)E_A .
+\end{equation}
+If $L$ is invertible, this is $\det L\cdot\det M_A(\tau+y-\one^TL^{-1}\one)$. For $\tau=1$, $B=\emptyset$ and $X_1+y\hat e\hat e^T=M_A(1+y)$ (with the conventions $\det L=1$, $\one^T\adj(L)\one=0$ for the empty matrix).
+
+\subsection{The chain}
+For $k'\ge2$, a level $t$ and sizes $p_1,\dots,p_{k'-1}$, let $L_{k'}$ be the matrix on classes indexed by $1\le i\le k'-1$, of the sizes $p_i$, whose block in the classes $i,i'$ is $c([i+i'=k'+1]-[i+i'=k'])W^{(t)}_{p_i\times p_{i'}}$. The matrix $C$ of \eqref{X0} is $L_b$ at the level $j$ with $p_i=n_i$, and the matrix $L$ of \eqref{Xtau} is $L_\tau$ at the level $j+1$ with $p_i=n_{\mu+i}$ (for $\tau\ge2$).
+\begin{lemma}\label{chain}
+\textup{(i)} If $p_i=p$ for all $i$, then $\det L_{k'}\doteq(D^{(t)}_p)^{k'-1}$, and if $D^{(t)}_p\ne0$, then $\one^TL_{k'}^{-1}\one=-\frac{k'(k'-1)}{2c}\,\sigma^{(t)}_p$.\\
+\textup{(ii)} Let $k'\ge3$. If $p_i=p+1$ for $i\le k'-2$ and $p_{k'-1}=p$, then $\det L_{k'}=0$ and $\one^T\adj(L_{k'})\one\doteq(D^{(t)}_{p+1})^{k'-3}(G^{(t)}_p)^2$.\\
+\textup{(iii)} Let $k'\ge3$. If $p_1=p+1$ and $p_i=p$ for $i\ge2$, then $\det L_{k'}=0$ and $\one^T\adj(L_{k'})\one\doteq(D^{(t)}_p)^{k'-3}(G^{(t)}_p)^2$.
+\end{lemma}
+\begin{proof}
+Order the row classes by $i=1,\dots,k'-1$ and the column classes by $i''=k'-i'=1,\dots,k'-1$. Then the block in row class $i$ and column class $i''$ is $-cW^{(t)}$ if $i''=i$, $+cW^{(t)}$ if $i''=i-1$, and zero otherwise: $L_{k'}$ becomes block lower bidiagonal, with the diagonal block $-cW^{(t)}$ of size $p_i\times p_{k'-i}$.
+
+(i) Here $L_{k'}=c\,K\otimes W^{(t)}_p$ with $K_{ii'}=[i+i'=k'+1]-[i+i'=k']$, and $\det K=\pm1$ since $K$ is lower bidiagonal with $-1$ on the diagonal after the reordering. The solution of $Kz=\one$ is $z_i=-(k'-i)$: row $i$ of $Kz=\one$ reads $z_{k'+1-i}-z_{k'-i}=1$, with $z_{k'}=0$. So $L_{k'}^{-1}\one=\frac1c\,z\otimes(W^{(t)}_p)^{-1}\one$ and $\one^TL_{k'}^{-1}\one=-\frac1c\sum_{i=1}^{k'-1}(k'-i)\,\sigma^{(t)}_p$.
+
+(ii) The diagonal blocks have the sizes $(p+1)\times p$ for $i=1$, $(p+1)\times(p+1)$ for $2\le i\le k'-2$, and $p\times(p+1)$ for $i=k'-1$; since $k'\ge3$ these are different blocks. The first block row has $p+1$ rows supported on $p$ columns, so $\det L_{k'}=0$. Consider $\begin{psmallmatrix}L_{k'}&\one\\ \one^T&0\end{psmallmatrix}$, whose determinant is $-\one^T\adj(L_{k'})\one$. Group the border column with the column class $i''=1$, and the border row with the row class $i=k'-1$. The groups of columns then have $p+1$ elements each, and so do the groups of rows. In this grouping the matrix is block lower triangular: the row class $i\le k'-2$ meets the column classes $i$ and $i-1$ and the border column, which belongs to the first group, and the last group of rows may meet all groups of columns. The diagonal blocks are $[\,-cW^{(t)}_{(p+1)\times p}\mid\one\,]$, the blocks $-cW^{(t)}_{p+1}$ for $2\le i\le k'-2$, and $\begin{psmallmatrix}-cW^{(t)}_{p\times(p+1)}\\ \one^T\end{psmallmatrix}$, with determinants $\pm c^{p}G^{(t)}_{p}$, $\pm c^{p+1}D^{(t)}_{p+1}$ and $\pm c^{p}G^{(t)}_{p}$.
+
+(iii) Now the diagonal blocks have the sizes $(p+1)\times p$, $p\times p$ for $2\le i\le k'-2$, and $p\times(p+1)$, and the same argument applies.
+\end{proof}
+
+\subsection{Two classes}
+For $\mu\in\{1,\dots,b-1\}$, a number $t$, and $n'\le n_0\le n'+1$ let
+\[ K^{\mu}_t(n_0,n')=\begin{pmatrix}H^{(j)}_{n_0}+tU&\mu U-c\,W_{n_0\times n'}\\ \mu U-c\,W_{n'\times n_0}&c\,W_{n'}\end{pmatrix}. \]
+For $m\ge1$ and $q\ge0$ we write $d=D^{(m-1)}_q$, $e=D^{(m-1)}_{q+1}$, $G=G^{(m-1)}_q$, $h_i=h^{(m)}_{q+i}$, $T_i=T^{(m)}_{q+i}$, $\gamma=\gamma^{(m)}_q$, and
+\[ P^{(m,\mu)}_q(x)=d\,h_1+c\,e\,h_0+\bigl((x+2\mu-b)d-\tfrac{\mu^2}cS^{(m-1)}_q\bigr)T_1+c\bigl((x+2\mu-b)e-\tfrac{\mu^2}cS^{(m-1)}_{q+1}\bigr)T_0-2\mu\,G\gamma, \]
+so that $P^{(m,\mu)}_q(x)=P^{(m,\mu)}_q(0)+x\,\Phi^{(m)}_q$ with $\Phi^{(m)}_q=dT_1+ceT_0$ as in Lemma~\ref{borderall}.
+\begin{lemma}\label{Kmu}
+Let $j\ge0$ and $m=j+1$. \textup{(A)} For $q\ge0$, $\det K^\mu_t(q+1,q)=c^q\,P^{(m,\mu)}_q(t)$.
+\textup{(B)} For $p\ge0$, $\det K^\mu_t(p,p)=c^p\bigl(D^{(j)}_p\,h^{(m)}_p+\bigl((t+2\mu-b)D^{(j)}_p-\frac{\mu^2}c\,S^{(j)}_p\bigr)T^{(m)}_p\bigr)$; if $D^{(j)}_p\ne0$, this is $c^pD^{(j)}_p\bigl(h^{(m)}_p+\lambda T^{(m)}_p\bigr)$ with $\lambda=t+2\mu-b-\frac{\mu^2}c\sigma^{(j)}_p$.\\
+In both cases the coefficient of $t$ is $c^q\Phi^{(m)}_q$ resp.\ $c^pD^{(j)}_pT^{(m)}_p$.
+\end{lemma}
+\begin{proof}
+Let $X$ and $Y$ be symmetric matrices of order $q+1$ (resp.\ $p$) with independent entries, put in the places of $W^{(j)}_{q+1}$ and $H^{(m)}_{q+1}$; accordingly $W^{(j)}$ and $H^{(m)}$ of smaller order are replaced by leading submatrices, $H^{(j)}$ by $Y-bU+cX$ (see \eqref{HtoH}), and $D,S,G,h,T,\gamma$ by the corresponding expressions. The claims are polynomial identities in the entries of $X$ and $Y$, the relations \eqref{jacall} hold by Lemma~\ref{tools}(iii), and we may assume that $D^{(j)}_q$ (resp.\ $D^{(j)}_p$) is not zero. Write $W=W^{(j)}$, $D_r=D^{(j)}_r$, $\sigma=\sigma^{(j)}_q$.
+
+(A) Let $R=W_{(q+1)\times q}$ and $e=e_q$. The first $q$ rows of $R$ form $W_q$; with its last row $\ell^T$ we have $G=\det\begin{psmallmatrix}W_q&\one\\ \ell^T&1\end{psmallmatrix}=D_q(1-\ell^TW_q^{-1}\one)$, hence, with $g=G/D_q$ and $\delta=D_{q+1}/D_q$, $RW_q^{-1}\one=\one-g\,e$ and $RW_q^{-1}R^T=W_{q+1}-\delta\,ee^T$. The Schur complement of $cW_q$ in $K^\mu_t(q+1,q)$ is
+\[ H^{(j)}_{q+1}+tU-\tfrac1c(\mu U-cR)W_q^{-1}(\mu U-cR^T)=H^{(m)}_{q+1}+\lambda U-\mu g\,(\one e^T+e\one^T)+c\,\delta\,ee^T, \]
+with $\lambda=t+2\mu-b-\frac{\mu^2}c\sigma$, by \eqref{HtoH} and $UW_q^{-1}U=\sigma U$, $UW_q^{-1}R^T=U-g\,\one e^T$. Write it as $H^{(m)}_{q+1}+V\beta V^T$ with $V=[\one\ e]$ and $\beta=\begin{psmallmatrix}\lambda&-\mu g\\ -\mu g&c\delta\end{psmallmatrix}$. By \eqref{rank2}, with $\Gamma=\begin{psmallmatrix}T_1&\gamma\\ \gamma&h_0\end{psmallmatrix}$ (Lemma~\ref{tools}(iii)), its determinant is $h_1+\operatorname{tr}(\beta\Gamma)+\det\beta\cdot T_0$, that is,
+\[ h_1+\lambda T_1+c\delta(h_0+\lambda T_0)-2\mu g\gamma-\mu^2g^2T_0 . \]
+Multiply by $\det(cW_q)=c^qD_q$. Since $D_qg^2=S^{(j)}_{q+1}-D_{q+1}\sigma$ by \eqref{jacall}, $D_q(c\delta\lambda-\mu^2g^2)=c\bigl((t+2\mu-b)D_{q+1}-\frac{\mu^2}cS^{(j)}_{q+1}\bigr)$, and $D_q\lambda=(t+2\mu-b)D_q-\frac{\mu^2}cS^{(j)}_q$; this gives $c^qP^{(m,\mu)}_q(t)$.
+
+(B) The Schur complement of $cW_p$ is $H^{(j)}_p+tU-\frac1c(\mu U-cW_p)W_p^{-1}(\mu U-cW_p)=H^{(m)}_p+\lambda U$ with $\lambda=t+2\mu-b-\frac{\mu^2}c\sigma^{(j)}_p$, by \eqref{HtoH}; Lemma~\ref{rk1} gives the claim.
+\end{proof}
+
+\subsection{The cycle}
+Let $\tau\ge1$. We evaluate $\det M_A(x)$ for the class sizes that occur. In each case the first step is the same.
+
+\emph{First step.} For $r=1,\dots,\mu$ replace the rows of class $r$ by the sum of the rows with the same $i'$ in the classes $1,\dots,r$ (this is possible because $n_1\ge\dots\ge n_r$, and it has determinant $1$). Since $\sum_{s=1}^r\bigl([s+u=\mu+1]-[s+u=\mu]\bigr)=[u=\mu]-[u=\mu-r]$ for $1\le u\le\mu$, the new row class $r$ has the blocks
+\[ r\,U,\quad -c\,W,\quad c\,W\qquad\text{in the column classes $0$, $\mu-r$, $\mu$}\qquad(1\le r\le\mu-1), \]
+and the new row class $\mu$ has $\mu U-cW$ in column class $0$ and $cW$ in column class $\mu$. Row class $0$ is unchanged: $H^{(j)}_{n_0}+xU$, then $U$ in the column classes $1,\dots,\mu-1$, and $U-cW$ in column class $\mu$.
+
+\emph{Second step.} Let $1\le r\le\mu-1$ and suppose that the classes $r$ and $\mu-r$ have the same number $p_r$ of elements and $D_{p_r}\ne0$. The column class $\mu-r$ meets only the row class $r$ (block $-cW_{p_r}$) and row class $0$ (block $U$). Taking the Schur complement of the block $-cW_{p_r}$, which lies in row class $r$ and column class $\mu-r$, multiplies the determinant by $\pm c^{p_r}D_{p_r}$, removes row class $r$ and column class $\mu-r$, and adds $\frac1cUW_{p_r}^{-1}(rU,\ cW)$ to the blocks of row class $0$ in the column classes $0$ and $\mu$. If $n_\mu\le p_r\le n_0$, this adds $\frac rc\sigma_{p_r}U$ and $U$ respectively. Since each such step changes only the blocks of row class $0$ in the column classes $0$ and $\mu$, the column class $r$ still meets only the row classes $\mu-r$ and $0$ when its own step comes, so the steps can be done one after another for any set of indices $r$ which is closed under $r\mapsto\mu-r$.
+\begin{lemma}\label{cycle}
+Put $\varsigma_p=\frac{\mu(\mu-1)}{2c}\sigma_p$.\\
+\textup{(P0)} If all classes in $A$ have $p\ge0$ elements and $D_p\ne0$, then
+\[ \det M_A(x)\doteq D_p^{\,\mu}\,(h'_p+\lambda T'_p),\qquad E_A\doteq D_p^{\,\mu}\,T'_p, \]
+with the same sign and power of $c$, where $\lambda=x+2\mu-b-\frac{\mu(\mu+1)}{2c}\sigma_p$.\\
+\textup{(P1)} If $n_0=q+1$, $n_1=\dots=n_\mu=q$ and ($D_q\ne0$ or $\mu=1$), then $\det M_A(x)\doteq D_q^{\,\mu-1}P^{(j+1,\mu)}_q(x+\varsigma_q)$.\\
+\textup{(P2)} If $n_0=\dots=n_{\mu-1}=q+1$, $n_\mu=q$ and ($D_{q+1}\ne0$ or $\mu=1$), then $\det M_A(x)\doteq D_{q+1}^{\,\mu-1}P^{(j+1,\mu)}_q(x+\varsigma_{q+1})$.\\
+In \textup{(P1)} and \textup{(P2)}, $E_A$ is the same multiple of $\Phi^{(j+1)}_q$.
+\end{lemma}
+\begin{proof}
+In all three cases the classes $r$ and $\mu-r$, $1\le r\le\mu-1$, have the same number $p$ of elements ($p=q$ in (P1) and $p=q+1$ in (P2)), and $n_\mu\le p\le n_0$. After the two steps, with all $\mu-1$ classes $1,\dots,\mu-1$ removed, there remain the classes $0$ and $\mu$, and the matrix is $K^\mu_{x+\varsigma_p}(n_0,n_\mu)$: row class $0$ has $H^{(j)}_{n_0}+(x+\varsigma_p)U$ and $U-cW+(\mu-1)U=\mu U-cW$, as $\sum_{r=1}^{\mu-1}\frac rc\sigma_p=\varsigma_p$. The factor is $\prod_r(\pm c^pD_p)$. Lemma~\ref{Kmu} gives (P0), with $\lambda=x+\varsigma_p+2\mu-b-\frac{\mu^2}c\sigma_p$, and (P1), (P2) with (A) for $q$; $E_A$ is the coefficient of $x$. For $\mu=1$ there is no second step and no condition on $D$: $M_A(x)=K^1_x(n_0,n_1)$, and Lemma~\ref{Kmu}(A) is an identity of polynomials; here $\varsigma_p=0$, and in what follows $\sigma_q$ appears only with the coefficient $\mu(\mu-1)=0$ (likewise $\sigma'_q$ only with $\tau(\tau-1)=0$ when $\tau=1$), so it need not be defined.
+\end{proof}
+
+\begin{lemma}[one unequal pair]\label{mid}
+Let $\tau\ge1$, $\mu\ge3$, $n_0=n_1=q+1$, $n_{\mu-1}=n_\mu=q$, and, if $\mu\ge4$, let the classes $2,\dots,\mu-2$ have a common number $p'\in\{q,q+1\}$ of elements (for $\mu=3$ there are no such classes, and $D_{p'}^{\,\mu-3}$ is read as $1$). If $G_q\ne0$ and ($\mu=3$ or $D_{p'}\ne0$), then
+\[ \det M_A(x)\doteq D_{p'}^{\,\mu-3}\,G_q^2\,\Phi^{(j+1)}_q\qquad\text{for all $x$};\quad\text{in particular }E_A=0. \]
+\end{lemma}
+\begin{proof}
+Since $G_q\ne0$, also $D_q,D_{q+1}\ne0$ (Section~\ref{sec:W}). After the first step, do the second step for $r=2,\dots,\mu-2$ (here $p_r=p'$ and $n_\mu=q\le p'\le q+1=n_0$). This multiplies the determinant by $\pm(c^{p'}D_{p'})^{\mu-3}$ and leaves the classes $0,1,\mu-1,\mu$, of the sizes $a=q+1$, $a$, $q$, $q$, with $x'=x+\sum_{r=2}^{\mu-2}\frac rc\sigma_{p'}$ and the following blocks, where $R=W_{a\times q}$ and the columns are in the order $0,1,\mu-1,\mu$:
+\[ \begin{array}{l|cccc}
+0&H^{(j)}_a+x'U&U&U&(\mu-2)U-cR\\
+1&U&0&-cR&cR\\
+\mu-1&(\mu-1)U&-cR^T&0&cW_q\\
+\mu&\mu U-cR^T&0&0&cW_q
+\end{array} \]
+Add the columns of class $\mu$ to those of class $\mu-1$, then subtract the rows of class $\mu$ from those of class $\mu-1$, then subtract the columns of class $\mu-1$ from those of class $\mu$ (all with the same $i'$; the two classes have $q$ elements). The result is
+\[ \begin{array}{l|cccc}
+0&H^{(j)}_a+x'U&U&(\mu-1)U-cR&-U\\
+1&U&0&0&cR\\
+\mu-1&-U+cR^T&-cR^T&0&0\\
+\mu&\mu U-cR^T&0&cW_q&0
+\end{array} \]
+The column class $\mu-1$ meets only the row classes $0$ and $\mu$, and the row class $\mu$ meets only the column classes $0$ and $\mu-1$. The Schur complement of the block $cW_q$ in row class $\mu$ and column class $\mu-1$ multiplies the determinant by $\pm c^qD_q$, removes these classes, and replaces the block $(0,0)$ by
+\[ Z=H^{(j)}_a+x'U-\tfrac1c\bigl((\mu-1)U-cR\bigr)W_q^{-1}\bigl(\mu U-cR^T\bigr). \]
+As in the proof of Lemma~\ref{Kmu}, with $g=G_q/D_q$, $\delta=D_{q+1}/D_q$, $e=e_q$: $UW_q^{-1}U=\sigma_qU$, $UW_q^{-1}R^T=U-g\,\one e^T$, $RW_q^{-1}U=U-g\,e\one^T$, $RW_q^{-1}R^T=W_a-\delta\,ee^T$. With \eqref{HtoH} this gives $Z=H'_a+V\beta V^T$, $H'_a=H^{(j+1)}_a$, $V=[\one\ e]$, $\beta=\begin{psmallmatrix}\alpha&-(\mu-1)g\\ -\mu g&c\delta\end{psmallmatrix}$, where $\alpha=x'+2\mu-1-b-\frac{\mu(\mu-1)}c\sigma_q$. In the remaining matrix (row classes $0,1,\mu-1$, column classes $0,1,\mu$) add the columns of class $1$ to those of class $0$. We get
+\[ \begin{pmatrix}Z+U&\one\one^T&-\one\one^T\\ \one\one^T&0&cR\\ -\one\one^T&-cR^T&0\end{pmatrix}=\begin{pmatrix}Z+U&\one v^T\\ v\one^T&C'\end{pmatrix},\qquad C'=\begin{pmatrix}0&cR\\ -cR^T&0\end{pmatrix},\ v=\begin{pmatrix}\one\\-\one\end{pmatrix}. \]
+By Lemma~\ref{tools}(i) its determinant is $\det(Z+U)\det C'-\one^T\adj(Z+U)\one\cdot v^T\adj(C')v$. The first $a$ rows of $C'$ are supported on $q$ columns, so $\det C'=0$. Next, $v^T\adj(C')v=-\det\begin{psmallmatrix}C'&v\\ v^T&0\end{psmallmatrix}$; in this matrix the first $a$ rows are supported on the $q$ columns of $cR$ and the border column, so its determinant is $\pm\det[\,cR\mid\one\,]\cdot\det\begin{psmallmatrix}-cR^T\\ \one^T\end{psmallmatrix}=\pm c^{2q}G_q^2$. Finally $\one^T\adj(Z+U)\one=\one^T\adj(Z)\one$ (Lemma~\ref{rk1}) is the coefficient of $\alpha$ in $\det(H'_a+V\beta V^T)$, which by \eqref{rank2} is $T'_{q+1}+c\delta T'_q=\Phi^{(j+1)}_q/D_q$. Collecting the factors gives the claim; it does not depend on $x$.
+\end{proof}
+
+\subsection{The levels}
+\begin{proposition}\label{levels}
+Let $j\ge0$, $k=bj+\tau$, $n=bq+\rho\ge1$, $\mu=b-\tau$. In each line below, the same factor $\pm c^e$ is meant in $h$ and in $T$, and the factors $D$, $D'$ shown are assumed to be nonzero.\\
+\textup{(a) $\tau=0$.} For $\rho\in\{0,1\}$:
+\[ h^{(k)}_n\doteq D_q^{\,b-1}\bigl(h^{(j)}_{q+\rho}+\tfrac b2\sigma_q\,T^{(j)}_{q+\rho}\bigr),\qquad T^{(k)}_n\doteq D_q^{\,b-1}\,T^{(j)}_{q+\rho}. \]
+For $\rho\in\{2,b-1\}$: $T^{(k)}_n=0$ and $h^{(k)}_n\doteq T^{(j)}_{q+1}G_q^2D_{p}^{\,b-3}$, with $p=q$ for $\rho=2$ and $p=q+1$ for $\rho=b-1$ (for $b=3$ the factor $D_p^{\,b-3}$ is $1$).\\
+\textup{(b) $\tau\ge1$.} Put $x_0=\tau+\frac{\tau(\tau-1)}{2c}\sigma'_q$ and $F=(D'_q)^{\tau-1}$. Then:
+\begin{itemize}
+\item $\rho=0$: $h\doteq F D_q^{\,\mu}\,(h'_q+\lambda T'_q)$, $T\doteq FD_q^{\,\mu}\,T'_q$, with $\lambda=\mu+\frac{\tau(\tau-1)}{2c}\sigma'_q-\frac{\mu(\mu+1)}{2c}\sigma_q$;
+\item $\rho=\mu+1$ (if $\tau\ge2$): $h\doteq F D_{q+1}^{\,\mu}\,(h'_{q+1}+\lambda T'_{q+1})$, $T\doteq FD_{q+1}^{\,\mu}\,T'_{q+1}$, with $\lambda=\mu+\frac{\tau(\tau-1)}{2c}\sigma'_q-\frac{\mu(\mu+1)}{2c}\sigma_{q+1}$;
+\item $\rho=1$: $h\doteq FD_q^{\,\mu-1}P^{(j+1,\mu)}_q(x)$, $T\doteq FD_q^{\,\mu-1}\Phi^{(j+1)}_q$, with $x=x_0+\frac{\mu(\mu-1)}{2c}\sigma_q$;
+\item $\rho=\mu$ (if $\mu\ge2$): $h\doteq FD_{q+1}^{\,\mu-1}P^{(j+1,\mu)}_q(x)$, $T\doteq FD_{q+1}^{\,\mu-1}\Phi^{(j+1)}_q$, with $x=x_0+\frac{\mu(\mu-1)}{2c}\sigma_{q+1}$;
+\item $\rho\in\{2,\mu-1\}$ (if $\mu\ge3$): if $G_q\ne0$, then $T=0$ and $h\doteq F D_{p'}^{\,\mu-3}G_q^2\Phi^{(j+1)}_q\doteq (D'_q)^{\tau}D_{p'}^{\,\mu-3}G_q^3$, with $p'=q$ for $\rho=2$ and $p'=q+1$ for $\rho=\mu-1$;
+\item $\rho\in\{\mu+2,b-1\}$ (if $\tau\ge3$): $T=0$ and $h\doteq T'_{q+1}D_{q+1}^{\,\mu}\,(G'_q)^2\,(D'_{p})^{\tau-3}$, with $p=q$ for $\rho=\mu+2$ and $p=q+1$ for $\rho=b-1$.
+\end{itemize}
+In particular, in (a), if $D_q\ne0$ and $T^{(j)}_{q+\rho}\ne0$, then $\theta^{(k)}_n=\theta^{(j)}_{q+\rho}+\frac b2\sigma_q$ for $\rho\in\{0,1\}$.
+\end{proposition}
+The residues not listed are those with $\rho,\rho''\in[3,b-2]$, where $\rho''$ is the remainder of $\rho+\tau$ modulo $b$: for $\tau=0$ they are $3\le\rho\le b-2$, and for $\tau\ge1$ they are $3\le\rho\le\mu-2$ (then $\rho''=\rho+\tau\le b-2$) and $\mu+3\le\rho\le b-2$ (then $\rho''=\rho-\mu$). For these, $n,n+k\in\mathcal G_1$ and $h^{(k)}_n=0$ by Proposition~\ref{zerohalf}.
+\begin{proof}
+By Lemma~\ref{ops} it suffices to compute $\det(X_\tau+y\hat e\hat e^T)$, and $T$ is its coefficient of $y$.
+
+(a) By \eqref{X0} and Lemma~\ref{tools}(i), $\det(X_0+y\hat e\hat e^T)=\det(H^{(j)}_{n_0}+yU)\det C-T^{(j)}_{n_0}\,\one^T\adj(C)\one$, where $C=L_b$ at the level $j$ with $p_i=n_i$ (Lemma~\ref{rk1} gives $\one^T\adj(H^{(j)}_{n_0}+yU)\one=T^{(j)}_{n_0}$). For $\rho\in\{0,1\}$ all classes $1,\dots,b-1$ have $q$ elements, $n_0=q+\rho$, and Lemma~\ref{chain}(i) gives $\det C\doteq D_q^{b-1}$ and $-\one^T\adj(C)\one=\det C\cdot\frac b2\sigma_q$; with Lemma~\ref{rk1} the determinant is $\det C\,(h^{(j)}_{n_0}+(y+\frac b2\sigma_q)T^{(j)}_{n_0})$. For $\rho=2$ (class $1$ has $q+1$ elements, the others $q$) Lemma~\ref{chain}(iii), and for $\rho=b-1$ (the classes $1,\dots,b-2$ have $q+1$ elements, class $b-1$ has $q$) Lemma~\ref{chain}(ii), give $\det C=0$ and the value of $\one^T\adj(C)\one$, with $p=q$ in both; here $n_0=q+1$, and the result does not depend on $y$.
+
+(b) We use \eqref{hXtau}. In the cases $\rho\in\{0,1,\mu,\mu+1\}$ and $\rho\in\{2,\mu-1\}$ all classes in $B$ have $q$ elements (as $\rho\le\mu+1$), so $\det L\doteq F$ and, if $\tau\ge2$, $\one^TL^{-1}\one=-\frac{\tau(\tau-1)}{2c}\sigma'_q$ by Lemma~\ref{chain}(i); since $\det M_A(x)$ has degree at most one in $x$ with leading coefficient $E_A$, \eqref{hXtau} becomes $\det L\cdot\det M_A(x_0+y)$ (also for $\tau=1$). In the cases $\rho\in\{2,\mu-1\}$ this needs no condition on $D'_q$: there $E_A=0$ (Lemma~\ref{mid}), so \eqref{hXtau} is $\det L\cdot\det M_A(\tau+y)$ directly, with $\det L\doteq F$. The sizes of the classes in $A$ are: all $q$ for $\rho=0$, all $q+1$ for $\rho=\mu+1$; those of (P1) for $\rho=1$; those of (P2) for $\rho=\mu\ge2$; and those of Lemma~\ref{mid} for $\rho\in\{2,\mu-1\}$, with $p'=q$ resp.\ $q+1$. Lemma~\ref{cycle} (P0) with $p=q$ resp.\ $q+1$ and $x=x_0+y$ gives $\lambda=x_0+y+2\mu-b-\frac{\mu(\mu+1)}{2c}\sigma_p$, and $\tau+2\mu-b=\mu$; (P1), (P2) give $P^{(j+1,\mu)}_q(x+y)$ with the stated $x$, whose coefficient of $y$ is $\Phi^{(j+1)}_q$; and Lemma~\ref{mid} gives a value independent of $y$, so $T=0$, and $\Phi^{(j+1)}_q=c^qG_qD'_q$ (Lemma~\ref{borderall}).
+
+For $\rho\in\{\mu+2,b-1\}$, $\tau\ge3$: all classes in $A$ have $q+1$ elements. The classes $\mu+1,\dots,b-1$ of $B$ are the classes $i=1,\dots,\tau-1$ of $L=L_\tau$; for $\rho=\mu+2$ the class $i=1$ has $q+1$ elements and the others $q$, and for $\rho=b-1$ the classes $i\le\tau-2$ have $q+1$ elements and the class $i=\tau-1$ has $q$. By Lemma~\ref{chain}(iii) resp.\ (ii), $\det L=0$ and $\one^T\adj(L)\one\doteq(D'_p)^{\tau-3}(G'_q)^2$; by \eqref{hXtau} the determinant is $-\one^T\adj(L)\one\cdot E_A$, which does not depend on $y$, and $E_A\doteq D_{q+1}^{\,\mu}T'_{q+1}$ by (P0) (with $p=q+1$; this uses $D_{q+1}\ne0$, one of the factors shown).
+\end{proof}
+

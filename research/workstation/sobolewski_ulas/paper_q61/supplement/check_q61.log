@@ -1,0 +1,6 @@
+run-formula zero test t=-1, N<=40: True
+zero words + product identity exact for d=2..12: True
+cases with U(2^m c y_L)=0 (expected none): []
+divisibility K | y_L: True
+V_M expansion max error: 3.0909e-41
+ALL OK

@@ -1,0 +1,8 @@
+Supplement to "Hankel determinants of the sequences counting a fixed digit in ternary expansions"
+
+Requirements: Python 3.12, python-flint 0.9.0.  Exact integer arithmetic; default NMAX = 100, about one minute each.
+  check_digit2.py [NMAX]   digit 2: Theorem 1.1 (zero set), |S_n| = |G_{n-1}| (Lemma 2.2), the recursions of Corollary 4.2 with signs,
+                           Proposition 5.1 at c = 0,1,2 with a common choice of signs, and |delta_q| <= |tau_q|.
+  check_digit1.py [NMAX]   digit 1 (Section 7): Theorem 7.1, the relations (4) and (5) with their signs, and -1 < delta_q/tau_q <= 1.
+  logs/                    outputs of our runs (19 December 2026): "failures: 0".
+These checks are not part of the proof.

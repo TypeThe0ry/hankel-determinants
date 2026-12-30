@@ -1,0 +1,4 @@
+32 361226647845
+33 -471103550820
+violations of strict increase on [n_k, 2^(k+1)+1], k<=4: [(4, 25)]
+0.20s

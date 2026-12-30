@@ -1,0 +1,37 @@
+\section{What is proved by hand, by machine, and checked numerically}\label{sec:verif}
+\subsection*{Proofs by hand}
+Every statement of this paper has a proof written out in the text. No step of these proofs depends on a computation.
+
+\subsection*{Machine proofs for single bases}
+For $b=4$, $5$ and $6$, Lemma~\ref{book} was also proved with Walnut~\cite{Walnut}, version 8.0-alpha (git commit \texttt{c3343cd54d753f6ecc741a92b8ef475f6a5031ea}), in the numeration system \texttt{msd\_$b$}. The program \texttt{gen\_book.py} of the supplement writes the command file \texttt{bookB$b$.txt}: the predicate \texttt{gdB$b$(x,p)} says that $p$ is a power of $b$ and the base-$b$ digit of $x$ at the position of $p$ lies in $[1,b-2]$ (a regular expression on pairs of digits), that is, $x\in I^G_l$ for $p=b^{l-1}$; from it $I^D$, $I^T$, $I^H$ are defined as in~\cite{F4} ($x\in I^D_l$ if and only if $x,x-1\in I^G_l$; $x\in I^T_l$ if and only if $x-1\in I^G_l$; $x\in I^H_l$ if and only if $x,x-1\in I^D_l$), and $\XY XY$ by an existential quantifier over $p$. For each pair $(\tau,\rho)$ the file states the corresponding row of Lemma~\ref{book} for all $j,q$, and for the residues not in the table it states $\XY HH(bq+\rho,\,bq+\rho+bj+\tau)$. Walnut returns \texttt{TRUE} for all $16$, $25$ and $36$ statements (files \texttt{bookB$b$.out}). These machine proofs are a check for single bases; the proof for general $b$ is the one in the text.
+
+\subsection*{Numerical checks}
+The supplement contains Python programs (Python 3.12.16 with python-flint 0.9.0) and their logs. They are sanity checks only; the proofs do not use them.
+\begin{itemize}
+\item \texttt{check\_theorem\_b.py}: Theorem~\ref{main} against determinants modulo the primes $2^{61}-1$ and $2^{31}-1$, for $3\le b\le8$, $0\le k\le120$ and $1\le n\le150$ ($18{,}149$ pairs for each $b$; no disagreement).
+\item \texttt{check\_zeros\_b.py}: Theorem~\ref{zeros} with exact determinants for $4\le b\le7$, $t,k<30$, $n<70$.
+\item \texttt{check\_theta\_sigma\_b.py}: $\theta^{(k)}_n>0$ whenever $T^{(k)}_n\ne0$, $1\le k<40$, $n<50$, and $0\le\sigma^{(t)}_n\le1$ with $\sigma^{(t)}_n\le\frac b{b+1}$ when $\sigma^{(t)}_n<1$, for $4\le b\le7$.
+\item \texttt{check\_levels\_b.py}: Proposition~\ref{levels} at all residues, with exact rational arithmetic, checking that $h$ and $T$ are the stated expressions times one common factor $\pm c^e$, for $3\le b\le7$, $0\le j\le5$, $0\le q<10$ (and that $h=T=0$ at the residues not listed).
+\item \texttt{check\_closed\_form\_b.py}: Lemmas~\ref{pairall} and~\ref{Fform}, exactly, for $b\in\{3,4,5,7\}$, $1\le m<14$, $0\le q<14$, all $\mu$ and three values of $x$.
+\item \texttt{check\_identities\_base\_b.py}: the three identities of Lemma~\ref{borderall}, exactly (with the signs), for $b=3,4,5,7$, $0\le k<30$, $n<25$.
+\item \texttt{check\_book\_b.py}: Lemma~\ref{book} by brute force over $1\le n<300$, $0\le k<300$, for $3\le b\le8$.
+\end{itemize}
+
+\section*{Use of AI tools}
+This work was carried out with substantial assistance from AI systems. The statements, the proofs, the programs and this text were produced by Claude Opus 5.5 (Anthropic; model identifier \texttt{claude-opus-5-5}), used through Claude Code version 2.1.354, under the direction of the author, on 23 and 24 December 2026; the present paper extends the paper~\cite{F4}, produced in the same way. The machine proofs of Section~\ref{sec:verif} were made with Walnut 8.0-alpha, which is not an AI system. Before release, three further instances of the same model (Claude Opus 5.5, run as sub-agents in Claude Code 2.1.354) were each given the compiled text and asked to check one part independently: Sections~\ref{sec:W} and~\ref{sec:proof}, Section~\ref{sec:red}, and Section~\ref{sec:pair} together with the proof of Theorem~\ref{main}. Each read every proof by hand and wrote its own exact-arithmetic checks (with python-flint). None found a false statement; they found one gap (Lemma~\ref{cycle} (P1) was used for $\mu=1$ without its hypothesis $D_q\ne0$, which is not needed there), several incomplete justifications and some unclear wording, all of which have been corrected in this version. These checks are AI checks of AI-produced work and do not replace review by a human mathematician. The search for prior work was made with web searches and the public interfaces of arXiv and Zenodo. The paper has not been read by a human referee. The author is responsible for the content.
+
+\section*{Statements and declarations}
+\emph{Funding.} No funding was received for this work.\\
+\emph{Competing interests.} The author has no competing interests to declare.\\
+\emph{Data availability.} No data sets were generated or analyzed. The programs, their logs and the Walnut command files used for the checks of Section~\ref{sec:verif} are in the supplementary material of this paper.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{F2} Y.~Fu, \emph{The vanishing pattern of Hankel determinants of the base-$b$ sum of digits}, manuscript, 2026.
+\bibitem{F3} Y.~Fu, \emph{A block-circulant identity for digit-counting sequences and the Hankel determinants of the shifted sum of digits}, manuscript, 2026.
+\bibitem{F4} Y.~Fu, \emph{The singular Hankel matrices of the shifted ternary sum of digits}, manuscript, 2026.
+\bibitem{Walnut} H.~Mousavi, \emph{Automatic theorem proving in Walnut}, preprint, arXiv:1603.06017, 2016; J.~Shallit, \emph{The Logical Approach to Automatic Sequences}, Cambridge University Press, 2022.
+\bibitem{Sch1} S.~Schubr, \emph{Binary digit Hankel determinants: formulas, zeros, and automaticity}, Zenodo, doi:10.5281/zenodo.25336111, 2026.
+\bibitem{Sch2} S.~Schubr, \emph{Zero sets of binary-digit Hankel determinants: runs, infinitude and non-automaticity at roots of unity}, Zenodo, doi:10.5281/zenodo.25519836, 2026.
+\bibitem{SU} B.~Sobolewski and M.~Ulas, \emph{Hankel determinants of weighted binary sums of digits}, preprint, arXiv:2607.09376v1, 2026.
+\end{thebibliography}
+\end{document}

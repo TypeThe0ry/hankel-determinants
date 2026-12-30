@@ -1,0 +1,56 @@
+\subsection{The base \texorpdfstring{$4$}{4}}\label{ss:four5}
+In this subsection $b=4$ and $c=3$. For $b=4$ and $k=5$ the sets $\mathcal G_1$ are empty and two elements of $\mathcal G_l$, $l\ge2$, in different blocks of length $4^l$ differ by at least $2\cdot4^{l-1}+3>5$; so, by the proof of Lemma~\ref{intervals}, Conjecture~\ref{rule} for $k=5$ says that $\det H^{(5)}_n\ne0$ if and only if some element of $\cD$ lies in $[n-2,n+5]$. We prove this. The definitions of Section~\ref{sec:five}, \eqref{jac5}, and the statements and proofs of Lemmas~\ref{hat5}(a), (b) and~\ref{border2} hold for $b=4$; in the proof of Lemma~\ref{hat5}(d) for the orders $bq-3$ and $b(q+1)+1$ only $b-3\ge1$ is used. The changes are caused by the vector $x$ of Lemma~\ref{mult5}, whose entry with index $1=b-3$ is now $-\zeta_0$. Recall from Lemma~\ref{Wgram} the numbers $\beta_q=e_0^TW_q^{-1}e_0$, and put
+\[ \gamma_q=\beta_q/c\qquad(q\in\cD\cup(\cD+1),\ q\ge1). \]
+If $q\in\cD\cup(\cD+1)$ and $4\mid q$, then $q=4q'$ with $q'\in\cD\cup(\cD+1)$, $q'\ge1$, and $\gamma_q=-\alpha_{q'}^2/(c(1+4\sigma_{q'}))<0$ by Lemma~\ref{Wgram}(i); otherwise $q=4p+1$ or $q=4p+3$ with $p\in\cD$, and $\gamma_q>0$ by Lemma~\ref{Wgram}(vi). Moreover, if $4\mid q$, then
+\begin{equation}\label{gambig}
+-\gamma_q>\varkappa^2\bar\phi_{4q},\qquad \varkappa=\alpha_q/c,
+\end{equation}
+because $\varkappa^2\bar\phi_{4q}/(-\gamma_q)=1/\bigl(3(1+4\sigma_{q'})\theta_{4q}\bigr)$, $1+4\sigma_{q'}>1$ and $\theta_{4q}=\theta_q+3-2\sigma_q\ge1$ (Proposition~\ref{rec}(0), Proposition~\ref{Tset}).
+\begin{lemma}\label{mult54}
+Let $b=4$, $q\in\cD\cup(\cD+1)$, $q\ge1$, $N=4q$, and let $\varkappa$, $\zeta$, $x'$, $x$, $w$ be as in Lemma~\ref{mult5}. Then $G_Ne_0=x'+\varkappa G_N\one$, $G_Ne_1=x+\varkappa G_N\one$, $Q_N=\bar\phi_Nww^T+\gamma_q\,e_3e_3^T$ with $e_3=(0,0,1)^T$, and $\bar m_N=\varkappa^2\bar\phi_N\gamma_q$; so $\bar m_N<0$ if $4\mid q$ and $\bar m_N>0$ otherwise.
+\end{lemma}
+\begin{proof}
+The proof of Lemma~\ref{mult5} gives the two formulas. Now $x'_0=x'_1=x_0=0$ and $x_1=-\zeta_0=\beta_q/c=\gamma_q$, and $\one^Tx=\one^Tx'=0$; multiplying the formulas by $\one^T$, $e_0^T$, $e_1^T$ gives the entries of $Q_N$, all as before except $\bar\chi'_N=\gamma_q+\varkappa^2\bar\phi_N$.
+\end{proof}
+\begin{lemma}\label{neigh54}
+Let $b=4$, and let $N=4q$ be as in Lemma~\ref{mult54}, $N\ge8$. Then $\bar m_{N-1}$ and $\bar m_{N+1}$ are not zero and have the sign of $-\gamma_q$.
+\end{lemma}
+\begin{proof}
+Let $M=N\pm1$. The proof of Lemma~\ref{neigh5} applies without change up to and including \eqref{QM}, now with $Q_N$ as in Lemma~\ref{mult54}: it uses Lemma~\ref{mult5} only through the two formulas for $G_Ne_0$ and $G_Ne_1$, the entry of $x$ with index $N-1$ is still $0$, and the signs of $h_{N+1}/h_N$ and $h_N/h_{N-1}$ were derived for all $b\ge3$. So $\epsilon<0$. Put $P=\bar\phi_M$, $\lambda=\varkappa P-\bar\psi_M$ and $\Delta=P-\bar\phi_N=\epsilon k_1^2$; as in the proof of Lemma~\ref{hard5}, $\lambda=-\epsilon k_1t$.
+
+We claim that $\lambda>0$, and that $\lambda\ge c\varkappa P$ if $P>0$. If $M\notin\cD\cup(\cD+1)$, then $P=0$; here $M=e-1$ with $e=N\in\cD$, or $M=e+2$ with $e=N-1\in\cD$, and $\bar\psi_M<0$ by Lemma~\ref{spread}(c), so $\lambda=-\bar\psi_M>0$. Otherwise $M=4q+1$ with $q\in\cD$, or $M=4p+3$ with $p=q-1\in\cD$; then $P=1/\theta_M$, and $\theta_M\lambda=\alpha_q(1+\upsilon_q)$, respectively $\theta_M\lambda=\alpha_q+\alpha_p\upsilon_p$, by \eqref{lam5} (Lemma~\ref{mu3} holds for $b\ge3$; $p\ge1$ because $N\ge8$). In both cases $\theta_M\lambda\ge\alpha_q=c\varkappa$. So $\lambda\ne0$, hence $k_1\ne0$, $\Delta<0$, and $\epsilon t^2=\lambda^2/\Delta$. Put $\delta=-\Delta>0$, so that $\bar\phi_N=P+\delta$.
+
+The entries of $Q_M$ are those listed in the proof of Lemma~\ref{hard5}, except that $\bar\chi'_M=\varkappa^2P+\gamma$ with $\gamma=\gamma_q$. Hence
+\[ \bar m_M=\varkappa^2P\gamma-\frac{\varkappa^2(P+\delta)\lambda^2}{\delta}-2\gamma\varkappa\lambda-\frac{\gamma\lambda^2}{\delta}. \]
+If $\gamma>0$, then $\bar m_M=\gamma\varkappa(\varkappa P-2\lambda)-\gamma\lambda^2/\delta-\varkappa^2(P+\delta)\lambda^2/\delta<0$, because $\varkappa P<2\lambda$. If $\gamma<0$, then $-\gamma>\varkappa^2(P+\delta)$ by \eqref{gambig}, and $\delta\bar m_M=\bigl((-\gamma)-\varkappa^2(P+\delta)\bigr)\lambda^2+(-\gamma)\varkappa\delta\,(2\lambda-\varkappa P)$; and both terms are positive.
+\end{proof}
+\begin{lemma}\label{hard54}
+Let $b=4$, $q\in\cD$, $q\ge3$, and $N=4q+2$. Then $\bar m_N>0$.
+\end{lemma}
+\begin{proof}
+If $4\mid q$, let $M=4q+1$ and $q_*=q$; if $q\equiv3\pmod4$, let $M=4q+3$ and $q_*=q+1$. In both cases $4\mid q_*$, so $\gamma=\gamma_{q_*}<0$, and $N$, $M$ are as in Lemma~\ref{hard5} (with $b=4$: $N=bq+2=bq+b-2$). The proof of Lemma~\ref{hard5} applies, with two changes. First, $\bar\chi'_M=\varkappa^2P+\gamma$, which adds $\gamma\bar\chi_M$ to $\bar m_M$ and $\gamma\Delta_2^2$ to the bracket in \eqref{mN5}; so
+\[ \bar m_N=m^0+\gamma\Bigl(\bar\chi_M-\frac{\Delta_2^2}P\Bigr), \]
+where $m^0$ is the right-hand side of \eqref{mN5b}. Here $\bar\chi_M=\varkappa(\varkappa P-2\lambda)-\lambda^2/\delta<0$, so the second term is positive. Second, $L\ge c=3$ only, so $\frac L{2(L-1)}\le\frac34$ and $\frac34L>2$, and it suffices to show $a>\frac34\lambda$ in place of \eqref{need5}. In the first case $a\theta_M>c(1+2\upsilon_q)\alpha_q\ge\frac34(1+\upsilon_q)\alpha_q=\frac34\theta_M\lambda$. In the second case $\tau\ge\frac{b-2}2\sigma_{q+1}=\sigma_{q+1}>\frac34$ by \eqref{sigval}, and $a\theta_M>a\tau+2c\upsilon_q\alpha_q>\frac34\alpha_{q+1}+\frac34\upsilon_q\alpha_q=\frac34\theta_M\lambda$. So $m^0>0$ and $\bar m_N>0$.
+\end{proof}
+\begin{proposition}\label{msign54}
+Let $b=4$ and $N\in\mathcal E$, $N\ge4$. Then $\bar m_N\ne0$, and $\bar m_N>0$ if and only if $N\equiv2\pmod4$, or $N\equiv\pm1$ or $N\equiv\pm4\pmod{16}$.
+\end{proposition}
+\begin{proof}
+One of $N-2,\dots,N+1$ is an element $e\ge3$ of $\cD$, $e=4q$ or $e=4q+3$ with $q\in\cD$. If $e=4q$, then $q\ge3$ and $N\in\{4q-1,4q,4q+1,4q+2\}$; if $e=4q+3$, then $N\in\{4q+2,4q+3,4(q+1),4(q+1)+1\}$, and $N\ge8$ unless $q=0$ and $N\in\{4,5\}$. The orders $4q'$ ($q'=q$ or $q+1$) are covered by Lemma~\ref{mult54}, the orders $4q'\pm1$ by Lemma~\ref{neigh54} (for $N=5$ the proof of that lemma applies: $M=N+1$, $P=0$), and the orders $4q+2$ with $q\ge3$ by Lemma~\ref{hard54}; the order $N=4\cdot0+2$ is excluded. The sign is that of $\gamma_{q'}$ at $4q'$, of $-\gamma_{q'}$ at $4q'\pm1$, and positive at $4q+2$; and $4\mid q'$ means $16\mid N$ for $N=4q'$, $N\equiv\pm1\pmod{16}$ for $N=4q'\pm1$; while $q'\in\cD\cup(\cD+1)$, $4\nmid q'$, means $q'\equiv\pm1\pmod4$.
+\end{proof}
+\begin{proposition}\label{chihat54}
+Let $b=4$ and $q\in\cD$. Then $\hat\chi_n<0$ for $n=4q-3$ if $q\ge3$, and for $n=4(q+1)+1$.
+\end{proposition}
+\begin{proof}
+Let $n'=4q-2$, $q_*=q$ in the first case and $n'=4(q+1)$, $q_*=q+1$ in the second. As in the proof of Proposition~\ref{chihat5}, $\hat\phi_n=0$, $\hat\phi_{n'}>0$, $\hat\psi_n<0$ and $\hat\chi_n=\hat\chi_{n'}-(\hat\psi_n-\hat\psi_{n'})^2/\hat\phi_{n'}$. The vector $y$ of the proof of Lemma~\ref{hat5}(c) now has $y_0=-\zeta_0=\gamma_{q_*}$; so $\hat\psi_{n'}=\varkappa\hat\phi_{n'}$ and $\hat\chi_{n'}=\gamma_{q_*}+\varkappa\hat\psi_{n'}$ with $\varkappa=\alpha_{q_*}/c$, and
+\[ \hat\chi_n=\gamma_{q_*}+\frac{\hat\psi_n(2\varkappa\hat\phi_{n'}-\hat\psi_n)}{\hat\phi_{n'}}<\gamma_{q_*}-\frac{\hat\psi_n^{\,2}}{\hat\phi_{n'}} . \]
+If $4\mid q_*$, this is negative. Otherwise $q_*=4p+3=q$ in the first case and $q_*=4p+1=q+1$ in the second, with $p\in\cD$. In the proof of Lemma~\ref{hat5}(d) the vector for $n$ is obtained, by Lemma~\ref{spread}(a), from the same vector with \eqref{Pm} as the vector of Lemma~\ref{spread}(c) for the order $n'+1$ ($=4q-1$, respectively $4(q+1)+1$); in the present cases that vector is the one of Lemma~\ref{spread}(b) for $m=4p+3$, respectively $m=4p+2$, so $\hat\psi_n=\bar\psi_{n'+1}=-a_p$ with $a=a_p$. By Lemma~\ref{hat5}(b), $\hat\phi_{n'}=\bar\psi_{n'+1}^{\,2}/(-\bar\chi_{n'+1})$, so $\hat\psi_n^{\,2}/\hat\phi_{n'}=-\bar\chi_{n'+1}$. Let $e=4q_*$. In Case~3 of the proof of Theorem~\ref{chi3}, with $n'+1=e-1$, respectively $n'+1=e+1$, it was shown that $\bar\chi_{n'+1}=\bar\psi_{n'+1}(2\bar\psi_e-\bar\psi_{n'+1})/\bar\phi_e$ with $\bar\psi_e=\varkappa\bar\phi_e$, so
+\[ -\bar\chi_{n'+1}=2\varkappa a+a^2\theta_e>a^2\theta_e,\qquad \theta_e=\theta_{q_*}+3-2\sigma_{q_*}=\theta_{q_*}+1, \]
+since $\sigma_{q_*}=1$. By Lemma~\ref{Wgram}(iii), $\gamma_{q_*}=\beta_{q_*}/3\le\frac13a^2(1+2\sigma_p+2\sigma_*)\le\frac53a^2$. Finally $\theta_{q_*}>\frac34$: for $q_*=1$ or $3$ we have $\theta_1=1$, $\theta_3=2$; otherwise $p\ge1$, and by the formula for $\theta_{q_*}$ in the proof of Lemma~\ref{hard5}, $\theta_{q_*}>\tau$ with $\tau=3-2\sigma_p\ge1$ if $q_*=4p+1$ and $\tau\ge\sigma_{p+1}>\frac34$ if $q_*=4p+3$. Hence $-\bar\chi_{n'+1}>\frac74a^2>\gamma_{q_*}$ and $\hat\chi_n<0$.
+\end{proof}
+\begin{theorem}\label{fivefour}
+Let $b=4$ and $n\ge1$. Then $\det H^{(5)}_n=0$ if and only if no element of $\cD$ lies in $[n-2,n+5]$. Consequently Conjecture~\ref{rule} holds for $k=5$ and $b=4$, and the corank of $H^{(5)}_n$ is the distance from $n$ to the nearest $m$ such that some element of $\cD$ lies in $[m-2,m+5]$. Moreover, if one of $n,\dots,n+3$ lies in $\cD$ and $n\ge2$, then $\det H^{(5)}_n$ and $\det H^{(1)}_{n+2}$ have the same sign if and only if $n\equiv0\pmod4$, or $n\equiv2$, $10$, $13$ or $15\pmod{16}$.
+\end{theorem}
+\begin{proof}
+The first and the last case of the proof of Theorem~\ref{fivethm} are unchanged. If one of $n,\dots,n+3$ lies in $\cD$ and $n\ge2$, then $N=n+2\ge4$ and $\det H^{(5)}_n=\bar m_Nh_N\ne0$ by Proposition~\ref{msign54}, which gives the signs ($N\equiv2\pmod 4$, $\pm1$, $\pm4\pmod{16}$ correspond to $n\equiv0\pmod4$, $n\equiv15,13\pmod{16}$ and $n\equiv2,10\pmod{16}$); and $\det H^{(5)}_1=s_4(5)=2$. Suppose that none of $n,\dots,n+3$ lies in $\cD$, but $e=n-1$ or $e=n+4$ does. If $e=4q$ with $q\in\cD$, then $e+3\in\cD$; this excludes $e=n-1$, and $e=n+4$ gives $n+1=4q-3$ with $q\ge3$. If $e=4q+3$, then $e-3\in\cD$, which excludes $e=n+4$, and $e=n-1$ gives $n+1=4(q+1)+1$. In both cases $\det H^{(5)}_n=\hat\chi_{n+1}\det H^{(3)}_{n+1}\ne0$ by Proposition~\ref{chihat54}. The consequences follow as in Corollary~\ref{fivecor}.
+\end{proof}

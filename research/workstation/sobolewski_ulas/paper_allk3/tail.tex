@@ -1,0 +1,37 @@
+\section{What is proved by hand, by machine, and checked numerically}\label{sec:verif}
+\subsection*{Proofs by hand}
+Every statement of this paper has a proof written out in the text. No step of these proofs depends on a computation.
+
+\subsection*{Machine proofs}
+Lemma~\ref{book}, and the combinatorial part of the proof of Theorem~\ref{zeros}, were also proved with Walnut~\cite{Walnut}, version 8.0-alpha (git commit \texttt{c3343cd54d753f6ecc741a92b8ef475f6a5031ea}), in the numeration system \texttt{msd\_3}. Walnut decides first-order statements about automatic predicates. The predicates are defined in the file \texttt{book.txt} of the supplement:
+\begin{itemize}
+\item \texttt{gd(x,p)}: $p$ is a power of $3$, and the base-$3$ digit of $x$ at the position of $p$ is $1$ (a regular expression on pairs of digits); with $p=3^{l-1}$ this is $x\in I^G_l$;
+\item \texttt{idd(p,x)}: $x\in I^G_l$ and $x-1\in I^G_l$ (that is, $x\in I^D_l$); \texttt{itt(p,x)}: $x-1\in I^G_l$ (that is, $x\in I^T_l$); \texttt{ihh(p,x)}: $x\in I^D_l$ and $x-1\in I^D_l$ (that is, $x\in I^H_l$);
+\item \texttt{gg(a,b)}, \texttt{dd(a,b)}, \texttt{tt(a,b)}, \texttt{hh(a,b)}: there is a $p$ for which both $a$ and $b$ satisfy the corresponding predicate; these are $\mathcal G\!\mathcal G(a,b)$, $\mathcal D\!\mathcal D(a,b)$, $\mathcal T\!\mathcal T(a,b)$, $\mathcal H\!\mathcal H(a,b)$.
+\end{itemize}
+The descriptions of $I^D,I^T,I^H$ through $I^G$ are those used in the proof of Lemma~\ref{book}. The file \texttt{t2.txt} states the nine rows of Lemma~\ref{book} for $j\ge1$ in the rows with $\tau=0$ (commands \texttt{c00}--\texttt{c22}), and \texttt{t6.txt} the three rows with $\tau=0$ for $j=0$ (commands \texttt{z00}--\texttt{z02}); Walnut returns \texttt{TRUE} for all twelve. As a control, \texttt{t3.txt} deletes the last disjunct of $\mathsf P$ in the row $(1,1)$, and Walnut returns \texttt{FALSE}; the file also contains a strengthened form of the row $(0,2)$, which is \texttt{TRUE}. The file \texttt{t5.txt} states the eighteen equivalences between the sets $\mathcal D\!\mathcal D$, $\mathcal G\!\mathcal G$ at $(n,n+t)$ and at $(q,q+s)$, $(q,q+s+1)$, $(q+1,q+1+s)$ used in the proof of Theorem~\ref{zeros}, and the equivalence $\mathcal T\!\mathcal T(n,n+k)\iff\mathcal G\!\mathcal G(n-1,n-1+k)$; all are \texttt{TRUE}. The files \texttt{t1.txt} and \texttt{t4.txt} test the encodings (\texttt{t4} prints the predicates for $a,b\le40$; they agree with a direct computation). The outputs are in the files \texttt{*.out}.
+
+\subsection*{Numerical checks}
+The supplement contains Python programs (with python-flint) and their logs. They are sanity checks only; the proofs do not use them.
+\begin{itemize}
+\item \texttt{check\_theorem.py}: Theorem~\ref{main} against determinants modulo the primes $2^{61}-1$ and $2^{31}-1$ for $0\le k\le150$ and $1\le n\le200$ ($30{,}199$ pairs; no disagreement).
+\item \texttt{check\_zeros.py}: Theorem~\ref{zeros} with exact determinants for $t,k\le40$ and $n<110$.
+\item \texttt{check\_level3j.py}: Proposition~\ref{levels}(a) with the exact sign and power of $c$, for $0\le j\le4$ and $q<14$, and $\theta^{(0)}_n>0$ for $2\le n<60$ whenever $T^{(0)}_n\ne0$.
+\item \texttt{check\_levels\_all.py}: Proposition~\ref{levels}(b), (c) at all residues, with exact powers of $c$ and the same sign in $h$ and $T$, for $0\le j\le5$, $q<12$ (\texttt{check\_levels.py} is an earlier, partial version).
+\item \texttt{check\_closed\_form.py}: Lemma~\ref{Fform} with exact rational arithmetic for the levels and orders below $30$.
+\item \texttt{check\_scheme.py}: an implementation of the induction of Section~\ref{sec:proof} on the level of zero patterns and signs, which reproduces Theorem~\ref{main} for $k<400$, $n<1200$.
+\item \texttt{check\_identities\_base\_b.py}: the first two identities of Lemma~\ref{borderall} with $3$ replaced by $b$, for $b=3,4,5,7$, $k<30$, $n<25$.
+\end{itemize}
+
+\section*{Use of AI tools}
+This work was carried out with substantial assistance from AI systems. The statements, the proofs, the programs and this text were produced by Claude Opus 5.5 (Anthropic; model identifier \texttt{claude-opus-5-5}), used through Claude Code version 2.1.354, under the direction of the author, on 23 and 24 December 2026. The machine proofs of Section~\ref{sec:verif} were made with Walnut 8.0-alpha, which is not an AI system. Separate instances of AI models, which had not seen the working session, read the argument as referees, each with its own exact computations. A first instance (Claude Opus 5.5) read an earlier draft that followed a different route; it found six wrong statements and several gaps there, and that route was replaced by the present one (Lemmas~\ref{borderall}, \ref{Fform} and Proposition~\ref{posall}). A second instance (Claude Opus 5.5) read Lemmas~\ref{Wall}, \ref{borderall}, \ref{Gall} and Theorem~\ref{zeros}; it found no false statement and four gaps, which were filled (the joint induction in Lemma~\ref{Gall}, the polynomial reading of the entries of Lemma~\ref{Wall}, the base case and a restriction to $l\ge2$ in the proof of Theorem~\ref{zeros}). A third instance (Claude Opus 5.5) read Section~\ref{sec:pair}, Lemma~\ref{book} and the proof of Theorem~\ref{main}; it found no false statement and three incomplete justifications, which were completed. A fourth instance (Claude Sonnet 5.5, \texttt{claude-sonnet-5-5}) read the corrected passages and the proof of Lemma~\ref{book} for the cases with $\mathsf P$; it found one wrong sentence (with a true conclusion), one imprecise justification and one missing case ($q=0$), which were corrected. The present text, in particular Sections~\ref{sec:red} and~\ref{sec:proof} in their present form and the inclusion of $k=0$, has not yet been read by a separate instance. The search for prior work was made with web searches and the public interfaces of arXiv and Zenodo. The paper has not been read by a human referee. The author is responsible for the content.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{F2} Y.~Fu, \emph{The vanishing pattern of Hankel determinants of the base-$b$ sum of digits}, manuscript, 2026.
+\bibitem{F3} Y.~Fu, \emph{A block-circulant identity for digit-counting sequences and the Hankel determinants of the shifted sum of digits}, manuscript, 2026.
+\bibitem{Walnut} H.~Mousavi, \emph{Automatic theorem proving in Walnut}, preprint, arXiv:1603.06017, 2016; J.~Shallit, \emph{The Logical Approach to Automatic Sequences}, Cambridge University Press, 2022.
+\bibitem{Sch1} S.~Schubr, \emph{Binary digit Hankel determinants: formulas, zeros, and automaticity}, Zenodo, doi:10.5281/zenodo.25336111, 2026.
+\bibitem{Sch2} S.~Schubr, \emph{Zero sets of binary-digit Hankel determinants: runs, infinitude and non-automaticity at roots of unity}, Zenodo, doi:10.5281/zenodo.25519836, 2026.
+\bibitem{SU} B.~Sobolewski and M.~Ulas, \emph{Hankel determinants of weighted binary sums of digits}, preprint, arXiv:2607.09376v1, 2026.
+\end{thebibliography}
+\end{document}

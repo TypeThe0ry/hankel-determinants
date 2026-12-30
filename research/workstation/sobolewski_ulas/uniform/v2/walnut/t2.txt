@@ -1,0 +1,11 @@
+load book.txt;
+def pnz "?msd_3 q=0 | (~$gg(q,q+j) & ~$dd(q,q+j+1)) | ((~$dd(q,q+j) & ~$hh(q+1,q+j+2)) & ~(~$dd(q+1,q+j+1) & ~$hh(q,q+j+1))) | ((~$dd(q+1,q+j+1) & ~$hh(q,q+j+1)) & ~(~$dd(q,q+j) & ~$hh(q+1,q+j+2))) | (~$dd(q,q+j) & ~$hh(q+1,q+j+2) & ~$dd(q+1,q+j+1) & ~$hh(q,q+j+1) & ~$tt(q,q+j+1) & ~$tt(q+1,q+j+2) & ~$dd(q,q+j+1))";
+eval c00 "?msd_3 A j,q (j>=1 & q>=1 & ~$hh(3*q,3*q+3*j)) => (~$dd(q,q+j) & (~$tt(q,q+j) | ~$hh(q,q+j)))";
+eval c01 "?msd_3 A j,q (j>=1 & ~$hh(3*q+1,3*q+1+3*j)) => (~$dd(q,q+j) & (~$tt(q+1,q+1+j) | ~$hh(q+1,q+1+j)))";
+eval c02 "?msd_3 A j,q (j>=1 & ~$hh(3*q+2,3*q+2+3*j)) => (~$tt(q+1,q+1+j) & ~$gg(q,q+j))";
+eval c10 "?msd_3 A j,q (q>=1 & ~$hh(3*q,3*q+3*j+1)) => (~$dd(q,q+j) & (~$tt(q,q+j+1) | ~$hh(q,q+j+1)))";
+eval c11 "?msd_3 A j,q (~$hh(3*q+1,3*q+3*j+2)) => (~$dd(q,q+j) & $pnz(j,q))";
+eval c12 "?msd_3 A j,q (~$hh(3*q+2,3*q+3*j+3)) => (~$dd(q+1,q+1+j) & $pnz(j,q))";
+eval c20 "?msd_3 A j,q (q>=1 & ~$hh(3*q,3*q+3*j+2)) => (~$dd(q,q+j+1) & ~$dd(q,q+j) & (~$tt(q,q+j+1) | ~$hh(q,q+j+1)))";
+eval c21 "?msd_3 A j,q (~$hh(3*q+1,3*q+3*j+3)) => (~$dd(q,q+j+1) & $pnz(j,q))";
+eval c22 "?msd_3 A j,q (~$hh(3*q+2,3*q+3*j+4)) => (~$dd(q,q+j+1) & ~$dd(q+1,q+j+1) & (~$tt(q+1,q+j+2) | ~$hh(q+1,q+j+2)))";

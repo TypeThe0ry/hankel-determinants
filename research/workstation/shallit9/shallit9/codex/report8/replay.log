@@ -1,0 +1,20 @@
+k=0 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+moments=1026 orthogonality_checks=131328
+k=0 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+k=1 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+k=2 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+k=3 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+k=4 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+k=5 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+k=6 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+k=7 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+k=8 b=513 c=512 nonzero_c=512 products=513 exact_crosscheck=PASS
+moments=1034 orthogonality_checks=1181952
+k0-0: 989 different residual chunks; sieve ≤ 100000
+k0-0: bounded factor split 20/20 chunks
+k0-0: verified reconstruction of all factor rows
+k0-8: 8935 different residual chunks; sieve ≤ 100000
+k0-8: bounded factor split 129/129 chunks
+k0-8: verified reconstruction of all factor rows
+4617 reduced coefficient rows; 4617 factor rows; prime=1429; recovered moments=10260; prior exact H matches=5130
+tools hashes: identical

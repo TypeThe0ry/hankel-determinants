@@ -1,0 +1,1070 @@
+SUMMARY p=3 parity=0 rgs=0012100210222012 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=9 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100220121022 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=9 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110201222102 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=9 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110221020122 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=9 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210011202110 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=9 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210021101120 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=9 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210201121102 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=9 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210211020112 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=9 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021001120211 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=9 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021002110112 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=9 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021100120210 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=9 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021102100012 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=9 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002101220221 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=9 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002102210122 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=9 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022100210120 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=9 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022101200021 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=9 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0012021001120211 base=1,1,6,0,1,0,6,1,1,6,6,0,1,0,6,6 lifts=49 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0012021002110112 base=1,1,6,0,1,0,6,1,1,0,6,6,1,6,6,0 lifts=49 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0112021100120210 base=1,6,6,0,1,0,6,6,1,1,6,0,1,0,6,1 lifts=49 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0112021102100012 base=1,6,6,0,1,0,6,6,1,0,6,1,1,1,6,0 lifts=49 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0120002101220221 base=1,0,6,1,1,1,6,0,1,0,6,6,1,6,6,0 lifts=49 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0120002102210122 base=1,0,6,1,1,1,6,0,1,6,6,0,1,0,6,6 lifts=49 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0122022100210120 base=1,0,6,6,1,6,6,0,1,1,6,0,1,0,6,1 lifts=49 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0122022101200021 base=1,0,6,6,1,6,6,0,1,0,6,1,1,1,6,0 lifts=49 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0012100210222012 base=1,1,0,6,0,1,1,6,0,1,6,6,6,1,0,6 lifts=49 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0012100220121022 base=1,1,0,6,0,1,1,6,6,1,0,6,0,1,6,6 lifts=49 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0112110201222102 base=0,1,1,6,1,1,0,6,0,1,6,6,6,1,0,6 lifts=49 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0112110221020122 base=0,1,1,6,1,1,0,6,6,1,0,6,0,1,6,6 lifts=49 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0120210011202110 base=1,6,0,1,0,6,1,1,6,6,0,1,0,6,6,1 lifts=49 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0120210021101120 base=1,6,0,1,0,6,1,1,0,6,6,1,6,6,0,1 lifts=49 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0122210201121102 base=0,1,6,6,6,1,0,6,0,1,1,6,1,1,0,6 lifts=49 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0122210211020112 base=0,1,6,6,6,1,0,6,1,1,0,6,0,1,1,6 lifts=49 passS=0 passL=0
+SUMMARY p=11 parity=0 rgs=0012021001120211 base=1,1,10,0,1,0,10,1,1,10,10,0,1,0,10,10 lifts=121 passS=110 passL=0
+SUMMARY p=11 parity=0 rgs=0012021002110112 base=1,1,10,0,1,0,10,1,1,0,10,10,1,10,10,0 lifts=121 passS=110 passL=0
+SUMMARY p=11 parity=0 rgs=0112021100120210 base=1,10,10,0,1,0,10,10,1,1,10,0,1,0,10,1 lifts=121 passS=110 passL=0
+SUMMARY p=11 parity=0 rgs=0112021102100012 base=1,10,10,0,1,0,10,10,1,0,10,1,1,1,10,0 lifts=121 passS=110 passL=0
+SUMMARY p=11 parity=0 rgs=0120002101220221 base=1,0,10,1,1,1,10,0,1,0,10,10,1,10,10,0 lifts=121 passS=110 passL=0
+SUMMARY p=11 parity=0 rgs=0120002102210122 base=1,0,10,1,1,1,10,0,1,10,10,0,1,0,10,10 lifts=121 passS=110 passL=0
+SUMMARY p=11 parity=0 rgs=0122022100210120 base=1,0,10,10,1,10,10,0,1,1,10,0,1,0,10,1 lifts=121 passS=110 passL=0
+SUMMARY p=11 parity=0 rgs=0122022101200021 base=1,0,10,10,1,10,10,0,1,0,10,1,1,1,10,0 lifts=121 passS=110 passL=0
+SUMMARY p=11 parity=1 rgs=0012100210222012 base=1,1,0,10,0,1,1,10,0,1,10,10,10,1,0,10 lifts=121 passS=110 passL=0
+SUMMARY p=11 parity=1 rgs=0012100220121022 base=1,1,0,10,0,1,1,10,10,1,0,10,0,1,10,10 lifts=121 passS=110 passL=0
+SUMMARY p=11 parity=1 rgs=0112110201222102 base=0,1,1,10,1,1,0,10,0,1,10,10,10,1,0,10 lifts=121 passS=110 passL=0
+SUMMARY p=11 parity=1 rgs=0112110221020122 base=0,1,1,10,1,1,0,10,10,1,0,10,0,1,10,10 lifts=121 passS=110 passL=0
+SUMMARY p=11 parity=1 rgs=0120210011202110 base=1,10,0,1,0,10,1,1,10,10,0,1,0,10,10,1 lifts=121 passS=110 passL=0
+SUMMARY p=11 parity=1 rgs=0120210021101120 base=1,10,0,1,0,10,1,1,0,10,10,1,10,10,0,1 lifts=121 passS=110 passL=0
+SUMMARY p=11 parity=1 rgs=0122210201121102 base=0,1,10,10,10,1,0,10,0,1,1,10,1,1,0,10 lifts=121 passS=110 passL=0
+SUMMARY p=11 parity=1 rgs=0122210211020112 base=0,1,10,10,10,1,0,10,1,1,0,10,0,1,1,10 lifts=121 passS=110 passL=0
+SUMMARY p=19 parity=0 rgs=0012021002110112 base=1,1,18,0,1,0,18,1,1,0,18,18,1,18,18,0 lifts=361 passS=342 passL=0
+SUMMARY p=19 parity=0 rgs=0012021002110112 base=1,1,18,16,1,16,18,1,1,16,18,18,1,18,18,16 lifts=361 passS=0 passL=0
+SUMMARY p=19 parity=0 rgs=0012021002110112 base=1,1,18,17,1,17,18,1,1,17,18,18,1,18,18,17 lifts=361 passS=342 passL=0
+SUMMARY p=19 parity=0 rgs=0012021002110112 base=1,1,18,5,1,5,18,1,1,5,18,18,1,18,18,5 lifts=361 passS=342 passL=0
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,284,123 slots=1,1,284,123,1,123,284,1,1,123,284,284,1,284,284,123
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,189,256 slots=1,1,189,256,1,256,189,1,1,256,189,189,1,189,189,256
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,56,199 slots=1,1,56,199,1,199,56,1,1,199,56,56,1,56,56,199
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,151,66 slots=1,1,151,66,1,66,151,1,1,66,151,151,1,151,151,66
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,18,9 slots=1,1,18,9,1,9,18,1,1,9,18,18,1,18,18,9
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,322,313 slots=1,1,322,313,1,313,322,1,1,313,322,322,1,322,322,313
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,303,123 slots=1,1,303,123,1,123,303,1,1,123,303,303,1,303,303,123
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,208,256 slots=1,1,208,256,1,256,208,1,1,256,208,208,1,208,208,256
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,322,123 slots=1,1,322,123,1,123,322,1,1,123,322,322,1,322,322,123
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,227,256 slots=1,1,227,256,1,256,227,1,1,256,227,227,1,227,227,256
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,170,66 slots=1,1,170,66,1,66,170,1,1,66,170,170,1,170,170,66
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,75,199 slots=1,1,75,199,1,199,75,1,1,199,75,75,1,75,75,199
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,37,9 slots=1,1,37,9,1,9,37,1,1,9,37,37,1,37,37,9
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,341,313 slots=1,1,341,313,1,313,341,1,1,313,341,341,1,341,341,313
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,341,123 slots=1,1,341,123,1,123,341,1,1,123,341,341,1,341,341,123
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,246,256 slots=1,1,246,256,1,256,246,1,1,256,246,246,1,246,246,256
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,18,142 slots=1,1,18,142,1,142,18,1,1,142,18,18,1,18,18,142
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,265,256 slots=1,1,265,256,1,256,265,1,1,256,265,265,1,265,265,256
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,189,66 slots=1,1,189,66,1,66,189,1,1,66,189,189,1,189,189,66
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,56,9 slots=1,1,56,9,1,9,56,1,1,9,56,56,1,56,56,9
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,94,199 slots=1,1,94,199,1,199,94,1,1,199,94,94,1,94,94,199
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,18,332 slots=1,1,18,332,1,332,18,1,1,332,18,18,1,18,18,332
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,37,142 slots=1,1,37,142,1,142,37,1,1,142,37,37,1,37,37,142
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,284,256 slots=1,1,284,256,1,256,284,1,1,256,284,284,1,284,284,256
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,75,9 slots=1,1,75,9,1,9,75,1,1,9,75,75,1,75,75,9
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,208,66 slots=1,1,208,66,1,66,208,1,1,66,208,208,1,208,208,66
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,113,199 slots=1,1,113,199,1,199,113,1,1,199,113,113,1,113,113,199
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,37,332 slots=1,1,37,332,1,332,37,1,1,332,37,37,1,37,37,332
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,56,142 slots=1,1,56,142,1,142,56,1,1,142,56,56,1,56,56,142
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,303,256 slots=1,1,303,256,1,256,303,1,1,256,303,303,1,303,303,256
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,75,142 slots=1,1,75,142,1,142,75,1,1,142,75,75,1,75,75,142
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,322,256 slots=1,1,322,256,1,256,322,1,1,256,322,322,1,322,322,256
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,94,9 slots=1,1,94,9,1,9,94,1,1,9,94,94,1,94,94,9
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,227,66 slots=1,1,227,66,1,66,227,1,1,66,227,227,1,227,227,66
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,132,199 slots=1,1,132,199,1,199,132,1,1,199,132,132,1,132,132,199
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,56,332 slots=1,1,56,332,1,332,56,1,1,332,56,56,1,56,56,332
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,94,142 slots=1,1,94,142,1,142,94,1,1,142,94,94,1,94,94,142
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,341,256 slots=1,1,341,256,1,256,341,1,1,256,341,341,1,341,341,256
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,113,142 slots=1,1,113,142,1,142,113,1,1,142,113,113,1,113,113,142
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,18,275 slots=1,1,18,275,1,275,18,1,1,275,18,18,1,18,18,275
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,113,9 slots=1,1,113,9,1,9,113,1,1,9,113,113,1,113,113,9
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,246,66 slots=1,1,246,66,1,66,246,1,1,66,246,246,1,246,246,66
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,151,199 slots=1,1,151,199,1,199,151,1,1,199,151,151,1,151,151,199
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,75,332 slots=1,1,75,332,1,332,75,1,1,332,75,75,1,75,75,332
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,132,142 slots=1,1,132,142,1,142,132,1,1,142,132,132,1,132,132,142
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,37,275 slots=1,1,37,275,1,275,37,1,1,275,37,37,1,37,37,275
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,170,199 slots=1,1,170,199,1,199,170,1,1,199,170,170,1,170,170,199
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,132,9 slots=1,1,132,9,1,9,132,1,1,9,132,132,1,132,132,9
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,265,66 slots=1,1,265,66,1,66,265,1,1,66,265,265,1,265,265,66
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,151,142 slots=1,1,151,142,1,142,151,1,1,142,151,151,1,151,151,142
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,56,275 slots=1,1,56,275,1,275,56,1,1,275,56,56,1,56,56,275
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,94,332 slots=1,1,94,332,1,332,94,1,1,332,94,94,1,94,94,332
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,189,199 slots=1,1,189,199,1,199,189,1,1,199,189,189,1,189,189,199
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,170,142 slots=1,1,170,142,1,142,170,1,1,142,170,170,1,170,170,142
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,75,275 slots=1,1,75,275,1,275,75,1,1,275,75,75,1,75,75,275
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,151,9 slots=1,1,151,9,1,9,151,1,1,9,151,151,1,151,151,9
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,284,66 slots=1,1,284,66,1,66,284,1,1,66,284,284,1,284,284,66
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,208,199 slots=1,1,208,199,1,199,208,1,1,199,208,208,1,208,208,199
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,113,332 slots=1,1,113,332,1,332,113,1,1,332,113,113,1,113,113,332
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,189,142 slots=1,1,189,142,1,142,189,1,1,142,189,189,1,189,189,142
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,94,275 slots=1,1,94,275,1,275,94,1,1,275,94,94,1,94,94,275
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,227,199 slots=1,1,227,199,1,199,227,1,1,199,227,227,1,227,227,199
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,208,142 slots=1,1,208,142,1,142,208,1,1,142,208,208,1,208,208,142
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,113,275 slots=1,1,113,275,1,275,113,1,1,275,113,113,1,113,113,275
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,170,9 slots=1,1,170,9,1,9,170,1,1,9,170,170,1,170,170,9
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,303,66 slots=1,1,303,66,1,66,303,1,1,66,303,303,1,303,303,66
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,246,199 slots=1,1,246,199,1,199,246,1,1,199,246,246,1,246,246,199
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,132,332 slots=1,1,132,332,1,332,132,1,1,332,132,132,1,132,132,332
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,227,142 slots=1,1,227,142,1,142,227,1,1,142,227,227,1,227,227,142
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,132,275 slots=1,1,132,275,1,275,132,1,1,275,132,132,1,132,132,275
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,265,199 slots=1,1,265,199,1,199,265,1,1,199,265,265,1,265,265,199
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,189,9 slots=1,1,189,9,1,9,189,1,1,9,189,189,1,189,189,9
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,322,66 slots=1,1,322,66,1,66,322,1,1,66,322,322,1,322,322,66
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,246,142 slots=1,1,246,142,1,142,246,1,1,142,246,246,1,246,246,142
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,151,275 slots=1,1,151,275,1,275,151,1,1,275,151,151,1,151,151,275
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,151,332 slots=1,1,151,332,1,332,151,1,1,332,151,151,1,151,151,332
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,284,199 slots=1,1,284,199,1,199,284,1,1,199,284,284,1,284,284,199
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,170,275 slots=1,1,170,275,1,275,170,1,1,275,170,170,1,170,170,275
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,265,142 slots=1,1,265,142,1,142,265,1,1,142,265,265,1,265,265,142
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,208,9 slots=1,1,208,9,1,9,208,1,1,9,208,208,1,208,208,9
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,341,66 slots=1,1,341,66,1,66,341,1,1,66,341,341,1,341,341,66
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,303,199 slots=1,1,303,199,1,199,303,1,1,199,303,303,1,303,303,199
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,189,275 slots=1,1,189,275,1,275,189,1,1,275,189,189,1,189,189,275
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,284,142 slots=1,1,284,142,1,142,284,1,1,142,284,284,1,284,284,142
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,170,332 slots=1,1,170,332,1,332,170,1,1,332,170,170,1,170,170,332
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,322,199 slots=1,1,322,199,1,199,322,1,1,199,322,322,1,322,322,199
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,227,9 slots=1,1,227,9,1,9,227,1,1,9,227,227,1,227,227,9
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,303,142 slots=1,1,303,142,1,142,303,1,1,142,303,303,1,303,303,142
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,208,275 slots=1,1,208,275,1,275,208,1,1,275,208,208,1,208,208,275
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,18,85 slots=1,1,18,85,1,85,18,1,1,85,18,18,1,18,18,85
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,341,199 slots=1,1,341,199,1,199,341,1,1,199,341,341,1,341,341,199
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,189,332 slots=1,1,189,332,1,332,189,1,1,332,189,189,1,189,189,332
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,246,9 slots=1,1,246,9,1,9,246,1,1,9,246,246,1,246,246,9
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,18,218 slots=1,1,18,218,1,218,18,1,1,218,18,18,1,18,18,218
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,37,85 slots=1,1,37,85,1,85,37,1,1,85,37,37,1,37,37,85
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,208,332 slots=1,1,208,332,1,332,208,1,1,332,208,208,1,208,208,332
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,37,218 slots=1,1,37,218,1,218,37,1,1,218,37,37,1,37,37,218
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,265,9 slots=1,1,265,9,1,9,265,1,1,9,265,265,1,265,265,9
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,56,85 slots=1,1,56,85,1,85,56,1,1,85,56,56,1,56,56,85
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,56,218 slots=1,1,56,218,1,218,56,1,1,218,56,56,1,56,56,218
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,227,332 slots=1,1,227,332,1,332,227,1,1,332,227,227,1,227,227,332
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,75,218 slots=1,1,75,218,1,218,75,1,1,218,75,75,1,75,75,218
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,284,9 slots=1,1,284,9,1,9,284,1,1,9,284,284,1,284,284,9
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,75,85 slots=1,1,75,85,1,85,75,1,1,85,75,75,1,75,75,85
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,246,332 slots=1,1,246,332,1,332,246,1,1,332,246,246,1,246,246,332
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,303,9 slots=1,1,303,9,1,9,303,1,1,9,303,303,1,303,303,9
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,94,85 slots=1,1,94,85,1,85,94,1,1,85,94,94,1,94,94,85
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,265,332 slots=1,1,265,332,1,332,265,1,1,332,265,265,1,265,265,332
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,322,9 slots=1,1,322,9,1,9,322,1,1,9,322,322,1,322,322,9
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,113,85 slots=1,1,113,85,1,85,113,1,1,85,113,113,1,113,113,85
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,284,332 slots=1,1,284,332,1,332,284,1,1,332,284,284,1,284,284,332
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,341,9 slots=1,1,341,9,1,9,341,1,1,9,341,341,1,341,341,9
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,132,85 slots=1,1,132,85,1,85,132,1,1,85,132,132,1,132,132,85
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,303,332 slots=1,1,303,332,1,332,303,1,1,332,303,303,1,303,303,332
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,18,28 slots=1,1,18,28,1,28,18,1,1,28,18,18,1,18,18,28
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,151,85 slots=1,1,151,85,1,85,151,1,1,85,151,151,1,151,151,85
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,322,332 slots=1,1,322,332,1,332,322,1,1,332,322,322,1,322,322,332
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,170,85 slots=1,1,170,85,1,85,170,1,1,85,170,170,1,170,170,85
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,37,28 slots=1,1,37,28,1,28,37,1,1,28,37,37,1,37,37,28
+LIFT p=19 parity=0 m=361 rgs=0012021002110112 vals=1,341,332 slots=1,1,341,332,1,332,341,1,1,332,341,341,1,341,341,332
+SUMMARY p=19 parity=0 rgs=0012021002110112 base=1,1,18,9,1,9,18,1,1,9,18,18,1,18,18,9 lifts=361 passS=342 passL=342
+SUMMARY p=3 parity=1 rgs=0012021001130211 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021002110113 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021003110112 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031001120211 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031001130311 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031002110112 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031003110113 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=27 passS=0 passL=0
+SUMMARY p=19 parity=0 rgs=0012021001130211 base=1,1,18,15,1,15,18,1,1,18,18,18,1,15,18,18 lifts=6859 passS=0 passL=0
+SUMMARY p=19 parity=0 rgs=0012021002110113 base=1,1,18,11,1,11,18,1,1,11,18,18,1,18,18,18 lifts=6859 passS=6498 passL=0
+SUMMARY p=19 parity=0 rgs=0012021003110112 base=1,1,18,15,1,15,18,1,1,18,18,18,1,18,18,15 lifts=6859 passS=0 passL=0
+SUMMARY p=19 parity=0 rgs=0012021003110112 base=1,1,18,17,1,17,18,1,1,18,18,18,1,18,18,17 lifts=6859 passS=0 passL=0
+SUMMARY p=19 parity=0 rgs=0012031001120211 base=1,1,18,12,1,1,18,1,1,18,18,12,1,12,18,18 lifts=6859 passS=0 passL=0
+SUMMARY p=19 parity=0 rgs=0012031001130311 base=1,1,18,1,1,10,18,1,1,18,18,10,1,10,18,18 lifts=6859 passS=0 passL=0
+SUMMARY p=19 parity=0 rgs=0012031001130311 base=1,1,18,1,1,12,18,1,1,18,18,12,1,12,18,18 lifts=6859 passS=0 passL=0
+SUMMARY p=19 parity=0 rgs=0012031001130311 base=1,1,18,1,1,5,18,1,1,18,18,5,1,5,18,18 lifts=6859 passS=6498 passL=0
+SUMMARY p=19 parity=0 rgs=0012031002110112 base=1,1,18,17,1,1,18,1,1,17,18,18,1,18,18,17 lifts=6859 passS=6498 passL=0
+SUMMARY p=19 parity=0 rgs=0012031002110112 base=1,1,18,5,1,1,18,1,1,5,18,18,1,18,18,5 lifts=6859 passS=6498 passL=0
+SUMMARY p=19 parity=0 rgs=0012031003110113 base=1,1,18,1,1,17,18,1,1,17,18,18,1,18,18,17 lifts=6859 passS=6498 passL=0
+SUMMARY p=3 parity=0 rgs=0012100230424032 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100230424032 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110231424132 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110231424132 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210031404130 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210031404130 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210231424132 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210231424132 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123110331430133 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210301434103 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210301434103 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210311434113 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210311434113 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210321434123 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210321434123 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210331434133 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210331434133 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341030143 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341030143 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341131143 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341131143 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341232143 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341232143 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341333143 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341333143 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123310311430113 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021001120314 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021001130214 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021001130314 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021003110412 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021003110413 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021003140112 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021003140411 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021003140413 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021003140413 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031001120214 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031001130214 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031002110412 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031002110413 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031002140112 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031002140113 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031002140413 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031003110413 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031003140113 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031004120211 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031004130211 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031004130214 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031004130311 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031401120211 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031401130211 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031401130311 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031402110112 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031402110113 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031403110113 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021103140413 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021103140413 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002103240423 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002103240423 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002302230324 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002303220421 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002303220423 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002303240223 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002303240421 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002304210324 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002304230322 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032102240422 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032104220224 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032402240422 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032404220224 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022103240423 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022103240423 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022303240421 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022304210324 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022304230320 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002102240122 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002102240422 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002104220224 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022100240120 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022400210420 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022404200021 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022404200024 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032100240420 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032100240420 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032101240421 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032101240421 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032102240422 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032102240422 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032103240423 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032103240423 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104200024 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104200024 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104210124 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104210124 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104220224 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104220224 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104230324 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104230324 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042200240420 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0012021003140413 base=1,1,6,0,1,0,6,1,1,0,6,6,1,6,6,0 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0012021003140413 base=1,1,6,0,1,0,6,1,1,6,6,0,1,0,6,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0112021103140413 base=1,6,6,0,1,0,6,6,1,0,6,1,1,1,6,0 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0112021103140413 base=1,6,6,0,1,0,6,6,1,1,6,0,1,0,6,1 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0120002103240423 base=1,0,6,1,1,1,6,0,1,0,6,6,1,6,6,0 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0120002103240423 base=1,0,6,1,1,1,6,0,1,6,6,0,1,0,6,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0122022103240423 base=1,0,6,6,1,6,6,0,1,0,6,1,1,1,6,0 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0122022103240423 base=1,0,6,6,1,6,6,0,1,1,6,0,1,0,6,1 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0123032100240420 base=1,0,6,6,1,6,6,0,1,1,6,0,1,0,6,1 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0123032100240420 base=1,6,6,0,1,0,6,6,1,1,6,0,1,0,6,1 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0123032101240421 base=1,0,6,1,1,1,6,0,1,0,6,6,1,6,6,0 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0123032101240421 base=1,0,6,6,1,6,6,0,1,0,6,1,1,1,6,0 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0123032102240422 base=1,0,6,1,1,1,6,0,1,6,6,0,1,0,6,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0123032102240422 base=1,1,6,0,1,0,6,1,1,6,6,0,1,0,6,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0123032103240423 base=1,1,6,0,1,0,6,1,1,0,6,6,1,6,6,0 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0123032103240423 base=1,6,6,0,1,0,6,6,1,0,6,1,1,1,6,0 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0123032104200024 base=1,0,6,6,1,6,6,0,1,0,6,1,1,1,6,0 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0123032104200024 base=1,6,6,0,1,0,6,6,1,0,6,1,1,1,6,0 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0123032104210124 base=1,0,6,1,1,1,6,0,1,6,6,0,1,0,6,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0123032104210124 base=1,0,6,6,1,6,6,0,1,1,6,0,1,0,6,1 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0123032104220224 base=1,0,6,1,1,1,6,0,1,0,6,6,1,6,6,0 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0123032104220224 base=1,1,6,0,1,0,6,1,1,0,6,6,1,6,6,0 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0123032104230324 base=1,1,6,0,1,0,6,1,1,6,6,0,1,0,6,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=0 rgs=0123032104230324 base=1,6,6,0,1,0,6,6,1,1,6,0,1,0,6,1 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0012100230424032 base=1,1,0,6,0,1,1,6,0,1,6,6,6,1,0,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0012100230424032 base=1,1,0,6,0,1,1,6,6,1,0,6,0,1,6,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0112110231424132 base=0,1,1,6,1,1,0,6,0,1,6,6,6,1,0,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0112110231424132 base=0,1,1,6,1,1,0,6,6,1,0,6,0,1,6,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0120210031404130 base=1,6,0,1,0,6,1,1,0,6,6,1,6,6,0,1 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0120210031404130 base=1,6,0,1,0,6,1,1,6,6,0,1,0,6,6,1 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0122210231424132 base=0,1,6,6,6,1,0,6,0,1,1,6,1,1,0,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0122210231424132 base=0,1,6,6,6,1,0,6,1,1,0,6,0,1,1,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0123210301434103 base=0,1,1,6,1,1,0,6,0,1,6,6,6,1,0,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0123210301434103 base=0,1,6,6,6,1,0,6,0,1,1,6,1,1,0,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0123210311434113 base=0,1,6,6,6,1,0,6,1,1,0,6,0,1,1,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0123210311434113 base=1,6,0,1,0,6,1,1,6,6,0,1,0,6,6,1 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0123210321434123 base=1,1,0,6,0,1,1,6,0,1,6,6,6,1,0,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0123210321434123 base=1,6,0,1,0,6,1,1,0,6,6,1,6,6,0,1 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0123210331434133 base=0,1,1,6,1,1,0,6,6,1,0,6,0,1,6,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0123210331434133 base=1,1,0,6,0,1,1,6,6,1,0,6,0,1,6,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0123210341030143 base=0,1,1,6,1,1,0,6,6,1,0,6,0,1,6,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0123210341030143 base=0,1,6,6,6,1,0,6,1,1,0,6,0,1,1,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0123210341131143 base=0,1,6,6,6,1,0,6,0,1,1,6,1,1,0,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0123210341131143 base=1,6,0,1,0,6,1,1,0,6,6,1,6,6,0,1 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0123210341232143 base=1,1,0,6,0,1,1,6,6,1,0,6,0,1,6,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0123210341232143 base=1,6,0,1,0,6,1,1,6,6,0,1,0,6,6,1 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0123210341333143 base=0,1,1,6,1,1,0,6,0,1,6,6,6,1,0,6 lifts=2401 passS=0 passL=0
+SUMMARY p=7 parity=1 rgs=0123210341333143 base=1,1,0,6,0,1,1,6,0,1,6,6,6,1,0,6 lifts=2401 passS=0 passL=0
+SUMMARY p=11 parity=0 rgs=0012021003140413 base=1,1,10,0,1,0,10,1,1,0,10,10,1,10,10,0 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0012021003140413 base=1,1,10,0,1,0,10,1,1,10,10,0,1,0,10,10 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0112021103140413 base=1,10,10,0,1,0,10,10,1,0,10,1,1,1,10,0 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0112021103140413 base=1,10,10,0,1,0,10,10,1,1,10,0,1,0,10,1 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0120002103240423 base=1,0,10,1,1,1,10,0,1,0,10,10,1,10,10,0 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0120002103240423 base=1,0,10,1,1,1,10,0,1,10,10,0,1,0,10,10 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0122022103240423 base=1,0,10,10,1,10,10,0,1,0,10,1,1,1,10,0 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0122022103240423 base=1,0,10,10,1,10,10,0,1,1,10,0,1,0,10,1 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0123002102240122 base=1,7,10,7,1,1,10,7,1,10,10,10,1,7,10,10 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0123022100240120 base=1,4,10,4,1,10,10,4,1,1,10,1,1,4,10,1 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0123032100240420 base=1,0,10,10,1,10,10,0,1,1,10,0,1,0,10,1 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0123032100240420 base=1,10,10,0,1,0,10,10,1,1,10,0,1,0,10,1 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0123032101240421 base=1,0,10,1,1,1,10,0,1,0,10,10,1,10,10,0 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0123032101240421 base=1,0,10,10,1,10,10,0,1,0,10,1,1,1,10,0 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0123032102240422 base=1,0,10,1,1,1,10,0,1,10,10,0,1,0,10,10 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0123032102240422 base=1,1,10,0,1,0,10,1,1,10,10,0,1,0,10,10 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0123032103240423 base=1,1,10,0,1,0,10,1,1,0,10,10,1,10,10,0 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0123032103240423 base=1,10,10,0,1,0,10,10,1,0,10,1,1,1,10,0 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0123032104200024 base=1,0,10,10,1,10,10,0,1,0,10,1,1,1,10,0 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0123032104200024 base=1,10,10,0,1,0,10,10,1,0,10,1,1,1,10,0 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0123032104210124 base=1,0,10,1,1,1,10,0,1,10,10,0,1,0,10,10 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0123032104210124 base=1,0,10,10,1,10,10,0,1,1,10,0,1,0,10,1 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0123032104220224 base=1,0,10,1,1,1,10,0,1,0,10,10,1,10,10,0 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0123032104220224 base=1,1,10,0,1,0,10,1,1,0,10,10,1,10,10,0 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0123032104230324 base=1,1,10,0,1,0,10,1,1,10,10,0,1,0,10,10 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=0 rgs=0123032104230324 base=1,10,10,0,1,0,10,10,1,1,10,0,1,0,10,1 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=1 rgs=0012100230424032 base=1,1,0,10,0,1,1,10,0,1,10,10,10,1,0,10 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=1 rgs=0012100230424032 base=1,1,0,10,0,1,1,10,10,1,0,10,0,1,10,10 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=1 rgs=0112110231424132 base=0,1,1,10,1,1,0,10,0,1,10,10,10,1,0,10 lifts=14641 passS=13310 passL=0
+SUMMARY p=11 parity=1 rgs=0112110231424132 base=0,1,1,10,1,1,0,10,10,1,0,10,0,1,10,10 lifts=14641 passS=13310 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341535143 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341535143 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341535143 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341535143 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341535143 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341535143 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341535143 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341535143 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104250524 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104250524 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104250524 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104250524 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104250524 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104250524 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104250524 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104250524 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012300230422052 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012300240325022 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012304250321052 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120310031401150 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120310041305110 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120314051302150 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123110341335143 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123310341135143 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123410311532113 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123410331532133 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123411321335123 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123411351432153 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123413321135123 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123413351432153 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031003140115 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031004130511 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031405130215 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031103140015 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031104130510 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031405130215 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002104220524 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022104200524 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042003220523 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042005240325 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042100250320 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042102250322 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042203200523 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042205240325 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021003140115 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021003140511 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021301140415 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021302140415 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021304110512 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021304110514 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021304120514 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021304150114 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021304150214 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021304150511 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021304150512 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031001140215 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031001140315 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031001140415 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031002140115 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031002140415 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031002140512 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031003140513 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031004110512 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031004110513 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031004110514 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031004120215 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031004120511 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031004130315 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031004130514 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031004150114 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031004150214 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031004150511 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031004150513 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031004150514 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031004150514 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031401120215 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031401130215 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031401130315 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031401150511 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031402110512 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031402150112 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031402150113 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031402150512 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031402150513 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031403110512 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031403110513 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031403150113 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031403150512 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031403150513 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031405110115 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031405120211 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031405120215 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031405120311 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031405120315 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031405130311 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012031405130315 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+LIFT p=3 parity=1 m=9 rgs=0012213400342155 vals=1,7,2,3,5,8 slots=1,1,7,2,2,7,3,5,1,1,3,5,2,7,8,8
+LIFT p=3 parity=1 m=9 rgs=0012213400342155 vals=1,4,5,0,2,8 slots=1,1,4,5,5,4,0,2,1,1,0,2,5,4,8,8
+LIFT p=3 parity=1 m=9 rgs=0012213400342155 vals=1,7,2,6,5,8 slots=1,1,7,2,2,7,6,5,1,1,6,5,2,7,8,8
+LIFT p=3 parity=1 m=9 rgs=0012213400342155 vals=1,4,5,3,2,8 slots=1,1,4,5,5,4,3,2,1,1,3,2,5,4,8,8
+LIFT p=3 parity=1 m=9 rgs=0012213400342155 vals=1,4,5,6,2,8 slots=1,1,4,5,5,4,6,2,1,1,6,2,5,4,8,8
+LIFT p=3 parity=1 m=9 rgs=0012213400342155 vals=1,7,2,0,5,8 slots=1,1,7,2,2,7,0,5,1,1,0,5,2,7,8,8
+SUMMARY p=3 parity=1 rgs=0012213400342155 base=1,1,1,2,2,1,0,2,1,1,0,2,2,1,2,2 lifts=243 passS=6 passL=6
+SUMMARY p=3 parity=1 rgs=0120002302210324 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002304210322 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022300210324 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022304210320 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021301140215 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021304110115 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021304120511 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021300140215 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021300140415 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021304100015 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021304120510 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021304150014 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031100140215 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031100140315 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031102140015 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031104100513 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031104120510 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031400120215 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031400130215 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032101240225 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032102240522 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032104220524 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122032100240520 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122032101240025 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122032104200524 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002102240522 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002104220521 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002104250224 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022100240520 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022104200521 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022104250024 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032002240325 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032004220225 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032004220524 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032004230522 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032004250522 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032200240325 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032204200025 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032204200524 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032204230520 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032204250520 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032400210520 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032400250420 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032401200521 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032401220521 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032401250021 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032401250221 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032402210522 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032402250422 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032404200025 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032404200524 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032404220225 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032404220524 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032404250024 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032404250224 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032405200021 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032405220221 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042005240322 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042005240422 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042100240520 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042102240522 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042205240320 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042205240420 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112113221023142 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112113241023122 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122213211023142 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122213241023112 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012103220421052 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012103220424052 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012103240125022 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012103240222052 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012103240522042 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012300210422052 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012300220421052 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012300220423052 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012300240125022 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012300240225032 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012304220121052 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012304220321052 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112310201422152 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112310221425122 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112310241225142 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120213011402150 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120213011404150 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120213041101150 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120213041205110 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120213041501140 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120310011402150 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120310011403150 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120310021401150 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120310041105130 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120310041205110 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120314011202150 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120314011302150 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122310201421152 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122310211425112 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122310241125142 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123110331435133 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123110341335103 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123110341533143 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123211331432153 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123211341235133 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123211341333153 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123211341335143 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123211341535133 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123213311432153 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123213341131153 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123213341135143 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123213341235113 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123213341535113 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123214301135103 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123214301335103 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123214301531103 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123214301533103 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123214311035113 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123214311534113 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123214331035133 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123214331534133 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123214341131153 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123214341135143 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123214341333153 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123214341335143 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123214341531143 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123214341533143 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123214351131103 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123214351333103 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123310311435113 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123310341135103 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123310341531143 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123410311435113 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123410331435133 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123411351432133 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123411351434133 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123413351432113 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123413351434113 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021001130311 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021002130312 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021003110113 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021003120213 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021100130310 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021102130312 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021103100013 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021103120213 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002101230321 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002102230322 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002103210123 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002103220223 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022100230320 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022101230321 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022103200023 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022103210123 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032100210120 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032100230320 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032101200021 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032101220221 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032102210122 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032102230322 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032103200023 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032103220223 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021002110314 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021002130114 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021003120411 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021003140211 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021100120314 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021100130214 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021102100314 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021102130014 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021103100412 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021103120410 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021103140012 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021103140210 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031400120210 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031400130310 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031402100012 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031403100013 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002101220324 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002101230224 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002102210324 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002102230124 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002103210422 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002103220421 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002103240122 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002103240221 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032401220221 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032402210122 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022100210324 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022100230124 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022101200324 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022101230024 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022103200421 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022103210420 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022103240021 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022103240120 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122032400210120 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122032400240420 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122032401200021 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122032404200024 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002401220221 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002402210122 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002402240422 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002404220224 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022400210120 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022400240420 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022401200021 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042002230322 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042002240422 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042003220223 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042004220224 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042200230320 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042203200023 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042204200024 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021001130415 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021002130415 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021003110415 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021003120415 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021003140215 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0012021003140512 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021100130415 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021102130415 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021103100415 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021103120415 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021103140015 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021103140215 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021103140510 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112021103140512 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031400150510 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031402150013 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031402150512 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031403100512 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031403150513 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031405100015 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031405120215 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031405120310 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0112031405130315 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002101230425 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002102230425 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002103210425 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002103220425 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002103240125 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002103240225 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002103240521 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120002103240522 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032401250224 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032401250521 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032402240125 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032402250522 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032404220521 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032404250524 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032405210125 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032405210422 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032405220225 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0120032405240425 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022100230425 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022101230425 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022103200425 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022103210425 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022103240025 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022103240125 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022103240520 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122022103240521 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122032400240125 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122032400250520 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122032401250024 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122032401250521 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122032404200521 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122032404250524 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122032405200025 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122032405210125 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122032405210420 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0122032405240425 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002401220524 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002401250521 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002402210425 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002402250522 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002404250221 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002404250524 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002405210125 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002405220225 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002405240122 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123002405240425 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022400210425 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022400250520 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022401200524 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022401250521 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022404250021 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022404250524 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022405200025 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022405210125 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022405240120 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123022405240425 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032100210425 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032100230425 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032100240125 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032100240325 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032101200425 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032101220425 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032101240025 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032101240225 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032102210425 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032102230425 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032102240125 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032102240325 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032103200425 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032103220425 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032103240025 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032103240225 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104200521 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104200523 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104210520 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104210522 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104220521 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104220523 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104230520 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104230522 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104250021 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104250023 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104250120 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104250122 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104250221 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104250223 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104250320 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123032104250322 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042002230425 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042002250522 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042003220524 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042003250523 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042004250223 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042004250524 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042005220225 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042005230325 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042005240425 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042200230425 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042200250520 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042203200524 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042203250523 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042204250023 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042204250524 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042205200025 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042205230325 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042205240425 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042500210120 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042500230320 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042500240420 base=1,2,2,0,1,0,2,2,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042500250520 base=1,0,2,2,1,2,2,0,1,1,2,0,1,0,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042501200021 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042501220221 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042502210122 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042502230322 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042502240422 base=1,1,2,0,1,0,2,1,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042502250522 base=1,0,2,1,1,1,2,0,1,2,2,0,1,0,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042503200023 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042503220223 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042504200024 base=1,2,2,0,1,0,2,2,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042504220224 base=1,1,2,0,1,0,2,1,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042505200025 base=1,0,2,2,1,2,2,0,1,0,2,1,1,1,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=1 rgs=0123042505220225 base=1,0,2,1,1,1,2,0,1,0,2,2,1,2,2,0 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100210323012 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100220323022 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100230121032 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100230222032 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110201323102 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110221323122 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110231020132 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110231222132 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210011303110 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210021303120 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210031101130 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210031202130 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210201323102 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210211323112 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210231020132 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210231121132 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210301131103 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210301333103 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210311030113 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210311232113 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210321131123 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210321333123 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210331030133 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210331232133 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=27 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100210223042 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100210322042 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100220123042 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100220321042 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100230124022 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100230224012 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100230421022 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100230422012 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012304210222012 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012304220121022 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012304220323022 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012304230222032 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110201223142 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110201322142 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110221023142 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110221320142 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110231024122 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110231224102 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110231420122 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110231422102 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112314201222102 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112314221020122 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112314221424122 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112314241222142 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210011203140 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210011302140 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210021103140 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210021301140 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210031104120 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210031204110 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210031401120 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210031402110 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120314011202110 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120314011303110 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120314021101120 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120314031101130 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210201123142 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210201321142 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210211023142 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210211320142 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210231024112 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210231124102 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210231420112 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210231421102 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122314201121102 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122314211020112 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122314211424112 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122314241121142 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123114301333103 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123114331030133 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123114331434133 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123114341333143 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123314301131103 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123314311030113 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123314311434113 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123314341131143 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123411321333123 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123411331232133 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123411331434133 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123411341333143 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123413311232113 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123413311434113 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123413321131123 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123413341131143 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=81 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100210324052 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100220324052 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100230124052 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100230224052 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100230421052 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100230422052 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100230425012 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012100230425022 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012304210522032 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012304210525012 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012304220525022 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012304230225012 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012304230525032 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012304250121052 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012304250123022 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012304250222052 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0012304250323052 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110201324152 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110221324152 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110231024152 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110231224152 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110231420152 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110231422152 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110231425102 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112110231425122 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112314201522142 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112314201525102 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112314221420152 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112314221525122 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112314241225102 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112314241525142 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112314251020152 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112314251024122 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112314251222152 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0112314251424152 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210011304150 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210021304150 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210031104150 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210031204150 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210031401150 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210031402150 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210031405110 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120210031405120 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120314011505110 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120314021501130 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120314021505120 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120314031105120 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120314031505130 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120314051101150 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120314051202150 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120314051203110 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0120314051303150 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210201324152 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210211324152 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210231024152 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210231124152 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210231420152 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210231421152 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210231425102 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122210231425112 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122314201521142 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122314201525102 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122314211420152 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122314211525112 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122314241125102 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122314241525142 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122314251020152 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122314251024112 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122314251121152 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0122314251424152 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123114301335143 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123114301535103 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123114331034153 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123114331535133 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123114341533103 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123114341535143 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123114351030153 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123114351333153 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123114351430133 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123114351434153 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210301134153 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210301334153 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210301431153 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210301433153 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210311034153 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210311234153 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210311430153 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210311432153 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210321134153 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210321334153 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210321431153 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210321433153 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210331034153 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210331234153 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210331430153 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210331432153 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341035113 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341035133 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341135103 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341135123 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341235113 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341235133 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341335103 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341335123 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341530113 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341530133 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341531103 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341531123 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341532113 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341532133 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341533103 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123210341533123 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123314301135143 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123314301535103 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123314311034153 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123314311535113 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123314341531103 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123314341535143 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123314351030153 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123314351131153 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123314351430113 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123314351434153 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123411321335143 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123411321535123 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123411331234153 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123411331535133 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123411341533123 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123411341535143 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123411351232153 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123411351333153 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123411351434153 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123413311234153 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123413311535113 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123413321135143 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123413321535123 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123413341531123 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123413341535143 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123413351131153 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123413351232153 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123413351434153 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123415301131103 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123415301333103 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123415311030113 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123415311232113 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123415311434113 base=1,2,0,1,0,2,1,1,2,2,0,1,0,2,2,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123415311535113 base=0,1,2,2,2,1,0,2,1,1,0,2,0,1,1,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123415321131123 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123415321333123 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123415331030133 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123415331232133 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123415331434133 base=1,1,0,2,0,1,1,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123415331535133 base=0,1,1,2,1,1,0,2,2,1,0,2,0,1,2,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123415341131143 base=1,2,0,1,0,2,1,1,0,2,2,1,2,2,0,1 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123415341333143 base=1,1,0,2,0,1,1,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123415351131153 base=0,1,2,2,2,1,0,2,0,1,1,2,1,1,0,2 lifts=243 passS=0 passL=0
+SUMMARY p=3 parity=0 rgs=0123415351333153 base=0,1,1,2,1,1,0,2,0,1,2,2,2,1,0,2 lifts=243 passS=0 passL=0

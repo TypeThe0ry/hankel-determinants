@@ -1,0 +1,101 @@
+\section{The shifted valuation matrices}\label{sec:W}
+In this section we determine the determinants $D^{(t)}_n$ and $G^{(t)}_n$ by removing the last digit, and we relate the bordered determinants of $H^{(k)}$ to those of $W^{(k)}$.
+
+Let $t=bs+\tau$ and $n=bq+\rho$ with $0\le\tau,\rho<b$. We sort the indices $i<n$ by their last digit $r=i\bmod b$ (the \emph{class} of $i$) and then by $i'=\lfloor i/b\rfloor$; class $r$ has $n_r=q+[r<\rho]$ elements. The \emph{low} classes are $0,\dots,c-\tau$ and the \emph{high} classes are $b-\tau,\dots,b-1$; on the low classes we use the involution $r\mapsto r^*=c-\tau-r$, and on the high classes the involution $r\mapsto r^*=2b-1-\tau-r$. Its orbits are \emph{blocks}: a single class $\{r\}$ with $r^*=r$, or a pair $\{r,r^*\}$; a block is \emph{low} or \emph{high} with its classes. A pair is \emph{unequal} if $n_r\ne n_{r^*}$, that is, if exactly one of $r,r^*$ is smaller than $\rho$; then the smaller class of the pair has $q+1$ elements and the other one $q$. For a pair $\{r,r^*\}$ and a matrix $V$, the block $\begin{psmallmatrix}0&V\\V^T&0\end{psmallmatrix}$ means that the rows of class $r$ meet the columns of class $r^*$ in $V$ and vice versa.
+
+\begin{lemma}[unequal pairs]\label{count}
+Let $\rho''$ be the remainder of $\rho+\tau$ modulo $b$. The numbers of unequal low and high pairs are $\max(0,\min(\rho,\,c-\tau-\rho+1))$ and $\max(0,\min(\rho+\tau-b,\,b-\rho))$; at most one of them is not zero. In particular:
+\textup{(a)} there is no unequal pair if and only if $\rho=0$ or $\rho+\tau=b$, that is, if and only if $b\mid n$ or $b\mid n+t$;
+\textup{(b)} there are at least two unequal pairs if and only if $\rho,\rho''\in[2,b-2]$;
+\textup{(c)} there is an unequal pair which does not contain the class $\rho$ if and only if $\rho,\rho''\in[1,b-2]$.
+\end{lemma}
+\begin{proof}
+A low pair $\{r,r^*\}$ with $r<r^*$ is unequal if and only if $r<\rho\le r^*$, i.e.\ $r\le\min(\rho-1,c-\tau-\rho)$; this gives the first number. A high pair with $r<r^*$ is unequal if and only if $b-\tau\le r\le\min(\rho-1,\,2b-1-\tau-\rho)$, which gives the second. The first is positive only if $\rho+\tau\le c$, the second only if $\rho+\tau\ge b+1$. (a) The first number is $0$ if and only if $\rho=0$ or $\rho+\tau\ge b$, the second if and only if $\rho+\tau\le b$. (b) The first is $\ge2$ if and only if $\rho\ge2$ and $\rho+\tau\le b-2$; the second if and only if $\rho+\tau-b\ge2$ and $\rho\le b-2$; in both cases $\rho''\le\rho+\tau\le b-2$ resp.\ $\rho''=\rho+\tau-b\le\rho-1$, and conversely, if $\rho,\rho''\in[2,b-2]$, then either $\rho+\tau=\rho''\le b-2$ or $\rho+\tau=b+\rho''$. (c) A low pair $\{r,r^*\}$ with $r<\rho<r^*$ exists if and only if $\rho\ge1$ and $c-\tau\ge\rho+1$, and a high one with $b-\tau\le r<\rho<r^*$ if and only if $\rho\ge b-\tau+1$ and $\rho\le b-2$; as in (b) this is $\rho,\rho''\in[1,b-2]$.
+\end{proof}
+
+\begin{lemma}[shifted valuation matrices]\label{Wall}
+Let $N=W^{(t)}_n-U=[\nu_b(i+j+t+1)]_{i,j<n}$. After sorting the indices, $N$ is the direct sum of the blocks of the involution: a single class $\{r\}$ carries the block $V$ and a pair $\{r,r^*\}$ the block $\begin{psmallmatrix}0&V\\V^T&0\end{psmallmatrix}$, where $V$ is a matrix $W^{(s)}$ for low blocks and $W^{(s+1)}$ for high blocks, of the size $n_r\times n_{r^*}$. Consequently:
+\begin{enumerate}
+\item[(a)] If there is no unequal pair, then $D^{(t)}_n$ is, up to sign, the product of the determinants $D^{(\cdot)}_{n_r}$ over the single classes and $(D^{(\cdot)}_{n_r})^2$ over the pairs, times $\kappa=1+\sum\sigma^{(\cdot)}_{n_r}$, where the sum runs over the single classes and, twice, over the pairs (the upper index being $s$ for low and $s+1$ for high blocks); here $\kappa$ times the product is read as a polynomial, as $\det N+\one^T\adj(N)\one$ in Lemma~\ref{rk1} (each term $\sigma^{(\cdot)}_{p}$ replaces one factor $D^{(\cdot)}_p$ by $S^{(\cdot)}_p$). If the factors $D^{(\cdot)}$ are not zero, then $\kappa=1+\one^TN^{-1}\one$, and if moreover $\kappa\ne0$ (which always holds, by Lemma~\ref{Gall}), $\sigma^{(t)}_n=1-1/\kappa$.
+\item[(b)] If there is exactly one unequal pair, of the level $s'\in\{s,s+1\}$, then $D^{(t)}_n=S^{(t)}_n$ is, up to sign, $(G^{(s')}_q)^2$ times the product of the determinants of the other blocks.
+\item[(c)] If there are two unequal pairs or more, then $D^{(t)}_n=S^{(t)}_n=0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $i=bi'+r$, $j=bj'+r'$. Then $i+j+t+1=b(i'+j'+s)+r+r'+\tau+1$ with $1\le r+r'+\tau+1\le3b-2$. It is divisible by $b$ exactly when $r+r'+\tau+1\in\{b,2b\}$, and then $\nu_b(i+j+t+1)=1+\nu_b(i'+j'+s+1)$ resp.\ $1+\nu_b(i'+j'+s+2)$, which are the entries of $W^{(s)}$ resp.\ $W^{(s+1)}$ in the position $(i',j')$. Now $r+r'+\tau+1=b$ means $r'=c-\tau-r$, with $r,r'$ low, and $r+r'+\tau+1=2b$ means $r'=2b-1-\tau-r$, with $r,r'$ high (a high class $r\ge b-\tau$ gives $r+r'+\tau+1\ge b+1$, and $r+r'+\tau+1\le 2b-1$ if $r,r'$ are low). This gives the blocks.
+
+Write $N=\bigoplus_iB_i$ over the blocks. By Lemma~\ref{rk1}, $D^{(t)}_n=\det(N+U)=\det N+\one^T\adj(N)\one$ and $S^{(t)}_n=\one^T\adj(N+U)\one=\one^T\adj(N)\one$, and
+\[ \det N=\prod_i\det B_i,\qquad \one^T\adj(N)\one=\sum_i\one^T\adj(B_i)\one\prod_{l\ne i}\det B_l . \]
+For a single class with $V=W^{(\cdot)}_{p}$ we have $\det B=D^{(\cdot)}_p$ and $\one^T\adj(B)\one=S^{(\cdot)}_p$; for a pair of classes of equal size $p$, $\det B=(-1)^p(D^{(\cdot)}_p)^2$ and $\one^T\adj(B)\one=2(-1)^pD^{(\cdot)}_pS^{(\cdot)}_p$; for a pair of sizes $q+1,q$, $\det B=0$ and $\one^T\adj(B)\one=\pm(G^{(\cdot)}_q)^2$ (Lemma~\ref{pair}, with $V=W^{(\cdot)}_{q+1}$). If no pair is unequal, this gives (a), and if the $D^{(\cdot)}$ are not zero, $\kappa=1+\one^TN^{-1}\one$ and $\sigma^{(t)}_n=\one^TN^{-1}\one/(1+\one^TN^{-1}\one)$. If exactly one pair is unequal, only its term survives in $\one^T\adj(N)\one$ and $\det N=0$, which gives (b); with two unequal pairs every term vanishes.
+\end{proof}
+
+\begin{lemma}[bordered blocks]\label{Gall}
+Let $t=bs+\tau$, $n=bq+\rho$, and let $s_\rho=s$ if the class $\rho$ is low and $s_\rho=s+1$ if it is high.
+\begin{enumerate}
+\item[(a)] If an unequal pair does not contain the class $\rho$, then $G^{(t)}_n=0$.
+\item[(b)] Otherwise $G^{(t)}_n$ is, up to sign, $G^{(s_\rho)}_q$ times the product of the determinants of the blocks not containing $\rho$, times $D^{(s_\rho)}_{n_{\rho^*}}$ if $\rho$ lies in a pair $\{\rho,\rho^*\}$.
+\end{enumerate}
+Moreover, for all $t\ge0$, $n\ge0$: $D^{(t)}_n=0$ if and only if, in the case of Lemma~\textup{\ref{Wall}(a)} or \textup{(b)}, one of the factors $D^{(\cdot)}$, $G^{(\cdot)}$ shown there is $0$, or we are in the case \textup{(c)}; $D^{(t)}_n=0$ implies $S^{(t)}_n=0$; and $0\le\sigma^{(t)}_n\le1$ if $D^{(t)}_n\ne0$. More precisely, if $D^{(t)}_n\ne0$ and $n\ge1$, then $\sigma^{(t)}_n=1$ in the case \textup{(b)} of Lemma~\ref{Wall}, and $0\le\sigma^{(t)}_n\le\frac b{b+1}$ in the case \textup{(a)}.
+\end{lemma}
+\begin{proof}
+Subtracting the last column from the others, $G^{(t)}_n=\det[N_{(n+1)\times n}\mid\one]$ with $N$ as in Lemma~\ref{Wall}. Sort rows and columns by the class. Column class $r$ has $n_r=q+[r<\rho]$ elements and row class $r$ has $n_r+[r=\rho]$. A pair block not containing $\rho$ with $n_r\ne n_{r^*}$ makes the determinant $0$ (the columns of the larger class are supported on fewer rows). Otherwise every block not containing $\rho$ is square and, by Laplace expansion, contributes its determinant, and the block containing $\rho$ together with the column $\one$ is square. For a single class $\{\rho\}$ with $V$ it is $[V_{(q+1)\times q}\mid\one]$, giving $G^{(s_\rho)}_q$. For a pair $\{\rho,\rho^*\}$ it is, up to order, $\begin{psmallmatrix}0&A&\one\\ B&0&\one\end{psmallmatrix}$ with $A$ the rows of class $\rho$ ($q+1$) against the columns of class $\rho^*$ ($n_{\rho^*}$) and $B$ the rows of class $\rho^*$ against the columns of class $\rho$ ($q$); if $n_{\rho^*}=q$ it is $\pm\det B\cdot\det[A\mid\one]$, and if $n_{\rho^*}=q+1$ it is $\pm\det A\cdot\det[B\mid\one]$ (by the symmetry of $V$); in both cases this is $\pm D^{(s_\rho)}_{n_{\rho^*}}G^{(s_\rho)}_q$.
+
+For the remaining claims we use induction on $n$, for all $t$ at once. For $n=0$, $D=1$, $S=0$. For $n=1$, $D^{(t)}_1=w(t+1)\ge1$, so the characterization of $D=0$ holds trivially (all factors $D_0$, $D_1=w(\cdot)$, $G_0$ are nonzero), and $\sigma^{(t)}_1=1/w(t+1)\in(0,1]$; here $\rho=1$, and $\sigma^{(t)}_1=1$ exactly when $b\nmid t+1$, the case (b) of Lemma~\ref{Wall} by Lemma~\ref{count}(a) (the bound $\frac b{b+1}$ in the case (a) holds as $w(t+1)\ge2$). Let $n\ge2$; the orders $q,q+1$ in the blocks are $<n$. By the induction hypothesis a block with $\det B_i=0$ has $\one^T\adj(B_i)\one=0$ unless it is an unequal pair. So in the case (a) of Lemma~\ref{Wall}, if some factor $D^{(\cdot)}$ vanishes, every term of both expansions in the proof of Lemma~\ref{Wall} vanishes, and $D^{(t)}_n=S^{(t)}_n=0$; if all factors are nonzero, $D^{(t)}_n=\det N\cdot\kappa$ with $\kappa=1+\sum\sigma$ over the $b$ classes (twice for a pair, which has two classes), so $1\le\kappa\le b+1$ by the induction hypothesis, $D^{(t)}_n\ne0$ and $\sigma^{(t)}_n=1-1/\kappa\in[0,\frac b{b+1}]$. In the case (b), $S^{(t)}_n=D^{(t)}_n$, which is zero if and only if a factor vanishes, and $\sigma^{(t)}_n=1$ otherwise. In the case (c), $D^{(t)}_n=S^{(t)}_n=0$.
+\end{proof}
+By Lemma~\ref{count}(a) and Lemma~\ref{Gall} we have, for $n\ge1$ and $D^{(t)}_n\ne0$:
+\begin{equation}\label{sigone}
+\sigma^{(t)}_n=1\iff b\nmid n\ \text{and}\ b\nmid n+t,\qquad\text{and otherwise }0\le\sigma^{(t)}_n\le\tfrac b{b+1}.
+\end{equation}
+By \eqref{jacall} and Lemma~\ref{Gall}, $G^{(t)}_n\ne0$ implies $D^{(t)}_n\ne0$ and $D^{(t)}_{n+1}\ne0$: if $D^{(t)}_n=0$, then $S^{(t)}_n=0$ and $(G^{(t)}_n)^2=-D^{(t)}_{n+1}S^{(t)}_n=0$, and likewise if $D^{(t)}_{n+1}=0$.
+
+\begin{lemma}[border identities]\label{borderall}
+For $k\ge0$ and $n\ge1$,
+\[ T^{(k)}_n=c^{\,n-1}G^{(k)}_{n-1},\qquad \gamma^{(k)}_n=c^{\,n-1}\bigl(c\,D^{(k)}_n-b\,S^{(k)}_n\bigr). \]
+For $m\ge1$, $q\ge0$, with $\Phi^{(m)}_q=D^{(m-1)}_qT^{(m)}_{q+1}+c\,D^{(m-1)}_{q+1}T^{(m)}_q$,
+\[ \Phi^{(m)}_q=c^{\,q}\,G^{(m-1)}_q\,D^{(m)}_q . \]
+\end{lemma}
+\begin{proof}
+Write $a_z=s_b(z)$, so $a_z-a_{z-1}=b-c\,w(z)$. $T^{(k)}_n=-\det\begin{psmallmatrix}H^{(k)}_n&\one\\ \one^T&0\end{psmallmatrix}$. Subtract from row $i$ row $i-1$, for $i=n-1,\dots,1$: row $i\ge1$ becomes $\bigl(b-c\,w(i+j+k)\bigr)_{j<n}$ followed by $0$. The last column now has a single $1$, in row $0$; expanding along it gives the sign $(-1)^n$ and the minor $\begin{psmallmatrix}[b-c\,w(i+j+k)]_{1\le i<n,\,j<n}\\ \one^T\end{psmallmatrix}$. Subtracting $b$ times the last row from the others leaves $\begin{psmallmatrix}-c\,W^{(k)}_{(n-1)\times n}\\ \one^T\end{psmallmatrix}$, as $w(i+j+k)=W^{(k)}_{i-1,j}$. Its determinant is $(-c)^{n-1}$ times that of the transpose of $[W^{(k)}_{n\times(n-1)}\mid\one]$ ($W^{(k)}$ is symmetric), so $T^{(k)}_n=-(-1)^n(-c)^{n-1}G^{(k)}_{n-1}=c^{n-1}G^{(k)}_{n-1}$. For $\gamma^{(k)}_n=\det[H^{(k)}_{(n+1)\times n}\mid\one]$ the same row operations ($i=n,\dots,1$) and the expansion along the last column give $(-1)^n\det\bigl(bU-c\,W^{(k)}_n\bigr)=(-1)^n(-c)^n\det\bigl(W^{(k)}_n-\tfrac bcU\bigr)=c^n\bigl(D^{(k)}_n-\tfrac bcS^{(k)}_n\bigr)$, by Lemma~\ref{rk1}.
+
+For $\Phi$: if $q=0$, both sides are $1$ ($T^{(m)}_0=0$, $T^{(m)}_1=G^{(m)}_0=1$). Let $q\ge1$ and $C=W^{(m-1)}$, so $C_{i+1,j}=C_{i,j+1}=W^{(m)}_{i,j}$. By the first identity $\Phi^{(m)}_q=c^q\bigl(D^{(m-1)}_qG^{(m)}_q+D^{(m-1)}_{q+1}G^{(m)}_{q-1}\bigr)$, so we need
+\[ D^{(m-1)}_qG^{(m)}_q+D^{(m-1)}_{q+1}G^{(m)}_{q-1}=G^{(m-1)}_qD^{(m)}_q. \tag{$\dagger$}\]
+In $\mathbb Q^{q+1}$ let $c_j=(C_{i,j})_{0\le i\le q}$, let $e_q$ be the last unit vector, $\mathcal S$ the list $c_1,\dots,c_{q-1}$ and $[\cdots]$ the determinant of $q+1$ columns. Expanding along $e_q$ where it occurs and using $C_{i+1,j}=C_{i,j+1}$,
+\[ D^{(m-1)}_{q+1}=[\mathcal S\,c_0\,c_q]\epsilon,\ D^{(m-1)}_q=[\mathcal S\,c_0\,e_q]\epsilon,\ G^{(m-1)}_q=[\mathcal S\,c_0\,\one]\epsilon,\]\[ D^{(m)}_q=[\mathcal S\,c_q\,e_q],\ G^{(m)}_q=[\mathcal S\,c_q\,\one],\ G^{(m)}_{q-1}=[\mathcal S\,\one\,e_q], \]
+with the common sign $\epsilon=(-1)^{q-1}$ from moving $c_0$ past $\mathcal S$. Then $(\dagger)$ is the three-term Grassmann--Pl\"ucker relation $[\mathcal S\,a\,b'][\mathcal S\,x\,y]-[\mathcal S\,a\,x][\mathcal S\,b'\,y]+[\mathcal S\,a\,y][\mathcal S\,b'\,x]=0$ with $(a,b',x,y)=(c_0,e_q,c_q,\one)$.
+\end{proof}
+
+\begin{corollary}\label{borderc}
+For $q\ge0$: $\Phi^{(m)}_q=0$ if and only if $G^{(m-1)}_q=0$ or $D^{(m)}_q=0$. Moreover $\gamma^{(k)}_n=0$ if and only if $D^{(k)}_n=0$ or $\sigma^{(k)}_n=\frac cb$.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{borderall}; $D=0$ implies $S=0$ (Lemma~\ref{Gall}). For $q=0$ (resp.\ $n=0$), $\Phi^{(m)}_0=G_0=D_0=\gamma^{(k)}_0=1$ and both sides are false.
+\end{proof}
+
+\begin{theorem}[zero sets]\label{zeros}
+For $l\ge1$ let $L=b^{l-1}$ and, as sets of residues modulo $b^l$,
+\[ I^D_l=[L+1,cL-1],\qquad I^G_l=[L,cL-1],\qquad I^T_l=[L+1,cL],\qquad I^H_l=[L+2,cL-1]. \]
+For sets $I^X_l$, $I^Y_l$ we write $\XY XY(a,a')$ for ``there is an $l\ge1$ with $a\in I^X_l$ and $a'\in I^Y_l$''; this is false if $a=0$. Then for $t\ge0$, $k\ge0$, $n\ge1$:
+\[ D^{(t)}_n=0\iff\XY DD(n,n+t);\quad G^{(t)}_n=0\iff\XY GG(n,n+t);\quad T^{(k)}_n=0\iff\XY TT(n,n+k). \]
+\end{theorem}
+Note that $\mathcal G_l$ in Theorem~\ref{main} is the set of $m$ whose remainder lies in $I^H_l$, so that the condition of Theorem~\ref{main} is $\XY HH(n,n+k)$. In terms of digits, writing $x_{[i]}$ for the base-$b$ digit of $x$ at $b^i$: $x\in I^G_l$ if and only if $x_{[l-1]}\in[1,b-2]$; $I^D_l=I^G_l\setminus\{L\}$, $I^T_l=I^D_l\cup\{cL\}$, $I^H_l=I^D_l\setminus\{L+1\}$; and $x\equiv L$ means that $x_{[l-1]}=1$ and $x_{[i]}=0$ for $i<l-1$. We use the following facts, at a fixed level $l$:
+\begin{itemize}
+\item[(F0)] $I^H_l\subset I^D_l\subset I^G_l$; $I^G_1=[1,b-2]$, $I^D_1=[2,b-2]$, $I^H_1=[3,b-2]$;
+\item[(F1)] if $x\in I^G_l$ and $x_{[i]}\ne0$ for some $i<l-1$, then $x\in I^D_l$;
+\item[(F2)] $x\in I^D_l\Rightarrow x-1\in I^G_l$; $x\in I^H_l\Rightarrow x-1\in I^D_l$; $x\in I^T_l\iff x-1\in I^G_l$;
+\item[(F3)] if $x\in I^G_l$, then $x+1\in I^D_l$ unless $x\equiv cL-1$, or $(b,l)=(3,1)$; in particular $x\equiv L$ implies $x+1\in I^D_l$ unless $(b,l)=(3,1)$;
+\item[(F4)] for $l\ge2$ and $x=bx'+\rho$ with $0\le\rho<b$: $x\in I^G_l\iff x'\in I^G_{l-1}$; $x\in I^D_l\iff x'\in I^D_{l-1}$ if $\rho=0$ and $x'\in I^G_{l-1}$ if $\rho\ge1$; $x\in I^H_l\iff x'\in I^D_{l-1}$ if $\rho\le1$ and $x'\in I^G_{l-1}$ if $\rho\ge2$.
+\end{itemize}
+(F3): $x+1\in[L+1,cL]$, and $L+1\le cL-1$ unless $(b,l)=(3,1)$. (F4): $x_{[l-1]}=x'_{[l-2]}$; $bx'+\rho\ge L+1$ if and only if $x'\ge L/b+[\rho=0]$, $bx'+\rho\ge L+2$ if and only if $x'\ge L/b+[\rho\le1]$, and $bx'+\rho\le cL-1$ if and only if $x'\le cL/b-1$ (all modulo $b^{l}$ resp.\ $b^{l-1}$).
+\begin{proof}
+The rule for $T$ follows from that for $G$ and Lemma~\ref{borderall} (for $n=1$: $T^{(k)}_1=1$, $G^{(k)}_0=1$, and $\XY TT(1,1+k)$ is false as $1\notin I^T_l$), since $n-1\in I^G_l\iff n\in I^T_l$ by (F2). For $D$ and $G$ we use induction on $n$ with Lemmas~\ref{count}, \ref{Wall} and~\ref{Gall}. For $n=1$: $D^{(t)}_1=w(t+1)\ne0$ and $1$ lies in no $I^D_l$; $G^{(t)}_1=w(t+1)-w(t+2)$ is $0$ if and only if $b\nmid t+1$ and $b\nmid t+2$, that is, if and only if $1+t\bmod b\in[1,b-2]=I^G_1$, and higher levels do not contain $1$. Let $n\ge2$, so that the orders $q,q+1$ are $<n$, and write $\mathcal D(s',q')$, $\mathcal G(s',q')$ for $\XY DD(q',q'+s')$, $\XY GG(q',q'+s')$, which by the induction hypothesis are the conditions $D^{(s')}_{q'}=0$, $G^{(s')}_{q'}=0$ (also for $q'=0$). Let $n+t=b(q+s+\epsilon)+\rho''$ with $\epsilon=[\rho+\tau\ge b]$ and $0\le\rho''<b$. By (F4), the condition at a level $l\ge2$ for $D^{(t)}_n$ is $\XY XY(q,q+s+\epsilon)$ with $X=D$ if $\rho=0$, $X=G$ if $\rho\ge1$, and likewise $Y$ for $\rho''$; for $G^{(t)}_n$ it is $\XY GG(q,q+s+\epsilon)$. At the level $1$ the condition is $\rho,\rho''\in[2,b-2]$ for $D$ and $\rho,\rho''\in[1,b-2]$ for $G$.
+
+$G$: By Lemma~\ref{count}(c) the level-$1$ condition holds if and only if we are in the case (a) of Lemma~\ref{Gall}. Otherwise $G^{(t)}_n$ is $\pm G^{(s_\rho)}_q$ times factors $D^{(s)}_{q'}$, $D^{(s+1)}_{q'}$ with $q'\in\{q,q+1\}$. If $\rho$ is low, then $\rho+\tau\le c$, $\epsilon=0$, $s_\rho=s$, the low classes $r>\rho$ have $q$ elements and the high ones all have $q$ elements; so the factors are $G^{(s)}_q$ and among $D^{(s)}_q$, $D^{(s)}_{q+1}$, $D^{(s+1)}_q$. If $\rho$ is high, then $\epsilon=1$, $s_\rho=s+1$, all low classes have $q+1$ elements, and the factors are $G^{(s+1)}_q$ and among $D^{(s)}_{q+1}$, $D^{(s+1)}_q$, $D^{(s+1)}_{q+1}$. The $G$-factor vanishes if and only if $\XY GG(q,q+s+\epsilon)$, and each $D$-factor that occurs vanishes only if $\XY GG(q,q+s+\epsilon)$: by (F0) and (F2), $\mathcal D(s,q)\Rightarrow\XY GG(q,q+s)$, $\mathcal D(s,q+1)\Rightarrow\XY GG(q,q+s)$ and $\XY GG(q,q+s+1)$ (as $q+1\in I^D\Rightarrow q\in I^G$ and $q+s+1\in I^D\Rightarrow q+s+1,\,q+s\in I^G$), $\mathcal D(s+1,q)\Rightarrow\XY GG(q,q+s)$ and $\XY GG(q,q+s+1)$, and $\mathcal D(s+1,q+1)\Rightarrow\XY GG(q,q+s+1)$.
+
+$D$: By Lemma~\ref{count}(b) the level-$1$ condition holds if and only if we are in the case (c) of Lemma~\ref{Wall}, where $D^{(t)}_n=0$. Otherwise, by Lemma~\ref{Gall}, $D^{(t)}_n=0$ if and only if one of the factors shown in Lemma~\ref{Wall}(a) or (b) vanishes. We go through the cases.
+\begin{itemize}
+\item $\rho=0$: no pair is unequal, all classes have $q$ elements, and the factors are $D^{(s)}_q$ and, if $\tau\ge1$, $D^{(s+1)}_q$. For $\tau=0$ the condition is $\XY DD(q,q+s)=\mathcal D(s,q)$. For $\tau\ge1$ it is $\XY DG(q,q+s)$, and $\XY DG(q,q+s)\iff\mathcal D(s,q)\vee\mathcal D(s+1,q)$: ``$\Leftarrow$'' by (F0), (F2); ``$\Rightarrow$'': at a level $l$ of $\XY DG(q,q+s)$, if $q+s\in I^D_l$ we have $\mathcal D(s,q)$; if $q\in I^D_l$ and $q+s\in I^G_l\setminus I^D_l$, then $q+s\equiv L$, $(b,l)\ne(3,1)$ as $I^D_1=\emptyset$ for $b=3$, and $q+s+1\in I^D_l$ by (F3).
+\item $\rho\ge1$, $\rho+\tau=b$: no pair is unequal, the low classes $0,\dots,\rho-1$ have $q+1$ elements and the high classes $q$; the factors are $D^{(s)}_{q+1}$ and $D^{(s+1)}_q$, and the condition is $\XY GD(q,q+s+1)$. ``$\Leftarrow$'' by (F2), (F0); ``$\Rightarrow$'': at a level $l$ of $\XY GD(q,q+s+1)$, if $q\in I^D_l$ we have $\mathcal D(s+1,q)$; if $q\in I^G_l\setminus I^D_l$ and $q+s+1\in I^D_l$, then $q\equiv L$, $(b,l)\ne(3,1)$, and $q+1\in I^D_l$ by (F3), so $\mathcal D(s,q+1)$.
+\item $\rho\ge1$, $\rho+\tau\le c$ (so $\epsilon=0$, $\rho''=\rho+\tau\ge1$): the condition is $\XY GG(q,q+s)$. If the level-1 condition fails, there is exactly one unequal pair, which is low (Lemma~\ref{count}), so the $G$-factor is $G^{(s)}_q$, and the other factors are among $D^{(s)}_q$, $D^{(s)}_{q+1}$, $D^{(s+1)}_q$; as in the case of $G$, each of them vanishes only if $\XY GG(q,q+s)$.
+\item $\rho\ge1$, $\rho+\tau\ge b+1$ (so $\epsilon=1$, $\rho''\ge1$): the condition is $\XY GG(q,q+s+1)$; if the level-1 condition fails, the unequal pair is high, the $G$-factor is $G^{(s+1)}_q$, the other factors are among $D^{(s)}_{q+1}$, $D^{(s+1)}_q$, $D^{(s+1)}_{q+1}$, and we conclude as before.
+\end{itemize}
+\end{proof}

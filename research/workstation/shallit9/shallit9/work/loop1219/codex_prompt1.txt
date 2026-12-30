@@ -1,0 +1,12 @@
+You are a research mathematician. Do NOT run long computations or modify files outside the current directory; just think and answer in text (under 900 words).
+
+Problem (Shallit open problem 9): a = fixed point of the 2-uniform morphism 1->12, 2->23, 3->14, 4->32 (letters are integer values). Prove all Hankel determinants H_n(k)=det(a_{k+i+j})_{0<=i,j<n} are nonzero for all n>=1,k>=0.
+
+Known facts:
+- det(Hankel(a+t)) = H + tS is linear in t (S = sum of cofactors). The sequence a+2 (values 3,4,5,6) has H_11(189)=0, so any proof must use the specific values; the question is equivalent to "integer shift t=0 is never the root t_W=-H/S".
+- sigma^3(c) has the same letter counts (2,3,2,1) for every letter c; aligned 8-blocks sum to 18; t_W concentrates near -9/4 but with heavy-tailed outliers of both signs at every n.
+- Number of distinct windows of size n is 14n-14. Signs of H look random; v_2(H), v_3(H) irregular and unbounded; mod p zero windows exist for all small p; gcd(H,S) stays tiny while H,S grow like exp(c n).
+- For windows with period n (squares uu) the Hankel matrix is anticirculant: det = ±(U(1)+tn)·prod_{zeta^n=1, zeta!=1} U(zeta). Only 2 such windows per n=2^j.
+- Dead routes: mod-p automaticity / number walls, H-fractions (Han), 2-kernel regularity of v_2, factorization of symbolic determinants in letter weights, condensation identities alone, size lower bounds, v_p(t_W - t0) (no difference between t0=0 and other integers).
+
+Task: propose 8 genuinely different, concrete, cheaply falsifiable ideas (each: the precise statement to test numerically, why it could distinguish shift 0 from shift 2, and what a proof would then look like). Prefer ideas using the pencil H+tS, the Mahler functional system of the generating function (4-dim, x->x^2), Pade/continued-fraction normality of the Mahler series, or structure over Z[i]/Z[zeta_8] etc. Be specific; no generic advice.

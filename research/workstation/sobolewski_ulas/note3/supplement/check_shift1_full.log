@@ -1,0 +1,5 @@
+b=3 q<=30 n<=93: no failures
+b=4 q<=24 n<=100: no failures
+b=5 q<=25 n<=130: no failures
+b=6 q<=17 n<=108: no failures
+b=7 q<=14 n<=105: no failures

@@ -1,0 +1,5 @@
+b=3, n<=84: cases {'res': 8, 'base': 1, 'A=0': 15, 'D+1': 14, 'chains': 15}; no failures
+b=4, n<=70: cases {'res': 8, 'base': 1, 'A=0': 7, 'D+1': 6, 'chains': 7}; no failures
+b=5, n<=80: cases {'res': 4, 'base': 1, 'A=0': 3, 'D+1': 2, 'chains': 3}; no failures
+b=6, n<=50: cases {'res': 4, 'base': 1, 'A=0': 3, 'D+1': 2, 'chains': 3}; no failures
+b=7, n<=60: cases {'res': 4, 'base': 1, 'A=0': 3, 'D+1': 2, 'chains': 3}; no failures

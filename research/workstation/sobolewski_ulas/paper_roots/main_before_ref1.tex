@@ -1,0 +1,151 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\p}{\mathfrak{p}}
+\title{The roots of Hankel determinants of weighted binary digit sums are dyadic units up to a square root of~2}
+\author{Yutian Fu}
+\address{UWCSEA Dover, Singapore}
+\date{24 December 2026 (draft)}
+\begin{document}
+\begin{abstract}
+Let $H(n,t)$ be the Hankel determinant of order $n$ of the binary sum of digits in which the $j$th digit has weight $t^j$. Sobolewski and Ulas asked which algebraic integers can be roots of the polynomials $H(n,t)$. We show that every nonzero root $t$ is a unit at every prime not dividing $2$, and that at every prime $\p$ above $2$ of $\Q(t)$ the ratio $v_\p(t)/v_\p(2)$ is $0$, $\frac12$ or $1$. Consequently every irreducible factor $f\ne t$ of some $H(n,t)$ has $f(0)=\pm2^k$ with $0\le k\le\deg f$, its $2$-adic Newton polygon has no slopes other than $0,\frac12,1$, and the rational roots of all the polynomials $H(n,t)$ are exactly $0,2,-1,-2$. We also give residue conditions at the primes above $2$, and report a computation supporting a conjecture of Schubr on the zero sets $\{n:H(n,t)=0\}$ for all orders $n\le2^{16}$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For $v=\sum_{j\ge0}\varepsilon_j(v)2^j$ with $\varepsilon_j(v)\in\{0,1\}$ and $t\in\C$ put
+\[
+S(v,t)=\sum_{j\ge0}\varepsilon_j(v)t^j,\qquad H(n,t)=\det\bigl[S(i+j,t)\bigr]_{0\le i,j<n}.
+\]
+Sobolewski and Ulas~\cite{SU} studied these determinants for general digit weights. They proved that $H(n,t)\in\Z[t]$ is monic up to sign~\cite[Proposition~4.8]{SU}, so that its roots are algebraic integers, that $H(n,0)=H(n,2)=0$ for $n\ge3$, that the real roots other than $0$ and $2$ are negative~\cite[Theorem~4.10]{SU}, and that roots of unity and twice roots of unity occur~\cite[Theorems~4.4 and~5.4]{SU}. At the beginning of their Section~5 they ask~\cite[p.~26, question (1)]{SU}:
+\begin{quote}
+What algebraic integers can be roots of $H(n,t)$ for some $n$?
+\end{quote}
+Schubr~\cite{Sch} has since shown that, for $t$ outside $E=\{0\}\cup\{2\zeta:\zeta^d=1\text{ for some }d\ge1\}$, the determinant $H(n,t)$ is an explicit nonzero determinant times a sum with one term for each binary digit of $n-1$ (the \emph{run formula}, recalled in Section~\ref{sec:run}). We use it to obtain the following restriction. For a prime ideal $\p$ of a number field we write $v_\p$ for the corresponding normalized valuation.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge2$ and let $t\in\C\setminus\{0\}$ with $H(n,t)=0$. Let $K=\Q(t)$. Then $t$ is an algebraic integer, and for every nonzero prime ideal $\p$ of the ring of integers of $K$:
+\begin{enumerate}
+\item[(i)] if $\p\nmid2$, then $v_\p(t)=0$;
+\item[(ii)] if $\p\mid2$, then $v_\p(t)\in\{0,\ \tfrac12v_\p(2),\ v_\p(2)\}$.
+\end{enumerate}
+\end{theorem}
+
+In other words, the nonzero roots are $\{2\}$-units, and their $2$-adic absolute values (for every extension of $|\cdot|_2$ to $\overline{\Q}_2$) lie in $\{1,2^{-1/2},2^{-1}\}$. The upper bound $|t|_2\le1$ is the integrality~\cite[Proposition~4.8]{SU}; the lower bound $|t|_2\ge\frac12$ is a $2$-adic counterpart of the uniform archimedean bound asked for in~\cite[Question~6.3]{SU}. All three values occur: $t=2$ has $|t|_2=\frac12$, $t=-1$ has $|t|_2=1$, and $t=-1\pm i$, a root of $H(4,t)=t^2(t-2)^2(t^2+2t+2)$ (Remark~\ref{ex}), has $|t|_2=2^{-1/2}$.
+
+\begin{corollary}\label{cor:factor}
+Let $n\ge2$ and let $f\in\Z[t]$ be an irreducible factor of $H(n,t)$ other than $\pm t$. Then $f$ is monic up to sign, $f(0)=\pm2^k$ for some $0\le k\le\deg f$, and every slope of the $2$-adic Newton polygon of $f$ is $0$, $\frac12$ or $1$ (that is, every root of $f$ in $\overline{\Q}_2$ has valuation $0$, $\frac12$ or $1$, normalized by $v_2(2)=1$). The number of roots of valuation $\frac12$ is even, and $k$ equals half of it plus the number of roots of valuation $1$.
+\end{corollary}
+
+\begin{corollary}\label{cor:rational}
+The set of rational numbers $t$ with $H(n,t)=0$ for some $n\ge2$ is $\{0,2,-1,-2\}$.
+\end{corollary}
+
+Theorem~\ref{thm:main} is proved in Section~\ref{sec:proof} by a dominance argument for the valuations of the terms of the run formula. The same argument gives conditions on the residue of $t$ at the primes above $2$ where the dominance fails (Proposition~\ref{prop:res}). In Section~\ref{sec:data} we report computations: a direct factorization of $H(n,t)$ for $n\le40$, independent of the run formula, and a survey of the run formula over all binary words of length at most $16$, which supports a conjecture of Schubr~\cite[Conjecture~6.2]{Sch} for all $n\le2^{16}$.
+
+\section{The run formula}\label{sec:run}
+Let $n\ge2$ and $2^K<n\le2^{K+1}$, so that $m=n-1$ has the binary digits $b_K\cdots b_0$ with $b_K=1$. A \emph{run} is a maximal block of equal consecutive digits. For $0\le i\le K$ the \emph{depth} $\lambda_i$ is the number of $j$ with $i\le j\le K$ and $b_i=b_{i+1}=\dots=b_j$; so the top digit of every run has depth $1$ and the bottom digit of a run of length $r$ has depth $r$. Put
+\[
+\gamma_t(\lambda)=\frac{2^{\lambda-1}}{t^\lambda-2^\lambda},\qquad U(n,t)=\sum_{i=0}^{K}t^i\gamma_t(\lambda_i).
+\]
+Let $\widetilde G(n,t)$ be the $n\times n$ determinant whose first $n-1$ columns are $\bigl(S(i+j+1,t)-S(i+j,t)\bigr)_{0\le i<n}$, $0\le j<n-1$, and whose last column consists of ones; this is the bordered determinant $\widetilde G_w(n)$ of~\cite[Section~3]{SU} for the weights $w_j=t^j$.
+
+\begin{theorem}[Schubr~{\cite[Theorem~3.3]{Sch}}]\label{thm:run}
+For every $n\ge2$, $H(n,t)=(-1)^n\widetilde G(n,t)\,U(n,t)$ as an identity in $\Q(t)$, and $\widetilde G(n,t)\ne0$ for every $t\notin E$. Hence for $t\notin E$, $H(n,t)=0$ if and only if $U(n,t)=0$.
+\end{theorem}
+
+The proof in~\cite{Sch} divides the two rows of the matrix recursion of Sobolewski and Ulas~\cite[Theorem~4.2, Proposition~4.3]{SU} and unfolds the resulting additive recursion along the binary word of $n-1$; it takes two pages. We have also checked the identity in exact rational arithmetic for $2\le n\le40$ and five rational values of $t$ (Section~\ref{sec:data}).
+
+It is convenient to group the terms of $U(n,t)$ by runs. Let the runs of $m$, from the least significant end, occupy the positions $[q_{k-1},q_k-1]$ for $k=1,\dots,s$, where $0=q_0<q_1<\dots<q_s=K+1$; so $r_k=q_k-q_{k-1}$ is the length of the $k$th run from the bottom. A position $i$ in the $k$th run has depth $\lambda_i=q_k-i$; that is,
+\begin{equation}\label{eq:q}
+i+\lambda_i=q_k\qquad(q_{k-1}\le i\le q_k-1).
+\end{equation}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+We use the elementary fact that a finite sum of elements of a field with a discrete valuation is nonzero as soon as exactly one of the summands has the smallest valuation.
+
+If $t\in E\setminus\{0\}$, then $t=2\zeta$ with $\zeta$ a root of unity, a unit at every prime, so $v_\p(t)=v_\p(2)$ for all $\p$, and the claims hold ($t$ is an algebraic integer). So let $t\notin E$; by Theorem~\ref{thm:run}, $U(n,t)=0$. Fix a nonzero prime ideal $\p$ of $K=\Q(t)$, and put $a=v_\p(t)$ and $e=v_\p(2)$; thus $e=0$ if $\p\nmid2$. Note $t^\lambda\ne2^\lambda$ for all $\lambda\ge1$, as $t\notin E$. Write $w_i$ for the valuation of the $i$th term $t^i\gamma_t(\lambda_i)$ of $U(n,t)$.
+
+\emph{Case $a>e$.} Then $v_\p(t^\lambda-2^\lambda)=\lambda e$, so $v_\p(\gamma_t(\lambda))=(\lambda-1)e-\lambda e=-e$ and $w_i=ai-e$. The term $i=0$ is the only one of smallest valuation, so $U(n,t)\ne0$, a contradiction. (For $\p\nmid2$ this is the case $a>0$.)
+
+\emph{Case $a<e$.} Then $v_\p(t^\lambda-2^\lambda)=\lambda a$, so $v_\p(\gamma_t(\lambda))=(\lambda-1)e-\lambda a$ and, by~\eqref{eq:q}, for $i$ in the $k$th run
+\begin{equation}\label{eq:w}
+w_i=ai+(\lambda_i-1)e-\lambda_ia=(2a-e)\,i+(e-a)\,q_k-e.
+\end{equation}
+\begin{itemize}
+\item If $2a<e$, then by~\eqref{eq:w} the smallest valuation in the $k$th run is attained only at its top $i=q_k-1$, with value $(2a-e)(q_k-1)+(e-a)q_k-e=aq_k-2a$. If $a>0$ this increases strictly with $k$, so the top of the lowest run is the only term of smallest valuation; if $a<0$ it decreases strictly with $k$, and the top of the highest run is the only one. In both cases $U(n,t)\ne0$, a contradiction. Hence $a=0$.
+\item If $2a>e$ (and $a<e$), the smallest valuation in the $k$th run is attained only at its bottom $i=q_{k-1}$, with value $(2a-e)q_{k-1}+(e-a)q_k-e$. For $k=1$ this is $(e-a)q_1-e$; for $k\ge2$, as $q_{k-1}\ge q_1$, $q_k\ge q_1+1$, $2a-e>0$ and $e-a>0$, it is at least $(2a-e)q_1+(e-a)(q_1+1)-e>(e-a)q_1-e$. So the bottom term $i=0$ is the only one of smallest valuation, a contradiction.
+\end{itemize}
+Hence $a\in\{0,\frac e2,e\}$. If $\p\nmid2$, then $e=0$ and $a=0$, which is (i); if $\p\mid2$ this is (ii). Since $a\ge0$ for every $\p$, $t$ is an algebraic integer (as also follows from~\cite[Proposition~4.8]{SU}). \qed
+
+\begin{proof}[Proof of Corollary~\ref{cor:factor}]
+$H(n,t)$ has leading coefficient $\pm1$~\cite[Proposition~4.8(b)]{SU}, hence so does $f$ (Gauss's lemma). Let $t_1,\dots,t_d$ be the roots of $f$; they are nonzero, as $f\ne\pm t$ is irreducible. By Theorem~\ref{thm:main}(i) the norm $\pm f(0)=\prod t_j$ is a unit at every odd prime, so $f(0)=\pm2^k$. Fix an embedding $\overline\Q\to\overline\Q_2$; the valuation $v_2$ on $\overline\Q_2$ restricts on $K_j=\Q(t_j)$ to $v_\p/v_\p(2)$ for some $\p\mid2$, so $v_2(t_j)\in\{0,\frac12,1\}$ by Theorem~\ref{thm:main}(ii). These are the negatives of the slopes of the Newton polygon of $f$ (with our sign convention, the slopes). A segment of slope $\frac12$ joins lattice points, so its horizontal length is even. Finally $k=v_2(f(0))=\sum_jv_2(t_j)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rational}]
+A rational root $t\ne0$ is an integer, a unit at every odd prime by Theorem~\ref{thm:main}(i), and has $v_2(t)\in\{0,1\}$ by~(ii), so $t\in\{\pm1,\pm2\}$. By~\cite[Theorem~4.10]{SU}, a real root other than $0$ and $2$ is negative, which excludes $t=1$. All four values occur: $H(n,0)=H(n,2)=0$ for $n\ge3$~\cite{SU}; $H(n_k,-1)=0$ for odd $k$, where $n_k=\lceil2^{k+2}/3\rceil$~\cite[Theorem~4.4]{SU}; and $H(n,-2)=0$ for $n$ in the nonempty set $A_2$ of~\cite[Theorem~5.4]{SU} (for instance, $H(8,-2)=0$ by direct computation).
+\end{proof}
+
+\section{Residue conditions}\label{sec:res}
+At a prime $\p\mid2$ with $v_\p(t)\in\{0,\frac12v_\p(2)\}$ several terms of $U(n,t)$ share the smallest valuation, and the vanishing of their sum modulo $\p$ gives a condition on the residue of $t$. Write $k_\p$ for the residue field, a finite field of characteristic $2$, and $\bar x$ for the residue of a $\p$-integral $x$.
+
+\begin{proposition}\label{prop:res}
+Let $n\ge2$, $t\notin E$ with $H(n,t)=0$, and let $\p\mid2$ be a prime of $K=\Q(t)$, $e=v_\p(2)$. With $q_1<\dots<q_s$ as in Section~\ref{sec:run}:
+\begin{enumerate}
+\item[(a)] If $v_\p(t)=0$, then $\bar t$ is a root of the polynomial $X^{q_1}+X^{q_2}+\dots+X^{q_s}\in\F_2[X]$. In particular, if $\bar t=1$, then the number $s$ of runs of $n-1$ is even.
+\item[(b)] If $v_\p(t)=\frac e2$, then $u=2/t^2$ is a $\p$-unit, and $\sum_{\lambda=1}^{q_1}\bar u^\lambda=0$ in $k_\p$; that is, either $\bar u\ne1$ and $\bar u^{q_1}=1$, or $\bar u=1$ and $q_1$ is even. Here $q_1$ is the length of the lowest run of $n-1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Here $v_\p(t^\lambda-2^\lambda)=0$ and $v_\p(\gamma_t(\lambda))=(\lambda-1)e$, so the terms with $\lambda_i\ge2$ lie in $\p^e\subseteq\p$, and the terms with $\lambda_i=1$, which are the tops $i=q_k-1$ of the runs, are $t^{q_k-1}/(t-2)\equiv\bar t^{\,q_k-2}\pmod\p$. So $0=U(n,t)\equiv\sum_k\bar t^{\,q_k-2}$, and multiplying by $\bar t^2\ne0$ gives the claim. If $\bar t=1$ the sum is $s\bmod2$.
+
+(b) Now $a=e/2$, and by~\eqref{eq:w} every term in the $k$th run has valuation $\frac e2q_k-e$. The terms of the runs $k\ge2$ therefore have valuation at least $\frac e2(q_1+1)-e$, larger than the common valuation $\frac e2q_1-e$ of the terms of the lowest run. For $i$ in the lowest run, $\lambda_i=q_1-i$ and
+\[
+t^i\gamma_t(\lambda_i)=\frac{t^{q_1-\lambda}2^{\lambda-1}}{t^\lambda\bigl(1-(2/t)^\lambda\bigr)}=\frac{t^{q_1}}2\,u^{\lambda}\bigl(1-(2/t)^\lambda\bigr)^{-1},\qquad\lambda=\lambda_i,
+\]
+where $v_\p(u)=e-2a=0$ and $v_\p(2/t)=\frac e2>0$. Dividing $U(n,t)$ by $t^{q_1}/2$, whose valuation is $\frac e2q_1-e$, gives $0\equiv\sum_{\lambda=1}^{q_1}\bar u^\lambda\pmod\p$. Since $\bar u\ne0$, this sum is $\bar u(\bar u^{q_1}-1)/(\bar u-1)$ if $\bar u\ne1$ and $q_1\bmod2$ if $\bar u=1$.
+\end{proof}
+
+\begin{remark}\label{ex}
+The polynomial $H(4,t)$ has the factor $t^2+2t+2$, whose roots $t=-1\pm i$ generate $\Q(i)$. There $2=-i(1+i)^2$ and $-1\pm i$ is $(1+i)$ times a unit, so $v_{(1+i)}(t)=1=\frac12v_{(1+i)}(2)$; moreover $t^2=\mp2i$, so $u=2/t^2=\pm i$ and $\bar u=1$. Proposition~\ref{prop:res}(b) says that the lowest run of $n-1$ has even length whenever $H(n,-1\pm i)=0$. Schubr~\cite[Section~6]{Sch} found that, for $n\le512$, $H(n,-1\pm i)=0$ exactly when every run of $n-1$ has length $2$; our survey below confirms this for $n\le2^{16}$.
+\end{remark}
+
+\section{Computations}\label{sec:data}
+The proofs above do not depend on computation. The supplement contains the following checks (Python 3.12.16 with python-flint 0.9.0), with their output.
+\begin{itemize}
+\item \texttt{runcheck.py}: the identity of Theorem~\ref{thm:run}, in exact rational arithmetic, for $2\le n\le40$ and $t\in\{\frac35,-\frac73,5,-\frac12,\frac{11}7\}$ ($195$ cases, no failure).
+\item \texttt{direct.py}: $H(n,t)$ as a polynomial, by exact evaluation of the integer determinants at sufficiently many integer points and interpolation, for $2\le n\le40$; every irreducible factor other than $t$ is monic up to sign, has constant term $\pm2^k$ with $k\le$ degree, and has $2$-adic Newton slopes in $\{0,\frac12,1\}$; the only linear factors other than $t$ are $t-2$, $t+1$, $t+2$. This check does not use the run formula.
+\item \texttt{survey.py} and \texttt{newton.py}: for every primitive composition $c$ (a sequence of run lengths that is not a repetition of a shorter one) of total length at most $16$, the numerator of $U_c(t)=\sum_it^i\gamma_t(\lambda_i)$ is factored, and the factors that are cyclotomic or divide some $t^\ell-2^\ell$ ($\ell\le16$) are discarded. The remaining $65{,}242$ irreducible factors are pairwise distinct across the compositions: no factor occurs for two different primitive compositions. All of them have constant term $\pm2^k$ and Newton slopes in $\{0,\frac12,1\}$.
+\end{itemize}
+The survey bears on the following conjecture.
+
+\begin{quote}
+\textbf{Conjecture} (Schubr~\cite[Conjecture~6.2]{Sch}). Let $t$ be a root of some $H(n,\cdot)$, $n\ge2$, that is neither a root of unity nor twice a root of unity. Then there is a composition $c$ such that, for $n\ge2$, $H(n,t)=0$ if and only if the composition of $n-1$ is $c$ repeated $j\ge1$ times.
+\end{quote}
+
+By Theorem~\ref{thm:run} the condition $H(n,t)=0$ depends only on the composition $w$ of $n-1$, through $U_w(t)=0$. If $w=d^j$ with $d$ primitive, then $U_w=U_d\cdot(1+t^{|d|}+\dots+t^{(j-1)|d|})$~\cite[Theorem~4.3]{Sch}, so for $t$ not a root of unity $U_w(t)=0$ if and only if $U_d(t)=0$. The survey shows that for every $t\notin E$ that is not a root of unity, at most one primitive composition $d$ of length at most $16$ has $U_d(t)=0$. Hence:
+
+\begin{proposition}
+Schubr's conjecture holds for all orders $2\le n\le2^{16}$: for every $t$ as in the conjecture, the $n\le2^{16}$ with $H(n,t)=0$ are exactly those for which the composition of $n-1$ is a power of one fixed primitive composition (or there are none).
+\end{proposition}
+
+\section*{Use of AI tools}
+The results, proofs, programs and text of this note were produced by Claude Opus~5.5 (Anthropic; model identifier \texttt{claude-opus-5-5}), used through Claude Code version 2.1.354, under the direction of the author, on 24 December 2026. REFEREE-PLACEHOLDER The author is responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{Sch} S.~Schubr, \emph{Zero sets of binary-digit Hankel determinants: runs, infinitude and non-automaticity at roots of unity}, Zenodo, doi:10.5281/zenodo.25519836, 22 December 2026.
+\bibitem{SU} B.~Sobolewski and M.~Ulas, \emph{Hankel determinants of weighted binary sums of digits}, arXiv:2607.09376, 2026.
+\end{thebibliography}
+\end{document}

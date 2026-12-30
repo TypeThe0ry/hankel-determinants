@@ -1,0 +1,14 @@
+theorem part done 0.27033400535583496
+q=6 case1 N=44: L=6.0000 a/lam=48.0000 mbar=367.5
+q=6 case2 N=47: L=6.0000 a/lam=366.5000 mbar=46.38
+q=42 case1 N=296: L=54.0000 a/lam=490.9444 mbar=3.125e+04
+q=42 case2 N=299: L=6.8571 a/lam=71.1875 mbar=1.904e+06
+b=7 NT=120 NM=305: failures=0 hatcases=10 []
+
+real	0m10.802s
+user	0m10.678s
+sys	0m0.100s
+theorem part done 0.2737762928009033
+q=8 case1 N=74: L=8.0000 a/lam=80.0000 mbar=761.9
+q=8 case2 N=79: L=8.0000 a/lam=768.5000 mbar=77.33
+b=9 NT=120 NM=120: failures=0 hatcases=6 []

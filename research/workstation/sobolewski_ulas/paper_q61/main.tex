@@ -1,0 +1,210 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\title[Zero sets at roots of unity are not automatic]{Zero sets of binary-digit Hankel determinants at roots of unity are not automatic in any base}
+\author{Yutian Fu}
+\address{UWCSEA Dover, Singapore}
+\date{24 December 2026 (draft)}
+\begin{document}
+\begin{abstract}
+Let $H(n,t)$ be the Hankel determinant of order $n$ of the binary sum of digits in which the $j$th digit carries the weight $t^j$, and let $Z_t=\{n\ge0:H(n,t)=0\}$. Sobolewski and Ulas asked whether $Z_t$ is automatic. Schubr showed that for every root of unity $\zeta\ne1$ the set $Z_\zeta$ is not $2^k$-automatic for any $k\ge1$, and asked whether it is automatic in some base that is not a power of $2$. We show that it is not: $Z_\zeta$ is not $b$-automatic for any integer $b\ge2$. The proof combines the $b$-kernel with Schubr's run formula, a family of zero words $(1^L0^L)^E$, and an analytic expansion of the run contributions in powers of $2^{-L}$. We also show that the zero sets predicted by Schubr's Conjecture~6.2 for the other values of $t$ are automatic exactly in the bases $2^k$; by a certified computation this applies to $t=-1\pm i$ and to the roots of $H(n,t)$ for $n\le512$ apart from two polynomials. With Cobham's theorem the same holds for $t=2\zeta$, granting the proof of a conjecture of Sobolewski and Ulas given in the trureturing repository.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For $v=\sum_{j\ge0}\varepsilon_j(v)2^j$ with $\varepsilon_j(v)\in\{0,1\}$ and $t\in\C$ put $S(v,t)=\sum_j\varepsilon_j(v)t^j$ and $H(n,t)=\det[S(i+j,t)]_{0\le i,j<n}$, and let $Z_t=\{n\ge0:H(n,t)=0\}$. Sobolewski and Ulas \cite[Problem~6.1]{SU} asked for the structure of $Z_t$ and in particular whether it is automatic, singling out the case where $t$ is a root of unity. Schubr \cite[Theorem~5.1]{Sch} proved that for every root of unity $\zeta\ne1$ the set $Z_\zeta$ is infinite and is not $2^k$-automatic for any $k\ge1$, and asked \cite[Question~6.1]{Sch} whether $Z_\zeta$ is automatic in some base $b\ge2$ that is not a power of $2$. The formal target for Problem~6.1 created by Lean4Human \cite{L4H} also asks for automaticity in some base. Schubr expected a negative answer. We prove it.
+
+\begin{theorem}\label{thm:main}
+Let $\zeta\ne1$ be a root of unity and let $b\ge2$ be an integer that is not a power of $2$. Then $Z_\zeta$ is not $b$-automatic.
+\end{theorem}
+
+\begin{corollary}\label{cor}
+For every root of unity $\zeta\ne1$ the set $Z_\zeta$ is not $b$-automatic for any integer $b\ge2$.
+\end{corollary}
+\begin{proof}
+For $b=2^k$ this is \cite[Theorem~5.1]{Sch}; otherwise it is Theorem~\ref{thm:main}.
+\end{proof}
+
+The proof is short. If $Z_\zeta$ were $b$-automatic with $b=2^so$, $o>1$ odd, then the finiteness of the $b$-kernel would give $k_0<k_1$ such that $b^{k_0}x$ and $b^{k_1}x$ are simultaneously zero indices (after the shift $n\mapsto n-1$) or simultaneously not, for every $x$. Multiplication by $b^{k_1-k_0}$ multiplies by the odd number $c=o^{k_1-k_0}\ge3$ and appends zeros. We exhibit an explicit family of zero indices, divisible by any prescribed odd number, whose multiples by $c$ (with zeros appended) are not zero indices. The family consists of the numbers $y_L$ whose binary expansion is $(1^L0^L)^E$. Their run sums vanish for a simple cyclotomic reason, and the run sum of $2^mcy_L$ is, up to a constant, $V_{L+m}-\zeta^\ell V_{L-\ell}$, where $V_M$ is the contribution of a run of length $M$ and $\ell$ is the bit length of $c$. Expanding $V_M$ in powers of $2^{-M}$ shows that this is a nonconstant holomorphic function of $2^{-L}$, so it vanishes for only finitely many $L$.
+
+\subsection*{Relation to earlier work}
+Everything here rests on Schubr's run formula \cite[Theorem~3.3]{Sch}, which we recall in Section~\ref{sec:run}. The zero words $(1^L0^L)^E$ are instances of Schubr's periodic patterns \cite[Theorem~4.3]{Sch}. Schubr's proof for bases $2^k$ uses the Myhill--Nerode criterion for binary suffixes; it does not apply in a base multiplicatively independent of $2$, where binary digits are not visible to the automaton. Our argument replaces it by the $b$-kernel and an analytic rigidity argument. We are not aware of other work on Question~6.1 of \cite{Sch}; a search of Zenodo, arXiv and the web on 24 December 2026 found none.
+
+\section{The run formula}\label{sec:run}
+Fix a root of unity $\zeta\ne1$ of order $d\ge2$, and write $t=\zeta$. Put
+\[
+\gamma(\lambda)=\frac{2^{\lambda-1}}{\zeta^\lambda-2^\lambda}\quad(\lambda\ge1).
+\]
+For a nonempty binary word $w=w_{K}\cdots w_1w_0$ (index $i$ is the position, $w_0$ the last letter), the \emph{depth} $\lambda_i$ of position $i$ is the number of $j$ with $i\le j\le K$ and $w_i=w_{i+1}=\dots=w_j$, and
+\[
+U(w)=\sum_{i=0}^{K}\zeta^i\gamma(\lambda_i).
+\]
+For $N\ge1$ let $U(N)=U(\mathrm{bin}(N))$, with $\mathrm{bin}(N)$ the binary word of $N$ without leading zeros. Schubr's set $\mathcal E=\{0\}\cup\{2\eta:\eta\text{ a root of unity}\}$ does not contain $\zeta$, since $|\zeta|=1$, and his run formula \cite[Theorem~3.3]{Sch} gives, for $n\ge2$,
+\begin{equation}\label{eq:run}
+H(n,\zeta)=0\iff U(n-1)=0 .
+\end{equation}
+A maximal block of equal letters is a \emph{run}. The positions $p,p+1,\dots,p+M-1$ of a run of length $M$ starting at position $p$ have depths $M,M-1,\dots,1$, whatever the letter, so the run contributes $\zeta^pV_M$, where
+\[
+V_M=\sum_{j=0}^{M-1}\zeta^j\gamma(M-j).
+\]
+Since the depth of a position depends only on the run containing it, we get:
+
+\begin{lemma}\label{lem:concat}
+If $w,w'$ are nonempty words and the last letter of $w$ differs from the first letter of $w'$, then $U(ww')=\zeta^{|w'|}U(w)+U(w')$. More generally $U(w)=\sum\zeta^{p}V_{M}$, the sum over the runs of $w$, with $p$ the lowest position and $M$ the length of the run.
+\end{lemma}
+
+\begin{lemma}\label{lem:V}
+Put $\Delta=\sum_{m\ge1}(2^m-\zeta^m)^{-1}$ and
+\[
+\Psi(u)=\sum_{k\ge1}\frac{u}{2^k-\zeta^ku}\qquad(|u|<2).
+\]
+Then $\Psi$ is holomorphic on $|u|<2$, $\Psi(u)=\sum_{i\ge1}\psi_iu^i$ with $\psi_i=(2^i\zeta^{1-i}-1)^{-1}$, so $\psi_1=1$, and for every $M\ge1$
+\begin{equation}\label{eq:V}
+V_M=-\frac{1-\zeta^M}{2(1-\zeta)}-\frac{\zeta^M\Delta}{2}+\frac12\Psi\bigl(\zeta^M2^{-M}\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+With $\alpha=2/\zeta$ we have $\gamma(\lambda)=-\frac12\bigl(1-\alpha^{-\lambda}\bigr)^{-1}=-\frac12-\frac12(\alpha^\lambda-1)^{-1}$. Hence, putting $m=M-j$,
+\[
+V_M=-\frac12\sum_{j=0}^{M-1}\zeta^j-\frac{\zeta^M}2\sum_{m=1}^{M}\frac{\zeta^{-m}}{\alpha^m-1}
+=-\frac{1-\zeta^M}{2(1-\zeta)}-\frac{\zeta^M}2\sum_{m=1}^M\frac1{2^m-\zeta^m}.
+\]
+Write $\sum_{m\le M}=\Delta-\sum_{m>M}$; the series converge absolutely since $|2^m-\zeta^m|\ge2^m-1$. For $m=M+k$, $k\ge1$,
+\[
+\frac{\zeta^M}{2^{M+k}-\zeta^{M+k}}=\frac{u}{2^k-\zeta^ku},\qquad u=\zeta^M2^{-M},
+\]
+which gives \eqref{eq:V}. For $|u|\le r<2$ and $k\ge1$ we have $|2^k-\zeta^ku|\ge2^k-r$, so the series for $\Psi$ converges uniformly on compact subsets of $|u|<2$ and $\Psi$ is holomorphic there. Expanding $u/(2^k-\zeta^ku)=\sum_{i\ge1}\zeta^{k(i-1)}2^{-ki}u^i$ for $|u|<2$ and summing the geometric series in $k$ (with ratio $\zeta^{i-1}2^{-i}$ of modulus $\le\frac12$) gives $\psi_i=\zeta^{i-1}2^{-i}/(1-\zeta^{i-1}2^{-i})=(2^i\zeta^{1-i}-1)^{-1}$; the interchange of the two summations is justified by absolute convergence.
+\end{proof}
+
+\section{Two families of words}
+For $L\ge1$ and $E\ge1$ let $y_{L,E}$ be the number whose binary word is $(1^L0^L)^E$, that is
+\[
+y_{L,E}=2^L(2^L-1)\sum_{i=0}^{E-1}2^{2Li}.
+\]
+
+\begin{lemma}\label{lem:zero}
+Let $d\mid E$ and $L\not\equiv0\pmod d$. Then $U(y_{L,E})=0$. If moreover $K\ge1$ is odd and $K\varphi(K)\mid E$, then $K\mid y_{L,E}$.
+\end{lemma}
+\begin{proof}
+The runs of $(1^L0^L)^E$ all have length $L$ and start at the positions $iL$, $0\le i<2E$. By Lemma~\ref{lem:concat}, $U(y_{L,E})=V_L\sum_{i=0}^{2E-1}\omega^i$ with $\omega=\zeta^L$. Here $\omega\ne1$ and $\omega^{2E}=1$, so the sum is $(1-\omega^{2E})/(1-\omega)=0$.
+For the second claim put $x=2^{2L}$. As $K$ is odd, $x^{\varphi(K)}\equiv1\pmod K$, so $\sum_{i=0}^{E-1}x^i\equiv\frac{E}{\varphi(K)}\sum_{i=0}^{\varphi(K)-1}x^i\pmod K$, and $K\mid E/\varphi(K)$.
+\end{proof}
+
+Now let $c\ge3$ be odd. Let $\ell$ be its bit length, so $2^{\ell-1}<c<2^\ell$ and $\ell\ge2$. Put $\tau=2^\ell-c$; then $1\le\tau<2^{\ell-1}$ and $\tau$ is odd. Let $C_\tau=U(0\,\tau_{\ell-2}\cdots\tau_0)$, where $\tau_{\ell-2}\cdots\tau_0$ is the word of $\tau$ padded with leading zeros to length $\ell-1$; the word $0\tau_{\ell-2}\cdots\tau_0$ has length $\ell$ and $U$ is computed by the definition above (depths inside this word).
+
+\begin{lemma}\label{lem:prod}
+Let $d\mid E$, let $L\ge\ell+2$ with $\omega=\zeta^L\ne1$, and let $m\ge0$. Then
+\[
+U\bigl(2^mc\,y_{L,E}\bigr)=\zeta^m\bigl(\kappa-\zeta^\ell V_{L-\ell}\bigr)+V_{L+m},\qquad \kappa=\Bigl(\sum_{i=0}^{E-1}\omega^{2i+1}\Bigr)\bigl(\omega\,U(c-1)+C_\tau\bigr).
+\]
+In particular $\kappa$ depends on $L$ only through $L\bmod d$.
+\end{lemma}
+\begin{proof}
+Write $X=2^L$. Then $c\,y_{L,E}=\sum_{i=0}^{E-1}c(X-1)X^{2i+1}$, and
+\[
+c(X-1)=(c-1)X+(X-2^\ell)+\tau .
+\]
+Since $c-1$ is even with $2^{\ell-1}\le c-1<2^\ell$, and $\tau<2^{\ell-1}$, the binary word of $c(X-1)$ is
+\[
+\beta=\mathrm{bin}(c-1)\;1^{L-\ell}\;0\,\tau_{\ell-2}\cdots\tau_0,
+\]
+of length $L+\ell$: the word $\mathrm{bin}(c-1)$ occupies positions $L,\dots,L+\ell-1$ and ends with $0$, the run $1^{L-\ell}$ occupies positions $\ell,\dots,L-1$, and position $\ell-1$ holds $0$. The word $\beta$ begins and ends with $1$ ($\tau$ is odd). The copies of $\beta$ in $c\,y_{L,E}$ start at the positions $(2i+1)L$; since $L+\ell<2L$, consecutive copies are separated by $L-\ell\ge2$ zeros, and below the lowest copy there are $L$ zeros. So the word of $2^mc\,y_{L,E}$ is
+\[
+\beta\,0^{L-\ell}\,\beta\,0^{L-\ell}\cdots0^{L-\ell}\,\beta\,0^{L+m}\qquad(E\text{ copies of }\beta),
+\]
+and all the displayed factors meet at letters that differ. Inside $\beta$ the three factors $\mathrm{bin}(c-1)$, $1^{L-\ell}$ and $0\tau_{\ell-2}\cdots\tau_0$ also meet at differing letters. By Lemma~\ref{lem:concat}, with the copy of $\beta$ number $i$ starting at position $(2i+1)L+m$ and the gap above it starting at position $(2i+2)L+\ell+m$,
+\[
+U(2^mc\,y_{L,E})=\sum_{i=0}^{E-1}\zeta^{(2i+1)L+m}\bigl(\zeta^LU(c-1)+\zeta^\ell V_{L-\ell}+C_\tau\bigr)+\sum_{i=0}^{E-2}\zeta^{(2i+2)L+\ell+m}V_{L-\ell}+V_{L+m}.
+\]
+With $A=\sum_{i<E}\omega^{2i+1}$ and $B=\sum_{i\le E-2}\omega^{2i+2}$ we have $A+B=\sum_{j=1}^{2E-1}\omega^j=-1$, because $\omega\ne1$ and $\omega^{2E}=1$. So the coefficient of $\zeta^{m+\ell}V_{L-\ell}$ is $-1$, and the remaining terms give $\zeta^m\kappa$.
+\end{proof}
+
+\begin{lemma}\label{lem:nonzero}
+Let $d\mid E$, $m\ge0$, and let $L^*\not\equiv0\pmod d$. Then there is $L_0\ge\ell+2$ such that $U(2^mc\,y_{L,E})\ne0$ for all $L\ge L_0$ with $L\equiv L^*\pmod d$.
+\end{lemma}
+\begin{proof}
+Let $\omega=\zeta^{L^*}$. For $L\ge\ell+2$ with $L\equiv L^*\pmod d$ put $z=2^{-L}$. By Lemmas~\ref{lem:prod} and~\ref{lem:V}, $U(2^mc\,y_{L,E})=h(z)$, where
+\[
+h(z)=a+\frac12\Psi\bigl(\omega\zeta^m2^{-m}z\bigr)-\frac{\zeta^{m+\ell}}2\Psi\bigl(\omega\zeta^{-\ell}2^{\ell}z\bigr)
+\]
+and $a\in\C$ depends on $\zeta,c,E,m,L^*$ but not on $L$: the arguments of $\Psi$ are $\zeta^{L+m}2^{-L-m}$ and $\zeta^{L-\ell}2^{-L+\ell}$, and the remaining terms of \eqref{eq:V} for $M=L+m$ and $M=L-\ell$, as well as $\kappa$, depend only on $L\bmod d$. The function $h$ is holomorphic on $|z|<2^{1-\ell}$, and by $\psi_1=1$,
+\[
+h'(0)=\tfrac12\,\omega\zeta^m\bigl(2^{-m}-2^{\ell}\bigr)\ne0 .
+\]
+If $h(0)\ne0$, then $h(z)\ne0$ for small $|z|$ by continuity. If $h(0)=0$, then $h(z)=z(h'(0)+o(1))\ne0$ for small $z\ne0$. In both cases $h(2^{-L})\ne0$ for large $L$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+Write $b=2^so$ with $s\ge0$ and $o>1$ odd. Let $\mathcal N=\{N\ge1:U(N)=0\}$; by \eqref{eq:run}, $\mathcal N=\{n-1:n\in Z_\zeta,\ n\ge2\}$. A set of nonnegative integers is $b$-automatic if and only if its characteristic sequence is, and this property is preserved by translating the set and by finite modifications \cite{AS}. Suppose $Z_\zeta$ is $b$-automatic; then so is $\mathcal N$. Let $\chi$ be the characteristic sequence of $\mathcal N$. By Eilenberg's theorem \cite[Theorem~6.6.2]{AS} the $b$-kernel of $\chi$ is finite, so among the sequences $(\chi(b^kx))_{x\ge0}$, $k\ge0$, two coincide: there are $k_0<k_1$ with
+\begin{equation}\label{eq:ker}
+\chi(b^{k_0}x)=\chi(b^{k_1}x)\qquad\text{for all }x\ge0 .
+\end{equation}
+Put $P=k_1-k_0$, $c=o^P$ (odd, $\ge3$), $K=o^{k_0}$ (odd), $E=dK\varphi(K)$, and fix $L^*=1$, which is $\not\equiv0\pmod d$. For $L\equiv1\pmod d$ with $L\ge sk_0$, Lemma~\ref{lem:zero} gives $U(y_{L,E})=0$ and $K\mid y_{L,E}$; also $2^L\mid y_{L,E}$. So
+\[
+x_L=\frac{y_{L,E}}{2^{sk_0}K}
+\]
+is a positive integer with $b^{k_0}x_L=y_{L,E}\in\mathcal N$, and $b^{k_1}x_L=b^Py_{L,E}=2^{sP}c\,y_{L,E}$. By Lemma~\ref{lem:nonzero} with $m=sP$, $U(b^{k_1}x_L)\ne0$ for large $L\equiv1\pmod d$, that is $b^{k_1}x_L\notin\mathcal N$. This contradicts \eqref{eq:ker}. \qed
+
+\begin{remark}
+The proof uses about $Z_\zeta$ only the run formula and the cyclotomic vanishing of Lemma~\ref{lem:zero}. It works for any $t\notin\mathcal E$ for which some word $(1^L0^L)^E$ with fixed $E$ is a zero word for infinitely many $L$ in an arithmetic progression, for instance roots of unity. If $t^L\ne1$, then $U\bigl((1^L0^L)^E\bigr)=V_L(1-t^{2EL})/(1-t^L)$ vanishes only if $t^{2EL}=1$ or $V_L=0$; we do not study the second possibility. For the other values of $t$ see Section~\ref{sec:other}.
+\end{remark}
+
+\section{Other values of $t$}\label{sec:other}
+For $t$ that is neither a root of unity nor twice a root of unity, Schubr's Conjecture~6.2 \cite{Sch} predicts that $Z_t\cap\N_{\ge2}$ is empty or equal to
+\[
+B_c=\{n\ge2:\text{the composition of }n-1\text{ is }c\text{ repeated }j\ge1\text{ times}\}
+\]
+for a composition $c$ (the run lengths of $n-1$ read from the most significant end). Schubr shows that the set in his conjecture is contained in $Z_t$ \cite[Theorem~4.3, Corollary~4.4]{Sch}; the conjecture asserts equality. The sets $B_c$ are $2$-automatic; we show that they are automatic in no other bases.
+
+\begin{theorem}\label{thm:Bc}
+Let $c$ be a composition and $b\ge2$ an integer. Then $B_c$ is $b$-automatic if and only if $b$ is a power of $2$.
+\end{theorem}
+
+\begin{proof}
+Let $w$ be the binary word beginning with $1$ whose composition is $c$, and $\bar w$ the word obtained by exchanging $0$ and $1$. If $c$ has even length, $w$ ends with $0$ and the numbers $n-1$, $n\in B_c$, are those with binary word $w^m$, $m\ge1$. If $c$ has odd length, $w$ ends with $1$, and they are those with binary word $(w\bar w)^m$ or $(w\bar w)^mw$, $m\ge0$ (not both empty). In either case, with $u=w$ or $u=w\bar w$ and $\Lambda=|u|$, the set $B_c-1$ is contained, up to finitely many elements, in the union of at most two sets of the form
+\[
+G_{\alpha,\beta}=\{\alpha2^{\Lambda m}+\beta:m\ge1\},\qquad \alpha,\beta\in\Q,\ \alpha>0,
+\]
+since $[u^m]_2=[u]_2(2^{\Lambda m}-1)/(2^\Lambda-1)$ and $[u^mw]_2=2^{|w|}[u^m]_2+[w]_2$. The set of binary words of $B_c-1$ is regular, so $B_c$ is $2$-automatic, hence $2^k$-automatic for every $k$ \cite[Section~6.6]{AS}.
+
+Let $b$ be not a power of $2$ and suppose that $B_c$, hence $B_c-1$, is $b$-automatic. Then the base-$b$ representations without leading zeros of the elements of $B_c-1$ form an infinite regular language \cite[Theorem~5.2.3]{AS}, and by the pumping lemma it contains words $xv^iy$ for all $i\ge0$, with $v$ nonempty. Their values are
+\[
+z_i=[xv^iy]_b=Pb^{ki}+Q,\qquad k=|v|,\quad P=b^{|y|}\Bigl([x]_b+\frac{[v]_b}{b^k-1}\Bigr)>0,\quad Q=[y]_b-\frac{b^{|y|}[v]_b}{b^k-1},
+\]
+where $P>0$ because the words $xv^iy$ ($i\ge1$) have no leading zeros, so that $[x]_b>0$ if $x$ is nonempty and $[v]_b>0$ otherwise; in particular the $z_i$ are pairwise distinct. Infinitely many of them lie in one set $G_{\alpha,\beta}$: there are an infinite set $I$ and integers $m_i$ with $Pb^{ki}+Q=\alpha2^{\Lambda m_i}+\beta$ for $i\in I$. Clearing denominators, $pb^{ki}+q=a2^{\Lambda m_i}$ with integers $p,a>0$ and $q$ independent of $i$. If $q=0$, two indices $i<i'$ in $I$ give $b^{k(i'-i)}=2^{\Lambda(m_{i'}-m_i)}$, which forces $b$ to be a power of $2$. If $q\ne0$, then $X_i=a2^{\Lambda m_i}/q$ and $Y_i=-pb^{ki}/q$ satisfy $X_i+Y_i=1$, and both are $S$-units for the finite set $S$ of primes dividing $2bpaq$. By the theorem of Mahler \cite{Ma} (see also \cite{Ev}), the equation $X+Y=1$ has only finitely many solutions in $S$-units; but the pairs $(X_i,Y_i)$, $i\in I$, are pairwise distinct. This contradiction proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:other}
+Let $t\ne0$ be neither a root of unity nor twice a root of unity, and suppose $Z_t\cap\N_{\ge2}=B_c$ for a composition $c$. Then $Z_t$ is $b$-automatic if and only if $b$ is a power of $2$. By the computer-assisted Theorem~11 of the manuscript \cite{Fu} (not yet independently refereed), the hypothesis holds for $t=-1\pm i$, with $c=(2)$, and for the roots $t$ of $H(n,\cdot)$, $2\le n\le512$, apart from the roots of two polynomials of degree~$8$ (of one of them if $n\le256$).
+\end{corollary}
+
+\begin{remark}
+The theorem of Cobham \cite[Theorem~11.2.2]{AS} gives a second proof of Theorem~\ref{thm:Bc}, as $B_c$ is infinite and lacunary, hence not ultimately periodic. It also settles $t=2\zeta$, $\zeta$ a root of unity of order $d\ge2$. There $Z_{2\zeta}\cap\N_{\ge2}=A_d$, the set of Sobolewski and Ulas \cite[Theorem~5.4]{SU}: the inclusion $A_d\subseteq Z_{2\zeta}$ is theirs, and the converse, their Conjecture~5.7, was proved in the trureturing repository (\cite[Section~5.1]{Sch}, reference~[6] there; we have not checked that proof). Schubr showed that $A_d$ is $2$-automatic \cite[Theorem~5.3]{Sch}. If $A_d$ were $b$-automatic for some $b$ that is not a power of $2$, it would be ultimately periodic by Cobham's theorem; since $A_d$ contains intervals of unbounded length \cite[Theorem~5.4]{SU}, it would meet every residue class in arbitrarily large elements and hence be cofinite. But by \cite[Theorem~5.3]{Sch} the binary word of $n-1$ for $n\in A_d$ contains $0^d$ or $1^d$, so the numbers $n$ with $n-1=[(10)^k]_2$ do not lie in $A_d$. Hence, granting the converse just cited, $Z_{2\zeta}$ is $b$-automatic exactly for the powers $b$ of $2$. Together with Theorem~\ref{thm:main}, \cite[Theorem~5.1]{Sch} and \cite[Theorem~5.4(2),(3)]{Sch} (for $t\in\{0,2\}$ and for $t$ that is a root of no $H(n,\cdot)$, $n\ge2$, the set $Z_t$ is $\{1\}\cup\N_{\ge3}$ or $\{1\}$, automatic in every base), the question in which bases $Z_t$ is automatic is then open only for the values of $t$ for which Conjecture~6.2 is open.
+\end{remark}
+
+\section*{Verification}
+The program \texttt{check\_q61.py} (Python~3.12.16 with python-flint~0.9.0, SymPy and mpmath) checks in exact arithmetic in $\Q(\zeta_d)$: the zero test \eqref{eq:run} against determinants for $t=-1$ and $n\le41$; Lemma~\ref{lem:zero} for $2\le d\le12$, $E\in\{d,2d\}$, $L\le12$; the identity of Lemma~\ref{lem:prod} for $2\le d\le12$, nine odd values of $c$ from $3$ to $27$, $0\le m\le3$ and $3d$ values of $L$ each (no case with $U(2^mcy_{L,E})=0$ occurred); the divisibility in Lemma~\ref{lem:zero} for some odd $K$; and \eqref{eq:V} numerically to 40 digits for $d\in\{2,3,5,6\}$, $M\le24$. Its output is \texttt{check\_q61.log}. The proofs do not depend on these computations.
+
+\section*{Use of AI tools}
+The proof, the program and the text of this note were produced by Claude Opus~5.5 (Anthropic; model identifier \texttt{claude-opus-5-5}), used through Claude Code version 2.1.354, under the direction of the author, on 24 December 2026. A draft was read by a further instance of the same model, run as an independent sub-agent and asked to act as a referee: it checked the proofs by hand against Schubr's definitions, tested the lemmas and the whole construction with its own exact-arithmetic program (including determinants $H(n,-1)$ for $n\le45$), found no mathematical error, and suggested notational and expository changes, which were adopted. Section~\ref{sec:other} was added afterwards and read by a second such sub-agent, which checked it by hand and with its own program (the description of $B_c-1$ for ten compositions and all $m<2^{18}$); it found no error in the proofs, corrected the count of exceptional polynomials in Corollary~\ref{cor:other}, and pointed out that Cobham's theorem settles $t=2\zeta$, which was added as the final remark. The author is responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{AS} J.-P. Allouche and J. Shallit, \emph{Automatic Sequences: Theory, Applications, Generalizations}, Cambridge University Press, 2003.
+\bibitem{Ev} J.-H. Evertse, \emph{On equations in $S$-units and the Thue--Mahler equation}, Invent. Math. \textbf{75} (1984), 561--584.
+\bibitem{Fu} Y.~Fu, \emph{The roots of Hankel determinants of weighted binary digit sums are units away from~$2$}, manuscript, 24 December 2026.
+\bibitem{Ma} K.~Mahler, \emph{Zur Approximation algebraischer Zahlen. I. \"Uber den gr\"o{\ss}ten Primteiler bin\"arer Formen}, Math. Ann. \textbf{107} (1933), 691--730.
+\bibitem{L4H} Lean4Human, formalization target L4H-20261209-153910-33C2-SobolewskiUlasHankelZeroSetAutomaticity, GitHub organization \texttt{lean4human}, 9 December 2026.
+\bibitem{Sch} S.~Schubr, \emph{Zero sets of binary-digit Hankel determinants: runs, infinitude and non-automaticity at roots of unity}, Zenodo, doi:10.5281/zenodo.25519836, 22 December 2026.
+\bibitem{SU} B.~Sobolewski and M.~Ulas, \emph{Hankel determinants of weighted binary sums of digits}, arXiv:2607.09376, 2026.
+\end{thebibliography}
+\end{document}

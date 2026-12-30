@@ -1,0 +1,4 @@
+base 3 n<= 130 3 random weight sequences, failures: 0
+base 4 n<= 130 3 random weight sequences, failures: 0
+base 5 n<= 130 3 random weight sequences, failures: 0
+base 6 n<= 100 3 random weight sequences, failures: 0

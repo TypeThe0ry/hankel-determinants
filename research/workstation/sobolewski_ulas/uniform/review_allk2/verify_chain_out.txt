@@ -1,0 +1,2 @@
+case-2 chains by depth a: {0: 1269, 1: 152, 2: 19, 3: 1} violations 0
+phizero G-only cases by (2,0)-recursion depth: {0: 424, 1: 51, 2: 5, 3: 1}

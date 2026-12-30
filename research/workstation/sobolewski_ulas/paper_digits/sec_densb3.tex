@@ -1,0 +1,65 @@
+
+\subsection*{The digit \texorpdfstring{$b-3$}{b-3} in bases \texorpdfstring{$6$}{6} and \texorpdfstring{$8$}{8}}
+The same method proves Conjecture~\ref{conj:bminus3} for $b\in\{6,8\}$ up to a set of density zero. By Theorem~\ref{thm:bminus3} every order described there is singular; in particular $\det H_n=0$ whenever the leading digit of $n-1$ is $1$ ($b=6$), resp.\ in $\{1,2,3\}$ ($b=8$). The orders not settled by Theorem~\ref{thm:bminus3} are those with leading digit at least $\ell$, where $\ell=2$ for $b=6$ and $\ell=4$ for $b=8$.
+
+\begin{theorem}\label{thm:densb3}
+Let $(b,a,\ell)\in\{(6,3,2),(8,5,4)\}$. Then the number of $n\le X$ such that $\det H_n=0$ and the leading digit of $n-1$ is at least $\ell$ is $O(X/\sqrt{\log X})$. Hence the zero set of $\det H_n$ differs from the set described in Conjecture~\ref{conj:bminus3} by a set with $O(X/\sqrt{\log X})$ elements up to $X$.
+\end{theorem}
+
+The recursions of Theorem~\ref{thm:red} are computed as before (the program \texttt{recursions\_dens.py}, log \texttt{recursions\_dens.log}, from the same polynomials as \texttt{check\_digit\_bminus3.py}). In both cases $x_{bq+\rho}$ depends on $x_q$ alone for $\rho\le b/2$ and on $x_{q+1}$ alone for $\rho>b/2$:
+\[
+\begin{array}{c|c|c}
+\rho&b=6&b=8\\\hline
+0&x_q/6&x_q/8\\
+1,\ b-1&\phi_1(x_q),\ \phi_1(x_{q+1})&\phi_1(x_q),\ \phi_1(x_{q+1})\\
+2,\ b-2&\phi_2(x_q),\ \phi_2(x_{q+1})&\phi_2(x_q),\ \phi_2(x_{q+1})\\
+3,\ b-3&\tfrac16\ (\rho=3)&\phi_3(x_q),\ \phi_3(x_{q+1})\\
+4&&0
+\end{array}
+\]
+with, for $b=6$, $\phi_1(x)=\frac{2x^3-2x+1}{x^4+9x^2-2x-9}$ and $\phi_2(x)=\frac{2x-1}{x^2+4x+10}$, and, for $b=8$, $\phi_1(x)=\frac{3x^4+x^2-4x+1}{x^6+16x^3-2x^2+8x-20}$, $\phi_2(x)=-\frac{x^2-4x+1}{4x^3+5x^2-8x+21}$ and $\phi_3(x)=-\frac1{4x-15}$. The increments $\theta_n-\theta_{n_0}$ are $g_A(x_q)$ for $\rho\in\{0,1\}$, $g_B(x_q)$, $g_C(x_q)$ for $\rho=2,3$, and $g_C(x_{q+1})$, $g_B(x_{q+1})$ for $\rho=b-2,b-1$; for $b=8$ they are $0$ for $\rho\in\{4,5\}$. Here, for $b=6$,
+\[
+g_A(x)=-\frac{x^4-2x^2+2x+1}{(x-2)(x^2-x+1)(x^2+3x+3)},\quad g_B(x)=\frac{x}{3x^2+1},\quad g_C(x)=\frac1{4-x},
+\]
+and for $b=8$,
+\[
+g_A(x)=-\frac{2x^5-6x^2+2x+1}{(x-2)(x^2+2x+2)(x^4+2x^2-4x+2)},\quad g_B(x)=-\frac{x(2x-1)}{(x+1)(x^3+3x^2-3x+1)},\quad g_C(x)=-\frac1{6(x-1)}.
+\]
+Finally, in every case $\tau_{bq+\rho}$ and $C_\rho$ are, up to sign, a power of $\Omega=d_1t_0-d_0t_1$ (possibly the zeroth) times factors from the following list (with $(d,t)=(d_0,t_0)$ for $\rho\le b/2$ and $(d_1,t_1)$ otherwise, except that $C_0$, $C_1$ involve $(d_0,t_0)$ only): $t$; $2t-d$, $4t-d$ ($b=6$), resp.\ $2t-d$, $15t-4d$, $t-d$, $t+d$ ($b=8$); and binary forms $t^kf(d/t)$ with $f$ one of $x^2-x+1$, $x^2+3x+3$, $x^4+9x^2-2x-9$, $x^2+4x+10$, $3x^2+1$ ($b=6$), resp.\ $x^2+2x+2$, $x^4+2x^2-4x+2$, $x^6+16x^3-2x^2+8x-20$, $4x^3+5x^2-8x+21$, $x^3+3x^2-3x+1$ ($b=8$). None of these $f$ has a rational zero, and none has a real zero in the interval
+\[
+I=[-\tfrac12,\tfrac16]\ (b=6),\qquad I=[-\tfrac1{10},\tfrac1{10}]\ (b=8).
+\]
+(The real zeros are $-0.86\ldots$ and $1.04\ldots$ for $x^4+9x^2-2x-9$, $-2.66\ldots$ and $0.94\ldots$ for $x^6+16x^3-2x^2+8x-20$, $-2.70\ldots$ for $4x^3+5x^2-8x+21$ and $-3.84\ldots$ for $x^3+3x^2-3x+1$; the others have none.)
+
+Let $\mathcal R$ be the set of $q\ge1$ whose leading digit is at least $\ell$ or which are powers of $b$.
+
+\begin{lemma}\label{lem:intb3}
+For $q\in\mathcal R$ we have $\tau_q\ne0$ and $x_q\in I$, and $x_q\ne x_{q+1}$ (with $\tau_{q+1}\ne0$).
+\end{lemma}
+\begin{proof}
+Since $a\ne1$, $d(0)=0$, so $(\delta_1,\tau_1)=(0,1)$ and $x_1=0$; also $x_0=\infty$. The maps $x\mapsto x/b$, $\phi_1,\phi_2$ (and $\phi_3$ for $b=8$) map $I$ into $I$: $\phi_1$, $\phi_2$, $\phi_3$ have no pole and no critical point in $I$, so their images are the intervals between their values at the endpoints, namely $[-0.308,-0.074]$ and $[-0.243,-0.062]$ for $b=6$, and $[-0.068,-0.031]$, $[-0.065,-0.030]$, $[0.064,0.069]$ for $b=8$ (\texttt{recursions\_dens.py} checks this exactly). The constants $\frac16$ and $0$ lie in $I$.
+
+Now induct on $k\in\mathcal R$. The powers $k=b^j$ have $x_k=x_1/b^j=0$, and $\tau_k\ne0$ by the row $\rho=0$ (its factors $t$, $2t-d$ and the binary forms do not vanish at $(d,t)=(0,\tau_{b^{j-1}})$). For the one-digit $k\in\mathcal R$ the table (with $x_0=\infty$, $x_1=0$) and direct evaluation of $\tau_k$ give $\tau_k\ne0$ and $(x_2,\dots,x_6)=(0,\frac16,-\frac1{10},-\frac19,0)$ for $b=6$ and $(x_4,\dots,x_8)=(0,\frac1{15},-\frac1{21},-\frac1{20},0)$ for $b=8$, all in $I$. For any other $k=bq+\rho\in\mathcal R$ we have $q\in\mathcal R$, and $q+1\in\mathcal R$ (if $q+1$ has a carry into a new digit it is a power of $b$). By the table, $x_k$ is the image of $x_q$ or $x_{q+1}$ under one of the maps above, so $x_k\in I$, provided $\tau_k\ne0$; and $\tau_k\ne0$ because its factors are nonzero: $\Omega(\Pi_q)=\tau_q\tau_{q+1}(x_{q+1}-x_q)\ne0$ by induction, and the other factors have no zero with $d/t\in I$, and $15t-4d$, $t\pm d$, $2t-d$, $4t-d$ vanish only at $d/t\in\{\frac{15}4,\pm1,2,4\}$, outside $I$.
+
+For $x_k\ne x_{k+1}$: the pair $(x_k,x_{k+1})$ is $(u/b,\phi_1(u))$, $(\phi_1(u),\phi_2(u))$, $(\phi_2(u),\phi_3(u))$ or $(\phi_2(u),\frac16)$, $(\phi_3(u),0)$, $(0,\phi_3(v))$ or $(\frac16,\phi_2(v))$, $(\phi_3(v),\phi_2(v))$, $(\phi_2(v),\phi_1(v))$, $(\phi_1(v),v/b)$ with $u=x_q$, $v=x_{q+1}$ in $I$ (or one of the explicit one-digit pairs, which are distinct). The equations $u/b=\phi_1(u)$, $\phi_1(u)=\phi_2(u)$, $\phi_2(u)=\phi_3(u)$ resp.\ $\phi_2(u)=\frac16$, and $\phi_3(u)=0$ reduce to
+\[
+\begin{array}{ll}
+b=6:&(x-2)(x^2-x+1)(x^2+3x+3)=0,\quad(3x^2+1)^2=0,\quad(x-4)^2=0;\\
+b=8:&(x-2)(x^2+2x+2)(x^4+2x^2-4x+2)=0,\quad(x+1)^2(x^3+3x^2-3x+1)^2=0,\quad(x-1)^2=0,\quad 1=0,
+\end{array}
+\]
+which have no solution in $I$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:densb3}]
+Let $m=n-1$ have leading digit at least $\ell$. Every prefix $m'\ge1$ of $m$ lies in $\mathcal R$, and so does $m'+1$. As in the case $(4,1)$, $\theta_{m+1}$ is $\theta_1=0$ plus the increments along the digits of $m$, and each $C_\rho(\Pi_q)$ met on the way is nonzero: for $q\ge1$ by Lemma~\ref{lem:intb3} and the list of factors, and for $q=0$ (the leading digit) by direct evaluation at $\Pi_0=(1,0,0,1)$, where $\Omega=-1$ and $C_{\rho}(\Pi_0)=-1,4,1$ for $\rho=3,4,5$ ($b=6$), $-1,6,1$ for $\rho=5,6,7$ ($b=8$), and $C_0(\Pi_1)\ne0$ (leading digit $b-1$). So $\det H_n=0$ if and only if $\theta_n=0$, and~\eqref{eq:state41} holds with states $s(m')=(x_{m'},x_{m'+1})$ and the maps of the table. The digits $2,3$ ($b=6$), resp.\ $3,4$ ($b=8$), from the top, reset the state to $c^\ast=(\frac16,\phi_2(\frac16))=(\frac16,-\frac{24}{385})$, resp.\ $c^\ast=(0,\phi_3(0))=(0,\frac1{15})$, since $x_{6q+3}=\frac16$, resp.\ $x_{8q+4}=0$. For the window $w_e$ consisting of the reset word, the digit $e$, and the reset word again, with $e\in\{0,2\}$ ($b=6$), resp.\ $e\in\{1,2\}$ ($b=8$), the argument of Lemma~\ref{lem:window41} gives a difference of $\theta$ between the two choices equal to
+\[
+\Delta=\Bigl(g_A(\tfrac16)+g_C(\tfrac1{36})+g_C(\tfrac16)\Bigr)-\Bigl(g_C(\tfrac16)+g_C(\phi_2(\tfrac16))+g_C(\tfrac16)\Bigr)=-\frac{22642271}{880517924}\qquad(b=6),
+\]
+\[
+\Delta=g_B(0)-g_C(0)=-\tfrac16\qquad(b=8),
+\]
+(for $b=8$ the increments of the reset digits $3,4$ are $0$). The probabilistic part is the same as for Theorem~\ref{thm:dens41}, with the leading digit restricted to $\{\ell,\dots,b-1\}$, blocks of five digits and activity probability $2b^{-5}$; it gives $O(M^{-1/2})$ for the proportion of singular orders among the $m$ with $M$ digits and leading digit at least $\ell$, and summing over $M$ gives the bound. The second statement follows from Theorem~\ref{thm:bminus3}, since every order described in Conjecture~\ref{conj:bminus3} with leading digit at least $\ell$ is singular, and those with smaller leading digit are all singular.
+\end{proof}
+
+The supplement program \texttt{check\_dens\_bminus3.py} recomputes the recursion from Theorem~\ref{thm:red}, checks $x_q\in I$ for $q\in\mathcal R$, $q\le7\cdot10^4$ ($b=8$), $4.7\cdot10^4$ ($b=6$), that no $C_\rho$ vanishes along the chains of the $n\le7.2\cdot10^4$ in question, and the value of $\Delta$ on $200$ random pairs of orders. Its list of singular orders with leading digit at least $\ell$ agrees with Conjecture~\ref{conj:bminus3} ($m\in\{2,4,13\}$ for $b=6$).

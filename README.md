@@ -63,3 +63,15 @@ Paper 01 includes the proofs from earlier unpublished drafts on digit sums. Pape
 [Download BibTeX entries for the five preprints](papers.bib). Each entry links to the exact PDF revision.
 
 For each preprint, cite Yutian Fu, the paper title, Zenodo v1 (27 December 2026) and its DOI in the table above. For the original PDFs, use the [versioned collection](https://github.com/TypeThe0ry/hankel-determinants/tree/v0.1.0). Include the paper number and theorem number when reporting a check. The release date refers to the repository snapshot.
+
+## Working files and Lean
+
+The full working record behind these drafts is in [`research/`](research/). It was added on 30 December 2026, when the research stopped.
+
+- [`research/workstation/`](research/workstation/) holds scripts, certificates, logs, notes and superseded drafts for the Sobolewski–Ulas problems, Shallit's Problem 9 and the seven-value sequences. File paths inside refer to the original workstation.
+- [`research/papers/`](research/papers/) holds the shared drafts and notes for these problems.
+- [`lean/`](lean/) holds the Lean 4 project `ShallitOP9`, with Mathlib, which checks finite-window certificates for Shallit's Problem 9. Build outputs are not included. Run `lake exe cache get && lake build` to rebuild.
+
+The release [`research-archive-20261230`](https://github.com/TypeThe0ry/hankel-determinants/releases/tag/research-archive-20261230) holds files too large for Git: the large Hankel tables, the verification checkpoints and the working directories of the automated proof-search rounds.
+
+Other people's papers, downloaded web pages, agent transcripts and third-party software were left out.

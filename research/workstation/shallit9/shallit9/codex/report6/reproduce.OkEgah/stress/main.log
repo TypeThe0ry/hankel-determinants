@@ -1,0 +1,2 @@
+n=8 B=16 depth=4 pairs=9 strips=9 primary=2 alternate=3
+candidate_cells=1152 recurrence_cells=1386 zero_p=472 zero_both=94 zero_exact=0 zero_denom=496 certified_N=8

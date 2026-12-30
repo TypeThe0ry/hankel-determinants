@@ -1,0 +1,5 @@
+REPORT2 coordinates=2374667 matching_duplicates=1354060 exact_small_match=266305
+REPORT3 exact_H_match=14448
+window_closure n=1..65 verified; pairs=12,14,21,22,23,31,32,41,42
+wall_mod3 byte_match=2101761; direct_mod81=161; kernel_mod3 matches REPORT1 at all 9 depths
+{"numpy": "2.3.5", "status": "OK"}

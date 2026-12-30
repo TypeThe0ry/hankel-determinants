@@ -1,0 +1,6 @@
+b=4 k=3..3 n<330: mismatches 0, nonzero 68, zero 261 (9s)
+b=5 k=3..4 n<320: mismatches 0, nonzero 75, zero 563 (26s)
+b=6 k=3..5 n<260: mismatches 0, nonzero 122, zero 655 (39s)
+b=7 k=3..6 n<240: mismatches 0, nonzero 77, zero 879 (50s)
+b=8 k=3..7 n<200: mismatches 0, nonzero 100, zero 895 (59s)
+b=11 k=3..10 n<160: mismatches 0, nonzero 169, zero 1103 (66s)

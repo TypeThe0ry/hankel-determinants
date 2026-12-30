@@ -1,0 +1,4 @@
+stop: delta_566=tau_566=0
+b=4 a=2: n<=200000; det H_n=0 exactly for n in [1, 2]; S_n=0 for 0 values of n
+b=5 a=2: n<=200000; det H_n=0 exactly for n in [1, 2, 4, 7]; S_n=0 for 0 values of n
+b=3 a=2: n<=200000; det H_n=0 exactly for n in [1, 2, 5, 14, 41, 122, 365, 1094, 3281, 9842, 29525, 88574]; S_n=0 for 0 values of n

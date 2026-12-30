@@ -1,0 +1,886 @@
+                                                        Common divisors of shifted Hankel determinants
+                                                                of Shallit’s four-letter word
+                                                                                                December 1, 2026
+
+                                                                                                     Abstract
+                                                            Assign integers w1 , . . . , w4 to the letters of Shallit’s substitution 1 7→ 12, 2 7→ 23, 3 7→ 14,
+                                                        4 7→ 32. Let s > 0 be the gcd of the differences wi − w1 , and let d be the gcd of the four labels.
+
+
+
+
+anonymath:83RS7HK92K6Hv1 [MSC 68R15] 1 Dec 2026
+                                                        Every order-n shifted Hankel determinant Dn is divisible by dsn−1 . We prove sharpness at
+                                                        every starting position and every scale. The gcd of Dn /sn−1 for m ≤ n ≤ 8Q + 5 is exactly d,
+                                                        where Q is the least power of two at least max(16, m). We characterize the uniformly recurrent
+                                                        words with this gcd property in terms of their binary codings. For the original labels 1, 2, 3, 4,
+                                                        an exact modular certificate establishes individual nonvanishing through order 32,768 at every
+                                                        shift. The all-orders nonvanishing question remains open.
+
+                                                  2020 Mathematics Subject Classification (MSC 2020): 68R15, 15A15.
+                                                  Keywords: Hankel determinant, uniformly recurrent word, substitution, linear recurrence, determinantal
+                                                  divisor.
+
+
+                                                  1     Introduction
+                                                  An infinite word on integers gives a Hankel matrix starting at each of its positions. A repetition
+                                                  can make one of these matrices singular. For instance, if the word contains cxcxc, where c is a
+                                                  letter and x a finite word, the first and last rows agree in the matrix of order |x| + 2 starting there.
+                                                  Avoiding such repetitions rules out one source of singularities. Determinants may also vanish
+                                                  through linear relations among different rows.
+                                                     Shallit proposed the four-letter word obtained by iterating
+
+                                                                         σ(1) = 12,         σ(2) = 23,        σ(3) = 14,         σ(4) = 32                        (1)
+
+                                                  on the letter 1. Its prefix is 1223231423141232. He asked whether every Hankel determinant, of
+                                                  every positive order and at every starting position, is nonzero when the letters have their displayed
+                                                  integer values [9, 10]. This example suggests a second question. If the four letters receive new
+                                                  integer values, how much of the arithmetic of their determinants is forced by those four values
+                                                  alone?
+                                                     Consider the labels 5, 11, 17, 23. Every entry is 5 modulo 6. Subtracting the first row of an
+                                                  order-n matrix from each of the other rows produces n − 1 rows divisible by 6. Hence 6n−1 divides
+                                                  the determinant at every position. After division there could still be a prime that divides all
+                                                  sufficiently large determinants, perhaps only at a particular starting position. We exclude every
+                                                  such prime. In fact we determine the exact common divisor in a finite interval of orders, with an
+                                                  interval that works simultaneously for every starting position and every choice of labels.
+
+                                                  1.1    Statement of results
+                                                  For a one-sided sequence x = (xi )i≥0 , put
+
+                                                                             Hn (x; k) = det(xk+i+j )0≤i,j<n ,          H0 (x; k) = 1.                            (2)
+
+
+
+                                                                                                          1
+Common divisors of shifted Hankel determinants
+
+Write A = σ ω (1) and w(A)i = wAi . For each m ≥ 1 set
+
+                        Q(m) = 2⌈log2 max(16,m)⌉ ,     B(m) = 8Q(m) + 5.                        (3)
+
+For m ≥ 16, B(m) ≤ 16m. Indeed, if m is not a power of two, then Q(m) ≤ 2m − 2, and when m
+is a power of two Q(m) = m.
+
+Theorem 1.1 (Common divisor). Let w = (w1 , w2 , w3 , w4 ) ∈ Z4 be nonconstant. Put s =
+gcdi (wi − w1 ) > 0 and d = gcdi wi > 0, taking gcds nonnegative. For every k ≥ 0 and n ≥ 1,
+dsn−1 divides Hn (w(A); k). For every k ≥ 0 and m ≥ 1,
+
+                                            Hn (w(A); k)
+                                       gcd               = d.                                   (4)
+                                   m≤n≤B(m)     sn−1
+
+Repeated labels, a zero label, and negative labels are allowed.
+
+   Theorem 1.1 determines sharp prime-by-prime divisibility. For each prime p, equality in the
+lower bound for the p-adic valuation occurs at some order in every stated interval. The prime
+and the starting position may affect this order. Section 7 gives the resulting asymptotic valuation
+and examples with individual zeros.
+   The proof gives an arithmetic invariant with two coordinates. Write ∆xi = xi+1 − xi . For any
+integer sequence x define
+
+                            Tn (x; k) = Hn (x; k), Hn−1 (∆2 x; k) ∈ Z2 .
+                                                                  
+                                                                                                (5)
+
+An integer labeling v has primitive differences if the gcd of all its letter differences is one. An
+affine change of x evaluates a linear form on Tn (x; k). Both coefficients are needed to describe
+divisibility simultaneously for arbitrary translations and dilations.
+
+Theorem 1.2 (Lattice and word criterion). For every labeling v with primitive differences, each
+k ≥ 0 and m ≥ 1, the vectors Tn (v(A); k), m ≤ n ≤ B(m), generate Z2 . More generally, a
+uniformly recurrent word on a finite alphabet admits such an upper bound depending only on m if
+and only if no nonconstant binary coding of the word is ultimately periodic.
+
+   The quantifier on binary codings ranges over assignments of 0 and 1 that use both values. An
+explicit bound in terms of the recurrence function is given in Theorem 5.2. For A, the substitution
+gives the numerical bound (3) directly.
+
+Theorem 1.3 (Original labels). For xi = Ai , every Hn (x; k) with 1 ≤ n ≤ 32,768 is nonzero
+modulo 261 − 1, for every k ≥ 0. For arbitrary orders, gcdm≤n≤16m Hn (x; k) = 1 for every k and
+m ≥ 1.
+
+  The first assertion is a finite computation with a proof that it covers infinitely many positions.
+The second is a scale bound with an elementary proof, independent of that computation. The
+possibility of an individual zero above order 32,768 is left open.
+
+1.2   Overview of techniques
+Two equal histories followed by different values cannot both obey the same recurrence. We turn
+this observation into a statement about leading Hankel minors. If an invertible order-r minor
+determines the recurrence and the first failed prediction occurs at index e, the next invertible
+
+                                                                                                  2
+Common divisors of shifted Hankel determinants
+
+minor has order e − r + 1. A uniform bound on how far one must read to see two continuations
+therefore bounds gaps between nonsingular orders.
+   For a translation x 7→ x + t, the order-n determinant is affine in t. Its constant coefficient is
+Hn (x; k) and its linear coefficient is Hn−1 (∆2 x; k). We prove nonvanishing somewhere in an order
+interval for every translation over every prime field and also for the second-difference sequence.
+These tests give both independent directions in (5) modulo every prime. Integer linear algebra
+then gives the full lattice, and evaluating a linear form gives the gcd.
+   For the specific bound we locate two continuations in each nine-letter factor of A. After applying
+the substitution many times, the continuations begin with 1223 and 2314. Any nonconstant
+labeling distinguishes these two prefixes. The separate finite certificate only needs a word
+containing all adjacent letter pairs. Its iterates contain all factors of the lengths used in the
+computation.
+
+
+2    Related work
+Shallit’s 2010 Oberwolfach contribution states the finite-integer-alphabet existence question and
+gives (1) as a candidate [9, Problems 43–44]. His BCTCS slides report testing the candidate
+through a prefix of length 800 [10, slide 35]. An order-n determinant reads 2n − 1 letters, so
+that prefix contains matrices of order at most 400. The position-uniform bound in Theorem 1.3
+uses factors from the entire fixed point. Shallit’s updates distinguish the integer question from
+existence over three real numbers [11]. For the latter, Cavalcante constructs a sequence using
+Lunnon’s Dakota word and verifies a finite-field certificate [3]. The revised paper also observes that
+the polynomial for a common translation has degree at most one, so a nonzero such polynomial
+cannot vanish at an irrational translation. Here the translations may be integers, and individual
+translation polynomials can have integer roots. Passing to a range of orders lets the two coefficient
+columns be studied together.
+   Allouche, Peyrière, Wen and Wen studied the doubly indexed Hankel determinants of the Thue–
+Morse sequence modulo two. They obtained a system of recursions establishing automaticity [1].
+The normalization of a determinant by a power depending on the order also has precedent. For
+a {−1, 1}-sequence, 2n−1 is forced by row subtraction. The apwenian condition asks that the
+normalized prefix determinants be odd at every order. Guo, Han and Wu give criteria for such
+sequences [4]. Our alphabet receives arbitrary integer weights, the starting point varies, and
+the gcd is taken across an interval of orders. This last choice permits a result valid for every
+nonconstant labeling, including codings with singular individual minors.
+   The relation of Hankel minors to rational approximation and linear recurrences is classical.
+Massey’s shift-register synthesis treats the shortest linear recurrence consistent with a finite
+string [7]. Lunnon develops the corresponding tables of contiguous determinants and their
+connection with linear recurrences [6]. Han treats gaps of nonvanishing Hankel determinants using
+Hankel continued fractions [5]. We give the short column-operation proof needed here because it
+identifies the order of the next nonsingular minor even in positive characteristic or after a string
+of zero determinants.
+   Mérai and Winterhof prove linear growth of prefix linear complexity for non-ultimately-periodic
+q-automatic sequences over Fq [8]. Sun and Winterhof also study recurrence rules that can be
+nonlinear for the Thue–Morse and Rudin–Shapiro sequences [12]. In our argument a conflict
+between equal histories supplies an obstruction even to a nonlinear rule. The arithmetic conclusion
+needs additional uniformity. We require one order interval at every shift, for every prime
+
+
+                                                                                                    3
+Common divisors of shifted Hankel determinants
+
+characteristic, and for all primitive choices of letter weights. Passing to an integral coefficient
+lattice assembles these fieldwise statements.
+
+
+3     Preliminaries
+3.1    Words, factors, and local rules
+Throughout, u = u0 u1 · · · is a one-sided word over a finite alphabet Σ, and each letter of Σ occurs
+in u. A factor is a block of consecutive letters. A coding c : Σ → S is applied letter by letter and
+may identify letters. A word is ultimately periodic if ui+t = ui for some t ≥ 1 and all sufficiently
+large i. A factor is right-special if it has two different one-letter continuations in the word. For
+the empty factor this asks if two different letters occur.
+   The recurrence function Ru (ℓ) is the least L such that every length-L factor of u contains
+every length-ℓ factor. Uniform recurrence means this function is finite for each ℓ ≥ 1. It is
+nondecreasing because a factor in a one-sided infinite word can always be extended to the right.
+A rule of memory r predicts the next term from the ordered r terms immediately preceding it. In
+a length-N block the predictions begin at index r and include index N − 1.
+   For a sequence x over a field K, let (Ex)i = xi+1 and ∆ = E − 1. If f (X) = hj=0 bj X j with
+                                                                                           P
+
+bh ̸= 0, the filtered term (f (E)x)i depends on xi , . . . , xi+h . In particular ∆2 xi = xi − 2xi+1 + xi+2
+in every characteristic. Even if K is infinite, a fixed filter applied to a finite-valued sequence has
+a finite output alphabet.
+
+3.2    Gcds and integer lattices
+We use gcd(0, . . . , 0) = 0 and vp (0) = +∞. A set of row vectors in Z2 generates a subgroup L
+under integer addition. If it contains two linearly independent rows, its index [Z2 : L] is finite.
+The following criterion will also be used to compute the exact short intervals in Section 8.
+
+Lemma 3.1. Let t1 , . . . , tN ∈ Z2 . The rows generate Z2 if and only if their reductions span F2p
+at every prime p, or equivalently if the gcd of the two-by-two row minors equals one. At rank two
+the gcd of these minors is the lattice index.
+
+Proof. Integer elementary row and column operations preserve the gcd of the two-row minors.
+Each transformed minor is an integral linear combination of previous ones, and the inverse
+operation gives the reverse divisibility. Put the matrix in Smith normal form. At rank two its two
+nonzero diagonal entries e1 , e2 > 0 generate a rectangular sublattice of index e1 e2 , and the only
+nonzero minor in that form is e1 e2 . Reduction has rank two exactly at primes not dividing the
+product. At rank less than two all minors vanish and every reduction has rank less than two.
+
+  Equivalently, the rows fail to span modulo p precisely when there is a nonzero pair (a, b) ∈ F2p
+with scalar product zero against every row. It suffices to test the directions (1, t) for t ∈ Fp and
+the remaining direction (0, 1). This last direction is the reason the second-difference sequence
+enters the proof.
+
+
+4     From a failed prediction to a nonzero determinant
+Fix a field K and a tail y0 , y1 , . . . over K. An order r is called normal here if Hr (y; 0) ̸= 0, with
+zero always counted as a normal order. A normal order r > 0 resolves a linear prediction problem
+
+                                                                                                         4
+Common divisors of shifted Hankel determinants
+
+on the first 2r entries. The coefficient vector is uniquely specified by the r equations
+                                             r−1
+                                             X
+                                  yi+r =           cj yi+j ,     0 ≤ i < r.                        (6)
+                                             j=0
+
+For r = 0 use the empty rule, which predicts zero. The errors in subsequent entries determine
+where a larger normal order occurs.
+
+Lemma 4.1 (First discrepancy). Suppose r ≥ 0 is normal and that the rule (6) first fails at index
+e ≥ 2r. Put R = e − r + 1 and let ϵ be the nonzero error there. Every order strictly between r and
+R is singular, and
+                                                R−r
+                              HR (y; 0) = (−1)( 2 ) Hr (y; 0)ϵR−r .
+
+Proof. For j ≥ r, write ej = yj − ℓ<r cℓ yj−r+ℓ . By assumption ej = 0 for r ≤ j < e and ee = ϵ.
+                                       P
+
+In the order-R matrix, replace column Cv by
+                                 X
+                          Cv −         cℓ Cv−r+ℓ ,        v = R − 1, R − 2, . . . , r.
+                                 ℓ<r
+
+The descending order keeps every column on the right in its original form when used. The new
+entry in row i and column v ≥ r is ei+v . The upper right block vanishes since its largest possible
+index is (r − 1) + (R − 1) = e − 1. The lower right block is zero above its antidiagonal and equal
+to ϵ along it. Reversing the R − r columns of that block gives the sign and product asserted. The
+upper left block still has determinant Hr .
+   For an intermediate matrix of order j, r < j < R, use the same operations on its last j − r
+columns. The upper right block and the first row of the lower right block now vanish, since
+r + j − 1 < e. The determinant is zero. For r = 0 this proof is the observation that the first
+nonzero entry of a sequence is the antidiagonal of its first nonsingular Hankel matrix.
+
+Example 4.2. The factor 22323 gives the matrix with rows (2, 2, 3), (2, 3, 2), (3, 2, 3). Its order-
+three determinant is −5. Over F5 the first two orders have determinants 2 and 2, but the third
+vanishes. A later discrepancy can still give a larger invertible matrix. Consequently a zero residue
+at one order need not persist even at a single shift.
+
+Proposition 4.3 (Uniform recurrence bound). Let u be uniformly recurrent, let x = c(u) be a
+coding over a field, and suppose x is not ultimately periodic. For a nonzero polynomial f of degree
+h, put y = f (E)x. At every starting position k and every threshold m ≥ 1 there is an n ≥ m with
+Hn (y; k) ̸= 0. More precisely, if r is the largest normal order below m at that shift, then one can
+take
+                                      n ≤ Ru (r + h + 1) − h − r.                                 (7)
+
+Proof. First y is not ultimately periodic. Otherwise (E t − 1)f (E)x = 0 eventually for some t ≥ 1.
+The leading coefficient of the polynomial is nonzero, so this is a forward recurrence of finite order
+for x. Since x takes only finitely many values, a finite block of the required order repeats on that
+tail. Determinism then forces ultimate periodicity of x.
+   In any non-ultimately-periodic word on a finite alphabet there are two occurrences of the same
+length-r history with different successors. Indeed, if each such block had a unique continuation,
+evolution on the finite set of blocks would be deterministic and eventually periodic. For r = 0,
+choose two different values of y. Lift both factors of length r + 1 in y to factors of length r + h + 1
+in u. Each occurs inside the length-Ru (r + h + 1) block of u beginning at k. The corresponding
+
+                                                                                                     5
+Common divisors of shifted Hankel determinants
+
+filtered block has Ru (r + h + 1) − h entries. The linear rule fitted at order r must fail by its last
+entry, since it makes identical predictions for the two histories. Thus the first failure index is
+e ≤ Ru (r + h + 1) − h − 1, with indices measured from k. Lemma 4.1 supplies order e − r + 1. It
+is at least m by maximality of r below m.
+
+   The proposition separates two tasks. Nonperiodicity guarantees a conflicting pair of continua-
+tions somewhere in the filtered word. The recurrence function brings them both into a prescribed
+initial segment of any tail. In Section 6 the substitution locates them more efficiently and avoids
+computing that function.
+
+
+5     A criterion for uniformly recurrent words
+We next characterize the words for which a bound on the common divisor can be uniform in all
+the letter values. The linear algebra in this section works for codings of any finite alphabet. We
+assume the alphabet has at least two letters.
+
+5.1   The determinant under an affine change
+For a commutative ring and a sequence x with values in it, write ax + b for the termwise sequence
+axi + b. The two coordinates of Tn are the coefficients that remain after the forced power of a is
+removed.
+Lemma 5.1. For every n ≥ 1 and k ≥ 0 there is a polynomial identity
+                        Hn (ax + b; k) = an−1 aHn (x; k) + bHn−1 (∆2 x; k) .
+                                                                            
+                                                                                                   (8)
+It holds with formal variables or after specialization in any commutative ring, including a = 0.
+
+Proof. First subtract each preceding row from its successor in descending row order, then do
+the corresponding operation on columns in descending column order. These operations have
+determinant one. Applied to the all-ones matrix J, they leave a single 1 in the upper left corner.
+Applied to the Hankel matrix M = (xk+i+j ), they put in the lower right block the matrix with
+entries
+                       xk+i+j − 2xk+i+j−1 + xk+i+j−2 ,      1 ≤ i, j < n.
+This is precisely the order-(n − 1) matrix for ∆2 x at k. The original matrix for ax + b is aM + bJ.
+In its transformed determinant the constant term in b is an Hn (x; k), and the cofactor multiplying
+b is an−1 Hn−1 (∆2 x; k). The empty cofactor at n = 1 is one.
+
+   For n = 2, writing three consecutive terms as u, v, w, the row of coefficients is (uw−v 2 , u−2v+w).
+Thus a constant translation may create a zero even if the original determinant is nonzero. The
+identity remains valid at every singular matrix because the coefficient is a minor, so the argument
+never requires M −1 .
+
+5.2   The equivalence
+For 1 ≤ m ≤ M , let
+                                                 M
+                                                 X
+                               Lx (k; m, M ) =         ZTn (x; k) ⊆ Z2 .
+                                                 n=m
+We can now give the promised general form of the lattice result.
+
+                                                                                                     6
+Common divisors of shifted Hankel determinants
+
+Theorem 5.2. Let u be a uniformly recurrent word on its finite alphabet. The following three
+assertions are equivalent.
+
+   1. Every nonconstant binary coding of u is not ultimately periodic.
+
+   2. For every integer labeling v with primitive differences and all k ≥ 0, m ≥ 1,
+
+                                      Lv(u) (k; m, Ru (m + 1)) = Z2 .
+
+   3. There exists a function M (m) ≥ m such that, for every nonconstant integer labeling w of u,
+      every shift k and every m ≥ 1,
+
+                            Hn (w(u); k)
+                      gcd                = d,        s = gcd(wa − wa0 ),    d = gcd wa .
+                  m≤n≤M (m)     sn−1                       a                      a
+
+
+      Here a0 is any fixed letter. The quotients in this formula are integers.
+
+Proof. Assume the first assertion, put x = v(u), and fix p, k, m. The reduction of v modulo p is
+nonconstant because the differences have gcd one. It gives a non-ultimately-periodic word. Indeed,
+a binary map separating two values in its image would otherwise give a nonconstant ultimately
+periodic binary coding of u.
+  Write M = Ru (m + 1). Consider a nonzero pair (a, b) modulo p. If a ̸= 0, the word ax + b
+over Fp is still non-ultimately-periodic. Apply Proposition 4.3 with h = 0 and threshold m. Since
+r ≤ m − 1, it supplies a nonzero determinant at an order at most Ru (m) ≤ M . By (8), (a, b) has
+nonzero scalar product with the row at that order. If a = 0, we need a nonzero second coordinate.
+When m = 1, T1 has second coordinate one. Otherwise apply the proposition to ∆2 x at threshold
+m − 1 and put n equal to one plus the order it gives. Now r ≤ m − 2, so r + 2 + 1 ≤ m + 1 and
+
+                                 n ≤ Ru (r + 3) − 2 − r + 1 ≤ M.
+
+Thus no nonzero pair annihilates all the rows at this prime. Lemma 3.1 proves the second
+assertion.
+   Given w, set b = wa0 and va = (wa − b)/s. These labels have primitive differences. Formula (8)
+says that the quotients in the third assertion are the values of the linear form (s, b) on the
+generating rows for v(u). Its values on Z2 generate the ideal gcd(s, b)Z. Since s is the gcd of
+the differences, gcd(s, b) = gcda wa = d. This proves the third assertion with the function in the
+second.
+   Finally, suppose a nonconstant binary coding were ultimately periodic with period t. Use that
+coding itself as the integer labeling w. It gives s = d = 1. On a tail in its periodic part, row t of
+the zero-indexed Hankel matrix equals row zero as soon as n > t. Choosing m = t + 1 makes all
+the proposed determinants vanish. Their gcd is zero, contradicting the third assertion.
+
+   The recurrence bound depends only on the source word. A prime can merge some of the integer
+labels, and a second difference can merge still more short factors. Neither change enlarges the
+source block needed in Proposition 4.3. It is essential to test all nonconstant binary codings rather
+than just the original word, as the next construction shows.
+
+Example 5.3 (An aperiodic word with a periodic coding). Start with an aperiodic uniformly
+recurrent binary word such as the Thue–Morse word and replace 0 by ab and 1 by ac. The
+resulting word is uniformly recurrent. Any given factor occurs inside the expanded copy of a finite
+
+                                                                                                   7
+Common divisors of shifted Hankel determinants
+
+source factor, and that source factor recurs with bounded gaps. The new word is aperiodic since
+reading its odd-indexed letters recovers the source word. But sending a to 0 and both b, c to 1
+gives 0101 · · · . The coded word has two distinct rows at most in any Hankel matrix, so all orders
+at least three are singular. This explains the binary projection hypothesis in Theorem 5.2.
+
+
+6     Explicit bounds for the four-letter word
+Each iterate σ t (1) is a prefix of the next because σ(1) begins with 1. The limit word A satisfies
+A = σ t (A) for every t. Thus it has a distinguished decomposition into consecutive blocks of length
+q = 2t , starting at multiples of q. All four letters occur in σ 3 (1), and every image σ 3 (a) contains
+1. In particular A is uniformly recurrent. Indeed, given a factor inside σ j (1), it occurs in σ j+3 (a)
+for each letter a, and these blocks cover A with bounded lengths.
+
+6.1    A word covering all starting positions
+Put W = 412321223142. It occurs in σ 5 (1) at zero-based index 19. Its set of adjacent pairs is
+
+                                P = {12, 14, 21, 22, 23, 31, 32, 41, 42}.                           (9)
+
+For each ab ∈ P, every pair inside σ(a)σ(b) again belongs to P. One can check this by reading
+the final letter of σ(a) and the initial letter of σ(b). The pairs interior to single images are given
+in (1). Since 12 ∈ P, induction on the iterates of 1 shows that P is the full set of legal pairs.
+
+Lemma 6.1 (Finite cover). For q = 2t and 1 ≤ L ≤ q + 1, the length-L factors of A are exactly
+those of σ t (W ).
+
+Proof. An interval of length L meets at most two of the aligned length-q blocks. The adjacent pair
+of source letters occurs in W , so its two expanded blocks occur together in σ t (W ). Conversely,
+σ t (W ) occurs in A at index 19q. Any of its factors therefore occurs in the infinite word.
+
+  The +1 in the hypothesis allows a factor starting at the last letter of a block to include the
+whole of the next one. It will permit a particularly small check for nine-letter factors.
+
+6.2    Two distinct continuations
+Lemma 6.2. Every length-nine factor of A contains two occurrences of one letter with different
+types of successor. One successor is 2 and the other belongs to {1, 3, 4}. Both successors are inside
+the factor. The assertion fails for length eight.
+
+Proof. A length-nine block is a prefix of the suffix of σ 3 (ab) starting at offset j, for ab ∈ P and
+0 ≤ j < 8. For each pair and offset, take the least prefix length that exhibits the two successors.
+Table 1 gives the eight lengths. This enumerates 72 aligned cases, with repeated factors allowed.
+
+
+
+
+                                                                                                      8
+Common divisors of shifted Hankel determinants
+
+          Table 1. Shortest prefix containing the two successors, by starting offset in σ 3 (ab).
+
+
+                                  ab\j    0   1   2   3    4   5   6   7
+                                   12     4   3   5   4    9   8   7   6
+                                   14     4   3   5   4    6   5   4   6
+                                   21     6   5   4   8    7   6   5   4
+                                   22     6   5   4   6    5   4   4   3
+                                   23     6   5   4   8    7   6   5   4
+                                   31     4   3   8   7    6   6   5   5
+                                   32     4   3   7   6    7   6   5   4
+                                   41     5   4   4   3    6   5   4   5
+                                   42     5   4   4   3    9   8   7   6
+
+For example, σ 3 (1) = 12232314 and σ 3 (2) = 23141232. Their concatenation at offset four starts
+with 231423141. The two copies of 4 are followed by 2 and 1. Its length-eight prefix 23142314 has
+no letter with these two types of successor. Each entry of the table is obtained by recording, for
+each letter, whether it has been followed by a 2, by another letter, or by both.
+
+   The initial-letter map of σ sends (1, 2, 3, 4) to (1, 2, 1, 3). Its second iterate sends these letters
+to (1, 2, 1, 1), which its further iterates preserve. Hence for t ≥ 4 the four-letter prefixes of the
+successor blocks in Lemma 6.2 are
+
+                                 σ 2 (2) = 2314 and       σ 2 (1) = 1223.                           (10)
+
+Consider any nonconstant coding c : {1, 2, 3, 4} → K. Equality of these coded prefixes would give
+c2 = c1 , c3 = c2 and c4 = c3 from their first, second and fourth positions. They therefore first
+differ at an offset δ ∈ {0, 1, 2, 3}. Both the delay and the need to allow non-injective codings have
+concrete instances: for the indicator of the letter 4 the first difference is at offset three.
+
+Proposition 6.3 (Local prediction bound). Let x = c(A) for any nonconstant field-valued coding,
+and let y = f (E)x where f has degree h and nonzero leading coefficient. Fix a starting position k
+and memory r ≥ 0. Choose q = 2t at least max(16, r + h). No rule of memory r is consistent
+with the entire tail. In zero-based indices relative to k, every such rule makes an error by index
+
+                                               r + 8q + 3.                                          (11)
+
+Proof. Put b = max(1, ⌈(k+r+h)/q⌉). Apply Lemma 6.2 to the nine coarse letters Ab−1 , . . . , Ab+7 .
+In the expanded word the eight successor blocks begin at bq, (b + 1)q, . . . , (b + 7)q. Select the
+two transitions in the lemma. Immediately before their successor blocks lie copies of the same
+length-q block. After coding, the initial δ entries of the successors also agree. At the next entry
+the coded values differ by (10).
+   Let u1 , u2 be the resulting absolute mismatch positions in x. The r +h entries before each match
+term by term, since r + h ≤ q. Consequently the r consecutive y-entries immediately preceding
+each ui − h also match. The two values yui −h differ because the summand with coefficient bh uses
+the unequal fresh entry, and the other summands use equal entries. Both histories start at or
+after k, because bq ≥ k + r + h. Any fixed function of the history gives the same answer for both
+and is thus wrong at one. Finally bq ≤ k + r + h + q, also in the boundary case k = r = h = 0.
+The latest tested index relative to k is at most (b + 7)q + 3 − h − k ≤ r + 8q + 3.
+
+
+                                                                                                       9
+Common divisors of shifted Hankel determinants
+
+   One consequence is that every nonconstant binary projection of A is aperiodic. A periodic tail
+of period t would obey the rule that copies the oldest entry in a length-t history. This establishes
+the hypothesis of Theorem 5.2 for A. Quantitatively, if a prefix of length N ≥ 148 at any shift of
+an unfiltered nonconstant coding admits a rule of memory r, then r > (N − 3)/17. Indeed r ≤ 15
+would give N ≤ 15 + 128 + 3 = 146, and for r ≥ 16 the least admissible power q is strictly less
+than 2r. This bound applies even when the prediction rule is nonlinear.
+
+6.3   Proof of the explicit lattice theorem
+Fix v with primitive differences, a prime p, a shift k, and m ≥ 1. Put x = v(A) mod p and
+q = Q(m). At least two letter values are different in Fp . We follow the two tests of Lemma 3.1,
+now with explicit endpoints.
+   For a pair (a, b) with a ̸= 0, use the nonconstant coding ax + b. Take the largest normal r < m
+for its tail at k. This includes r = 0 if all positive orders below m are singular. The rule (6) has a
+first failure e ≤ r + 8q + 3 by Proposition 6.3 with h = 0. Lemma 4.1 gives
+
+                                      m ≤ e − r + 1 ≤ 8q + 4.
+
+The determinant at that order and hence the corresponding scalar product with (a, b) are nonzero.
+If a = 0, the row of order one handles m = 1. For m ≥ 2, apply the same argument with y = ∆2 x
+and threshold m − 1. This time r ≤ m − 2, so r + 2 ≤ m ≤ q. The nonzero determinant of y has
+order at most 8q + 4 and becomes the second coordinate of a row of order at most 8q + 5. In both
+tests some row is detected in [m, B(m)].
+   This proves the four-letter case of Theorem 1.2 by Lemma 3.1. Evaluating (s, w1 ) on the
+resulting lattice, as in the proof of Theorem 5.2, proves the gcd formula in Theorem 1.1. The
+individual divisibility there also follows at once from (8), since d divides both coefficients s and
+w1 of this linear form.
+
+6.4   The shorter interval for the original labels
+For the identity labeling the successors already differ at their first entry for every q = 2t ≥ 4.
+They start with 2 and 1, so reduction modulo any prime preserves the difference. The filter and
+the delay of up to three positions in Proposition 6.3 can both be omitted.
+   Fix p and k. Among three consecutive letters there is an aligned pair σ(a), whose entries are
+coprime. The first nonzero term of the tail modulo p therefore has relative index j ≤ 2. The
+order-j + 1 matrix is zero above its antidiagonal and has a nonzero antidiagonal, so its determinant
+is nonzero. If j + 1 ≥ m we have found a suitable order. Otherwise use the largest normal r < m,
+which now satisfies r ≥ 1, and take the least q = 2t ≥ max(4, r). With b = ⌈(k + r)/q⌉, the two
+successor entries found as before are tested no later than (b + 7)q − k ≤ r + 8q − 1. The next
+normal order is at most 8q. As m ≥ 2 and r < m, q ≤ 2m. Hence some determinant of order
+between m and 16m is nonzero modulo p, proving the gcd assertion of Theorem 1.3.
+
+
+7     Arithmetic and algebraic consequences
+7.1   Sharp valuations under a change of labels
+Fix k and write Dn = Hn (w(A); k) for nonconstant integer labels w. The conclusion about
+valuations is an equality of minima, with no unspecified multiplicative constant.
+
+                                                                                                   10
+Common divisors of shifted Hankel determinants
+
+Corollary 7.1. At every prime p and every m ≥ 1,
+
+                                min     {vp (Dn ) − (n − 1)vp (s)} = vp (d),                       (12)
+                             m≤n≤B(m)
+                                                               vp (Dn )
+                                                     lim inf            = vp (s).                  (13)
+                                                      n→∞          n
+Proof. Take valuations of the positive gcd in (4). This gives (12), including any vanishing terms
+under the convention vp (0) = +∞. The pointwise lower bound gives the inequality ≥ in (13). In
+each interval starting at m choose an order attaining (12). These chosen orders tend to infinity as
+m does, and division by the chosen order gives the reverse inequality.
+
+    There is also a sharp distinction between primes in the unnormalized table. If p | s, every
+determinant of order at least two vanishes modulo p at every shift, because the coded matrix is
+constant modulo p. If p ∤ s, also p ∤ d and (12) gives a nonzero residue in every stated interval at
+every shift. Thus the prime divisors of s are exactly the primes at which an entire tail of orders
+can vanish.
+    For w = (10, 22, 34, 46) one has s = 12 and d = 2. Every order-n determinant is divisible by
+2 · 12n−1 . At each shift the least excess over 2(n − 1) in its 2-adic valuation is exactly one in every
+stated interval. In the 3-adic valuation the least excess over n − 1 is zero. The two minima need
+not be witnessed at the same order. For w = (5, 11, 17, 23) the forced divisor is 6n−1 . At k = 0
+the normalized determinants of orders one through five are 5, −11, 17, 11, −17. These values can
+be computed by evaluating (6, 5) on the five rows for v = (0, 1, 2, 3),
+
+                          (0, 1),   (−1, −1),      (2, 1),     (1, 1),   (−2, −1).
+
+The same five rows give the ordinary determinants by evaluation on (1, 1). A single set of
+coefficients thus describes infinitely many arithmetic progressions of labels.
+
+Example 7.2 (A genuine zero after recoding). The word σ 4 (1) = 1223231423141232 contains
+123 starting at index 12. With labels (1, 2, 4, 8) this gives H2 (w(A); 12) = 1 · 4 − 22 = 0. The four
+labels are positive and distinct and have primitive differences. By Theorem 1.1, the gcd assertion
+still holds at that same shift and at every scale. A conclusion concerning every individual minor
+would therefore require information specific to the labeling.
+
+7.2    The common zero set for symbolic labels
+A version over all fields describes precisely which assignments can make an entire interval
+singular. It is convenient to keep the weights as indeterminates z = (z1 , z2 , z3 , z4 ) and write
+Pn,k (z) = Hn (z(A); k) ∈ Z[z1 , z2 , z3 , z4 ].
+
+Corollary 7.3. Fix m ≥ 2 and k ≥ 0. Over any field K, the simultaneous zero set of Pn,k for
+m ≤ n ≤ B(m) consists exactly of z1 = z2 = z3 = z4 . Over Z[z1 , z2 , z3 , z4 ] one has
+                         q
+                           (Pm,k , . . . , PB(m),k ) = (z2 − z1 , z3 − z1 , z4 − z1 ).
+
+Proof. Constant assignments give rank at most one in every matrix. If the assignment in K is
+nonconstant, apply the unfiltered prediction bound directly over K to the largest normal order
+below m. There is a nonsingular order at most 8Q(m) + 4. This proves the field assertion,
+including fields of characteristic zero.
+
+
+                                                                                                     11
+Common divisors of shifted Hankel determinants
+
+   Let I be the ideal generated by the displayed determinants and J the ideal of the three
+differences. We have I ⊂ J, and J is prime because the quotient is the domain Z[z1 ]. For any
+prime ideal p ⊃ I, pass to the fraction field of Z[z]/p. The images of all the determinants vanish
+there, so the four images of the labels agree by the first part. Thus J ⊂ p. Intersecting the primes
+containing I proves the equality.
+
+   This also explains why the translation formula alone is insufficient. It describes one affine
+polynomial at one order. The common zero set across orders requires controlling every noncon-
+stant assignment. The argument over fields supplies that control without factoring high-degree
+determinant polynomials.
+
+
+8    Exact short intervals for affine recodings
+The bound B(m) sacrifices accuracy at small m to make one formula work for every primitive
+labeling. Even for a fixed labeling the shortest interval must accommodate the worst starting
+position. Here we determine those endpoints for the first twelve thresholds and for the full family
+of affine changes of one labeling.
+   Let vj = j − 1. Define b(m) to be the least N ≥ m such that Lv(A) (k; m, N ) = Z2 for every
+k ≥ 0. This number has an invariant meaning for an arithmetic progression of letter values.
+Replacing v by v + t changes the first coordinate of every row by t times its second and leaves the
+second coordinate unchanged. This unimodular column operation preserves b(m), so that j 7→ j
+and j 7→ j − 1 have identical endpoints.
+   The endpoint has a sharp interpretation in terms of scalar gcds as well. If the rows in an interval
+generate Z2 , every integer pair (a, b) with a ̸= 0 evaluates to a list of gcd gcd(a, b). Conversely, if
+the lattice is proper, choose a prime at which the rows do not span. For an annihilating direction
+of the form (1, t) use the integer dilation a = 1 and an integer lift b of t. For the remaining
+direction use a = p and b = 1. Both choices are coprime, and every evaluation is divisible by
+p. By Lemma 5.1 this produces a genuine nonconstant affine recoding for which the proposed
+shorter interval fails. The worst recoding is allowed to depend on the shift.
+Proposition 8.1. For m = 1, . . . , 12, the least endpoints b(m), an extremal shift k, and the index
+of the row lattice at that shift through order b(m) − 1 are given in Table 2.
+    Table 2. Exact endpoints for v = (0, 1, 2, 3). The final column certifies failure one order earlier.
+
+
+                           m    b(m)    Witness shift k     Index at b(m) − 1
+                            1       4               1226                       9
+                            2       8               1226                       4
+                            3      11               1256                       4
+                            4      11               1255                       4
+                            5      11               1254                       4
+                            6      11               1253                       4
+                            7      13               1286                       4
+                            8      18               1228                       4
+                            9      18               1227                       8
+                           10      18               1226                       8
+                           11      18               1225                      16
+                           12      22               1296                      25
+
+                                                                                                           12
+Common divisors of shifted Hankel determinants
+
+Proof. Fix the auxiliary upper order 24. The rows up to that order depend on a length-47 factor,
+including the second differences. For n ≥ 2 the last entry used by their order-(n − 1) matrix has
+raw index k + 2n − 2. When n = 1 the second coordinate is one. By Lemma 6.1, σ 6 (W ) contains
+every relevant factor because 47 ≤ 64 + 1. It contains exactly 322 different length-47 factors.
+For each one, compute the two coordinates for m, m + 1, . . . by exact integer elimination. After
+adjoining a row, take the gcd of the previous two-row minors and of all determinants of the new
+row against an earlier row. At rank below two the running gcd is zero. By Lemma 3.1 the first
+occurrence of gcd one in that factor gives its least endpoint. Taking the maximum over the 322
+factors gives the second column of the table. Every maximum is at most 22, so the auxiliary
+cutoff did not truncate any answer.
+   For the lower bound retain a factor attaining the maximum and its index just before the last
+row. If its offset in σ 6 (W ) is i, it occurs at k = 19 · 64 + i in A. The final two columns are
+obtained this way. The index is greater than one in every case. The program short_windows.py
+implements these steps and uses fraction-free elimination with row interchanges.
+
+  The first line of the table admits a small arithmetic certificate. The factor at k = 1226 begins
+with 1412321. Its four successive rows are
+                         (0, 1),    (−9, −6),       (−18, −16),       (28, 24).
+Through order three the first coordinates generate 9Z. The fourth row plus three times the second
+minus six times the first is (1, 0), giving an integral basis together with (0, 1). None of the six
+two-row minors is ±1. Thus even the exact optimum requires tracking the lattice of all rows.
+Waiting for a unimodular pair would miss it.
+  The witnesses at m = 1 and m = 12 also show why checking the origin alone is insufficient.
+The finite cover handles the minimization over infinitely many shifts and retains the actual shifts
+needed to prove optimality. Neither the table nor its pattern of repeated endpoints gives an
+extrapolation rule for m > 12.
+
+
+9     Individual nonvanishing through order 32,768
+We now specialize to the displayed integer values 1, 2, 3, 4. Here a finite-field computation proves
+the first part of Theorem 1.3. There are two independent mathematical ingredients. A factor
+bound turns the infinite assertion about shifts into a finite assertion about entries of a determinant
+table. A determinant identity then allows a single nonzero modular residue to certify each integer
+minor.
+
+9.1   The covering word and its table
+Put B = 32,768 in this subsection only, and let q = 65,536. The word V = σ 16 (W ) has length
+N = 12q = 786,432. Every minor of interest reads a factor of length at most 2B−1 = 65,535 ≤ q+1.
+Lemma 6.1 therefore accounts for every starting position of the infinite word. Positions in the
+covering word can duplicate one another as factors. Keeping these duplicates makes the table
+rectangular apart from the two entries lost at each successive order.
+   Let Er (i) = Hr (V ; i) whenever all entries used lie in V . Initialize E0 (i) = 1 and E1 (i) = Vi .
+The Desnanot–Jacobi identity for a matrix and the matrices obtained by deleting its first or last
+rows and columns gives
+                Er (i) Er−2 (i + 2) = Er−1 (i) Er−1 (i + 2) − Er−1 (i + 1)2 ,     r ≥ 2.          (14)
+
+                                                                                                    13
+Common divisors of shifted Hankel determinants
+
+In the central minor, deleting the first row and column increases the sequence index twice. For
+the factor 22323, the numerator at order three is 2 · 5 − (−5)2 = −15 and the denominator is its
+central letter 3, giving −5. This short test distinguishes i + 2 from i + 1 in the denominator.
+   All computations use residues modulo the Mersenne prime p = 261 − 1. The N − 2r + 2 values
+in row r are computed from two preceding rows. Every division is by a previously certified nonzero
+entry. The program stops if any newly computed entry vanishes. Induction using (14) proves that
+every entry of a successful run is the residue of the specified integer determinant. This argument
+only uses the implication from a nonzero residue to a nonzero integer. A zero residue would
+require another calculation to decide whether the integer itself vanished.
+
+Table 3. Certificate dimensions and leftmost residue on each covering word. The word length changes
+with the cutoff.
+
+
+           Largest order    Word length      Entries checked            Last leftmost residue
+                      16              384              5,904                       19,912,976
+                   8,192          196,608      1,543,512,064        1,953,585,283,002,354,607
+                  32,768          786,432     24,696,094,720          918,201,657,885,247,612
+
+The entry count for cutoff B is
+                                  B
+                                  X
+                                      (N − 2r + 2) = B(N − B + 1).
+                                  r=1
+
+The full calculation returned nonzero residues for all 24,696,094,720 entries. Together with
+Lemma 6.1, this completes the proof of Theorem 1.3. A counterexample for the original labeling
+must have order at least 32,769, even if its starting position is arbitrarily far from the origin.
+
+9.2   Verification by distinct algorithms
+The calculation in verify.cpp needs only three rows of residues and one array for products.
+                                                             Q
+For denominators d0 , . . . , ds−1 , store the prefixes Pj = i<j di . Inverting Ps once and working
+backwards gives d−1j−1 = Pj−1 Pj
+                                    −1             −1
+                                       and then Pj−1   = dj−1 Pj−1 . The code checks that the product
+times the computed inverse equals one. To multiply two reduced residues, split their product into
+a low 61-bit part and a high part. Their sum is congruent to the product because 261 ≡ 1 mod p.
+One conditional subtraction suffices. A 128-bit unsigned intermediate holds the unreduced product.
+The work is O(BN ) field operations and the memory is O(N ) when the modulus is fixed.
+   A separate exact-integer check uses fraction-free Gaussian elimination with row pivots [2].
+It covers the 1,685 distinct factors of odd length at most 31 in σ 5 (W ), grouped by order, and
+compares their determinants to modular condensation. By Lemma 6.1, these are all factors needed
+through order 16. The script also checks that all 56 distinct length-nine factors satisfy Lemma 6.2
+and that the listed length-eight obstruction occurs.
+   A third check avoids contiguous-minor condensation altogether. On polynomials of the required
+degrees over Fp , give the monomials the bilinear form ⟨X i , X j ⟩ = Vi+j . Let Pj be the monic
+polynomial of degree j orthogonal to lower degrees, and let hj = ⟨Pj , Pj ⟩. As long as these norms
+are nonzero,
+                                                       B−1
+                                                       Y
+                                            EB (0) =         hj .                               (15)
+                                                       j=0
+
+
+                                                                                                  14
+Common divisors of shifted Hankel determinants
+
+Indeed, the change from monomials to monic orthogonal polynomials is unitriangular. It transforms
+the Hankel Gram matrix to the diagonal matrix of the norms without changing its determinant.
+   The implementation in orthogonal.cpp constructs the polynomials rather than assuming their
+existence. Start with P0 = 1 and compute
+                                                         ⟨XPj , Pj ⟩             hj
+               Pj+1 = (X − αj )Pj − βj Pj−1 ,     αj =               ,   βj =        ,
+                                                            hj                  hj−1
+omitting the last term at j = 0. The new polynomial is orthogonal to all degrees at most
+j − 2 because multiplication by X is self-adjoint for this form. Its products against Pj and Pj−1
+vanish by the two displayed coefficients. In the latter case use that XPj−1 is monic of degree
+j. Each computed norm is checked for invertibility. Computing hj = ⟨Pj , X j ⟩ only requires a
+dot product with the entries of V . The implementation uses ordinary remainder arithmetic in
+128-bit intermediates. This method returned the same order-32,768 leftmost residue as (14). It
+independently verifies that checkpoint. Condensation certifies the full table.
+
+
+10     Scope and open questions
+Theorem 5.2 answers which uniformly recurrent words permit a divisibility law for all integer
+codings. A periodic binary projection is a complete obstruction. Otherwise the recurrence function
+supplies a common finite interval, and for Shallit’s substitution the explicit continuations supply
+a linear bound. The short intervals for the canonical affine family can be much smaller than the
+uniform bound. Determining the growth of b(m) − m for that family is a separate quantitative
+question. Table 2 shows values from 3 to 10 for m ≤ 12. Whether the difference is bounded
+remains open here.
+   For the original values 1, 2, 3, 4, a proof of full nonvanishing would need to exclude a single
+isolated zero. Both the gcd result and the normal-order bound permit one. Conversely, a
+counterexample would consist of a finite factor and an integer dependence in its matrix. The
+certified range gives an explicit lower bound on the size of such a witness. The local prediction
+argument and the modular computation therefore address different parts of Shallit’s question,
+and only the latter asserts nonvanishing at each individual order in its range.
+
+
+A     Reproducing the finite assertions
+The companion archive contains this manuscript, its single-file LATEX source, and the source
+programs. All indices in the programs start at zero. The Python checks use only the standard
+library (Python 3.10 or later). The two C++ programs need a C++17 compiler with unsigned
+128-bit integer support, such as GCC or Clang.
+
+        File                   Quantity checked
+        audit.py               Pair closure, nine-letter factors, exact small determinants
+        short_windows.py       Optimal endpoints and witnesses in Table 2
+        algebra_audit.py       Affine identity, new coding bounds, and table witnesses
+        verify.cpp             Every entry in the modular certificate
+        orthogonal.cpp         Independent Gram determinant at the left endpoint
+
+  The modular verification and the independent largest-order check can be run with the following
+commands in the source directory.
+
+                                                                                                15
+Common divisors of shifted Hankel determinants
+
+g++ -O3 -std=c++17 verify.cpp -o verify
+./verify 32768
+g++ -O3 -std=c++17 orthogonal.cpp -o orthogonal
+./orthogonal 32768
+
+For a quick verification run each at order 16 and compare with Table 3. The covering word itself
+depends on the chosen order. The program begins at W and doubles until its block size is at least
+2B − 2. Shorter runs therefore check the same theorem at their own cutoffs without necessarily
+using the same leftmost factor.
+   The exact short-window calculation uses the following recurrence for the running index. Set
+g = 0 before the first row and keep the rows already seen. When row t arrives replace g by
+gcd(g, {det(s, t) : s previously seen}). If g = 1, later rows cannot change the lattice. To certify
+the least endpoint across all shifts one must still finish processing every distinct length-47 factor.
+The script records both the maximum endpoint and the preceding index at a shift achieving it.
+The independent audit computes the second coefficient also as Hn (x + 1; k) − Hn (x; k), which
+provides a check on signs, the order drop, and the alignment of the second difference.
+
+A standalone reference calculation
+The following Python function specifies the complete modular arithmetic of the nonvanishing test.
+It uses one inversion per entry, making it convenient for small cutoffs. For the full calculation the
+C++ version uses the batch inversion described in Section 9. The combinatorial justification for
+checking only this word is Lemma 6.1. Calling check(16) returns the pair (5904, 19912976).
+
+def check(B):
+    assert B >= 1
+    p = 2**61 - 1
+    image = dict(zip("1234", ("12", "23", "14", "32")))
+    word, q = "412321223142", 1
+    while q < 2*B - 2:
+        word = "".join(image[c] for c in word)
+        q *= 2
+    older = [1] * (len(word) + 2)
+    old = list(map(int, word))
+    cells = len(old)
+    for r in range(2, B+1):
+        new = []
+        for i in range(len(old)-2):
+            num = old[i]*old[i+2] - old[i+1]**2
+            val = num * pow(older[i+2], -1, p) % p
+            if val == 0:
+                 raise ArithmeticError((r, i))
+            new.append(val)
+        cells += len(new)
+        older, old = old, new
+    return cells, old[0]
+
+
+
+
+                                                                                                   16
+Common divisors of shifted Hankel determinants
+
+References
+ [1] J.-P. Allouche, J. Peyrière, Z.-X. Wen, and Z.-Y. Wen, Hankel determinants of the Thue–Morse
+     sequence, Ann. Inst. Fourier 48 (1998), 1–27.
+
+ [2] E. H. Bareiss, Sylvester’s identity and multistep integer-preserving Gaussian elimination, Math. Comp.
+     22 (1968), 565–578.
+
+ [3] C. de Souza Cavalcante, A verified Dakota number-wall certificate for nonvanishing shifted Hankel
+     determinants, Zenodo preprint, version 2 (2026).
+
+ [4] Y.-J. Guo, G.-N. Han, and W. Wu, Criteria for apwenian sequences, Adv. Math. 389 (2021), Article
+     107899.
+
+ [5] G.-N. Han, Hankel continued fraction and its applications, Adv. Math. 303 (2016), 295–321.
+
+ [6] W. F. Lunnon, The number-wall algorithm: an LFSR cookbook, J. Integer Seq. 4 (2001), Article
+     01.1.1.
+
+ [7] J. L. Massey, Shift-register synthesis and BCH decoding, IEEE Trans. Inform. Theory 15 (1969),
+     122–127.
+
+ [8] L. Mérai and A. Winterhof, On the N th linear complexity of automatic sequences, J. Number Theory
+     187 (2018), 415–429.
+
+ [9] J. Shallit, On patterns and pattern avoidance, in Mini-Workshop: Combinatorics on Words, Oberwol-
+     fach Report 37/2010, Problems 43–45, pp. 2233–2234.
+
+[10] J. Shallit, Open problems in automata theory: an idiosyncratic view, BCTCS (2014), slide 35.
+
+[11] J. Shallit, Recent talks, online updates to the BCTCS problem list, consulted December 2026.
+
+[12] Z. Sun and A. Winterhof, On the maximum order complexity of the Thue–Morse and Rudin–Shapiro
+     sequence, Unif. Distrib. Theory 14 (2019), no. 2, 33–42.
+
+
+
+
+                                                                                                        17
+

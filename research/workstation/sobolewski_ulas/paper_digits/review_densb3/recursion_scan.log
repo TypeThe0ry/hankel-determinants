@@ -1,0 +1,12 @@
+b=6 n<=47000 leading>=2: zeros 3 (first [2, 4, 13]), disagreements with conjecture 0, x outside I 0, x_q==x_{q+1} 0, C==0 0
+window identity, 40 random orders up to 8 digits: errors 0
+
+real	0m2.722s
+user	0m2.495s
+sys	0m0.144s
+b=8 n<=40000 leading>=4: zeros 163 (first [4, 6, 33, 35, 36, 51, 52, 267, 268, 283, 284, 286]), disagreements with conjecture 0, x outside I 0, x_q==x_{q+1} 0, C==0 0
+window identity, 40 random orders up to 8 digits: errors 0
+
+real	0m2.054s
+user	0m1.830s
+sys	0m0.134s

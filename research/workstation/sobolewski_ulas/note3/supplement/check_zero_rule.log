@@ -1,0 +1,6 @@
+b=3: determinants n<=60, k<=60: mismatches []; window rule k<=4, n<10^5: mismatches []
+b=4: determinants n<=60, k<=60: mismatches []; window rule k<=4, n<10^5: mismatches []
+b=5: determinants n<=60, k<=60: mismatches []; window rule k<=4, n<10^5: mismatches []
+b=6: determinants n<=60, k<=60: mismatches []; window rule k<=4, n<10^5: mismatches []
+b=7: determinants n<=60, k<=60: mismatches []; window rule k<=4, n<10^5: mismatches []
+b=8: determinants n<=60, k<=60: mismatches []; window rule k<=4, n<10^5: mismatches []

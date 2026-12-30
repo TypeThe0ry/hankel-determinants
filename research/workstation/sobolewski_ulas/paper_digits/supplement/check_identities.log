@@ -1,0 +1,5 @@
+b=4 a=2: 63 cases (q<16), mismatches 0
+b=3 a=1: 47 cases (q<16), mismatches 0
+b=3 a=2: 47 cases (q<16), mismatches 0
+b=4 a=1: 63 cases (q<16), mismatches 0
+b=5 a=2: 79 cases (q<16), mismatches 0

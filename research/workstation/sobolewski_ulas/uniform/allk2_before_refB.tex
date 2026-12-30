@@ -1,0 +1,226 @@
+% allk2.tex -- DRAFT (2026-12-24). Proof of Conjecture rule for b=3 and all k.
+% Not part of the note. Uses the notation and lemmas of the note (Lemma tools, Lemma pair, Lemma rk1,
+% Lemma smallred, Lemma Kmu, Lemma red53, Lemma tri, Lemma red7, Lemma red8, Proposition Wt, Theorem zerohalf, Theorem smallk).
+\section{All shifts in base three}\label{sec:allk}
+Throughout $b=3$, $c=2$. For $t\ge0$ and $k\ge1$ let $W^{(t)}_{r\times s}=[w(i+j+t+1)]$, $H^{(k)}_{r\times s}=[s_3(i+j+k)]$, and
+\[ D^{(t)}_n,\ S^{(t)}_n,\ \sigma^{(t)}_n,\quad G^{(t)}_n=\det[\,W^{(t)}_{(n+1)\times n}\mid\one\,],\qquad h^{(k)}_n,\ T^{(k)}_n,\ \theta^{(k)}_n,\quad \gamma^{(k)}_n=\det[\,H^{(k)}_{(n+1)\times n}\mid\one\,], \]
+with $D_0=1$, $S_0=0$ and the same for $h,T$. Lemma~\ref{tools}(iii) gives, for all $t,k,n$,
+\begin{equation}\label{jacall}
+(G^{(t)}_n)^2=D^{(t)}_nS^{(t)}_{n+1}-D^{(t)}_{n+1}S^{(t)}_n,\qquad (\gamma^{(k)}_n)^2=h^{(k)}_nT^{(k)}_{n+1}-h^{(k)}_{n+1}T^{(k)}_n,
+\end{equation}
+and $s_3(z+1)=s_3(z)+3-c\,w(z+1)$ gives $H^{(k)}_p=H^{(k+1)}_p-3U+cW^{(k)}_p$.
+
+\subsection{Structure lemmas for all levels}
+\begin{lemma}[shifted valuation matrices]\label{Wall}
+Let $t=3s+\tau$ with $\tau\in\{0,1,2\}$, $n=3q+\rho$, and $N=W^{(t)}_n-U=[\nu_3(i+j+t+1)]$. After sorting the indices by their last digit, $N$ is the direct sum of the following blocks (a pair $\{r,r'\}$ carries the block $\begin{psmallmatrix}0&V\\V^T&0\end{psmallmatrix}$, a single class $\{r\}$ the block $V$):
+\[ \tau=0:\ \{0,2\},\{1\}\text{ with }V=W^{(s)};\qquad \tau=1:\ \{0,1\}\text{ with }W^{(s)},\ \{2\}\text{ with }W^{(s+1)};\qquad \tau=2:\ \{0\}\text{ with }W^{(s)},\ \{1,2\}\text{ with }W^{(s+1)}. \]
+Consequently, up to sign, with $\kappa$ denoting $1+\one^TN^{-1}\one$:
+\begin{center}\begin{tabular}{c|c|c|c}
+ & $\rho=0$ & $\rho=1$ & $\rho=2$\\ \hline
+$\tau=0$ & $(D^{(s)}_q)^3\,\kappa$, $\kappa=1+3\sigma^{(s)}_q$ & $(G^{(s)}_q)^2D^{(s)}_q$ & $(G^{(s)}_q)^2D^{(s)}_{q+1}$\\
+$\tau=1$ & $(D^{(s)}_q)^2D^{(s+1)}_q\kappa$, $\kappa=1+2\sigma^{(s)}_q+\sigma^{(s+1)}_q$ & $(G^{(s)}_q)^2D^{(s+1)}_q$ & $(D^{(s)}_{q+1})^2D^{(s+1)}_q\kappa$, $\kappa=1+2\sigma^{(s)}_{q+1}+\sigma^{(s+1)}_q$\\
+$\tau=2$ & $D^{(s)}_q(D^{(s+1)}_q)^2\kappa$, $\kappa=1+\sigma^{(s)}_q+2\sigma^{(s+1)}_q$ & $D^{(s)}_{q+1}(D^{(s+1)}_q)^2\kappa$, $\kappa=1+\sigma^{(s)}_{q+1}+2\sigma^{(s+1)}_q$ & $(G^{(s+1)}_q)^2D^{(s)}_{q+1}$
+\end{tabular}\end{center}
+is $D^{(t)}_n$. In the entries with a factor $\kappa$ (and $D^{(t)}_n\ne0$), $\sigma^{(t)}_n=1-1/\kappa$; in the entries with a factor $G^2$, $S^{(t)}_n=D^{(t)}_n$, so $\sigma^{(t)}_n=1$ when $D^{(t)}_n\ne0$. If $D^{(t)}_n=0$ then $S^{(t)}_n=0$. In all cases $0\le\sigma^{(t)}_n\le1$ when $D^{(t)}_n\ne0$.
+\end{lemma}
+\begin{proof}
+$i+j+t+1=3(i'+j'+s)+r+r'+\tau+1$ with $0\le r+r'\le4$. It is divisible by $3$ exactly when $r+r'+\tau+1\in\{3,6\}$, with $\nu_3=1+\nu_3(i'+j'+s+1)$ resp.\ $1+\nu_3(i'+j'+s+2)$, which are the entries of $W^{(s)}$ resp.\ $W^{(s+1)}$. This gives the blocks. The rest is the proof of Proposition~\ref{Wt}: $D^{(t)}_n(c)=\det(N+cU)$; if every pair has equal class sizes, $\det N$ is the product of $\pm(D^{(\cdot)})^2$ for the pairs and $D^{(\cdot)}$ for the single classes and $\one^TN^{-1}\one$ is the sum of $2\sigma$ over the pairs and $\sigma$ over the single classes, and Lemma~\ref{rk1} at $c=1$ gives the entries with $\kappa$; if exactly one pair has sizes $p+1,p$, then $\det N=0$, $D^{(t)}_n(c)=c\,\one^T\adj(N)\one$ and Lemma~\ref{pair} gives $\pm(G)^2$ times the other blocks. The class sizes are $(q,q,q)$, $(q+1,q,q)$, $(q+1,q+1,q)$; so the unequal pair is $\{0,2\}$ for $\tau=0$, $\rho=1,2$; $\{0,1\}$ for $\tau=1$, $\rho=1$; $\{1,2\}$ for $\tau=2$, $\rho=2$; in the other cases all pairs are equal. Since $D^{(t)}_n(c)$ is either identically zero in $c$ or nonzero at $c=1$, $D^{(t)}_n=0$ implies $S^{(t)}_n=0$.
+\end{proof}
+
+\begin{lemma}[levels $3j$]\label{triall}
+Lemma~\ref{tri} holds for every $j\ge1$, with $(H^{(j)},W^{(j)},G^{(j)})$. Hence, with the same sign $\epsilon_u=(-1)^u$ in the first two,
+\[ T^{(3j)}_{3u}=\epsilon_uc^{2u}(D^{(j)}_u)^2T^{(j)}_u,\quad T^{(3j)}_{3u+1}=\epsilon_uc^{2u}(D^{(j)}_u)^2T^{(j)}_{u+1},\quad T^{(3j)}_{3u+2}=0, \]
+\[ \theta^{(3j)}_{3u}=\theta^{(j)}_u+\tfrac32\sigma^{(j)}_u,\qquad \theta^{(3j)}_{3u+1}=\theta^{(j)}_{u+1}+\tfrac32\sigma^{(j)}_u . \]
+\end{lemma}
+\begin{proof}
+The proof of Lemma~\ref{tri} uses only $s_3(3z+a)=s_3(z)+a$ ($a\le2$), $s_3(3z+a)=s_3(z+1)+a-3$ ($3\le a\le4$), $s_3(z+1)=s_3(z)+3-c\,w(z+1)$ with $z=i'+j'+j$, and that $w(i'+j'+j+1)$ is the entry of $W^{(j)}$; none of this depends on $j$.\end{proof}
+
+\begin{lemma}[levels $3j+1$]\label{red7all}
+Lemma~\ref{red7} holds for every $j\ge0$ with $(H^{(j)},W^{(j)},H^{(j+1)})$ in place of $(H^{(2)},W^{(2)},H^{(3)})$ and $P^{(j+1,2)}$, $\Phi^{(j+1)}$ in place of $P^{(3)}$, $\Phi^{(3)}$. With the powers of $c$:
+\begin{gather*}
+\det H^{(3j+1)}_{3q}=\pm c^{2q}(D^{(j)}_q)^2\bigl(h^{(j+1)}_q+(2-\tfrac32\sigma^{(j)}_q)T^{(j+1)}_q\bigr),\qquad T^{(3j+1)}_{3q}=\pm c^{2q}(D^{(j)}_q)^2T^{(j+1)}_q,\\
+\det H^{(3j+1)}_{3q+1}=\pm c^{2q}D^{(j)}_qP^{(j+1,2)}_q(1+\tfrac12\sigma^{(j)}_q),\qquad T^{(3j+1)}_{3q+1}=\pm c^{2q}D^{(j)}_q\Phi^{(j+1)}_q,\\
+\det H^{(3j+1)}_{3q+2}=\pm c^{2q+1}D^{(j)}_{q+1}P^{(j+1,2)}_q(1+\tfrac12\sigma^{(j)}_{q+1}),\qquad T^{(3j+1)}_{3q+2}=\pm c^{2q+1}D^{(j)}_{q+1}\Phi^{(j+1)}_q,
+\end{gather*}
+whenever the factor $D^{(j)}$ shown is not zero.
+\end{lemma}
+\begin{proof}
+With $z=i'+j'+j$ and $a=r+r'+1\in[1,5]$, $s_3(i+j''+3j+1)=s_3(3z+a)$, and the difference formula $s_3(3z+a)-s_3(3z+a-1)=1-c[a=3]w(z+1)$ holds for $1\le a\le5$. The operations of Lemma~\ref{smallred} give the blocks $H^{(j)}+U$ $(0,0)$, $U$ $(0,1)$, $U-cW^{(j)}$ $(0,2)$, $-cW^{(j)}$ $(1,1)$, $cW^{(j)}$ $(1,2),(2,1)$, $0$ $(2,2)$, which is the block pattern used in the proof of Lemma~\ref{red7}; that proof then applies verbatim with $H^{(j)}_p=H^{(j+1)}_p-3U+cW^{(j)}_p$ and \eqref{jacall}. The powers of $c$: the pivot step on the pair of class $1$ contributes $(-c)^{n_1}D^{(j)}_{n_1}$ and Lemma~\ref{Kmu} contributes $c^{p}$ ($p=n_2$); the class sizes give $2q$, $2q$, $2q+1$. Adding $yU$ to $H^{(3j+1)}_n$ adds $y\hat e\hat e^T$ to the transformed matrix (as $F\one=\hat e$), that is, $x\mapsto x+y$; the coefficient of $y$ is $T^{(3j+1)}_n$.
+\end{proof}
+
+\begin{lemma}[levels $3j+2$]\label{red8all}
+Lemma~\ref{red8} holds for every $j\ge0$ with $(H^{(j)},W^{(j)},W^{(j+1)},H^{(j+1)})$ in place of $(H^{(2)},W^{(2)},W^{(3)},H^{(3)})$. With the powers of $c$, whenever the $D$ shown are not zero,
+\begin{gather*}
+\det H^{(3j+2)}_{3p}=\pm c^{2p}D^{(j+1)}_pD^{(j)}_p\bigl(h^{(j+1)}_p+\lambda T^{(j+1)}_p\bigr),\ \lambda=1+\tfrac12(\sigma^{(j+1)}_p-\sigma^{(j)}_p),\quad T^{(3j+2)}_{3p}=\pm c^{2p}D^{(j+1)}_pD^{(j)}_pT^{(j+1)}_p,\\
+\det H^{(3j+2)}_{3q+1}=\pm c^{2q}D^{(j+1)}_qP^{(j+1,1)}_q(2+\tfrac12\sigma^{(j+1)}_q),\qquad T^{(3j+2)}_{3q+1}=\pm c^{2q}D^{(j+1)}_q\Phi^{(j+1)}_q,\\
+\det H^{(3j+2)}_{3q+2}=\pm c^{2q+1}D^{(j+1)}_qD^{(j)}_{q+1}\bigl(h^{(j+1)}_{q+1}+\lambda'T^{(j+1)}_{q+1}\bigr),\ \lambda'=1+\tfrac12(\sigma^{(j+1)}_q-\sigma^{(j)}_{q+1}),\quad T^{(3j+2)}_{3q+2}=\pm c^{2q+1}D^{(j+1)}_qD^{(j)}_{q+1}T^{(j+1)}_{q+1}.
+\end{gather*}
+(Powers of $c$ checked numerically by an independent referee.)
+\end{lemma}
+\begin{proof}
+With $z=i'+j'+j$ and $a=r+r'+2\in[2,6]$, $s_3(3z+a)-s_3(3z+a-1)=1-c[a=3]w(z+1)-c[a=6]w(z+2)$, and $w(z+1)$, $w(z+2)$ are the entries of $W^{(j)}$, $W^{(j+1)}$. The blocks are $H^{(j)}+2U$, $U-cW^{(j)}$, $U$, $cW^{(j)}$, $0$, $-cW^{(j+1)}$ as in the proof of Lemma~\ref{red8}, and that proof applies. The $T$ are the coefficients of $y$ as in Lemma~\ref{red7all}; the factor $(-c)^{n_2}D^{(j+1)}_{n_2}$ and $\det M$, $E_M$ of Lemma~\ref{red53} (with $c^p$) give the powers.
+\end{proof}
+
+\subsection{Border identities and the zero sets of $D$, $G$, $T$}
+\begin{lemma}[border identities]\label{borderall}
+For $k\ge1$ and $n\ge1$,
+\[ T^{(k)}_n=c^{\,n-1}G^{(k)}_{n-1},\qquad \gamma^{(k)}_n=c^{\,n-1}\bigl(c\,D^{(k)}_n-3S^{(k)}_n\bigr). \]
+For $m\ge1$, $q\ge0$, with $\Phi^{(m)}_q=D^{(m-1)}_qT^{(m)}_{q+1}+c\,D^{(m-1)}_{q+1}T^{(m)}_q$,
+\[ \Phi^{(m)}_q=c^{\,q}\,G^{(m-1)}_q\,D^{(m)}_q . \]
+\end{lemma}
+\begin{proof}
+Write $a_z=s_3(z)$, so $a_z-a_{z-1}=3-c\,w(z)$. $T^{(k)}_n=-\det\begin{psmallmatrix}H^{(k)}_n&\one\\ \one^T&0\end{psmallmatrix}$. Subtract from row $i$ row $i-1$, for $i=n-1,\dots,1$: row $i\ge1$ becomes $\bigl(3-c\,w(i+j+k)\bigr)_{j<n}$ followed by $0$. The last column now has a single $1$, in row $0$; expanding along it gives the sign $(-1)^n$ and the minor $\begin{psmallmatrix}[3-c\,w(i+j+k)]_{1\le i<n,\,j<n}\\ \one^T\end{psmallmatrix}$. Subtracting $3$ times the last row from the others leaves $\begin{psmallmatrix}-c\,W^{(k)}_{(n-1)\times n}\\ \one^T\end{psmallmatrix}$, as $w(i+j+k)=W^{(k)}_{i-1,j}$. Its determinant is $(-c)^{n-1}$ times that of the transpose of $[W^{(k)}_{n\times(n-1)}\mid\one]$ ($W^{(k)}$ is symmetric), so $T^{(k)}_n=-(-1)^n(-c)^{n-1}G^{(k)}_{n-1}=c^{n-1}G^{(k)}_{n-1}$. For $\gamma^{(k)}_n=\det[H^{(k)}_{(n+1)\times n}\mid\one]$ the same row operations ($i=n,\dots,1$) and the expansion along the last column give $(-1)^n\det\bigl(3U-c\,W^{(k)}_n\bigr)=(-1)^n(-c)^n\det\bigl(W^{(k)}_n-\tfrac3cU\bigr)=c^n\bigl(D^{(k)}_n-\tfrac3cS^{(k)}_n\bigr)$, since $\det(A+yU)=\det A+y\,\one^T\adj(A)\one$.
+
+For $\Phi$: if $q=0$, both sides are $1$ ($T^{(m)}_0=0$, $T^{(m)}_1=G^{(m)}_0=1$). Let $q\ge1$ and $C=W^{(m-1)}$, so $C_{i+1,j}=C_{i,j+1}=W^{(m)}_{i,j}$. By the first identity $\Phi^{(m)}_q=c^q\bigl(D^{(m-1)}_qG^{(m)}_q+D^{(m-1)}_{q+1}G^{(m)}_{q-1}\bigr)$, so we need
+\[ D^{(m-1)}_qG^{(m)}_q+D^{(m-1)}_{q+1}G^{(m)}_{q-1}=G^{(m-1)}_qD^{(m)}_q. \tag{$\ast$}\]
+In $\mathbb Q^{q+1}$ let $c_j=(C_{i,j})_{0\le i\le q}$, let $e_q$ be the last unit vector, $S$ the list $c_1,\dots,c_{q-1}$ and $[\cdots]$ the determinant of $q+1$ columns. Expanding along $e_q$ where it occurs and using $C_{i+1,j}=C_{i,j+1}$,
+\[ D^{(m-1)}_{q+1}=[S\,c_0\,c_q]\epsilon,\ D^{(m-1)}_q=[S\,c_0\,e_q]\epsilon,\ G^{(m-1)}_q=[S\,c_0\,\one]\epsilon,\quad D^{(m)}_q=[S\,c_q\,e_q],\ G^{(m)}_q=[S\,c_q\,\one],\ G^{(m)}_{q-1}=[S\,\one\,e_q], \]
+with the common sign $\epsilon=(-1)^{q-1}$ from moving $c_0$ past $S$. Then $(\ast)$ is the three-term Grassmann--Pl\"ucker relation $[S\,a\,b][S\,x\,y]-[S\,a\,x][S\,b\,y]+[S\,a\,y][S\,b\,x]=0$ with $(a,b,x,y)=(c_0,e_q,c_q,\one)$.
+\end{proof}
+
+\begin{corollary}\label{borderc}
+For $q\ge1$: $\Phi^{(m)}_q=0$ if and only if $G^{(m-1)}_q=0$ or $D^{(m)}_q=0$; if $\Phi^{(m)}_q\ne0$, then $Y=G\gamma/\Phi=1-\tfrac3c\sigma^{(m)}_q$, and
+\[ X_1=\frac{D^{(m-1)}_qG^{(m)}_q}{G^{(m-1)}_qD^{(m)}_q},\qquad X_2=\frac{D^{(m-1)}_{q+1}G^{(m)}_{q-1}}{G^{(m-1)}_qD^{(m)}_q},\qquad r'=\frac{D^{(m-1)}_qG^{(m)}_q}{D^{(m-1)}_{q+1}G^{(m)}_{q-1}} . \]
+Moreover $\gamma^{(k)}_n=0$ if and only if $D^{(k)}_n=0$ or $\sigma^{(k)}_n=\frac c3$.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{borderall}; $D=0$ implies $S=0$ (Lemma~\ref{Wall}).
+\end{proof}
+
+\begin{lemma}[bordered blocks]\label{Gall}
+Let $t=3s+\tau$, $n=3q+\rho$. Up to sign, $G^{(t)}_n$ is
+\begin{center}\begin{tabular}{c|c|c|c}
+ & $\rho=0$ & $\rho=1$ & $\rho=2$\\ \hline
+$\tau=0$ & $G^{(s)}_q(D^{(s)}_q)^2$ & $0$ & $G^{(s)}_q(D^{(s)}_{q+1})^2$\\
+$\tau=1$ & $G^{(s)}_qD^{(s)}_qD^{(s+1)}_q$ & $G^{(s)}_qD^{(s)}_{q+1}D^{(s+1)}_q$ & $G^{(s+1)}_q(D^{(s)}_{q+1})^2$\\
+$\tau=2$ & $G^{(s)}_q(D^{(s+1)}_q)^2$ & $G^{(s+1)}_qD^{(s+1)}_qD^{(s)}_{q+1}$ & $G^{(s+1)}_qD^{(s+1)}_{q+1}D^{(s)}_{q+1}$
+\end{tabular}\end{center}
+and $D^{(t)}_n=0$ if and only if one of the factors $D^{(\cdot)}$, $G^{(\cdot)}$ of the corresponding entry of Lemma~\ref{Wall} is $0$.
+\end{lemma}
+\begin{proof}
+Subtracting the last column from the others, $G^{(t)}_n=\det[N_{(n+1)\times n}\mid\one]$ with $N$ as in Lemma~\ref{Wall}. Sort rows and columns by last digit. Column class $r$ has $n_r=q+[r<\rho]$ elements and row class $r$ has $n_r+[r=\rho]$. In a single block $\{r\}$ the rows of class $r$ meet the columns of class $r$; in a pair block $\{r,r'\}$ the rows of class $r$ meet the columns of class $r'$ and vice versa. A pair block not containing $\rho$ with $n_r\ne n_{r'}$ makes the determinant $0$ (the columns of the larger class are supported on fewer rows); this happens exactly for $\tau=0$, $\rho=1$, pair $\{0,2\}$, $n_0=q+1$, $n_2=q$. Otherwise every block not containing $\rho$ is square and, by Laplace expansion, contributes its determinant, $D$ for a single class and $\pm D^2$ for a pair, and the block containing $\rho$ together with the column $\one$ is square. For a single class $\{\rho\}$ with $V$ it is $[V_{(n_\rho+1)\times n_\rho}\mid\one]$, giving $G$. For a pair $\{\rho,r\}$ it is, up to order, $\begin{psmallmatrix}0&A&\one\\ B&0&\one\end{psmallmatrix}$ with $A$ the rows of class $\rho$ ($n_\rho+1$) against the columns of class $r$ ($n_r$) and $B$ the rows of class $r$ against the columns of class $\rho$; if $n_r=n_\rho$ it is $\pm\det B\cdot\det[A\mid\one]$, if $n_r=n_\rho+1$ it is $\pm\det A\cdot\det[B\mid\one]$ (by the symmetry of $V$), and these are the only cases that occur. Reading off $V$ and the sizes from Lemma~\ref{Wall} gives the table.
+
+For $D$: write $N=\bigoplus_iB_i$, so $D^{(t)}_n=\det(N+U)=\prod_i\det B_i+\sum_i\one^T\adj(B_i)\one\prod_{l\ne i}\det B_l$ and $S^{(t)}_n=\one^T\adj(N)\one=\sum_i\one^T\adj(B_i)\one\prod_{l\ne i}\det B_l$. For a single class $\det B=D^{(\cdot)}_{q'}$ and $\one^T\adj(B)\one=S^{(\cdot)}_{q'}$; for a square pair $\det B=(-1)^{q'}(D^{(\cdot)}_{q'})^2$ and $\one^T\adj(B)\one=2(-1)^{q'}D^{(\cdot)}_{q'}S^{(\cdot)}_{q'}$ (a polynomial identity, checked for invertible $V$); for an unequal pair $\det B=0$ and $\one^T\adj(B)\one=\pm(G^{(\cdot)}_{q'})^2$ (the bordered matrix splits as above). By induction on $n$ (all $t$ at once; the orders $q,q+1$ are $<n$ for $n\ge2$, and $n=1$ is checked directly), a block with $\det B_i=0$ has $\one^T\adj(B_i)\one=0$ unless it is an unequal pair. So if some factor $D^{(\cdot)}$ vanishes, every term vanishes; if the unequal pair has $G=0$, $D^{(t)}_n=\pm G^2\cdots=0$; otherwise $D^{(t)}_n$ is the nonzero entry of Lemma~\ref{Wall}. The same expansion gives $S^{(t)}_n=0$ whenever $D^{(t)}_n=0$, which carries the induction.
+\end{proof}
+
+\begin{theorem}[zero sets]\label{zeros}
+For $l\ge1$ let $L=3^{l-1}$ and, as sets of residues mod $3^l$,
+\[ I^D_l=[L+1,2L-1],\qquad I^G_l=[L,2L-1],\qquad I^T_l=[L+1,2L]. \]
+Then for $t\ge0$, $k\ge1$, $n\ge1$:
+\[ D^{(t)}_n=0\iff\exists l:\ n,n+t\in I^D_l;\qquad G^{(t)}_n=0\iff\exists l:\ n,n+t\in I^G_l;\qquad T^{(k)}_n=0\iff\exists l:\ n,n+k\in I^T_l. \]
+\end{theorem}
+\begin{proof}
+The rule for $T$ follows from that for $G$ and Lemma~\ref{borderall}, since $n-1\in I^G_l\iff n\in I^T_l$. For $D$ and $G$ we use induction on $n$ with Lemmas~\ref{Wall} and~\ref{Gall}; write $\mathcal D(s,q)$, $\mathcal G(s,q)$ for the right-hand sides (false for $q=0$, matching $D_0=G_0=1$), and $XY(x,y)$ for ``$\exists l$: $x\in I^X_l$, $y\in I^Y_l$''. Let $n=3q+\rho$, $t=3s+\tau$, $n+t=3(q+s+\epsilon)+\rho''$ with $\epsilon=[\rho+\tau\ge3]$. For $l\ge2$, $L=3L'$, $q'=q\bmod 3^{l-1}$: $3q'+\rho\ge L+1\iff q'\ge L'+[\rho=0]$, $3q'+\rho\le2L-1\iff q'\le2L'-1$, and $3q'+\rho\le 2L\iff q'\le 2L'-[\rho\ge1]$. Hence
+\[ n\in I^G_l\iff q\in I^G_{l-1};\qquad n\in I^D_l\iff q\in\begin{cases}I^D_{l-1}&\rho=0\\ I^G_{l-1}&\rho\ge1.\end{cases} \]
+For $l=1$: $I^D_1=\emptyset$ and $I^G_1=\{1\}$, so level $1$ contributes only to $G$, and only when $\rho=\rho''=1$, i.e.\ $\tau=0$, $\rho=1$, which is the entry $0$ of Lemma~\ref{Gall}. So the claim for $D^{(t)}_n$ is $AB(q,q+s+\epsilon)$ with $A=D$ if $\rho=0$, else $G$, and $B=D$ if $\rho''=0$, else $G$; for $G^{(t)}_n$ ($(\tau,\rho)\ne(0,1)$) it is $GG(q,q+s+\epsilon)$. Since $I^D=I^G\setminus\{L\}$ and $L+1\in I^D$ for $l\ge2$, one has: $x\in I^D\Rightarrow x,\,x-1\in I^G$; and $x\in I^G\Rightarrow x\in I^D$ or $x+1\in I^D$. Using only these, each case is an equivalence with the disjunction over the factors of the table:
+\begin{itemize}
+\item $D$, $(\tau,\rho)=(0,0)$: $DD(q,q+s)=\mathcal D(s,q)$. $(0,1)$: $GG(q,q+s)\iff\mathcal G(s,q)\vee\mathcal D(s,q)$. $(0,2)$: $GG(q,q+s)\iff\mathcal G(s,q)\vee\mathcal D(s,q+1)$.
+\item $D$, $(1,0)$ and $(2,0)$: $DG(q,q+s)\iff\mathcal D(s,q)\vee\mathcal D(s+1,q)$ (if $q+s\equiv L$, then $q+s+1\in I^D$). $(1,1)$: $GG(q,q+s)\iff\mathcal G(s,q)\vee\mathcal D(s+1,q)$. $(1,2)$ and $(2,1)$: $GD(q,q+s+1)\iff\mathcal D(s,q+1)\vee\mathcal D(s+1,q)$ (if $q\equiv L$, then $q+1\in I^D$). $(2,2)$: $GG(q,q+s+1)\iff\mathcal G(s+1,q)\vee\mathcal D(s,q+1)$.
+\item $G$: $GG(q,q+s+\epsilon)$ equals the $\mathcal G$ factor of the entry, and each $\mathcal D$ factor of the entry implies it.
+\end{itemize}
+\end{proof}
+Theorem~\ref{zeros} was also checked directly for $t,k\le40$, $n<110$, and the recursions for $t,n<400$.
+
+\subsection{The pair of level $m$}
+For $m\ge1$ and $q\ge0$ write $d=D^{(m-1)}_q$, $e=D^{(m-1)}_{q+1}$, $G=G^{(m-1)}_q$, $D'=D^{(m)}_q$, $S'=S^{(m)}_q$, $h_i=h^{(m)}_{q+i}$, $T_i=T^{(m)}_{q+i}$ ($i=0,1$), $\gamma=\gamma^{(m)}_q$, and, when the denominators are not zero, $\sigma_0=\sigma^{(m-1)}_q$, $\sigma_1=\sigma^{(m-1)}_{q+1}$, $\varsigma=\sigma^{(m)}_q$, $\theta_i=h_i/T_i$. Let $\Phi^{(m)}_q=dT_1+c\,eT_0$ and
+\[ P^{(m,\mu)}_q(x)=d\,h_1+c\,e\,h_0+\bigl((x+2\mu-3)d-\tfrac{\mu^2}cS^{(m-1)}_q\bigr)T_1+c\bigl((x+2\mu-3)e-\tfrac{\mu^2}cS^{(m-1)}_{q+1}\bigr)T_0-2\mu G\gamma . \]
+For $m=3$ these are $\Phi^{(3)}_q$ and $P^{(3,\mu)}_q$ of Lemmas~\ref{red7} and~\ref{red8}.
+
+\begin{lemma}[the pair]\label{pairall}
+For all $m\ge1$, $q\ge0$, with $\kappa_\mu=(6\mu-\mu^2)/c$,
+\[ \Phi^{(m)}_q=c^qGD',\qquad S^{(m-1)}_qT_1+c\,S^{(m-1)}_{q+1}T_0=c^qGS',\qquad P^{(m,\mu)}_q(x)=d\,h_1+c\,e\,h_0+c^qG\bigl((x-3)D'+\kappa_\mu S'\bigr). \]
+\end{lemma}
+\begin{proof}
+The first identity is Lemma~\ref{borderall}. For the second, apply $(\ast)$ of the proof of Lemma~\ref{borderall} to the Hankel matrix $C+yU$ in place of $C$ (its shift is $C'+yU$): the $G$ do not change, as $\one$ is a column of the bordered matrices, and $\det(C_r+yU)=D_r+yS_r$; take the coefficient of $y$ (for $q=0$ both sides are $0$). For the third, $G\gamma=c^{q-1}G(cD'-3S')$ by Lemma~\ref{borderall} (also for $q=0$, where $G=\gamma=1$, $D'=1$, $S'=0$); insert this and the first two identities into the definition of $P$.
+\end{proof}
+
+\begin{lemma}[closed form]\label{Fform}
+Let $\Phi^{(m)}_q\ne0$. Then $d,e,G,D'\ne0$, $\sigma_0\ne\sigma_1$,
+\[ d\,T_1(\sigma_1-\sigma_0)=\Phi\,(\sigma_1-\varsigma),\qquad c\,e\,T_0(\sigma_1-\sigma_0)=\Phi\,(\varsigma-\sigma_0), \]
+so $T_i=0$ if and only if $\varsigma=\sigma_i$; and for each $i$ with $T_i\ne0$,
+\[ \frac{P^{(m,\mu)}_q(x)}{\Phi^{(m)}_q}=x-3+\kappa_\mu\varsigma+\theta_i+\frac{c\,(1-\frac3c\varsigma)^2}{\sigma_i-\varsigma}. \]
+\end{lemma}
+\begin{proof}
+$G,D'\ne0$ by Lemma~\ref{pairall}. If $d=0$, then $S^{(m-1)}_q=0$ (Lemma~\ref{Wall}) and \eqref{jacall} gives $G^2=-eS^{(m-1)}_q=0$; so $d\ne0$, and likewise $e\ne0$. Then \eqref{jacall} reads $G^2=de(\sigma_1-\sigma_0)$, so $\sigma_0\ne\sigma_1$. The two displayed equations are the solution of $dT_1+ceT_0=\Phi$, $d\sigma_0T_1+ce\sigma_1T_0=\varsigma\Phi$, the second being Lemma~\ref{pairall}. By Lemma~\ref{pairall}, $P/\Phi=x-3+\kappa_\mu\varsigma+\Omega$ with $\Omega=(dh_1+ceh_0)/\Phi$, and $\gamma=c^qD'(1-\frac3c\varsigma)=\Phi(1-\frac3c\varsigma)/G$ (Lemma~\ref{borderall}). If $T_0\ne0$, \eqref{jacall} gives $h_1=(h_0T_1-\gamma^2)/T_0$, so $\Omega=\theta_0-d\gamma^2/(T_0\Phi)=\theta_0-d\Phi(1-\frac3c\varsigma)^2/(T_0G^2)$, and $G^2=de(\sigma_1-\sigma_0)$ together with $ceT_0(\sigma_1-\sigma_0)=\Phi(\varsigma-\sigma_0)$ turns the last term into $c(1-\frac3c\varsigma)^2/(\sigma_0-\varsigma)$. If $T_1\ne0$, $h_0=(h_1T_0+\gamma^2)/T_1$ and the same computation gives $\Omega=\theta_1+c(1-\frac3c\varsigma)^2/(\sigma_1-\varsigma)$.
+\end{proof}
+
+\begin{lemma}[values of $\sigma$]\label{sigvals}
+Let $t\ge0$, $n\ge1$, $D^{(t)}_n\ne0$, $t=3s+\tau$, $n=3q+\rho$. Then $\sigma^{(t)}_n=1$ if $(\tau,\rho)\in\{(0,1),(0,2),(1,1),(2,2)\}$, and otherwise $\sigma^{(t)}_n=1-1/\kappa$ with $\kappa$ as in Lemma~\ref{Wall}, so $0\le\sigma^{(t)}_n\le\frac34$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{Wall}; there $\kappa$ is $1$ plus a sum of three numbers $\sigma\in[0,1]$, so $1\le\kappa\le4$.
+\end{proof}
+
+\begin{lemma}[the lifted families]\label{residues}
+Let $q\ge1$, $\Phi^{(m)}_q\ne0$ and $\varsigma\ge\max(\sigma_0,\sigma_1)$. Then $m=3^am_0$ and $q=3^aq_0$ with $a\ge0$ and $(m_0\bmod3,\,q_0\bmod3)\in\{(2,2),(0,1),(0,2)\}$; at $(m_0,q_0)$ one has $\varsigma=1$, and $\sigma_i\le\frac34$ for each $i$ with $T^{(m_0)}_{q_0+i}\ne0$. If $a\ge1$, then with $m=3s$, $q=3u$: $\Phi^{(s)}_u\ne0$, $D^{(s)}_u\ne0$, and, writing primes for the quantities of the pair $(s,u)$,
+\[ \varsigma=1-\frac1{1+3\varsigma'},\qquad \sigma_i=1-\frac1{1+\sigma_i'+2\varsigma'},\qquad T^{(m)}_{q+i}=\pm c^{2u}(D^{(s)}_u)^2T^{(s)}_{u+i},\qquad \theta^{(m)}_{q+i}=\theta^{(s)}_{u+i}+\tfrac3c\varsigma' . \]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{Fform}, $d,e,G,D'\ne0$ and $\varsigma\ne\sigma_i$ when $T_i\ne0$. Write $m=3s+\tau$, $q=3u+\rho$ and read $\varsigma=\sigma^{(m)}_q$, $\sigma_0=\sigma^{(m-1)}_q$, $\sigma_1=\sigma^{(m-1)}_{q+1}$ off Lemma~\ref{sigvals}; ``$\kappa$-type'' means $<1$.
+$\tau=1$: for $\rho=0$, $\sigma_1=1$ (entry $(0,1)$) and $\varsigma$ is $\kappa$-type, so $\varsigma<\sigma_1$; for $\rho=2$, $\sigma_0=1$ (entry $(0,2)$) and $\varsigma<\sigma_0$; for $\rho=1$, $\sigma_0=\sigma_1=1$ (entries $(0,1)$, $(0,2)$), contradicting $\sigma_0\ne\sigma_1$.
+$\tau=2$: for $\rho=0$, $\sigma_1=1$ (entry $(1,1)$) $>\varsigma$; for $\rho=1$, $\sigma_0=1$ (entry $(1,1)$) $>\varsigma$; for $\rho=2$, $\varsigma=1$ (entry $(2,2)$) and $\sigma_0,\sigma_1$ are $\kappa$-type (entries $(1,2)$, $(1,0)$): this is the case $(2,2)$.
+$\tau=0$ ($s\ge1$, $m-1=3(s-1)+2$): for $\rho=1$, $\varsigma=1$, $\sigma_0$ is $\kappa$-type (entry $(2,1)$) and $\sigma_1=1$ (entry $(2,2)$); for $\rho=2$, $\varsigma=\sigma_0=1$ and $\sigma_1$ is $\kappa$-type (entry $(2,0)$): these are the cases $(0,1)$ and $(0,2)$, and there the $\sigma_i\ne\varsigma$ are $\le\frac34$, while $\sigma_i=\varsigma$ forces $T_i=0$. For $\rho=0$ Lemma~\ref{Wall} gives $\varsigma=1-1/(1+3\varsigma')$ (entry $(0,0)$), $\sigma_0=1-1/(1+\sigma^{(s-1)}_u+2\varsigma')$ (entry $(2,0)$ with $s-1$) and $\sigma_1=1-1/(1+\sigma^{(s-1)}_{u+1}+2\varsigma')$ (entry $(2,1)$), and $D'=\pm(D^{(s)}_u)^3\kappa$, $G=\pm G^{(s-1)}_u(D^{(s)}_u)^2$ (Lemma~\ref{Gall}, entry $(2,0)$), so $D^{(s)}_u\ne0$ and $\Phi^{(s)}_u=c^uG^{(s-1)}_uD^{(s)}_u\ne0$. As $1+3\varsigma'\ge1+\sigma_i'+2\varsigma'$ if and only if $\varsigma'\ge\sigma_i'$, the hypothesis passes to $(s,u)$ (and $T^{(m)}_{q+i}\ne0$ if and only if $T^{(s)}_{u+i}\ne0$), and we may repeat with $(s,u)$; $u\ge1$ as $q\ge1$. The formulas for $T$ and $\theta$ are Lemma~\ref{triall} at $3u$ and $3u+1$.
+\end{proof}
+
+\begin{proposition}[positivity]\label{posall}
+Let $\Phi^{(m)}_q\ne0$. Suppose $\theta^{(m')}_{n'}>0$ whenever $m'\le m$, $n'\le q+1$ and $T^{(m')}_{n'}\ne0$. Then $P^{(m,\mu)}_q(x)/\Phi^{(m)}_q>0$ for $(\mu,x)=(2,1+\frac12\sigma_0)$, $(2,1+\frac12\sigma_1)$ and $(1,2+\frac12\varsigma)$.
+\end{proposition}
+\begin{proof}
+Here $c=2$, $\kappa_2=4$, $\kappa_1=\frac52$, and $x-3+\kappa_\mu\varsigma$ equals $-2+\frac12\sigma_i+4\varsigma$ resp.\ $-1+3\varsigma$; $0\le\sigma_0,\sigma_1,\varsigma\le1$ (Lemma~\ref{sigvals}; $\sigma^{(\cdot)}_0=0$). Put $v=1-\varsigma$.
+
+\emph{Case 1: $\sigma_i>\varsigma$ for some $i$ with $T_i\ne0$.} Then $0<\sigma_i-\varsigma\le v$ and $2(1-\frac32\varsigma)^2=2(\frac32v-\frac12)^2$, so by Lemma~\ref{Fform}
+\[ \frac P\Phi\ge-2+4\varsigma+\theta_i+\frac{2(\frac32v-\frac12)^2}v=\theta_i+\tfrac12\bigl(v+\tfrac1v\bigr)-1\ge\theta_i>0\quad(\mu=2), \]
+\[ \frac P\Phi\ge-1+3\varsigma+\theta_i+\frac{2(\frac32v-\frac12)^2}v=\theta_i+\tfrac32v+\tfrac1{2v}-1\ge\theta_i+\sqrt3-1>0\quad(\mu=1). \]
+(For $q=0$: $\varsigma=0<\sigma_1=1/w(m)$ and $T_1=1$, so Case~1 applies.)
+
+\emph{Case 2: otherwise.} Then $q\ge1$, and by Lemma~\ref{Fform} $\varsigma>\sigma_i$ for each $i$ with $T_i\ne0$ and $\varsigma=\sigma_i$ for each $i$ with $T_i=0$; so Lemma~\ref{residues} applies. Fix $i$ with $T_i\ne0$ (there is one, as $\Phi\ne0$). Along the chain $(m_0,q_0),(3m_0,3q_0),\dots,(m,q)$ write $p_b=1-\varsigma$, $r_b=1-\sigma_i$ at the $b$-th pair, and $N_b=c(1-\frac3c\varsigma)^2/(\varsigma-\sigma_i)=(3p_b-1)^2/(2(r_b-p_b))$. Lemma~\ref{residues} gives $p_0=0$, $r_0\ge\frac14$, $p_{b+1}=1/(4-3p_b)$, $r_{b+1}=1/(4-r_b-2p_b)$, hence
+\[ 3p_{b+1}-1=(3p_b-1)p_{b+1},\qquad r_{b+1}-p_{b+1}=(r_b-p_b)\,r_{b+1}p_{b+1},\qquad N_{b+1}=N_b\,\frac{p_{b+1}}{r_{b+1}}<N_b, \]
+since $r_b>p_b$ for all $b$. So $N_a\le N_0=1/(2r_0)\le2$. Also $p_b\le\frac13$ (as $p\le\frac13$ implies $1/(4-3p)\le\frac13$), i.e.\ $\varsigma_b\ge\frac23$, and $\theta_i=\theta_i^{(0)}+\frac32\sum_{b<a}\varsigma_b$ with $\theta_i^{(0)}>0$ the value at $(m_0,q_0)$ (Lemma~\ref{residues}). By Lemma~\ref{Fform}, $P/\Phi=x-3+\kappa_\mu\varsigma_a+\theta_i^{(0)}+\frac32\sum_{b<a}\varsigma_b-N_a$. For $a=0$ ($\varsigma_0=1$) this is $\ge2-N_0+\theta^{(0)}_i\ge\theta_i^{(0)}$ for both $\mu$; for $a\ge1$ it is $\ge-2+\frac83+\frac32-2+\theta_i^{(0)}>\theta_i^{(0)}$ ($\mu=2$) and $\ge-1+2+\frac32-2+\theta_i^{(0)}>\theta_i^{(0)}$ ($\mu=1$).
+\end{proof}
+
+\begin{lemma}[$\Phi=0$]\label{phizero}
+If $\Phi^{(m)}_q=0$, then $P^{(m,\mu)}_q(x)=d\,h_1+c\,e\,h_0$ for all $\mu$, $x$. If moreover $d,e,D',T_0\ne0$, then $P^{(m,\mu)}_q(x)=-d\gamma^2/T_0\ne0$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{pairall}, $G=0$ or $D'=0$, and $D'=0$ implies $S'=0$ (Lemma~\ref{Wall}); in both cases the last term in Lemma~\ref{pairall} vanishes. If $d,e,D',T_0\ne0$, then $G=0$, $dT_1=-ceT_0$, and \eqref{jacall} gives $T_0(dh_1+ceh_0)=d(h_0T_1-\gamma^2)+ceh_0T_0=-d\gamma^2$. Finally $\gamma=c^qD'(1-\frac32\varsigma)$, so it remains to see $\varsigma\ne\frac23$. Let $t=m-1=3s+\tau$, $q=3u+\rho$; we have $G^{(t)}_q=0$ and $D^{(t)}_q,D^{(t)}_{q+1},D^{(t+1)}_q\ne0$. By Lemmas~\ref{Wall} and~\ref{Gall} this excludes every $(\tau,\rho)$ except $(0,1)$ and $(2,0)$: in each other case one of $D^{(t)}_q$, $D^{(t)}_{q+1}$, $D^{(t+1)}_q$ contains the factor $(G^{(\cdot)}_u)^2$ that $G^{(t)}_q$ contains [cases $(0,0)$: $D^{(t)}_{q+1}$; $(0,2)$: $D^{(t)}_q$; $(1,0)$: $D^{(t)}_{q+1}$; $(1,1)$: $D^{(t)}_q$; $(1,2)$: $D^{(t+1)}_q$; $(2,1)$: $D^{(t+1)}_q$; $(2,2)$: $D^{(t)}_q$]. For $(0,1)$, $\varsigma=\sigma^{(3s+1)}_{3u+1}=1$. For $(2,0)$, $G^{(t)}_q=\pm G^{(s)}_u(D^{(s+1)}_u)^2$ and $D^{(t)}_q,D^{(t)}_{q+1},D^{(t+1)}_q$ are $\pm(D^{(s)}_u,D^{(s)}_{u+1},D^{(s+1)}_u)$ times nonzero factors, so the same holds for $(s,u)$, and $\varsigma=\sigma^{(3s+3)}_{3u}=f(\sigma^{(s+1)}_u)$ with $f(y)=3y/(1+3y)$. As $f(1)>\frac23$ and $f(y)>\frac23$ for $y>\frac23$, induction gives $\varsigma>\frac23$.
+\end{proof}
+
+\subsection{The theorem}
+\begin{theorem}\label{allkthm}
+Conjecture~\ref{rule} holds for $b=3$ and every $k\ge0$.
+\end{theorem}
+For $l\ge1$, $L=3^{l-1}$, the set $\mathcal G_l$ of Conjecture~\ref{rule} for $b=3$ is $I^H_l=[L+2,2L-1]$ mod $3^l$. For sets $I_l$ write $\mathcal I(a,b')$ for ``$\exists l:\ a,b'\in I_l$''; so $\mathcal{D}\!\mathcal{D}(n,n+t)$, $\mathcal{G}\!\mathcal{G}(n,n+t)$, $\mathcal{T}\!\mathcal{T}(n,n+k)$ are the conditions of Theorem~\ref{zeros} and $\mathcal{H}\!\mathcal{H}(n,n+k)$ that of the conjecture.
+
+\begin{lemma}[bookkeeping]\label{book}
+Let $j,q\ge0$, $k=3j+\tau\ge1$, with $j\ge1$ if $\tau=0$, and $n=3q+\rho\ge1$. Suppose not $\mathcal{H}\!\mathcal{H}(n,n+k)$. Then, writing $\overline{X}$ for ``not $X$'' and $\mathsf{in}(k',n')$ for $\overline{\mathcal{T}\!\mathcal{T}}(n',n'+k')\vee\overline{\mathcal{H}\!\mathcal{H}}(n',n'+k')$:
+\begin{center}\begin{tabular}{c|l}
+$(\tau,\rho)$ & consequence\\ \hline
+$(0,0)$, $q\ge1$ & $\overline{\mathcal{D}\!\mathcal{D}}(q,q+j)$, $\mathsf{in}(j,q)$\\
+$(0,1)$ & $\overline{\mathcal{D}\!\mathcal{D}}(q,q+j)$, $\mathsf{in}(j,q+1)$\\
+$(0,2)$ & $\overline{\mathcal{T}\!\mathcal{T}}(q+1,q+1+j)$, $\overline{\mathcal{G}\!\mathcal{G}}(q,q+j)$\\
+$(1,0)$, $q\ge1$ & $\overline{\mathcal{D}\!\mathcal{D}}(q,q+j)$, $\mathsf{in}(j+1,q)$\\
+$(1,1)$ & $\overline{\mathcal{D}\!\mathcal{D}}(q,q+j)$, $\mathsf{P}(j,q)$\\
+$(1,2)$ & $\overline{\mathcal{D}\!\mathcal{D}}(q+1,q+1+j)$, $\mathsf{P}(j,q)$\\
+$(2,0)$, $q\ge1$ & $\overline{\mathcal{D}\!\mathcal{D}}(q,q+j+1)$, $\overline{\mathcal{D}\!\mathcal{D}}(q,q+j)$, $\mathsf{in}(j+1,q)$\\
+$(2,1)$ & $\overline{\mathcal{D}\!\mathcal{D}}(q,q+j+1)$, $\mathsf{P}(j,q)$\\
+$(2,2)$ & $\overline{\mathcal{D}\!\mathcal{D}}(q,q+j+1)$, $\overline{\mathcal{D}\!\mathcal{D}}(q+1,q+j+1)$, $\mathsf{in}(j+1,q+1)$
+\end{tabular}\end{center}
+where $\mathsf{P}(j,q)$ is the disjunction of: $q=0$; $\overline{\mathcal{G}\!\mathcal{G}}(q,q+j)\wedge\overline{\mathcal{D}\!\mathcal{D}}(q,q+j+1)$; exactly one of $A=\overline{\mathcal{D}\!\mathcal{D}}(q,q+j)\wedge\overline{\mathcal{H}\!\mathcal{H}}(q+1,q+j+2)$ and $B=\overline{\mathcal{D}\!\mathcal{D}}(q+1,q+j+1)\wedge\overline{\mathcal{H}\!\mathcal{H}}(q,q+j+1)$; $A\wedge B\wedge\overline{\mathcal{T}\!\mathcal{T}}(q,q+j+1)\wedge\overline{\mathcal{T}\!\mathcal{T}}(q+1,q+j+2)\wedge\overline{\mathcal{D}\!\mathcal{D}}(q,q+j+1)$.
+\end{lemma}
+\begin{proof}
+Each of the nine statements is a first-order formula in $j$ and $q$ built from addition and from the predicates ``$a\in I_l$ and $b'\in I_l$ for some $l$'', which are recognized by finite automata reading $a$, $b'$ and $3^{l-1}$ in base $3$ (e.g.\ $x\in I^G_l$ if and only if the digit of $x$ at the position of $3^{l-1}$ is $1$; $x\in I^T_l\iff x-1\in I^G_l$; $x\in I^D_l\iff x,x-1\in I^G_l$; $x\in I^H_l\iff x,x-1\in I^D_l$). Such statements are decidable \cite{Walnut}, and Walnut~8.0 proves all nine (file \texttt{book.txt} and the commands \texttt{c00}--\texttt{c22} in the supplement; deleting the last disjunct of $\mathsf P$ makes \texttt{c11} false). The cases without $\mathsf P$ also follow by hand from the digit reduction in the proof of Theorem~\ref{zeros}, with $n\in I^H_l\iff q\in I^D_{l-1}$ ($\rho\le1$), $q\in I^G_{l-1}$ ($\rho=2$), for $l\ge2$, and $I^H_1=\emptyset$; e.g.\ for $(2,0)$ the hypothesis is not $\mathcal{D}\!\mathcal{G}(q,q+j)$, and each of $\mathcal{D}\!\mathcal{D}(q,q+j+1)$, $\mathcal{D}\!\mathcal{D}(q,q+j)$, $\mathcal{H}\!\mathcal{H}(q,q+j+1)$ implies $\mathcal{D}\!\mathcal{G}(q,q+j)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{allkthm}]
+The implication ``if'' is Theorem~\ref{zerohalf}, and $k=0$ is contained in Theorem~\ref{smallk}. For $k\ge1$ we prove by induction on $n\ge1$, for all $k\ge1$ at once:
+(i) $h^{(k)}_n\ne0$ unless $\mathcal{H}\!\mathcal{H}(n,n+k)$; (ii) $\theta^{(k)}_n>0$ whenever $T^{(k)}_n\ne0$.
+For $n=1$, $h^{(k)}_1=s_3(k)$ and $T^{(k)}_1=1$. Let $n\ge2$, $k=3j+\tau$, $n=3q+\rho$; Lemmas~\ref{triall}, \ref{red7all}, \ref{red8all} (with $j\ge0$ in the last two) express $h^{(k)}_n$ and $T^{(k)}_n$ through orders $\le q+1<n$ at the levels $j,j+1\le k$. By (i) at these orders and Theorem~\ref{zerohalf}, a determinant $h^{(k')}_{n'}$ with $n'<n$ is zero exactly when $\mathcal{H}\!\mathcal{H}(n',n'+k')$; $D$, $G$, $T$ are zero exactly as in Theorem~\ref{zeros}.
+Suppose not $\mathcal{H}\!\mathcal{H}(n,n+k)$; Lemma~\ref{book} applies.
+\begin{itemize}
+\item $(0,0)$, $(0,1)$: $h^{(3j)}_n=\pm c^{2u}(D^{(j)}_u)^2\bigl(h^{(j)}_{n_0}+\frac3c\sigma^{(j)}_uT^{(j)}_{n_0}\bigr)$ with $u=q$, $n_0=q$ resp.\ $q+1$, and $T^{(3j)}_n=\pm c^{2u}(D^{(j)}_u)^2T^{(j)}_{n_0}$ with the same sign (Lemma~\ref{tri}(a)). The factor $D^{(j)}_u\ne0$; if $T^{(j)}_{n_0}\ne0$, the bracket is $T^{(j)}_{n_0}(\theta^{(j)}_{n_0}+\frac3c\sigma^{(j)}_u)$ with $\theta^{(j)}_{n_0}>0$ by (ii), so $h^{(3j)}_n\ne0$ and $\theta^{(3j)}_n=\theta^{(j)}_{n_0}+\frac3c\sigma^{(j)}_u>0$; if $T^{(j)}_{n_0}=0$, then $T^{(3j)}_n=0$ and the bracket is $h^{(j)}_{n_0}\ne0$ by $\mathsf{in}$.
+\item $(0,2)$: $h^{(3j)}_n=\pm c^{2q}T^{(j)}_{q+1}(G^{(j)}_q)^2\ne0$ and $T^{(3j)}_n=0$ (Lemma~\ref{tri}(b)).
+\item $(1,0)$, $(2,0)$, $(2,2)$: the same with the brackets $h+\lambda T$ of Lemmas~\ref{red7all}, \ref{red8all}, where $\lambda=2-\frac32\sigma\ge\frac12$ resp.\ $\lambda=1+\frac12(\sigma'-\sigma)\ge\frac12$, and the same prefactors in $h$ and $T$ ($T$ is the coefficient of $y$ when $x\mapsto x+y$).
+\item $(1,1)$, $(1,2)$, $(2,1)$: $h^{(k)}_n=\pm c^{\cdot}D\,P^{(j+1,\mu)}_q(x)$ and $T^{(k)}_n=\pm c^{\cdot}D\,\Phi^{(j+1)}_q$ with the same prefactor and $D\ne0$. If $\Phi^{(j+1)}_q\ne0$, Proposition~\ref{posall} (its hypothesis is (ii) at orders $\le q+1$) gives $\theta^{(k)}_n=P/\Phi>0$. If $\Phi^{(j+1)}_q=0$, then $T^{(k)}_n=0$, $P=d\,h_1+c\,e\,h_0$ (Lemma~\ref{phizero}) with $d=D^{(j)}_q$, $e=D^{(j)}_{q+1}$, $h_i=h^{(j+1)}_{q+i}$, and $\mathsf P(j,q)$ says that exactly one of $dh_1$, $ceh_0$ is nonzero, or that $d,e,h_0,h_1,T_0,T_1,D'\ne0$, where $P=-d\gamma^2/T_0\ne0$ (Lemma~\ref{phizero}).
+\end{itemize}
+In all cases $h^{(k)}_n\ne0$, and (ii) holds at $(k,n)$ because $T^{(k)}_n\ne0$ implies not $\mathcal{T}\!\mathcal{T}(n,n+k)$, hence not $\mathcal{H}\!\mathcal{H}(n,n+k)$, and then one of the cases above computed $\theta^{(k)}_n>0$.
+\end{proof}

@@ -1,0 +1,17 @@
+L 1 distinct factors so far 0 shared 0
+L 2 distinct factors so far 1 shared 0
+L 3 distinct factors so far 4 shared 0
+L 4 distinct factors so far 10 shared 0
+L 5 distinct factors so far 25 shared 0
+L 6 distinct factors so far 52 shared 0
+L 7 distinct factors so far 115 shared 0
+L 8 distinct factors so far 235 shared 0
+L 9 distinct factors so far 487 shared 0
+L 10 distinct factors so far 982 shared 0
+L 11 distinct factors so far 2005 shared 0
+L 12 distinct factors so far 4015 shared 0
+L 13 distinct factors so far 8110 shared 0
+L 14 distinct factors so far 16237 shared 0
+L 15 distinct factors so far 32602 shared 0
+L 16 distinct factors so far 65242 shared 0
+done L=16: distinct factors 65242, factor occurrences 65242, shared 0, const/monic/slope violations 0

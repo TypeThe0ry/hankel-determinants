@@ -1,0 +1,193 @@
+\section{The digit \texorpdfstring{$b-2$}{b-2} in every base}\label{sec:penult}
+
+In this section $b\ge5$ and $a=b-2$. The method of Section~\ref{sec:last} applies, with a circulant matrix that is now quadratic in the cyclic shift and a Toeplitz matrix with three nonzero diagonals and a corner entry. For $b=5$ the result is Theorem~\ref{thm:large}(b); as in Section~\ref{sec:last} the proof below is by hand.
+
+\begin{theorem}\label{thm:penult}
+Let $b\ge5$, $a=b-2$, $n\ge1$ and $m=n-1$. Then $\det H_n=0$ if and only if $m=0$, or $m$ starts with a digit in $\{1,\dots,b-4\}$, or $m$ has a digit in $\{3,\dots,b-4\}$, or the base-$b$ digits of $m$ are a digit $b-3$ followed only by digits $2$ and $b-3$.
+\end{theorem}
+
+For $b=5$ the sets $\{1,\dots,b-4\}$ and $\{3,\dots,b-4\}$ are $\{1\}$ and $\emptyset$, and the last condition says that all digits of $m$ are $2$. For $b\ge7$ the integers without a digit $3$ have density $0$, so $\det H_n=0$ for almost all $n$.
+
+\subsection*{Some polynomials}
+Let $U_n(z)\in\Z[z]$ be given by $U_0=0$, $U_1=1$, $U_{n+1}=U_n-zU_{n-1}$. Let $\alpha,\beta$ be the roots of $t^2-t+z$ in a splitting field over $\mathbb Q(z)$, so that $\alpha+\beta=1$, $\alpha\beta=z$, $\alpha\ne\beta$ and $U_n=(\alpha^n-\beta^n)/(\alpha-\beta)$. Put
+\[
+\begin{gathered}
+F=(1-\alpha^b)(1-\beta^b),\qquad \Lambda=1+zU_{b-1},\qquad Y_1=\sum_{k=1}^{b-1}U_k,\\
+Y_2=\sum_{j=1}^{b-2}(b-1-j)U_j,\qquad Y_3=\sum_{i=1}^{b-2}(i+1)U_i+U_{b-2}+z^{b-2}.
+\end{gathered}
+\]
+By induction $\deg U_n\le(n-1)/2$ for $n\ge1$.
+
+\begin{lemma}\label{lem:Upoly}
+\textup{(a)} $1-U_{n+1}=z\sum_{k=0}^{n-1}U_k$ for $n\ge0$, and $U_{n+1}+z\sum_{j=1}^nz^{n-j}U_j=U_n+z^n$ for $n\ge1$.
+
+\textup{(b)} $F=zF_1$ with $F_1=Y_1+U_{b-1}+z^{b-1}$, a monic polynomial of degree $b-1$ with $F_1(0)=b$.
+
+\textup{(c)} $z^2Y_2=bz+U_{b+2}-1$, $zY_3=F_1-bU_b$, and $U_{b+2}=U_b-2zU_{b-1}+z^2U_{b-2}$.
+
+\textup{(d)} $\deg U_b\le b-3$, $\deg Y_1\le b-4$, $\deg\Lambda\le b-1$; $\deg Y_2\le b-4$, with equality only for $b=5$, where $Y_2=6-z$; $Y_3$ is monic of degree $b-2$. Moreover $Y_1(0)=b-1$, $Y_2(0)=\binom{b-1}2$, $Y_3(0)=\binom b2$.
+\end{lemma}
+
+\begin{proof}
+(a) The first identity holds for $n=0$, and passing from $n$ to $n+1$ adds $U_{n+1}-U_{n+2}=zU_n$ to both sides. For the second let $T_n=\sum_{j=1}^nz^{n-j}U_j$, so $T_n=zT_{n-1}+U_n$. For $n=1$ both sides are $1+z$, and by induction $U_{n+1}+zT_n=U_{n+1}+zU_n+z(U_{n-1}+z^{n-1}-U_n)=U_n+z^n$, since $U_{n+1}+zU_{n-1}=U_n$.
+
+(b) $F=1-(\alpha^b+\beta^b)+z^b$, and $(\alpha-\beta)(\alpha^b+\beta^b)=\alpha^{b+1}-\beta^{b+1}-\alpha\beta(\alpha^{b-1}-\beta^{b-1})$, so $\alpha^b+\beta^b=U_{b+1}-zU_{b-1}$. By (a), $1-U_{b+1}=zY_1$. The degree bound gives the rest.
+
+(c) By (a) with $n=b+1$, $bz+U_{b+2}-1=z\sum_{k=1}^b(1-U_k)=z^2\sum_{k=2}^{b}\sum_{j=1}^{k-2}U_j=z^2Y_2$. Next, $U_k-U_b=\sum_{j=k}^{b-1}(U_j-U_{j+1})=z\sum_{j=k}^{b-1}U_{j-1}$; summing over $1\le k\le b-1$ gives $Y_1-(b-1)U_b=z\sum_{j=1}^{b-1}jU_{j-1}=z\sum_{i=1}^{b-2}(i+1)U_i$. Hence $F_1-bU_b=Y_1-(b-1)U_b+(U_{b-1}-U_b)+z^{b-1}=zY_3$, since $U_{b-1}-U_b=zU_{b-2}$. The last identity is the recursion applied twice.
+
+(d) This follows from $\deg U_n\le(n-1)/2$, $b\ge5$, $U_n(0)=1$ for $n\ge1$, and $Y_2=3U_1+2U_2+U_3=6-z$ for $b=5$.
+\end{proof}
+
+For a polynomial $f$ of degree at most $k$ we write $f^{[k]}(\delta,\tau)=\tau^kf(\delta/\tau)$ for its homogenization of degree $k$; thus $f^{[k]}(1,0)$ is the coefficient of $z^k$ in $f$.
+
+\begin{proposition}\label{prop:penult}
+Let $b\ge5$, $a=b-2$, and write $f=f^{[k]}(\delta,\tau)$ and $f^+=f^{[k]}(\delta^+,\tau^+)$, with $k=b-1$ for $F_1,\Lambda$, $k=b-2$ for $U_b,Y_3$, $k=b-3$ for $Y_1$ and $k=b-4$ for $Y_2$. Up to a sign depending only on $b$ and $\rho$, common to the two entries of each pair,
+\[
+\begin{array}{c|c|c}
+\rho&(A_\rho,B_\rho)&(C_\rho,E_\rho)\\ \hline
+0&F_1\,(\delta,\,b\tau)&(F_1,\,-\Lambda)\\
+1&g\,(U_b,\,-Y_3)&(F_1,\,-\Lambda)\\
+2&g^2\,(\tau^{b-4},\,Y_2)&g\,(Y_1,\,-\tau^{b-3})\\
+3\ (b\ge6)&(0,\,\tau^{b-6}g^3)&(\tau^{b-5}g^2,\,0)\\
+4\le\rho\le b-4&(0,0)&(0,0)\\
+b-3\ (b\ge7)&(0,\,(\tau^+)^{b-6}g^3)&(0,0)\\
+b-2&g^2\,\bigl((\tau^+)^{b-4},\,Y_2^+\bigr)&\bigl((\tau^+)^{b-5}g^2,\,0\bigr)\\
+b-1&g\,(U_b^+,\,-Y_3^+)&g\,\bigl(Y_1^+,\,-(\tau^+)^{b-3}\bigr)
+\end{array}
+\]
+(with the conditions in the first column, every $\rho\in\{0,\dots,b-1\}$ falls under exactly one row; for instance, for $b=5$ the rows are $\rho=0,1,2$ and $\rho=b-2=3$, $\rho=b-1=4$). In particular these are polynomials, and the identities of Theorem~\ref{thm:red} hold for all $q\ge0$.
+\end{proposition}
+
+\begin{proof}
+We use Lemma~\ref{lem:eval} and the notation of Section~\ref{sec:last}: $J$ is a reversal matrix, $J_b$ the $b\times b$ all-ones matrix, $\Sigma$ the cyclic shift of size $b$ and $L$ the lower shift; $\Phi$, $\mathcal T$ and the other letters below are new. As there, the omitted signs are $1/\det P$ resp.\ $1/(\det P)^2$ times determinants of reversal matrices and explicit powers of $-1$, the same for both entries of a pair, and $g=\tau\tau^+\lambda$.
+
+\emph{The pairs $(A_\rho,B_\rho)$.} Now $h(s)=[s\equiv b-2\pmod b]$, $P=P^D=J$, and $(K^DJ)_{rc}=K^D_{r,b-1-c}=h(r-c+b)-h(r-c+b-1)=[c\equiv r+2]-[c\equiv r+1]$, so $K^DJ=\Sigma^2-\Sigma$ and $zP+K^D=\Phi(z)J$ with
+\[
+\Phi(z)=zI+\Sigma^2-\Sigma=(\Sigma-\alpha)(\Sigma-\beta),
+\]
+where now $z$ is the variable of the polynomials above. Since $\Sigma^b=I$, $(\Sigma-\alpha)\sum_{k=0}^{b-1}\alpha^{b-1-k}\Sigma^k=(1-\alpha^b)I$, and with $(\Sigma-\alpha)^{-1}(\Sigma-\beta)^{-1}=\bigl((\Sigma-\alpha)^{-1}-(\Sigma-\beta)^{-1}\bigr)/(\alpha-\beta)$ we get $\Phi(z)^{-1}=\sum_{k=0}^{b-1}\eta_{b-1-k}\Sigma^k$, that is,
+\[
+\Phi(z)^{-1}_{rc}=\eta_{b-1-k}\quad(k\equiv c-r\!\!\pmod b,\ 0\le k<b),\qquad \eta_n=\frac{A\alpha^n-B\beta^n}{(\alpha-\beta)F}=\frac{U_n+z^nU_{b-n}}{F},
+\]
+with $A=1-\beta^b$, $B=1-\alpha^b$, $AB=F$. Also $\det\Phi(z)=\prod_{\zeta^b=1}(\zeta-\alpha)(\zeta-\beta)=(\alpha^b-1)(\beta^b-1)=F$. As $\Phi(z)\one=z\one$, $\tilde\Phi=\Phi+J_b$ has $\det\tilde\Phi=F(z+b)/z$ and $\tilde\Phi^{-1}=\Phi^{-1}-J_b/(z(z+b))$, and $zP+K^D+J_b=\tilde\Phi(z)J$.
+
+For $k\ge0$ let $N_k=[\eta_{i+j}]_{0\le i,j<k}$ (for $2k-2\le b$), $\nu_k=\det N_k$ and $\tilde\nu_k=\det\bigl(N_k-\frac1{z(z+b)}\one\one^T\bigr)$, with $\nu_0=\tilde\nu_0=1$. We claim
+\[
+\nu_1=\frac{U_b}F,\quad \nu_2=-\frac1F,\quad \nu_k=0\ (k\ge3),\qquad \tilde\nu_1=\frac{U_b}F-\frac1{z(z+b)},\quad \tilde\nu_2=-\frac{z(z+b)+U_{b+2}-1}{z(z+b)F},\quad \tilde\nu_3=\frac z{(z+b)F},\quad\tilde\nu_k=0\ (k\ge4).
+\]
+Indeed, $N_k=G\,\mathrm{diag}(A,-B)\,G^T/((\alpha-\beta)F)$, where $G$ has the columns $(\alpha^i)_{i<k}$ and $(\beta^i)_{i<k}$; so $N_k$ has rank at most $2$ and $N_k-c\one\one^T$ rank at most $3$. For every square $N$, $\det(N-c\one\one^T)=\det N-c\,\one^T\adj(N)\one$. For $k=1$ use $\eta_0=U_b/F$. For $k=2$, $\det G=\beta-\alpha$ gives $\nu_2=-AB/F^2=-1/F$, and $\one^T\adj(N_2)\one=\eta_0+\eta_2-2\eta_1=(U_b+1+z^2U_{b-2}-2-2zU_{b-1})/F=(U_{b+2}-1)/F$ by Lemma~\ref{lem:Upoly}(c). For $k=3$, by the Cauchy--Binet formula for the $2\times2$ minors, $\adj(N_3)=-AB\,(\alpha-\beta)^{-2}F^{-2}\,(G_1\times G_2)(G_1\times G_2)^T$, with $G_1\times G_2$ the cross product of the columns of $G$; and $\one^T(G_1\times G_2)$ is the Vandermonde determinant of $1,\alpha,\beta$, equal to $(\alpha-1)(\beta-1)(\beta-\alpha)$ with $(\alpha-1)(\beta-1)=z$. So $\one^T\adj(N_3)\one=-z^2/F$, which gives $\tilde\nu_3$.
+
+If $2\rho\le b$, we use the second formula of Lemma~\ref{lem:eval} with $S=\{0,\dots,\rho-1\}$. Here $J_{SS}=0$ as $i+j\le2\rho-2<b-1$, and the entry of $P(xP+K^D)^{-1}P=\Phi(x)^{-1}J$ at $(i,j)\in S\times S$ is $\Phi(x)^{-1}_{i,b-1-j}=\eta_{i+j}(x)$, since $0\le b-1-j-i\le b-1$. The same holds with tildes. Hence
+\[
+A_\rho=\pm(\tau^+)^\rho\tau^{b-\rho}\lambda^\rho F(x)\nu_\rho(x),\qquad A_\rho+B_\rho=\pm(\tau^+)^\rho\tau^{b-\rho}\lambda^\rho F(x)\tfrac{x+b}x\tilde\nu_\rho(x).
+\]
+If $2\rho>b$, let $t=b-\rho$ and use the first formula with $T=\{\rho,\dots,b-1\}$. Here $(P^{-1})_{TT}=J_{TT}=0$ as $i+j\ge2\rho>b-1$, and the entry of $(yP+K^D)^{-1}=J\Phi(y)^{-1}$ at $(i,j)\in T\times T$ is $\Phi(y)^{-1}_{b-1-i,j}=\eta_{i'+j'}(y)$ with $i'=b-1-i$, $j'=b-1-j\in\{0,\dots,t-1\}$, since $0\le(b-1)-i'-j'\le b-1$. Reversing the order of rows and columns,
+\[
+A_\rho=\pm(\tau^+)^{\rho}\tau^{t}(-\lambda)^tF(y)\nu_t(y),\qquad A_\rho+B_\rho=\pm(\tau^+)^{\rho}\tau^{t}(-\lambda)^tF(y)\tfrac{y+b}y\tilde\nu_t(y).
+\]
+Now insert the values of $\nu_k,\tilde\nu_k$, using $F=xF_1(x)$, Lemma~\ref{lem:Upoly}(c) and $\tau^\ell x^i=\tau^{\ell-i}\delta^i$. For $\rho=0$: $A_0=\tau^bxF_1(x)=\delta F_1^{[b-1]}$ and $B_0=\tau^bF(x)\,b/x=b\tau F_1^{[b-1]}$. For $\rho=1$: $A_1=\tau^+\tau^{b-1}\lambda U_b(x)=gU_b^{[b-2]}$, and $B_1=\tau^{b-2}g\bigl((x+b)U_b/x-F/x^2-U_b\bigr)=\tau^{b-2}g(bxU_b-F)/x^2=-gY_3^{[b-2]}$. For $\rho=2$: $A_2=-\tau^{b-4}g^2$ and $B_2=-\tau^{b-4}g^2\bigl((x+b)x+U_{b+2}-1-x^2\bigr)/x^2=-g^2Y_2^{[b-4]}$. For $\rho=3\le b/2$: $A_3=0$ and $B_3=\tau^{b-6}g^3\cdot F\frac{x+b}x\cdot\frac x{(x+b)F}=\tau^{b-6}g^3$. For $4\le\rho\le b/2$ both vanish. For $2\rho>b$: $t\ge4$ gives $(0,0)$; $t=3$ (that is, $\rho=b-3$ and $b\ge7$) gives $A=0$, $B=\pm(\tau^+)^{b-3}\tau^3\lambda^3=\pm(\tau^+)^{b-6}g^3$; $t=2$ ($\rho=b-2$) and $t=1$ ($\rho=b-1$) give the rows $\rho=2$ and $\rho=1$ with $(x,\tau,\tau^+)$ replaced by $(y,\tau^+,\tau)$, which are the stated rows.
+
+\emph{The pairs $(C_\rho,E_\rho)$.} Here $m=b-1$, the classes $r=1,\dots,b-1$ are indexed by $i=r-1$, $T=\{s,\dots,m-1\}$ with $s=\max(\rho,1)-1$, and $S=\{0,\dots,s-1\}$. From Proposition~\ref{prop:H}, $P^Z_{ij}=[i+j=m-1]-[i+j=m]$, and, since $h(i+j+2)=1$ exactly for $i+j\in\{m-3,2m-2\}$,
+\[
+K^Z_{ij}=[i+j=m-3]-2[i+j=m-2]+[i+j=m-1]+[i+j=2m-2],\qquad \omega=e_{m-2}-e_{m-1}.
+\]
+So $P^Z=(I-L)J$, $K^ZJ=I-2L^T+(L^T)^2+e_{m-1}e_0^T$, and
+\[
+zP^Z+K^Z=\mathcal T(z)J,\quad \mathcal T(z)=z(I-L)+(I-L^T)^2+e_{m-1}e_0^T,\qquad zP^Z+K^Z+\omega\omega^T=\mathcal T'(z)J,\quad \mathcal T'=\mathcal T+\omega(e_1-e_0)^T,
+\]
+because $J\omega=e_1-e_0$. For $1\le k\le m-1$ let $\mu_k$ be the minor of $\mathcal T$ with rows $0,\dots,m-1-k$ and columns $k,\dots,m-1$, and $\mu_k'$ the same minor of $\mathcal T'$. We claim
+\[
+\det\mathcal T=F_1,\quad \det\mathcal T'=F_1-\Lambda,\quad (-1)^{m-1}\mu_1=Y_1,\quad (-1)^{m-1}\mu_1'=Y_1-1,\quad \mu_2=\mu_2'=1,\quad \mu_k=\mu_k'=0\ (k\ge3).
+\]
+The entry $\mathcal T_{ic}$ vanishes for $c>i+2$ except at $(m-1,0)$, and $\mathcal T_{i,i+2}=1$. In the minor $\mu_k$ (column $0$ excluded) the entry in row $i$ and column $k+j$ therefore vanishes for $j>i+2-k$: for $k\ge3$ the minor is strictly lower triangular, and for $k=2$ lower triangular with unit diagonal. $\mathcal T'$ differs from $\mathcal T$ only in the rows $m-2,m-1$, which $\mu_k$ does not use for $k\ge2$. On the rows and columns of $\mu_1$ the only difference is $+1$ at $(m-2,1)$, the bottom left corner of this minor, whose complementary minor is $\mu_2=1$; hence $\mu_1'=\mu_1+(-1)^{m}$.
+
+For the remaining claims we use $\mathcal T=(I-L^T)\hat{\mathcal W}$, $\hat{\mathcal W}=\mathcal W+\one v^T$, with $\mathcal W=I-L^T-zL$ and $v=e_0+ze_{m-1}$; this follows from $L^TL=I-e_{m-1}e_{m-1}^T$ and $(I-L^T)\one=e_{m-1}$. The tridiagonal Toeplitz matrix $\mathcal W$ has leading (and trailing) $k\times k$ minors $U_{k+1}$, by the recursion, and the usual cofactor expansion of a tridiagonal matrix gives
+\[
+\adj(\mathcal W)_{rc}=U_{r+1}U_{m-c}\ (r\le c),\qquad \adj(\mathcal W)_{rc}=z^{r-c}U_{c+1}U_{m-r}\ (r>c)
+\]
+(deleting row $c$ and column $r$ leaves a block triangular matrix whose middle block is triangular with diagonal entries $-1$, resp.\ $-z$). Write $\mathsf a=\adj(\mathcal W)$, $\det\mathcal W=U_{m+1}=U_b$. Then $(\mathsf a\one)_0=\sum_{k=1}^mU_k=Y_1$, $(\mathsf a\one)_1=\sum_{k=1}^{m-1}U_k+zU_{m-1}=Y_1-U_{b-1}+zU_{b-2}$, and $(\mathsf a\one)_{m-1}=\sum_{j=1}^mz^{m-j}U_j$. By the matrix determinant lemma and Lemma~\ref{lem:Upoly}(a),
+\[
+\det\mathcal T=\det\hat{\mathcal W}=U_b+v^T\mathsf a\one=Y_1+U_{m+1}+z\sum_{j=1}^mz^{m-j}U_j=Y_1+U_{b-1}+z^{b-1}=F_1 .
+\]
+Next, $\adj(\mathcal T)=\adj(\hat{\mathcal W})(I-L^T)^{-1}$, and $(I-L^T)^{-1}$ has the entries $[i\le j]$; so $(-1)^{m-1}\mu_1=\adj(\mathcal T)_{0,m-1}=(\adj(\hat{\mathcal W})\one)_0$. From $\hat{\mathcal W}\,\mathsf a\one=(U_b+v^T\mathsf a\one)\one=\det\hat{\mathcal W}\cdot\one$ we get $\adj(\hat{\mathcal W})\one=\mathsf a\one$, hence $(-1)^{m-1}\mu_1=Y_1$. Finally $\det\mathcal T'=\det\mathcal T+(e_1-e_0)^T\adj(\mathcal T)\omega$, and $(I-L^T)^{-1}\omega=-e_{m-1}$, so $\det\mathcal T'-\det\mathcal T=\adj(\hat{\mathcal W})_{0,m-1}-\adj(\hat{\mathcal W})_{1,m-1}$. By the Sherman--Morrison formula, $U_b\adj(\hat{\mathcal W})=\det\hat{\mathcal W}\cdot\mathsf a-\mathsf a\one v^T\mathsf a$. The column $m-1$ of $\mathsf a$ is $(U_{r+1})_r$, and $v^T\mathsf ae_{m-1}=U_1+zU_m=\Lambda$; so
+\[
+U_b\bigl(\adj(\hat{\mathcal W})_{0,m-1}-\adj(\hat{\mathcal W})_{1,m-1}\bigr)=F_1(U_1-U_2)-\Lambda\bigl(U_{b-1}-zU_{b-2}\bigr)=-\Lambda U_b .
+\]
+This proves the claims. Note that $(P^Z)^{-1}=J(I-L)^{-1}$ has the entries $[i+j\le m-1]$.
+
+If $s=0$ ($\rho\in\{0,1\}$), $S=\emptyset$, and the second formula gives $C_\rho=\pm\tau^{b-1}\det\mathcal T(x)=\pm F_1^{[b-1]}$ and $C_\rho+E_\rho=\pm\tau^{b-1}(F_1-\Lambda)(x)$, so $E_\rho=\mp\Lambda^{[b-1]}$.
+
+If $1\le s$ and $2s\le m$, use the second formula. $P^Z_{SS}=0$ as $i+j\le2s-2<m-1$. Let $\mathcal N=(I-L)^{-1}\mathcal T(x)(I-L)^{-1}$, so $\det\mathcal N=\det\mathcal T(x)$ and $P^Z(xP^Z+K^Z)^{-1}P^Z=\mathcal N^{-1}J$, whose entry $(i,j)$ is $(\mathcal N^{-1})_{i,m-1-j}$. By Jacobi's identity, the determinant of the block of $\mathcal N^{-1}$ with rows $\{0,\dots,s-1\}$ and columns $\{m-s,\dots,m-1\}$ is $\pm\det\mathcal N'/\det\mathcal N$, where $\mathcal N'$ is the block of $\mathcal N$ with rows $\{0,\dots,m-s-1\}$ and columns $\{s,\dots,m-1\}$. Since $(I-L)^{-1}$ is lower triangular with unit diagonal, $\mathcal N'=X\mathcal T(x)_{\{0..m-s-1\},\{s..m-1\}}Y$ with $X$, $Y$ the corresponding diagonal blocks of $(I-L)^{-1}$, so $\det\mathcal N'=\mu_s(x)$. Hence $C_\rho=\pm(\tau^+)^s\tau^{m-s}\lambda^s\mu_s(x)$, and the same with primes.
+
+If $2s>m$, let $t=m-s$ and use the first formula. $(P^Z)^{-1}_{TT}=0$ as $i+j\ge2s>m-1$, and the entry of $(yP^Z+K^Z)^{-1}=J\mathcal T(y)^{-1}$ at $(i,j)\in T\times T$ is $\mathcal T(y)^{-1}_{m-1-i,j}$. By Jacobi's identity the block of $\mathcal T(y)^{-1}$ with rows $\{0,\dots,t-1\}$ and columns $\{s,\dots,m-1\}$ has determinant $\pm\mu_t(y)/\det\mathcal T(y)$. Hence $C_\rho=\pm(\tau^+)^{s}\tau^{t}\lambda^t\mu_t(y)$, and the same with primes.
+
+Now insert the values of $\mu_k,\mu_k'$. $s=1$ ($\rho=2$, and $2\le m$): $C_2=\pm\tau^+\tau^{b-2}\lambda Y_1(x)=\pm gY_1^{[b-3]}$ and $C_2+E_2=\pm\tau^{b-3}g(Y_1-1)$, so $E_2=\mp\tau^{b-3}g$. $s=2\le m/2$ ($\rho=3$): $C_3=\pm(\tau^+)^2\tau^{b-3}\lambda^2=\pm\tau^{b-5}g^2$, $E_3=0$. $3\le s\le m/2$: $C=E=0$. For $2s>m$: $t\ge3$ gives $C=E=0$ (this covers $\rho=b-3$ for $b\ge7$); $t=2$ ($\rho=b-2$, $b\ge6$) gives $C=\pm(\tau^+)^{b-3}\tau^2\lambda^2=\pm(\tau^+)^{b-5}g^2$ and $E=0$; $t=1$ ($\rho=b-1$) gives $C=\pm(\tau^+)^{b-2}\tau\lambda Y_1(y)=\pm gY_1^{[b-3]}(\delta^+,\tau^+)$ and $E=\mp(\tau^+)^{b-3}g$. For $b=5$ and $\rho=3=b-2$ we have $s=2=m/2$, and the formula for $\rho=3$ gives $C=\pm g^2$, $E=0$, as stated.
+
+As in the proof of Proposition~\ref{prop:last}, the identities of Lemma~\ref{lem:eval} hold in $\mathbb Q(\delta,\tau,\delta^+,\tau^+)$, so the table gives the $A_\rho,B_\rho,C_\rho,E_\rho$ of Theorem~\ref{thm:red}, and since they are polynomials, the identities hold for all $q$.
+\end{proof}
+
+Write again $\pi_q=(\delta_q,\tau_q)$, $g_q=\delta_{q+1}\tau_q-\delta_q\tau_{q+1}$ and $x_q=\delta_q/\tau_q$. Since $c(0)=c(1)=c(2)=0$, $\pi_0=(1,0)$, $\pi_1=(0,1)$ and $g_0=-1$. Let
+\[
+u=\frac3{b(b-1)},\qquad v=\frac3{(b-1)(b-2)},\qquad \mathcal X=[-u,v],\qquad \psi(z)=\frac1{Y_2(z)},\qquad \varphi(z)=-\frac{U_b(z)}{Y_3(z)}.
+\]
+
+\begin{lemma}\label{lem:penultX}
+Let $b\ge5$ and $z\in\mathcal X$. Then $U_n(z)>0$ for $n\ge1$, $Y_1(z)$, $F_1(z)$, $\Lambda(z)$, $Y_3(z)>0$, $\psi(z)\in(0,v]$, $\varphi(z)\in[-u,0)$, and $\varphi(z)\ne z/b$. For $b=5$, $\psi$ is injective.
+\end{lemma}
+
+\begin{proof}
+Note $v\le\frac14$ and $u\le\frac3{20}$. For $0\le z\le\frac14$, $\alpha,\beta$ are real and in $[0,1]$, and $U_n=\sum_{k=0}^{n-1}\alpha^k\beta^{n-1-k}>0$; then $U_{n+1}\le U_n$, so $U_n\le1$, and by Lemma~\ref{lem:Upoly}(a) $U_j\ge1-(j-2)z$ for $j\ge2$. For $z=-r<0$, $U_{n+1}=U_n+rU_{n-1}$, so $1=U_1\le U_2\le\cdots$, $U_{n+1}\le(1+r)U_n$, and $U_b-U_i=r\sum_{k=i}^{b-1}U_{k-1}\le r(b-i)U_b$. Hence $Y_1\ge U_1=1$, $F_1\ge1-|z|^{b-1}>0$, and $\Lambda>0$: for $z<0$, $rU_{b-1}\le r(1+r)^{b-2}\le re^{r(b-2)}\le0.15\,e^{0.45}<1$ as $r(b-2)\le3(b-2)/(b(b-1))\le\frac9{20}$.
+
+$\psi$: for $z\ge0$, $Y_2\ge\sum_{j=1}^{b-2}(b-1-j)\bigl(1-(j-2)^+z\bigr)=\binom{b-1}2-z\binom{b-2}3\ge\frac{(b-1)(b-2)}2-\frac{(b-3)(b-4)}{2(b-1)}\ge\frac{(b-1)(b-2)}3=\frac1v$, the last since $(b-1)^2(b-2)\ge3(b-3)(b-4)$. For $z<0$, $Y_2\ge\binom{b-1}2>1/v$. For $b=5$, $Y_2=6-z$.
+
+$\varphi$: for $z\ge0$, $U_b\le1$ and, as $\sum_{i=1}^{b-2}(i+1)=\binom b2-1$ and $\sum_{i=3}^{b-2}(i+1)(i-2)+(b-4)=b(b-2)(b-4)/3$,
+\[
+Y_3\ge\tbinom b2-z\,\frac{b(b-2)(b-4)}3\ge\frac{b(b-1)}2-\frac{b(b-4)}{b-1}\ge\frac{b(b-1)}3=\frac1u,
+\]
+the last since $(b-1)^2\ge6(b-4)$. So $0<U_b/Y_3\le u$. For $z=-r<0$ and $b\ge7$, the bound $U_i\ge U_b(1-r(b-i))$ and $\sum_{i=1}^{b-2}(i+1)(b-i)=\binom{b+2}3-2b$ give
+\[
+Y_3\ge U_b\Bigl(\binom b2-r\Bigl(\binom{b+2}3-2b+2\Bigr)\Bigr)-r^{b-2}\ge U_b\Bigl(\frac{b(b-1)}2-\frac{(b+1)(b+2)}{2(b-1)}\Bigr)-r^{b-2}\ge U_b\,\frac{b(b-1)}3,
+\]
+because $U_b\ge1$ and $b(b-1)^2-3(b+1)(b+2)\ge36>6(b-1)r^{b-2}$ for $b\ge7$ (the left side is increasing in $b\ge5$). For $b=5,6$ directly: $\varphi(-r)=-\frac{1+3r+r^2}{10+5r-r^3}$ resp.\ $-\frac{1+4r+3r^2}{15+16r+r^4}$, of absolute value at most $\frac{1.4725}{10}<\frac3{20}$ resp.\ $\frac{1.43}{15}<\frac1{10}$. In all cases $Y_3>0$ and $\varphi(z)\in[-u,0)$.
+
+Finally $bU_b+zY_3=F_1>0$ by Lemma~\ref{lem:Upoly}(c), so $\varphi(z)\ne z/b$.
+\end{proof}
+
+Call $q\ge1$ \emph{high} if it starts with a digit in $\{b-3,b-2,b-1\}$.
+
+\begin{lemma}\label{lem:penultD}
+Let $b\ge5$, $a=b-2$. For $q\ge1$, if $\pi_q\ne0$ then $\tau_q\ne0$ and $x_q\in\mathcal X$. The set $\mathcal Z$ of $q\ge1$ with $\pi_q=0$ consists of the $q$ starting with $1$ that are not powers of $b$, the $q$ starting with a digit in $\{2,\dots,b-4\}$, and the high $q$ that have a digit in $\{4,\dots,b-4\}$ or, if $b\ge7$, a digit $3$ followed (not necessarily immediately) by a nonzero digit. The set $\mathcal G$ of $q\ge0$ with $g_q=0$ consists of the $q\ge1$ that start with a digit in $\{1,\dots,b-4\}$ and the high $q$ that have a digit in $\{3,\dots,b-4\}$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:penultX}, for $\tau\ne0$ and $x=\delta/\tau\in\mathcal X$ the factors $F_1$, $\Lambda$, $U_b$, $Y_1$, $Y_2$, $Y_3$ (homogenized) of Proposition~\ref{prop:penult} are nonzero. By strong induction on $q$, Proposition~\ref{prop:penult} gives the following rules, together with the first claim (if $g_p\ne0$ then $\pi_p,\pi_{p+1}\ne0$, so $\tau_{p+1}\ne0$, and $\tau_p\ne0$ unless $p=0$):
+\begin{itemize}
+\item $\pi_{bp}=0$ iff $\pi_p=0$ ($p\ge1$), and otherwise $x_{bp}=x_p/b$;
+\item for $1\le\rho\le b-1$ and $p\ge1$: $\pi_{bp+\rho}=0$ iff $4\le\rho\le b-4$ or $g_p=0$; if not, $x_{bp+1}=\varphi(x_p)$, $x_{bp+2}=\psi(x_p)$, $x_{bp+3}=0$ if $b\ge6$, $x_{bp+b-3}=0$ if $b\ge7$, $x_{bp+b-2}=\psi(x_{p+1})$, $x_{bp+b-1}=\varphi(x_{p+1})$.
+\end{itemize}
+For $q\le b$ we evaluate the table at $(\delta,\tau,\delta^+,\tau^+)=(1,0,0,1)$, where $g=-1$ and $f^{[k]}(1,0)$ is the coefficient of $z^k$, using Lemma~\ref{lem:Upoly}(d): $\pi_1=\pm(0,1)$; $\pi_2=0$ for $b\ge6$ and $\pi_2=\pm(0,1)$ for $b=5$; $\pi_3=\pm(0,1)$ for $b=6$ and $\pi_3=0$ for $b\ge7$; $\pi_\rho=0$ for $4\le\rho\le b-4$; $\pi_{b-3}=\pm(0,1)$ for $b\ge7$; $\pi_{b-2}=\pm(1,Y_2(0))$; $\pi_{b-1}=\pm(U_b(0),-Y_3(0))$; and $\pi_b=\pm F_1(0)(0,b)$. So for $1\le q\le b$, $\pi_q=0$ iff $2\le q\le b-4$; otherwise $\tau_q\ne0$, and $x_q=0$ for $q\in\{1,b-3,b\}$, $x_{b-2}=\psi(0)>0$, $x_{b-1}=\varphi(0)<0$.
+
+Next, $g_q$. If $\pi_q,\pi_{q+1}\ne0$ and $q\ge1$, then $g_q=\tau_q\tau_{q+1}(x_{q+1}-x_q)$. For $1\le q\le b-1$ this gives $g_q=0$ iff $1\le q\le b-4$ (for $q=1$: $\pi_2=0$, or $x_1=x_2=0$ if $b=5$; for $q\in\{b-3,b-2,b-1\}$ the values $0,\psi(0),\varphi(0),0$ are consecutive and adjacent ones differ). Let $q=bp+\sigma\ge b$ with $\pi_q,\pi_{q+1}\ne0$; then $p\ge1$, $g_p\ne0$ if $\sigma\ge1$, and $x_q$, $x_{q+1}$ are given by the rules above (with $x_{b(p+1)}=x_{p+1}/b$ if $\sigma=b-1$). For $\sigma=0$ and $\sigma=b-1$ the two values are $w/b$ and $\varphi(w)$ for one $w\in\mathcal X$, which differ by Lemma~\ref{lem:penultX}. For $\sigma=1$ and $\sigma=b-2$ one value is a value of $\varphi$ and the other a value of $\psi$; they have opposite signs. For $\sigma=2$: if $b\ge6$ the values are $\psi(x_p)>0$ and $0$; if $b=5$ they are $\psi(x_p)$ and $\psi(x_{p+1})$, which differ as $\psi$ is injective and $x_p\ne x_{p+1}$ (because $g_p\ne0$). For $3\le\sigma\le b-3$ we have $b\ge6$, and $\pi_q,\pi_{q+1}\ne0$ forces $\sigma,\sigma+1\notin\{4,\dots,b-4\}$; so either $b=6$, $\sigma=3$, with values $0$ and $\psi(x_{p+1})>0$; or $b\ge7$, $\sigma=b-3$, with values $0$ and $\psi(x_{p+1})$; or $b=7$, $\sigma=3$, where both values are $0$. Hence for $q\ge b$: $g_q=0$ iff $\pi_q=0$ or $\pi_{q+1}=0$ or ($b=7$ and $q\equiv3\pmod7$).
+
+These rules and initial values determine $\mathcal Z$ and $\mathcal G$ by induction. Let $\mathcal Z'$, $\mathcal G'$ be the sets described in the lemma. They have the same initial values: $\mathcal Z'\cap[1,b]=[2,b-4]$ and $\mathcal G'\cap[0,b-1]=[1,b-4]$. For $p\ge1$, $bp\in\mathcal Z'$ iff $p\in\mathcal Z'$ (a final $0$ changes nothing, and $bp$ is a power of $b$ iff $p$ is). For $p\ge1$ and $\rho\ge1$, $q=bp+\rho$ starts with the same digit as $p$ and is not a power of $b$. If $p$ starts with a digit in $\{1,\dots,b-4\}$, then $q\in\mathcal Z'$ and $p\in\mathcal G'$. If $p$ is high, then $q\in\mathcal Z'$ iff $\rho\in\{4,\dots,b-4\}$, or $p$ has a digit in $\{4,\dots,b-4\}$, or ($b\ge7$ and) $p$ has a digit $3$ (which is followed by $\rho\ne0$); that is, iff $\rho\in\{4,\dots,b-4\}$ or $p\in\mathcal G'$. Finally let $q\ge b$. If $q$ starts with a digit in $\{2,\dots,b-4\}$, then $q\in\mathcal G'\cap\mathcal Z'$. If $q$ starts with $1$, then $q\in\mathcal G'$, and $q\in\mathcal Z'$ or, if $q$ is a power of $b$, $q+1\in\mathcal Z'$. Let $q$ be high. If $q$ has a digit in $\{4,\dots,b-4\}$, or a digit $3$ followed by a nonzero digit ($b\ge7$), then $q\in\mathcal G'\cap\mathcal Z'$. If $b\ge7$ and $q$ has a digit $3$ but none of these, then $q$ ends in $30\cdots0$: with at least one $0$, $q+1$ ends in $30\cdots01$ and lies in $\mathcal Z'$; with none, $q\equiv3\pmod b$, and either $b=7$ or $q+1$ ends in $4\in\{4,\dots,b-4\}$ and lies in $\mathcal Z'$. If $q$ has no digit in $\{3,\dots,b-4\}$, then $q\notin\mathcal G'$, $q\notin\mathcal Z'$, $q\not\equiv3\pmod b$ if $b=7$, and $q+1$ is a power of $b$ or arises from $q$ by replacing a final block $d(b-1)\cdots(b-1)$, $d\ne b-1$, by $(d+1)0\cdots0$, where $d\in\{0,1,2,b-3,b-2\}$; so $q+1$ is high or a power of $b$, has no digit in $\{4,\dots,b-4\}$, and its only possible digit $3$ is followed only by zeros, whence $q+1\notin\mathcal Z'$. (For $b\in\{5,6\}$ no high $q$ lies in $\mathcal Z'$ or $\mathcal G'$, and $q+1$ is again high or a power of $b$.) Thus for $q\ge b$: $q\in\mathcal G'$ iff $q\in\mathcal Z'$ or $q+1\in\mathcal Z'$ or ($b=7$ and $q\equiv3\pmod7$). So $\mathcal Z'$, $\mathcal G'$ satisfy the same rules as $\mathcal Z$, $\mathcal G$, and $\mathcal Z=\mathcal Z'$, $\mathcal G=\mathcal G'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:penult}]
+We use the types Z, O, P as before; $n=1$ has type O. Let $n=bq+\rho\ge2$, so that $(\det H_n,\mathcal S_n)=\pm(C_\rho\det H_{n_0}-E_\rho\mathcal S_{n_0},\,C_\rho\mathcal S_{n_0})$. If $C_\rho=0$ then also $E_\rho=0$: for $\rho\in\{0,1\}$, $C=0$ forces $\pi_q=0$ (Lemma~\ref{lem:penultD}, as $q\ge1$ and $F_1>0$ on $\mathcal X$), for $\rho\in\{2,b-1\}$ it forces $g_q=0$ or $\tau=0$ for the relevant pair (as $Y_1>0$ on $\mathcal X$, and $Y_1^{[b-3]}(1,0)=0$), and in the other rows $E=0$. So if $C=0$ or $n_0$ has type Z, $n$ has type Z. If $C\ne0$ and $E=0$, $n$ has the type of $n_0$. If $C\ne0$ and $E\ne0$ (only for $\rho\in\{0,1,2,b-1\}$), the increment $-E/C$ is $x\Lambda(x)/F(x)=\Lambda(x)/F_1(x)$ with $x=x_q$, $1/Y_1(x_q)$, resp.\ $1/Y_1(x_{q+1})$, which is positive by Lemma~\ref{lem:penultX}; so $n$ has type P.
+
+Pass to $m=n-1=bm'+e$: $\rho=e+1$, $q=m'$ for $e\le b-2$, and $\rho=0$, $q=m'+1$ for $e=b-1$. The type of $m$ (meaning that of $n$) is Z if $m'$ has type Z, and otherwise is determined as follows, by Proposition~\ref{prop:penult} and Lemma~\ref{lem:penultD} (recall $\tau_0=0$, $g_0\ne0$, and that $g_{m'}\ne0$ implies $\tau_{m'+1}\ne0$, and also $\tau_{m'}\ne0$ if $m'\ge1$):
+\begin{itemize}
+\item $e=b-1$ or $e=0$: Z if $\pi_{m'+1}=0$, resp.\ $\pi_{m'}=0$; otherwise P.
+\item $e=1$: Z if $m'=0$ or $g_{m'}=0$; otherwise P.
+\item $e=2$, $b\ge6$: Z if $m'=0$ or $g_{m'}=0$; otherwise the type of $m'$.
+\item $3\le e\le b-4$: Z.
+\item $e=b-3$: Z if $g_{m'}=0$; otherwise the type of $m'$.
+\item $e=b-2$: Z if $g_{m'}=0$; otherwise P.
+\end{itemize}
+Starting from type O for $m=0$: if $m$ starts with a digit in $\{1,\dots,b-4\}$ or has a digit in $\{3,\dots,b-4\}$, then $m$ has type Z. Otherwise $m$ starts with $b-3$, $b-2$ or $b-1$ and has all digits in $\{0,1,2,b-3,b-2,b-1\}$, and so has every prefix $m'\ge1$; by Lemma~\ref{lem:penultD}, $g_{m'}\ne0$, hence $\pi_{m'}\ne0$ and $\pi_{m'+1}\ne0$. So no Z occurs: the leading digit gives O if it is $b-3$ and P if it is $b-2$ or $b-1$ (as $g_0\ne0$ and $\pi_1\ne0$), and every later digit gives P if it is $0$, $1$, $b-2$ or $b-1$ and keeps the type if it is $2$ or $b-3$. Hence $m$ has type O iff it is a digit $b-3$ followed only by digits $2$ and $b-3$, and type P in the remaining cases. Since $\det H_n=0$ iff the type is Z or O, the theorem follows.
+\end{proof}
+
+\begin{remark}
+The program \texttt{check\_digit\_bminus2.py} of the supplement compares the table of Proposition~\ref{prop:penult} (as implemented in \texttt{forms\_bminus2.py}) with the determinants of the block matrices of Propositions~\ref{prop:D} and~\ref{prop:H} for random integer symmetric $W$ ($5\le b\le10$, $q\le4$), the sets of Lemma~\ref{lem:penultD} with the recursions, and Theorem~\ref{thm:penult} with the recursions for $n\le6\cdot10^4$ and with $\det H_n$ modulo two primes for $n\le400$; it also samples the inequalities of Lemma~\ref{lem:penultX} for $5\le b\le60$. No disagreement was found.
+\end{remark}
+

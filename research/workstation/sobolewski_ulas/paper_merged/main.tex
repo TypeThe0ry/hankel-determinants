@@ -1,0 +1,632 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[a4paper,left=30mm,right=30mm,top=30mm,bottom=30mm]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cG}{\widetilde{\mathcal{G}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\w}{\mathbf{w}}
+
+\newcommand{\one}{\mathbf 1}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sS}{\mathcal S}
+\title[Hankel determinants of weighted sums of digits]{Hankel determinants of weighted sums of digits:\\ roots, zero sets, and bases $b\ge3$}
+\author{Yutian Fu}
+\address{UWCSEA Dover, Singapore}
+\date{19 December 2026 (draft, merged version)}
+\subjclass[2020]{Primary 11B85; Secondary 11A63, 11C20, 15A15, 15B05, 68Q45}
+\keywords{sum of digits, Hankel determinant, automatic sequence, roots of polynomials, $b$-adic valuation, interval arithmetic}
+
+\emergencystretch=4em
+\begin{document}
+
+\begin{abstract}
+Sobolewski and Ulas studied the Hankel determinants of weighted binary sums of digits and left a list of conjectures, questions and problems. This paper has two parts. In Part~I, for the binary weights $w_j=t^j$, we prove that every complex root of every determinant $\cH(n,t)$ satisfies $|t|<(3+\sqrt5)/2$, with best possible constant (one step is computer-assisted and verified by two independent interval-arithmetic programs); that all roots are algebraic integers; that the zero set at $t=-1$ is not $2$-automatic; and that a monotonicity conjecture fails at $n=25$. In Part~II we treat bases $b\ge3$: the Hankel determinant of the base-$b$ sum of digits of order $n\ge2$ is nonzero if and only if $n\in\{d,d+1,d+2\}$ for an integer $d$ whose base-$b$ digits are all $0$ or $b-1$; for arbitrary weights the determinants vanish outside this set, and inside it we evaluate them up to sign. The proof in Part~II removes the last digit and is elementary.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+For a sequence of weights $\w=(w_j)_{j\ge0}$ and a base $b\ge2$ let $s_\w(m)=\sum_j\varepsilon_jw_j$, where $m=\sum_j\varepsilon_jb^j$ with digits $0\le\varepsilon_j<b$. Sobolewski and Ulas \cite{SU} studied the Hankel determinants $\det[s_\w(i+j)]_{0\le i,j<n}$ for $b=2$ and ended their paper with a list of open statements. The present paper addresses several of them, in two parts that can be read independently.
+
+\emph{Part I} (Sections~\ref{sec:binres}--\ref{sec:comp}) concerns $b=2$ and uses the recursion of \cite{SU}, which removes the leading binary digit, unrolled into a formula in terms of runs. The results are Theorems~\ref{thm:bound}--\ref{thm:c47}: they answer Questions~6.3 and~6.4 of \cite{SU}, settle Problem~6.1 at $t=-1$ (and, with known results, for all rational $t$), and disprove Conjecture~4.7(1).
+
+\emph{Part II} (Sections~\ref{sec:bres}--\ref{sec:bnum}) concerns $b\ge3$ and uses a different reduction, which removes the last digit. The results are Theorems~\ref{B:main}, \ref{B:val}, \ref{B:weighted} and~\ref{B:values} and Corollaries~\ref{B:corank} and~\ref{B:zeroset}; they address Problem~6.7 of \cite{SU}.
+
+Statements on earlier work, on what is and is not claimed as new, and on the use of AI tools are given in Sections~\ref{sec:binres} and~\ref{sec:bres} and at the end of the paper.
+
+\part*{Part I. Binary weights}
+
+
+\section{Binary weights: results}\label{sec:binres}
+
+For a sequence of complex weights $\w=(w_j)_{j\ge0}$ and an integer $m=\sum_{j}\varepsilon_j2^j$ with $\varepsilon_j\in\{0,1\}$,
+let $s_\w(m)=\sum_j\varepsilon_jw_j$. Sobolewski and Ulas \cite{SU} studied the Hankel determinants
+\[
+\cH_\w(n)=\det\bigl[s_\w(i+j)\bigr]_{0\le i,j<n},
+\]
+in particular the specialisation $w_j=t^j$, for which we write $\cH(n,t)\in\Z[t]$.
+The case $t=1$ is the ordinary binary sum of digits, for which a closed form was asked for by Allouche and Shallit \cite[p.~208]{AS}.
+The main tool of \cite{SU} is a recursion (\cite[Theorem~4.2]{SU}, recalled in Section~\ref{sec:run}) which expresses $\cH_\w(n)$
+through a determinant of roughly half the size. The paper \cite{SU} ends with a number of conjectures and open questions.
+In this part we answer four of them.
+
+\begin{theorem}[Question 6.3 of \cite{SU}]\label{thm:bound}
+Let $n\ge2$ and let $t\in\C$ be a root of $\cH(n,t)$. Then
+\[
+|t|<\frac{3+\sqrt5}{2}=2.618\ldots
+\]
+The constant cannot be replaced by a smaller one: there are $n_j\to\infty$ and real roots $t_j$ of $\cH(n_j,t)$ with $t_j\to-(3+\sqrt5)/2$.
+\end{theorem}
+
+The value $(3+\sqrt5)/2$ and the fact that it is approached from within by negative real roots were predicted in \cite{SU} on the basis of computations.
+
+\begin{theorem}[Question 6.4 of \cite{SU}]\label{thm:finite}
+Every root of every polynomial $\cH(n,t)$, $n\ge2$, is an algebraic integer.
+Consequently, for every $D\ge1$ there are only finitely many algebraic numbers of degree at most $D$ which are a root of $\cH(n,t)$ for some $n\ge2$;
+equivalently, the polynomials $\cH(n,t)$ have only finitely many distinct irreducible factors of each degree over $\Q$.
+\end{theorem}
+
+\begin{theorem}[Problem 6.1 of \cite{SU} at $t=-1$]\label{thm:auto}
+The set $\{n\ge1:\cH(n,-1)=0\}$ is not $2$-automatic.
+\end{theorem}
+
+Problem 6.1 of \cite{SU} asks for the structure of the zero set $\{n:\cH(n,t)=0\}$ for fixed $t$ and whether it is automatic,
+pointing to $t=\zeta$ and $t=2\zeta$ with $\zeta$ a root of unity. For $t=2\zeta$ the zero set is described by \cite[Conjecture~5.7]{SU},
+which has since been proved and formalised in Lean \cite{TR}, so the zero set is known explicitly there.
+Theorem~\ref{thm:auto} shows that for the root of unity $t=-1$ the zero set is not automatic.
+
+\begin{theorem}[Conjecture 4.7(1) of \cite{SU} is false]\label{thm:c47}
+Let $n_k=\lceil 2^{k+2}/3\rceil$. The sequence $|\cH(n,1)|$ is not increasing on $[n_4,2^5+1]=[22,33]$:
+\[
+|\cH(25,1)|=738>351=|\cH(26,1)|.
+\]
+\end{theorem}
+
+\subsection*{Strategy}
+All four results come from one formula. Write $N=n-1$ in binary and, for each bit position $k$, let $r_k$ be the position of that bit
+inside its run of equal bits, counted from the top of the run. Unrolling the recursion of \cite{SU} gives (Proposition~\ref{prop:run})
+\[
+\cH(n,t)=c\,t^{a}\prod_{k}\bigl(t^{r_k}-2^{r_k}\bigr)^{E_k-1}\cdot P_n(t),\qquad
+P_n(t)=\sum_{k}2^{r_k-1}t^{k}\prod_{i\ne k}\bigl(t^{r_i}-2^{r_i}\bigr),
+\]
+with $c\ne0$ rational and explicit exponents. Hence the roots of $\cH(n,t)$ are $0$, numbers $2\zeta$ with $\zeta$ a root of unity, and the roots of $P_n$;
+with $t=2z$ the latter are the zeros of
+\[
+R_n(z)=\sum_{k}\frac{2^{k-1}z^{k}}{z^{r_k}-1}.
+\]
+Theorem~\ref{thm:finite} follows because $P_n$ is monic. Theorem~\ref{thm:auto} follows because at $z=-1/2$ the sum $R_n$ becomes a signed count of runs.
+For Theorem~\ref{thm:bound} we group the terms of $R_n$ by runs; the contribution of a run of length $L$ is $(2z)^{-j}F_L(z)$ with an explicit function $F_L$,
+and a root is excluded as soon as the first run dominates the others. The only tight case is a run of length $1$ followed by runs of length $2$;
+it is treated by hand and yields the quadratic $4x^2-6x+1$, whose larger root is $(3+\sqrt5)/4$. All remaining cases have a margin and are checked by rigorous interval arithmetic
+on the compact region $(3+\sqrt5)/4\le|z|\le2$; for $|z|\ge2$ a two-line estimate suffices.
+
+\subsection*{Relation to earlier work}
+The recursion is due to Sobolewski and Ulas \cite{SU}. Its two cases have been machine-checked in Lean~4 in the \emph{trureturing} project \cite{TR}
+(theorems \texttt{weighted\_reflection} and \texttt{weighted\_deletion}), so Part~I does not rest on an unrefereed statement alone.
+A run-length product and sum formula of the kind stated in Proposition~\ref{prop:run} was, according to the public record \cite{TR29614}, written down on 12 November 2026
+in work of the trureturing project in correspondence with B.~Sobolewski, where it is used to prove that $\cH(n+1,1)\bmod 2^k$ is $2$-automatic (Question~4.15 of \cite{SU}).
+I have not seen that manuscript and claim no priority for Proposition~\ref{prop:run}; a proof is included only to keep Part~I self-contained.
+Conjecture~4.7(2) of \cite{SU} was disproved and Question~6.2 of \cite{SU} was answered by others in the Lean4Human repositories \cite{L4H}.
+To the best of my knowledge, after searching these public repositories and the web on 19 December 2026, Theorems \ref{thm:bound}--\ref{thm:c47} are new;
+I could not inspect two withdrawn Zenodo records with related titles, nor private correspondence.
+
+\section{The run formula}\label{sec:run}
+
+Besides $\cH_\w(n)$, let $d_\w(m)=s_\w(m+1)-s_\w(m)$ and let $\cG_\w(n)$ be the determinant of the $n\times n$ matrix whose $(i,j)$ entry is $d_\w(i+j)$ for $j<n-1$ and $1$ for $j=n-1$.
+
+\begin{theorem}[{\cite[Theorem 4.2]{SU}}]\label{thm:SU}
+Let $n\ge5$, let $K$ be such that $2^K<n\le2^{K+1}$, and put $u=w_{K+1}-2w_K$.
+\begin{itemize}
+\item[(a)] If $n\le3\cdot2^{K-1}$, let $m=2^{K+1}-n+1$ and $e=2n-2^{K+1}-1$. Then
+\[
+\cH_\w(n)=(-1)^{n+1}u^{e}\,\cH_\w(m)+w_K^2u^{e-1}\,\cG_\w(m),\qquad \cG_\w(n)=(-1)^nu^{e}\,\cG_\w(m).
+\]
+\item[(b)] If $n>3\cdot2^{K-1}$, let $m=n-2^K$, $b=2n-3\cdot2^K-1$, and let $\w'$ be obtained from $\w$ by replacing $w_K$ with $w_{K+1}/2$. Then
+\[
+\cH_\w(n)=2^{b}u^{2^K}\cH_{\w'}(m)+(-1)^n2^{b}w_K^2u^{2^K-1}\cG_{\w'}(m),\qquad \cG_\w(n)=2^{b}u^{2^K}\cG_{\w'}(m).
+\]
+\end{itemize}
+\end{theorem}
+
+Only the weights $w_0,\dots,w_{K+1}$ enter $\cH_\w(n)$ and $\cG_\w(n)$. In (a) one has $2^{K-1}<m\le2^K$, and in (b) also $2^{K-1}<m\le2^K$.
+
+\begin{definition}\label{def:data}
+Let $n\ge2$, $N=n-1=\sum_{k=0}^Kb_k2^k$ with $b_K=1$. For $0\le k\le K$:
+\begin{itemize}
+\item $r_k\ge1$ is the largest $r$ with $k+r-1\le K$ and $b_k=b_{k+1}=\dots=b_{k+r-1}$;
+\item level $k$ is of \emph{type} (b) if $k=0$ or $b_{k-1}=b_k$, and of type (a) otherwise;
+\item $n_K=n$, and $n_{k-1}=n_k-2^k$ if level $k$ is of type (b), $n_{k-1}=2^{k+1}-n_k+1$ if it is of type (a);
+\item $E_k=2^k$ for type (b) and $E_k=2n_k-2^{k+1}-1$ for type (a);
+\item $c_k=\epsilon\,2^{2n_k-3\cdot2^k-1}$ for type (b), where $\epsilon=-1$ if $n_k\in\{2,4\}$ and $\epsilon=1$ otherwise, and $c_k=(-1)^{n_k}$ for type (a);
+\item $u_k=\bigl(w_{k+r_k}-2^{r_k}w_k\bigr)/2^{r_k-1}$.
+\end{itemize}
+\end{definition}
+
+One checks by induction that $2^k<n_k\le2^{k+1}$, that $n_k-1$ has binary digits $b_k\dots b_0$ if $b_k=1$ and the complementary digits if $b_k=0$,
+and hence that level $k$ is of type (a) exactly when $n_k\le3\cdot2^{k-1}$. In particular $E_k\ge1$ for all $k$, and $n_0=2$.
+
+\begin{proposition}[Run formula]\label{prop:run}
+For all $n\ge2$ and all weights, as identities of polynomials in $w_0,\dots,w_{K+1}$,
+\[
+\cG_\w(n)=\prod_{k=0}^Kc_ku_k^{E_k},\qquad
+\cH_\w(n)=(-1)^n\Bigl(\prod_{k=0}^Kc_k\Bigr)\sum_{k=0}^Kw_k^2\,u_k^{E_k-1}\prod_{i\ne k}u_i^{E_i}.
+\]
+Equivalently, $\cH_\w(n)=(-1)^n\,\cG_\w(n)\sum_{k}w_k^2/u_k$ whenever all $u_k\ne0$.
+\end{proposition}
+
+\begin{proof}
+It suffices to prove the identities for indeterminate weights, where they may be written in the rational form.
+For $n\in\{2,3,4\}$ they are verified by direct expansion of the determinants (script \texttt{check\_base\_symbolic.py} of the supplement).
+Let $n\ge5$, so $K\ge2$, and assume the statement for all smaller indices and all weights. We use Theorem~\ref{thm:SU}; note $r_K=1$ and $u=u_K$.
+
+\emph{Case} (a). Here $b_{K-1}=0$, $m=n_{K-1}$, and $m-1$ has the digits complementary to $b_{K-1}\dots b_0$.
+Complementation preserves runs, so the data $r_k,E_k,c_k,u_k$ ($k<K$) of Definition~\ref{def:data} for $(m,\w)$ coincide with those for $(n,\w)$.
+The formula for $\cG_\w(n)$ follows from $c_K=(-1)^n$, $E_K=e$. For $\cH$, dividing the two relations gives
+$\cH_\w(n)/\cG_\w(n)=-\cH_\w(m)/\cG_\w(m)+(-1)^nw_K^2/u_K$; since $n+m$ is odd, the induction hypothesis turns the right-hand side into $(-1)^n\sum_{k\le K}w_k^2/u_k$.
+
+\emph{Case} (b). Here $b_{K-1}=1$, $m=n_{K-1}$ and $m-1=N-2^K$. The top run of $N$ has some length $\ell\ge2$ and loses its top bit; thus, for $(m,\w')$, the run positions are $r_k'=r_k-1$ for $K-\ell<k<K$ and $r'_k=r_k$ otherwise.
+For $k$ in the top run we have $k+r'_k=K$ and $w'_K=w_{K+1}/2$, so
+\[
+u'_k=\frac{w_{K+1}/2-2^{r_k-1}w_k}{2^{r_k-2}}=\frac{w_{K+1}-2^{r_k}w_k}{2^{r_k-1}}=u_k ,
+\]
+and for the other $k<K$ we have $k+r_k\le K-1$, so $u'_k=u_k$ as well. The quantities $n_k,E_k,c_k$ for $k<K$ agree by definition.
+With $c_K=2^b$ and $E_K=2^K$ the formula for $\cG_\w(n)$ follows, and
+$\cH_\w(n)/\cG_\w(n)=\cH_{\w'}(m)/\cG_{\w'}(m)+(-1)^nw_K^2/u_K$ with $n-m$ even gives the formula for $\cH_\w(n)$.
+\end{proof}
+
+As an independent check, both identities were compared with directly computed determinants, with random weights modulo the prime $2^{61}-1$, for every $2\le n\le1030$
+(script \texttt{check\_run\_formula\_modp.py}).
+
+\subsection*{The case $w_j=t^j$}
+Now $u_k=t^k(t^{r_k}-2^{r_k})/2^{r_k-1}$, and Proposition~\ref{prop:run} becomes
+\begin{equation}\label{eq:fact}
+\cH(n,t)=c\,t^{a}\prod_{k=0}^K\bigl(t^{r_k}-2^{r_k}\bigr)^{E_k-1}P_n(t),\qquad
+P_n(t)=\sum_{k=0}^K2^{r_k-1}t^{k}\prod_{i\ne k}\bigl(t^{r_i}-2^{r_i}\bigr),
+\end{equation}
+where $c\in\Q\setminus\{0\}$ and $a\ge0$ depend on $n$. If $t\ne0$ and $z=t/2$ is not a root of unity, then all $u_k\ne0$ and
+\begin{equation}\label{eq:R}
+\cH(n,t)=0\iff R_n(z):=\sum_{k=0}^K\frac{2^{k-1}z^k}{z^{r_k}-1}=0 .
+\end{equation}
+
+\begin{remark}
+For $t=1$ all $u_k$ are negative, so \eqref{eq:fact} gives $\cH(n,1)\ne0$ for all $n\ge2$ together with the explicit value
+$\cH(n,1)=(-1)^{n+1}\cG(n,1)\sum_k2^{r_k-1}/(2^{r_k}-1)$, $\cG(n,1)=\prod_kc_k\bigl(-(2^{r_k}-1)/2^{r_k-1}\bigr)^{E_k}$,
+which answers the question of Allouche and Shallit in terms of the runs of $n-1$. In view of \cite{TR29614} this is not claimed as new.
+\end{remark}
+
+\section{The counterexample to Conjecture 4.7(1)}
+
+\begin{proof}[Proof of Theorem \ref{thm:c47}]
+Exact evaluation of the integer determinants gives the following values.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & 22 & 23 & 24 & 25 & 26 & 27\\
+$\cH(n,1)$ & $-5$ & $-14$ & $-267$ & $-738$ & $351$ & $-1134$\\
+\midrule
+$n$ & 28 & 29 & 30 & 31 & 32 & 33\\
+$\cH(n,1)$ & $-28431$ & $-538002$ & $9537507$ & $891167508$ & $361226647845$ & $-471103550820$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These agree with Proposition~\ref{prop:run} (script \texttt{check\_conj47.py}). For instance, for $n=26$ one has $N=n-1=25=11001_2$ and $(r_4,\dots,r_0)=(1,2,1,2,1)$.
+\end{proof}
+
+The pair $(25,26)$ is the first failure; for larger $k$ the run formula produces many more.
+The accompanying assertion of \cite{SU} that $|\cH(2^k+1,1)|=\max_{n\le2^k+1}|\cH(n,1)|$ holds for all $k\le12$.
+
+\section{Algebraic integrality: proof of Theorem \ref{thm:finite}}
+
+\begin{lemma}\label{lem:monic}
+The polynomial $P_n\in\Z[t]$ in \eqref{eq:fact} is monic of degree $K-1+\sum_ir_i$.
+\end{lemma}
+\begin{proof}
+The $k$-th summand has degree $k-r_k+\sum_ir_i$ and leading coefficient $2^{r_k-1}$. For $k=K$ we have $r_K=1$, giving degree $K-1+\sum_ir_i$ and leading coefficient $1$.
+For $k<K$ we have $k-r_k\le K-2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:finite}]
+By \eqref{eq:fact} every root of $\cH(n,t)$ is a root of the monic integer polynomial $t\prod_k(t^{r_k}-2^{r_k})P_n(t)$, hence an algebraic integer.
+Let $\alpha$ be such a root, of degree at most $D$. Since $\cH(n,t)\in\Z[t]$, every conjugate of $\alpha$ is a root of the same polynomial and so has modulus less than $4$ by Lemma~\ref{lem:crude} below
+(or less than $(3+\sqrt5)/2$ by Theorem~\ref{thm:bound}). The minimal polynomial of $\alpha$ is therefore a monic integer polynomial of degree at most $D$ whose coefficients are bounded in terms of $D$.
+There are finitely many such polynomials.
+\end{proof}
+
+Note that this proof uses only the elementary bound of Lemma~\ref{lem:crude}, not the computer-assisted part of Theorem~\ref{thm:bound}.
+
+\section{The root bound: proof of Theorem \ref{thm:bound}}
+
+Roots equal to $0$ or to $2\zeta$ have modulus at most $2$, so by \eqref{eq:R} it remains to study the zeros of $R_n$. Throughout, $x=|z|$.
+
+\begin{lemma}\label{lem:crude}
+If $|z|\ge2$ then $R_n(z)\ne0$. Hence all roots of $\cH(n,t)$ satisfy $|t|<4$.
+\end{lemma}
+\begin{proof}
+The term $k=K$ has $r_K=1$ and modulus at least $2^{K-1}x^K/(x+1)$. For $k<K$ the modulus is at most $2^{k-1}x^k/(x-1)$, and
+$\sum_{k<K}2^{k-1}x^k<(2x)^K/(2(2x-1))$. Thus $R_n(z)\ne0$ as soon as $(2x-1)(x-1)\ge x+1$, that is, $x\ge2$.
+\end{proof}
+
+\subsection*{Grouping by runs}
+Let the runs of the binary expansion of $N$, from the most significant bit down, have lengths $L_1,\dots,L_q$, and let $j_1=0$, $j_{i+1}=j_i+L_i$.
+The bit at distance $j_i+s-1$ below the top ($1\le s\le L_i$) has $k=K-j_i-s+1$ and $r_k=s$. Therefore
+\begin{equation}\label{eq:runs}
+R_n(z)=\frac{2^{K-1}z^K}{z-1}\sum_{i=1}^q(2z)^{-j_i}F_{L_i}(z),\qquad
+F_L(z)=\sum_{s=1}^L(2z)^{1-s}\frac{z-1}{z^{s}-1}.
+\end{equation}
+For example $F_1=1$ and $F_2(z)=1+\dfrac{1}{2z(z+1)}$.
+
+\begin{lemma}\label{lem:dom}
+Let $|z|=x>1$ and suppose that there is $V>0$ with
+\begin{equation}\label{eq:cond}
+|F_L(z)|\le V\bigl(1-(2x)^{-L}\bigr)\quad\text{and}\quad |F_L(z)|\,(2x)^L\ge V\qquad\text{for all }L\ge1 .
+\end{equation}
+Then $R_n(z)\ne0$ for all $n\ge2$.
+\end{lemma}
+\begin{proof}
+Put $T_i=\sum_{l\ge i}(2z)^{-(j_l-j_i)}F_{L_l}(z)$, so that $T_i=F_{L_i}+(2z)^{-L_i}T_{i+1}$ and $T_{q+1}=0$.
+By downward induction $|T_i|<V$ for all $i\ge1$: indeed $|T_q|=|F_{L_q}|<V$ and $|T_i|\le V(1-(2x)^{-L_i})+(2x)^{-L_i}|T_{i+1}|<V$.
+Hence $|T_1|\ge|F_{L_1}|-(2x)^{-L_1}|T_2|>(2x)^{-L_1}\bigl(|F_{L_1}|(2x)^{L_1}-V\bigr)\ge0$ if $q\ge2$, and $|T_1|=|F_{L_1}|>0$ if $q=1$.
+By \eqref{eq:runs}, $R_n(z)\ne0$.
+\end{proof}
+
+Let $x_0=(3+\sqrt5)/4$, the larger root of $4x^2-6x+1$. We verify \eqref{eq:cond} with $V=2x$ for $x_0\le x\le2$.
+
+\begin{lemma}\label{lem:hand}
+Let $|z|=x$. Then $|F_1|(2x)=2x$; $|F_1|<2x(1-(2x)^{-1})$ for $x>1$; and $|F_2(z)|\le 2x(1-(2x)^{-2})$ for $x\ge x_0$.
+\end{lemma}
+\begin{proof}
+The first two claims are immediate. For the third, $|F_2(z)|\le1+\frac{1}{2x(x-1)}$ because $|z+1|\ge x-1$, and
+\[
+1+\frac1{2x(x-1)}\le\frac{4x^2-1}{2x}\iff 2x^2-2x+1\le(4x^2-1)(x-1)\iff x(4x^2-6x+1)\ge0 . \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[computer-assisted]\label{lem:box}
+For all $z$ with $x_0\le|z|\le2$:
+\begin{itemize}
+\item[(i)] $|F_L(z)|<2x\bigl(1-(2x)^{-L}\bigr)$ for all $L\ge3$;
+\item[(ii)] $|F_L(z)|\,(2x)^L>2x$ for all $L\ge2$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+By $F_L(\bar z)=\overline{F_L(z)}$ it suffices to treat $z=xe^{i\theta}$ with $(x,\theta)\in[x_0,2]\times[0,\pi]$.
+For $L>\Lambda$ we have $|F_L-F_\Lambda|\le\tau_\Lambda(x):=\dfrac{x+1}{x^{\Lambda+1}-1}\cdot\dfrac{(2x)^{-\Lambda}}{1-(2x)^{-1}}$, because $|z^s-1|\ge x^{\Lambda+1}-1$ for $s>\Lambda$.
+Hence (i) and (ii) for all $L>\Lambda$ follow from
+\[
+|F_\Lambda|+\tau_\Lambda<2x\bigl(1-(2x)^{-\Lambda}\bigr),\qquad \bigl(|F_\Lambda|-\tau_\Lambda\bigr)(2x)^{\Lambda+1}>2x .
+\]
+These two inequalities, together with (i) for $3\le L\le\Lambda$ and (ii) for $2\le L\le\Lambda$, are finitely many strict inequalities between continuous functions on a rectangle.
+They were verified with rigorous interval arithmetic by adaptive subdivision of a rectangle containing $[x_0,2]\times[0,\pi]$, by two independent programs:
+\texttt{box\_check\_arb.py} (ball arithmetic of FLINT/Arb, $\Lambda=30$, 297\,465 boxes) and \texttt{box\_check\_mpmath.py} (interval arithmetic of mpmath, powers computed in polar form, $\Lambda=26$, 50\,217 boxes).
+Details are in Section~\ref{sec:comp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:bound}, upper bound]
+Let $t$ be a root of $\cH(n,t)$ with $|t|>2$ and put $z=t/2$, so $R_n(z)=0$ by \eqref{eq:R}. By Lemma~\ref{lem:crude}, $x<2$.
+If $x\ge x_0$, Lemmas \ref{lem:hand} and \ref{lem:box} give \eqref{eq:cond} with $V=2x$, and Lemma~\ref{lem:dom} gives $R_n(z)\ne0$, a contradiction. Hence $|t|=2x<2x_0=(3+\sqrt5)/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:bound}, sharpness]
+For $j\ge1$ let $N_j$ be the integer whose binary expansion has runs of lengths $1,2,2,\dots,2$ ($j$ twos) from the top, i.e.\ $N_1=100_2$, $N_2=10011_2$, and let $n_j=N_j+1$
+(so $n_1=5$, $n_2=20$, $n_3=77$; these are every second term of the sequence $a_k$ of \cite[Question~6.3]{SU}). By \eqref{eq:runs}, up to a nonvanishing factor,
+\[
+R_{n_j}(z)\ \propto\ T^{(j)}(z)=1+F_2(z)\sum_{i=1}^{j}(2z)^{-(2i-1)} .
+\]
+On a small disc around $-x_0$ the functions $T^{(j)}$ converge uniformly to
+\[
+T^{(\infty)}(z)=1+\frac{2z\,F_2(z)}{4z^2-1}=\frac{z\,(4z^2+6z+1)}{(z+1)(4z^2-1)},
+\]
+which has a simple zero at $z=-x_0$. By Hurwitz's theorem $T^{(j)}$ has a zero $z_j\to-x_0$; since $T^{(j)}$ has real coefficients and the zero of the limit is simple, $z_j$ is real for large $j$.
+Then $t_j=2z_j$ is a root of $\cH(n_j,t)$ by \eqref{eq:R}, and $t_j\to-(3+\sqrt5)/2$.
+\end{proof}
+
+Numerically, the largest modulus of a root of $\cH(n,t)$ for $n\le4096$ is $2.618009$, attained at $n=2458$, against $(3+\sqrt5)/2=2.618034$.
+
+\section{Non-automaticity at $t=-1$: proof of Theorem \ref{thm:auto}}
+
+Let $z=-1/2$. This is not a root of unity, so \eqref{eq:R} applies, and $2z=-1$ gives
+\[
+2R_n(-\tfrac12)=\sum_{k=0}^K(-1)^k\gamma_{r_k},\qquad \gamma_r=\frac{1}{(-1/2)^r-1},\quad \gamma_1=-\tfrac23,\ \gamma_2=-\tfrac43 .
+\]
+A run of length $1$ whose bit is at position $p$ contributes $(-1)^p(-\tfrac23)$. A run of length $2$ occupying positions $p+1,p$ contributes
+$(-1)^{p+1}\gamma_1+(-1)^p\gamma_2=(-1)^p(-\tfrac23)$ as well.
+
+For $a,b\ge0$ let $N(a,b)$ be the integer whose runs, from the least significant bit upward, have lengths $2,\dots,2$ ($a$ times), $1$, $2,\dots,2$ ($b$ times), the top run consisting of ones.
+The lowest positions of these runs are $0,2,\dots,2a-2$, then $2a$, then $2a+1,2a+3,\dots,2a+2b-1$. Hence
+\[
+2R_{N(a,b)+1}(-\tfrac12)=-\tfrac23\,(a+1-b),
+\]
+and $\cH(N(a,b)+1,-1)=0$ if and only if $b=a+1$.
+
+Suppose $Z=\{n:\cH(n,-1)=0\}$ were $2$-automatic. Then so is $Z-1$, and the set of binary expansions (most significant digit first, no leading zeros) of its elements is a regular language \cite[Ch.~5]{AS}.
+Let $\mathcal L$ be the set of binary words that begin with $1$ and whose sequence of run lengths, read from the left, is $2,\dots,2,1,2,\dots,2$ with $b\ge0$ twos before the $1$ and $a\ge0$ twos after it.
+This is a regular language, and its elements are exactly the expansions of the numbers $N(a,b)$. The intersection of $\mathcal L$ with the expansions of $Z-1$ would then be regular.
+But by the computation above this intersection consists of the words in $\mathcal L$ with $b=a+1$, and that language is not regular by the pumping lemma. This contradiction proves Theorem~\ref{thm:auto}.
+
+The identity $\cH(N(a,b)+1,-1)=0\iff b=a+1$ was confirmed with exact rational arithmetic for $a\le12$, $b\le14$, and directly from the polynomials $\cH(n,t)$ for $n=7,101,1645$ (zero) and $n=26,28,404,412$ (nonzero);
+see \texttt{check\_nonautomatic.py}.
+
+\begin{remark}
+The same computation shows why $t=2\zeta$ behaves differently: there $R_n$ has poles and the vanishing of $\cH$ is governed by which $r_k$ are multiples of the order of $\zeta$, a condition on run lengths; we expect, but do not prove here, that the zero set is $2$-automatic in that case.
+For rational $t$ the picture is complete. The roots are algebraic integers of modulus less than $(3+\sqrt5)/2$ and $\cH(n,1)\ne0$ for $n\ge2$, so only $t\in\{-2,-1,0,2\}$ can occur. Restricting to $n\ge2$ (note $\cH(1,t)=0$ for all $t$): for $t=0$ and $t=2$ the sequence $s_t(m)$ is $m\bmod2$, respectively $m$, the Hankel matrix has rank at most $2$, and the zero set is $\{n\ge3\}$. For $t=-2$ the zero set is the complement in $\{n\ge2\}$ of $\{n_k-1,n_k,n_k+1:k\ge0\}$ with $n_k=\lceil2^{k+2}/3\rceil$; this is the case $d=2$ of Conjecture~5.7 of \cite{SU}, proved and formalised in \cite{TR}, and the set is $2$-automatic because the binary expansions of the $n_k$, $k\ge1$, are the words $(10)^j11$ and $(10)^j110$. Finally $t=-1$ is Theorem~\ref{thm:auto}. Thus among rational $t$ the zero set fails to be $2$-automatic exactly for $t=-1$. A classification for algebraic $t$ remains open.
+\end{remark}
+
+\section{Computations and reproducibility for Part I}\label{sec:comp}
+
+The supplement (directory \texttt{supplement/binary/}, with a \texttt{README}) contains every program used. All are deterministic, apart from the fixed-seed random weights in \texttt{check\_run\_formula\_modp.py}.
+
+\subsection*{The box verification of Lemma \ref{lem:box}}
+Both programs enclose $F_L(z)$ over a box $[x^-,x^+]\times[\theta^-,\theta^+]$ by interval evaluation of the defining sum, test the inequalities with outward rounding, and bisect the box when a test is inconclusive.
+The initial rectangle is $[1.30901699437494,\,2]\times[0,\theta^+]$ with $\theta^+\ge\pi$ (an enclosure of $\pi$ in the first program, $\theta^+=3.1416$ in the second); note $1.30901699437494<x_0=1.3090169943749474\ldots$ (script \texttt{check\_endpoints.py}).
+A box is accepted only if every inequality is certified on the whole box, so termination of the program proves the lemma. The two programs differ in the arithmetic library, in the working precision (80 bits; 30 digits),
+in the cut-off $\Lambda$, in how powers of $z$ are enclosed and in the subdivision rule. As a negative control, the second program reports failure when the false assertion (i) for $L=2$ is added near $(x_0,\pi)$, where it is violated.
+
+\subsection*{Software}
+Python 3.12.16, python-flint 0.9.0 (FLINT/Arb), mpmath 1.3.0, SymPy 1.14.0, NumPy (illustrations only).
+
+
+\part*{Part II. Bases $b\ge3$}
+
+
+\section{Other bases: results}\label{sec:bres}
+For an integer $b\ge2$ let $s_b(m)$ denote the sum of the digits of $m$ in base $b$, and put
+\[ H_n=\bigl[s_b(i+j)\bigr]_{0\le i,j<n}. \]
+For $b=2$ Sobolewski and Ulas~\cite{SU} proved a recursion for $\det H_n$, which implies $\det H_n\ne0$ for all $n\ge2$, and they posed the problem (\cite[Problem 6.7]{SU}) of extending their results to weighted sum-of-digits functions in base $b$. We determine where the Hankel determinants of the unweighted base-$b$ sequence vanish, and show that for arbitrary weights they vanish at least there (Theorem~\ref{B:weighted}); the nonzero determinants are evaluated, up to sign, in Theorem~\ref{B:values}. For $b\ge3$ the behaviour is different: most of the determinants vanish.
+
+Let $\cD=\cD_b$ be the set of non-negative integers all of whose base-$b$ digits lie in $\{0,b-1\}$; thus $0\in\cD$, and $bq+\rho\in\cD$ if and only if $q\in\cD$ and $\rho\in\{0,b-1\}$.
+
+\begin{theorem}\label{B:main}
+Let $b\ge3$ and $n\ge0$. Then $\det H_n\ne0$ if and only if $n\ne1$ and $n\in\cD\cup(\cD+1)\cup(\cD+2)$.
+\end{theorem}
+\begin{corollary}\label{B:corank}
+Let $b\ge3$ and let $\mathcal N=(\cD\cup(\cD+1)\cup(\cD+2))\setminus\{1\}$. For every $n\ge0$ the corank $n-\operatorname{rank}H_n$ equals $\min_{m\in\mathcal N}|n-m|$.
+\end{corollary}
+For $b=3$ the nonsingular sizes are $0,2,3,4,\ 6,\dots,10,\ 18,\dots,22,\ 24,\dots,28,\ 54,\dots$; for $b=4$ they are $0,\ 2,\dots,5,\ 12,\dots,17,\ 48,\dots,53,\ 60,\dots,65,\dots$. The set $\mathcal N$ is $b$-automatic, and it has density zero.
+
+Let $\nu=\nu_b$ be the $b$-adic valuation and $w(m)=1+\nu_b(m)$ for $m\ge1$.
+\begin{theorem}\label{B:val}
+Let $b\ge3$, $n\ge0$ and $c>0$. Then $\det\bigl[c+\nu_b(i+j+1)\bigr]_{0\le i,j<n}\ne0$ if and only if $n\in\cD\cup(\cD+1)$.
+\end{theorem}
+
+For a sequence of weights $\mathbf w=(w_j)_{j\ge0}$ in a field $K$ let $s_{\mathbf w}(m)=\sum_j\varepsilon_jw_j$, where $m=\sum_j\varepsilon_jb^j$ with digits $0\le\varepsilon_j<b$, and $H_n(\mathbf w)=[s_{\mathbf w}(i+j)]_{0\le i,j<n}$.
+\begin{theorem}\label{B:weighted}
+Let $b\ge3$ and let $\mathcal N$ be as in Corollary~\ref{B:corank}. For every sequence of weights and every $n\notin\mathcal N$ we have $\det H_n(\mathbf w)=0$; more precisely the corank of $H_n(\mathbf w)$ is at least $\min_{m\in\mathcal N}|n-m|$. If the weights are algebraically independent over $\mathbb Q$, then $\det H_n(\mathbf w)\ne0$ exactly for $n\in\mathcal N$, and the corank equals this distance.
+\end{theorem}
+
+\subsection*{Strategy} Split the indices $i<n$ into classes according to $i\bmod b$. The identity
+\begin{equation}\label{B:key}
+s_b(bi'+r+bj'+r')=s_b(i'+j')+r+r'-(b-1)\,[r+r'\ge b]\,w(i'+j'+1)\qquad(0\le r,r'<b)
+\end{equation}
+shows that after subtracting neighbouring classes $H_n$ becomes a copy of $H_{\lceil n/b\rceil}$ bordered by rank-one blocks and by a block-permutation matrix built from the matrices $[w(i+j+1)]$ (Proposition~\ref{B:redH}). The latter matrices satisfy a closed system of recursions of the same kind (Proposition~\ref{B:Wsys}). The only place where a cancellation between two nonzero terms could occur is controlled by a positivity argument: the ratio $\det H_n/(\one^{T}\adj(H_n)\one)$ only increases along the recursion.
+
+\subsection*{Relation to earlier work} The case $b=2$ is due to Sobolewski and Ulas~\cite{SU}; their recursion removes the leading binary digit, whereas the reduction here removes the last digit. We did not find Theorems~\ref{B:main} and~\ref{B:val} in the literature (web and repository searches on 19 December 2026); we cannot exclude that they are known. For $b=2$, Hankel matrices of the period-doubling sequence, which is $\nu_2$ modulo $2$, were studied by Fokkink, Kraaikamp and Shallit~\cite{FKS}. Corollary~\ref{B:corank} follows from Theorem~\ref{B:main} by a classical fact on ranks of Hankel matrices, see Lemma~\ref{B:rank} and \cite{Iohvidov}.
+
+\section{Preliminaries for base $b$}
+Throughout, $b\ge3$, $U$ denotes an all-ones matrix and $\one$ an all-ones vector of the appropriate size, and $[P]$ is $1$ if $P$ holds and $0$ otherwise. For $k,l\ge0$ let
+\begin{gather*} W_{k\times l}=\bigl[w(i+j+1)\bigr]_{0\le i<k,\,0\le j<l},\qquad W_k=W_{k\times k},\\ N_k=\bigl[\nu(i+j+1)\bigr]_{0\le i,j<k}=W_k-U. \end{gather*}
+\begin{lemma}\label{B:digits}
+Let $i',j'\ge0$ and $0\le r,r'<b$. Then \eqref{B:key} holds, and
+\[ \nu\bigl(b(i'+j')+r+r'+1\bigr)=[r+r'=b-1]\;w(i'+j'+1). \]
+\end{lemma}
+\begin{proof}
+Since $1\le r+r'+1\le 2b-1$, the number $b(i'+j')+r+r'+1$ is divisible by $b$ only if $r+r'=b-1$, and then it equals $b(i'+j'+1)$. For \eqref{B:key} write $r+r'=cb+t$ with $c\in\{0,1\}$, $0\le t<b$; then $s_b(bi'+r+bj'+r')=s_b(i'+j'+c)+t$. As $s_b(m+1)=s_b(m)+1-(b-1)\nu(m+1)=s_b(m)+b-(b-1)w(m+1)$, the case $c=1$ gives $s_b(i'+j')+b-(b-1)w(i'+j'+1)+r+r'-b$.
+\end{proof}
+\begin{lemma}\label{B:la}
+\textup{(i)} For a square matrix $A$ and a scalar $c$, $\det(A+cU)=\det A+c\,\one^{T}\adj(A)\one$.\\
+\textup{(ii)} If $A=A_1\oplus A_2$ then $\adj A=\det(A_2)\adj(A_1)\oplus\det(A_1)\adj(A_2)$.\\
+\textup{(iii)} Let $R$ be a $(k+1)\times k$ matrix and $B=\begin{psmallmatrix}0&R\\ R^{T}&0\end{psmallmatrix}$, of size $2k+1$. Then $\det B=0$ and $\adj B=\pm\,(xx^{T}\oplus 0)$, where $x_i=(-1)^i\det R_{(i)}$ and $R_{(i)}$ is $R$ without row $i$. Moreover $\one^{T}x=\pm\det[\,R\mid\one\,]$.\\
+\textup{(iv)} Let $H,Z$ be square, and let $u,v$ be vectors of the size of $Z$. Then
+\begin{align*}
+\det\begin{pmatrix}H&\one v^{T}\\ u\one^{T}&Z\end{pmatrix}&=\det Z\det H-(v^{T}\adj(Z)u)\,(\one^{T}\adj(H)\one),\\
+\det\begin{pmatrix}H&\one v^{T}&\one\\ u\one^{T}&Z&0\\ \one^{T}&0&0\end{pmatrix}&=\det Z\cdot\det\begin{pmatrix}H&\one\\ \one^{T}&0\end{pmatrix}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+(i) and (ii) are standard. (iii) The first $k+1$ rows of $B$ are supported on $k$ columns, so $\det B=0$. Deleting row $i$ and column $i'$, both among the first $k+1$, leaves $\begin{psmallmatrix}0&R_{(i)}\\ R_{(i')}^{T}&0\end{psmallmatrix}$ with determinant $(-1)^k\det R_{(i)}\det R_{(i')}$. If the deleted row is among the last $k$, the first $k+1$ rows of the remaining matrix are supported on at most $k$ columns; if the deleted column is among the last $k$, the remaining rows among the first $k+1$, at least $k$ of them, are supported on $k-1$ columns. In both cases the minor vanishes. The last claim is the expansion of $\det[R\mid\one]$ along the last column. (iv) Both sides are polynomials in the entries, so we may assume $Z$ invertible. Taking the Schur complement of $Z$ gives $\det Z\det(H-\kappa U)$ with $\kappa=v^{T}Z^{-1}u$ in the first case, and (i) applies. In the second case the Schur complement is $\begin{psmallmatrix}H-\kappa U&\one\\ \one^{T}&0\end{psmallmatrix}$, whose determinant does not depend on $\kappa$.
+\end{proof}
+Recall that $\one^{T}\adj(H)\one=-\det\begin{psmallmatrix}H&\one\\ \one^{T}&0\end{psmallmatrix}$.
+
+\begin{lemma}\label{B:rank}
+Let $(h_m)_{m\ge0}$ be a sequence in a field, $H_n=[h_{i+j}]_{i,j<n}$, and let $\mathcal N$ be the set of $n\ge0$ with $\det H_n\ne0$. Then $n-\operatorname{rank}H_n=\min_{m\in\mathcal N}|n-m|$ for all $n$.
+\end{lemma}
+\begin{proof}
+This is classical (see \cite{Iohvidov}); we include a proof. Let $n_0\in\mathcal N$, let $L$ be the linear functional on polynomials with $L(x^m)=h_m$, and let $P$ be the monic polynomial of degree $n_0$ with $L(Px^m)=0$ for $m<n_0$. Put $\mu_m=L(Px^{n_0+m})$ and let $t$ be minimal with $\mu_t\ne0$ ($t=\infty$ if there is none). For $i\le t$ the polynomial $x^iP$ is orthogonal to all polynomials of degree less than $n_0$: indeed $L(x^iP\cdot x^m)=\mu_{i+m-n_0}$ if $i+m\ge n_0$ and $0$ otherwise, and $i+m-n_0<t$ for $m<n_0$. Hence, for $T\le t+1$, in the basis $1,\dots,x^{n_0-1},P,xP,\dots,x^{T-1}P$ the form $L(fg)$ on polynomials of degree less than $n_0+T$ has the Gram matrix $H_{n_0}\oplus\Gamma_T$ with $\Gamma_T=[L(x^iP\cdot x^jP)]_{i,j<T}$, and this basis is related to the monomials by a unitriangular matrix. Since $x^jP$ is monic of degree $n_0+j$, the entry $L(x^iP\cdot x^jP)$ is $\mu_{i+j}$ plus a combination of $\mu_l$ with $l<i+j$; so $\Gamma_T$ has zero entries for $i+j<t$ and the nonzero entry $\mu_t$ for $i+j=t$, and its rank is $\max(0,2T-t-1)$. Thus the next element of $\mathcal N$ after $n_0$ is $n_0+t+1$, and for $0\le T\le t+1$ the corank of $H_{n_0+T}$ is $\min(T,t+1-T)$. Since $0\in\mathcal N$, this covers all $n$.
+\end{proof}
+
+\section{The valuation matrices}
+For $n\ge0$ define
+\begin{gather*} D_n(c)=\det(N_n+cU),\qquad D_n=D_n(1)=\det W_n,\\ S_n=\one^{T}\adj(W_n)\one,\qquad G_n=\det\bigl[\,W_{(n+1)\times n}\mid\one\,\bigr], \end{gather*}
+so that $D_n(c)=D_n+(c-1)S_n$ by Lemma~\ref{B:la}(i), $D_0(c)=1$ and $G_0=1$.
+\begin{proposition}\label{B:Wsys}
+Let $n=bq+\rho$ with $0\le\rho<b$. Up to sign, where the sign does not depend on $c$,
+\begin{align*}
+D_{bq}(c)&=D_q^{\,b-1}\,D_q(1+bc), & G_{bq}&=D_q^{\,b-1}G_q,\\
+D_{bq+1}(c)&=c\,D_q^{\,b-2}G_q^2, & G_{bq+b-1}&=D_{q+1}^{\,b-1}G_q,\\
+D_{bq+b-1}(c)&=c\,D_{q+1}^{\,b-2}G_q^2,
+\end{align*}
+and $D_n(c)=0$ for $2\le\rho\le b-2$, $G_n=0$ for $1\le\rho\le b-2$.
+\end{proposition}
+\begin{proof}
+Order the indices $i<n$ by the residue $r=i\bmod b$ and then by $i'=\lfloor i/b\rfloor$; class $r$ has $n_r=q+[r<\rho]$ elements. By Lemma~\ref{B:digits} the block of $N_n$ in row class $r$ and column class $r'$ is $W_{n_r\times n_{r'}}$ if $r+r'=b-1$ and zero otherwise. So $N_n$ is the direct sum, over the pairs $\{r,b-1-r\}$, of $\begin{psmallmatrix}0&W_{n_r\times n_{b-1-r}}\\ W_{n_{b-1-r}\times n_r}&0\end{psmallmatrix}$ (and of $W_{n_r}$ if $2r=b-1$).
+
+$\rho=0$. All blocks are $W_q$, so $N_{bq}=\Pi\otimes W_q$ with a permutation matrix $\Pi$ of size $b$. For invertible $W_q$, $\det(\Pi\otimes W_q+cU)=\det(\Pi\otimes W_q)\,(1+c\,b\,\one^{T}W_q^{-1}\one)=\pm D_q^{\,b-1}(D_q+bcS_q)$, and $D_q+bcS_q=D_q(1+bc)$. The identity extends to all cases by continuity.
+
+$\rho=1$. Only class $0$ has $q+1$ elements. The pair $\{0,b-1\}$ gives $B$ as in Lemma~\ref{B:la}(iii) with $R=W_{(q+1)\times q}$, and the classes $1,\dots,b-2$ give a block $C$ with $\det C=\pm D_q^{\,b-2}$. By Lemma~\ref{B:la}, $\det N_n=0$ and $\one^{T}\adj(N_n)\one=\det C\cdot\one^{T}\adj(B)\one=\pm D_q^{\,b-2}G_q^2$.
+
+$\rho=b-1$. Classes $0,\dots,b-2$ have $q+1$ elements and class $b-1$ has $q$. Again the pair $\{0,b-1\}$ gives $B$ with $R=W_{(q+1)\times q}$, and the remaining classes give $\det C=\pm D_{q+1}^{\,b-2}$.
+
+$2\le\rho\le b-2$. Then $n_0=n_1=q+1$ and $n_{b-2}=n_{b-1}=q$, so the two distinct pairs $\{0,b-1\}$ and $\{1,b-2\}$ both give singular blocks; hence $N_n$ has corank at least $2$ and $\det(N_n+cU)=0$.
+
+For $G_n$ we have $G_n=\det[\,N_{(n+1)\times n}\mid\one\,]$ with $N_{(n+1)\times n}=[\nu(i+j+1)]_{i\le n,j<n}$. Row class $r$ has $q+[r\le\rho]$ elements and is coupled to column class $b-1-r$. If $1\le\rho\le b-2$, the $q+1$ columns of class $0$ are supported on the $q$ rows of class $b-1$, so $G_n=0$. If $\rho=0$, row class $0$ and column class $b-1$ form $R=W_{(q+1)\times q}$, the other classes form a square block $C$ with $\det C=\pm D_q^{\,b-1}$ whose columns vanish outside the rows of $C$; the Laplace expansion along these columns gives $G_n=\pm\det C\cdot\det[R\mid\one]$. The case $\rho=b-1$ is the same with $W_{q+1}$ in place of $W_q$.
+\end{proof}
+\begin{corollary}\label{B:Wsets}
+\textup{(i)} $G_n\ne0$ if and only if $n\in\cD$. \textup{(ii)} For $c>0$, $D_n(c)\ne0$ if and only if $n\in\cD\cup(\cD+1)$. \textup{(iii)} For $n\in\cD\cup(\cD+1)$, $n\ge1$, the number $\sigma_n=S_n/D_n=\one^{T}W_n^{-1}\one$ equals $(b-1)b^k/(b^{k+1}-1)$ with $k=\nu_b(n)$; in particular $\sigma_n>0$.
+\end{corollary}
+\begin{proof}
+We use induction on $n$, the case $n=0$ being clear, and the following facts, valid because $b\ge3$: $bq\in\cD\cup(\cD+1)$ iff $q\in\cD\cup(\cD+1)$; $bq+1\in\cD\cup(\cD+1)$ iff $q\in\cD$; $bq+b-1\in\cD\cup(\cD+1)$ iff $q\in\cD$; and no $n$ with residue $2\le\rho\le b-2$ lies in $\cD\cup(\cD+1)$. (i) follows from the recursion for $G$ and (ii) for smaller indices. For (ii) with $\rho=0$ note that $1+bc>0$; for $\rho=1$ and $\rho=b-1$ the conditions $G_q\ne0$, i.e.\ $q\in\cD$, imply $D_q\ne0$ and $D_{q+1}\ne0$. (iii) If $\rho\in\{1,b-1\}$ then $D_n(c)$ is a multiple of $c$, so $D_n(0)=0$ and $S_n=D_n$, i.e.\ $\sigma_n=1$. If $\rho=0$, comparing coefficients in $D_{bq}(c)=\pm D_q^{\,b-1}(D_q+bcS_q)$ gives $\sigma_{bq}=b\sigma_q/(1+b\sigma_q)$, that is, $1/\sigma_{bq}=1+1/(b\sigma_q)$.
+\end{proof}
+Theorem~\ref{B:val} is Corollary~\ref{B:Wsets}(ii).
+
+\section{The digit-sum matrices}
+Let $\sS(n)=\one^{T}\adj(H_n)\one$; thus $\sS(0)=0$ and $\sS(1)=1$.
+\begin{proposition}\label{B:redH}
+Let $n=bq+\rho\ge1$ with $0\le\rho<b$ and $n_0=\lceil n/b\rceil$. Up to a nonzero factor of the form $\pm(b-1)^{e}$ in each formula:
+\begin{enumerate}
+\item if $\rho\in\{0,1\}$ then $\sS(n)=D_q^{\,b-1}\sS(n_0)$ and $2\det H_n=D_q^{\,b-2}\bigl(2D_q\det H_{n_0}+b\,S_q\,\sS(n_0)\bigr)$, where for $D_q\ne0$ the two formulas have the same factor (for $D_q=0$ all four quantities in them vanish);
+\item if $\rho=2\le b-2$ then $\sS(n)=0$ and $\det H_n=D_q^{\,b-3}G_q^2\,\sS(q+1)$;
+\item if $\rho=b-1$ then $\sS(n)=0$ and $\det H_n=D_{q+1}^{\,b-3}G_q^2\,\sS(q+1)$;
+\item if $3\le\rho\le b-2$ then $\sS(n)=0$ and $\det H_n=0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Write $i=bi'+r$, $j=bj'+r'$; class $r$ has $n_r=q+[r<\rho]$ elements, and $n_0\ge n_1\ge\dots\ge n_{b-1}$. Apply the following operations to $H_n$. First, for $r=b-1,\dots,1$ subtract row $bi'+r-1$ from row $bi'+r$. By \eqref{B:key} the rows of class $0$ are unchanged and a row of class $r\ge1$ gets the entries $1-(b-1)[r+r'=b]\,w(i'+j'+1)$. Second, do the same with columns: the entries in row class $0$ become $s_b(i'+j')$ for $r'=0$ and $1$ for $r'\ge1$, and those in row class $r\ge1$ become $1$ for $r'=0$ and $-(b-1)\bigl([r'=b-r]-[r'=b-r+1]\bigr)w(i'+j'+1)$ for $r'\ge1$. Third, for $r'=2,\dots,b-1$ in this order add column $bj'+r'-1$ to column $bj'+r'$. Then column class $r'\ge1$ has the entries $r'$ in row class $0$ and $-(b-1)[r+r'=b]\,w(i'+j'+1)$ in row class $r\ge1$. After putting class $0$ first we get
+\[ \det H_n=\det\begin{pmatrix}H_{n_0}&\one v^{T}\\ \one\one^{T}&Z\end{pmatrix},\]
+where $v$ has the entry $r'$ at the positions of class $r'$, and the block of $Z$ in row class $r$ and column class $r'$ ($1\le r,r'\le b-1$) is $-(b-1)W_{n_r\times n_{r'}}$ if $r+r'=b$ and zero otherwise. The same operations applied to $\begin{psmallmatrix}H_n&\one\\ \one^{T}&0\end{psmallmatrix}$ turn the border into the indicator vector of class $0$. Hence, by Lemma~\ref{B:la}(iv),
+\begin{equation}\label{B:rec}
+\det H_n=\det Z\det H_{n_0}-\bigl(v^{T}\adj(Z)\one\bigr)\sS(n_0),\qquad \sS(n)=\det Z\cdot\sS(n_0).
+\end{equation}
+Let $Z=-(b-1)Z_0$ and let $m=n-n_0$ be the size of $Z$. The matrix $Z_0$ is a direct sum over the pairs $\{r,b-r\}$, $1\le r\le b-1$.
+
+(1) Here $n_r=q$ for all $r\ge1$, so $Z_0=\Pi\otimes W_q$ with a symmetric permutation matrix $\Pi$ of size $b-1$, and $v=(1,\dots,b-1)^{T}\otimes\one$. If $D_q\ne0$ then $v^{T}Z^{-1}\one=-\frac{1}{b-1}\sum_{r'=1}^{b-1}r'\,\sigma_q=-\frac b2\sigma_q$, and \eqref{B:rec} gives the claim with the common factor $\det Z/D_q^{\,b-1}=\pm(b-1)^m$. If $D_q=0$ then $Z_0$ has corank at least $b-1\ge2$, so $\det Z=0$ and $\adj Z=0$, in agreement with the formulas.
+
+(2), (3) Here $n_1=q+1$ and $n_{b-1}=q$, so the pair $\{1,b-1\}$ gives a block $B$ as in Lemma~\ref{B:la}(iii) with $R=W_{(q+1)\times q}$, where the first $q+1$ rows and columns are those of class $1$. The classes $2,\dots,b-2$ all have $q$ elements in case (2) and $q+1$ elements in case (3), and give a block $C$ with $\det C=\pm D_q^{\,b-3}$, respectively $\pm D_{q+1}^{\,b-3}$. So $\det Z=0$, and since $v=\one$ on class $1$, Lemma~\ref{B:la}(ii),(iii) give $v^{T}\adj(Z)\one=\pm(b-1)^{m-1}\det C\cdot G_q^2$. Now use \eqref{B:rec} with $n_0=q+1$.
+
+(4) Now $n_1=n_2=q+1$ and $n_{b-2}=n_{b-1}=q$, and $\{1,b-1\}\ne\{2,b-2\}$ because this case occurs only for $b\ge5$. Two blocks of $Z_0$ are singular, so $\det Z=0$ and $\adj Z=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{B:main}]
+Let $\mathcal N=(\cD\cup(\cD+1)\cup(\cD+2))\setminus\{1\}$. We prove by induction on $n$:
+\begin{itemize}
+\item[(A)] $\sS(n)\ne0$ if and only if $n\in\cD+1$;
+\item[(B)] $\det H_n\ne0$ if and only if $n\in\mathcal N$;
+\item[(C)] if $n\in\cD+1$ then $\eta_n:=\det H_n/\sS(n)\ge0$, with equality only for $n=1$.
+\end{itemize}
+For $n\le1$ this is clear ($\det H_0=1$, $\sS(0)=0$, $H_1=[0]$, $\sS(1)=1$). Let $n=bq+\rho\ge2$; then $n_0<n$. We shall use that $\cD\cap(\cD+1)=\emptyset$ and the following memberships, which hold because the digits $1$, $b-2$ and, for $b\ge4$, $2$ and $b-3$ are not in $\{0,b-1\}$:
+\[ bq\in\cD+1\iff q\in\cD+1,\qquad bq+1\in\cD+1\iff q\in\cD,\qquad bq+\rho\notin\cD+1\ (\rho\ge2), \]
+\[ bq\in\mathcal N\iff q\in\cD\cup(\cD+1),\ q\ge1;\qquad bq+1\in\mathcal N\iff q\in\cD\cup(\cD+1),\ q\ge 1; \]
+\[ bq+2\in\mathcal N\iff q\in\cD\ \ (b\ge4);\qquad bq+b-1\in\mathcal N\iff q\in\cD; \]
+\[ bq+\rho\notin\mathcal N\ \ (3\le\rho\le b-2). \]
+
+\emph{Case $\rho=0$} ($q\ge1$, $n_0=q$). By Proposition~\ref{B:redH}(1) and Corollary~\ref{B:Wsets}, $\sS(n)\ne0$ iff $q\in\cD\cup(\cD+1)$ and $q\in\cD+1$, which is (A). If $q\notin\cD\cup(\cD+1)$ then $D_q=0$ and $\det H_n=0$. If $q\in\cD$, then $q\ge2$, $\sS(q)=0$ by (A), and $\det H_n$ is a nonzero multiple of $D_q^{\,b-1}\det H_q$, which is nonzero by (B). If $q\in\cD+1$, then $\det H_n$ is a nonzero multiple of $D_q^{\,b-1}\sS(q)\bigl(\eta_q+\tfrac b2\sigma_q\bigr)$, and $\eta_q\ge0$, $\sigma_q>0$; this proves (B), and (C) follows from $\eta_n=\eta_q+\frac b2\sigma_q>0$.
+
+\emph{Case $\rho=1$} ($q\ge1$, $n_0=q+1$). Now $\sS(n)\ne0$ iff $D_q\ne0$ and $q+1\in\cD+1$, i.e.\ iff $q\in\cD$, which is (A). If $q\notin\cD\cup(\cD+1)$ then $\det H_n=0$. If $q\in\cD+1$ then $q+1\notin\cD+1$, so $\sS(q+1)=0$ and $\det H_n$ is a nonzero multiple of $D_q^{\,b-1}\det H_{q+1}$; here $q+1\in\cD+2$ and $q+1\ge2$, so this is nonzero by (B). If $q\in\cD$ (so $q\ge2$), then $\det H_n$ is a nonzero multiple of $D_q^{\,b-1}\sS(q+1)\bigl(\eta_{q+1}+\frac b2\sigma_q\bigr)\ne0$, and $\eta_n=\eta_{q+1}+\frac b2\sigma_q>0$.
+
+\emph{Cases $\rho=2\le b-2$ and $\rho=b-1$.} Then $\sS(n)=0$, as required by (A), and by Proposition~\ref{B:redH} and Corollary~\ref{B:Wsets}, $\det H_n\ne0$ iff $G_q\ne0$ and $\sS(q+1)\ne0$ and the relevant $D$ is nonzero, i.e.\ iff $q\in\cD$.
+
+\emph{Case $3\le\rho\le b-2$.} Both quantities vanish, as required.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{B:corank}] Combine Theorem~\ref{B:main} with Lemma~\ref{B:rank}.\end{proof}
+
+\begin{remark}
+The recursions also give the values. For example $\eta_n$ and $\sigma_n$ are explicit sums of positive rationals, and by Proposition~\ref{B:redH} the absolute value of $\det H_n$, $n\in\mathcal N$, is a product of a power of $b-1$, of powers of earlier $D_q$, $G_q$, and of one factor $\eta+\frac b2\sigma$ for each step of type~(1); this explains the sporadic primes in the factorisations, such as $\det H_{28}=2^{38}\cdot13^{2}$ for $b=3$.
+\end{remark}
+
+\section{Arbitrary weights}
+We prove Theorem~\ref{B:weighted}. Let $\mathbf w'=(w_{j+1})_{j\ge0}$. Since $s_{\mathbf w}(bm+r)=s_{\mathbf w'}(m)+w_0r$, and since $s_{\mathbf w'}(m+1)-s_{\mathbf w'}(m)$ depends only on $\nu(m+1)$, the identity \eqref{B:key} becomes
+\begin{equation}\label{B:keyw}
+s_{\mathbf w}(bi'+r+bj'+r')=s_{\mathbf w'}(i'+j')+w_0(r+r')+[r+r'\ge b]\;g\bigl(\nu(i'+j'+1)\bigr),
+\end{equation}
+where $g(v)=w_{v+1}-(b-1)\sum_{j=1}^{v}w_j-bw_0$. For a function $h\colon\mathbb Z_{\ge0}\to K$ put $W^h_{k\times l}=[h(\nu(i+j+1))]_{i<k,j<l}$,
+\[ A^h_n(c)=\det\bigl(W^h_{n\times n}+cU\bigr),\qquad G^h_n=\det\bigl[\,W^h_{(n+1)\times n}\mid\one\,\bigr],\qquad \tilde h(v)=h(v+1)-h(0). \]
+\begin{lemma}\label{B:Wh}
+For every $h$ and every $c\in K$: $G^h_n=0$ unless $n\in\cD$, and $A^h_n(c)=0$ unless $n\in\cD\cup(\cD+1)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{B:digits}, $h(\nu(b(i'+j')+r+r'+1))=h(0)+[r+r'=b-1]\,\tilde h(\nu(i'+j'+1))$. Hence $W^h_{n\times n}+cU$ is $(c+h(0))U$ plus a matrix with exactly the block structure of $N_n$ in the proof of Proposition~\ref{B:Wsys}, with $W^{\tilde h}$ in place of $W$, and the same holds for $G$. That proof used nothing else, and gives, up to sign and with $\gamma=c+h(0)$,
+\begin{gather*} A^h_{bq}(c)=A^{\tilde h}_q(0)^{b-1}A^{\tilde h}_q(b\gamma),\qquad A^h_{bq+1}(c)=\gamma A^{\tilde h}_q(0)^{b-2}(G^{\tilde h}_q)^2,\\ A^h_{bq+b-1}(c)=\gamma A^{\tilde h}_{q+1}(0)^{b-2}(G^{\tilde h}_q)^2, \end{gather*}
+$G^h_{bq}=A^{\tilde h}_q(0)^{b-1}G^{\tilde h}_q$, $G^h_{bq+b-1}=A^{\tilde h}_{q+1}(0)^{b-1}G^{\tilde h}_q$, and zero for the other residues. The claim follows by induction on $n$, simultaneously for all $h$ and $c$, with the memberships listed in the proof of Corollary~\ref{B:Wsets}.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{B:weighted}]
+Let $\sS_{\mathbf w}(n)=\one^{T}\adj(H_n(\mathbf w))\one$. As before $\det H_0(\mathbf w)=1$, $\sS_{\mathbf w}(0)=0$, $H_1(\mathbf w)=[0]$ and $\sS_{\mathbf w}(1)=1$. The operations in the proof of Proposition~\ref{B:redH}, applied to $H_n(\mathbf w)$ and using \eqref{B:keyw}, give
+\[ \det H_n(\mathbf w)=\det\begin{pmatrix}H_{n_0}(\mathbf w')&w_0\one v^{T}\\ w_0\one\one^{T}&Z\end{pmatrix}
+=\det Z\det H_{n_0}(\mathbf w')-w_0^2\bigl(v^{T}\adj(Z)\one\bigr)\sS_{\mathbf w'}(n_0), \]
+and $\sS_{\mathbf w}(n)=\det Z\cdot\sS_{\mathbf w'}(n_0)$, where now the block of $Z$ in row class $r$ and column class $r'$ is $W^g_{n_r\times n_{r'}}$ if $r+r'=b$ and zero otherwise. The shape of $Z$ is as before. Therefore: for $3\le\rho\le b-2$ both quantities vanish; for $\rho\in\{0,1\}$ they vanish if $A^g_q(0)=0$, and otherwise $\sS_{\mathbf w}(n)$ is a multiple of $\sS_{\mathbf w'}(n_0)$; for $\rho=2\le b-2$ and for $\rho=b-1$ we have $\sS_{\mathbf w}(n)=0$ and $\det H_n(\mathbf w)$ is a multiple of $(G^g_q)^2\,\sS_{\mathbf w'}(q+1)$. With Lemma~\ref{B:Wh} and the memberships in the proof of Theorem~\ref{B:main}, induction on $n$, simultaneously for all weight sequences, shows that $\sS_{\mathbf w}(n)=0$ unless $n\in\cD+1$ and $\det H_n(\mathbf w)=0$ unless $n\in\mathcal N$.
+
+The set of $n$ with $\det H_n(\mathbf w)\ne0$ is thus contained in $\mathcal N$, and Lemma~\ref{B:rank} gives the bound for the corank. Finally $\det H_n(\mathbf w)$ is a polynomial in the weights with integer coefficients which, for $n\in\mathcal N$, is nonzero at $w_j=1$ by Theorem~\ref{B:main}; so it does not vanish at algebraically independent weights, and Lemma~\ref{B:rank} applies again.
+\end{proof}
+\begin{remark}
+For special weights further determinants may vanish, as happens already for $b=2$ \cite{SU}. For example, for $w_j=b^j$ we have $s_{\mathbf w}(m)=m$ and $H_n(\mathbf w)$ has rank $2$.
+\end{remark}
+
+\section{Values}
+The reduction also evaluates the determinants. For $k\ge0$ let $\mathbf w^{(k)}=(w_{k+j})_{j\ge0}$ and, for $r\ge1$ and $v\ge0$,
+\[ L(k,r)=w_{k+r}-b^{r}w_k,\qquad g_k(v)=w_{k+v+1}-(b-1)\sum_{j=k+1}^{k+v}w_j-bw_k, \]
+so that $g_k$ is the function $g$ of \eqref{B:keyw} for the weights $\mathbf w^{(k)}$, $g_k(0)=L(k,1)$ and $\tilde g_k=g_{k+1}$. Put
+\begin{gather*} P_k(n)=A^{g_k}_n(0)=\det W^{g_k}_{n\times n},\qquad T_k(n)=G^{g_k}_n,\\ H_k(n)=\det H_n(\mathbf w^{(k)}),\qquad \sS_k(n)=\sS_{\mathbf w^{(k)}}(n). \end{gather*}
+\begin{theorem}\label{B:values}
+Let $b\ge3$ and let the weights be indeterminates. All identities below hold up to sign, except \textup{(ii)} and \textup{(v)}, which are exact.
+\begin{enumerate}
+\item[\textup{(i)}] For $q\in\cD\cup(\cD+1)$, $q\ge1$, with $j=\nu_b(q)$, we have $P_k(bq)\,L(k+1,j+1)=P_{k+1}(q)^{b}\,L(k,j+2)$. For all $q\ge0$:
+\begin{gather*} P_k(bq+1)=L(k,1)\,P_{k+1}(q)^{b-2}\,T_{k+1}(q)^2,\\ P_k(bq+b-1)=L(k,1)\,P_{k+1}(q+1)^{b-2}\,T_{k+1}(q)^2,\end{gather*}
+\[ T_k(bq)=P_{k+1}(q)^{b-1}T_{k+1}(q),\qquad T_k(bq+b-1)=P_{k+1}(q+1)^{b-1}T_{k+1}(q). \]
+\item[\textup{(ii)}] For $q\in\cD\cup(\cD+1)$, $q\ge1$, with $j=\nu_b(q)$:\quad $\one^{T}\bigl(W^{g_k}_{q\times q}\bigr)^{-1}\one=b^{j}/L(k,j+1)$.
+\item[\textup{(iii)}] For $n=bq+\rho\ge2$ with $\rho\in\{0,1\}$:\quad $\sS_k(n)=P_k(q)^{b-1}\,\sS_{k+1}(\lceil n/b\rceil)$.
+\item[\textup{(iv)}] For $q\in\cD$:
+\begin{align*}
+H_k(bq)&=P_k(q)^{b-1}H_{k+1}(q)\quad(q\ge1), \\ H_k(bq+b+1)&=P_k(q+1)^{b-1}H_{k+1}(q+2),\\
+H_k(bq+b-1)&=w_k^2\,P_k(q+1)^{b-3}\,T_k(q)^2\,\sS_{k+1}(q+1),\\
+H_k(bq+2)&=w_k^2\,P_k(q)^{b-3}\,T_k(q)^2\,\sS_{k+1}(q+1)\quad(b\ge4).
+\end{align*}
+\item[\textup{(v)}] Let $d\in\cD$, $d\ge1$, with base-$b$ digits $\varepsilon_K\dots\varepsilon_0$, $\varepsilon_K=b-1$, and for $0\le i\le K$ let $r_i\ge1$ be maximal with $i+r_i-1\le K$ and $\varepsilon_i=\varepsilon_{i+1}=\dots=\varepsilon_{i+r_i-1}$. Then
+\[ \frac{H_k(d+1)}{\sS_k(d+1)}=-\frac{b(b-1)}2\sum_{i=0}^{K}\frac{b^{\,r_i-1}\,w_{k+i}^2}{w_{k+i+r_i}-b^{\,r_i}w_{k+i}}. \]
+\end{enumerate}
+Together with $P_k(0)=T_k(0)=1$, $P_k(1)=L(k,1)$, $H_k(0)=\sS_k(1)=1$ and $H_k(1)=0$, these relations determine $\det H_n(\mathbf w)$ for all $n\in\mathcal N$ up to sign: it is a product of powers of the weights, of the forms $L(k,r)$ and of their inverses, times the sum in \textup{(v)} if $n\in\cD+1$.
+\end{theorem}
+For $b=2$ and $n-1$ in place of $d$ the sum in (v) is the sum $\sum_kw_k^2/u_k$ that appears in the binary case \cite{SU}, where $u_k=(w_{k+r_k}-2^{r_k}w_k)/2^{r_k-1}$.
+\begin{proof}
+(i) The relations for $T_k$ and for $P_k(bq+1)$, $P_k(bq+b-1)$ are those of Lemma~\ref{B:Wh} with $h=g_k$, $\tilde h=g_{k+1}$, $c=0$ and $\gamma=L(k,1)$. Write $\sigma_k(q)$ for the left-hand side of (ii), so that $A^{g_k}_q(c)=P_k(q)(1+c\,\sigma_k(q))$. If $q\equiv\pm1\pmod b$, or $q=1$, then $A^{g_k}_q(c)$ is a multiple of $c+L(k,1)$ by Lemma~\ref{B:Wh}, hence $\sigma_k(q)=1/L(k,1)$. Otherwise $q=bq'$ and $A^{g_k}_{q}(c)$ is a multiple, independent of $c$, of $A^{g_{k+1}}_{q'}(b(c+L(k,1)))$, which gives
+\[ \frac1{\sigma_k(bq')}=L(k,1)+\frac1{b\,\sigma_{k+1}(q')}. \]
+Since $L(k,1)+L(k+1,r)/b^{r}=L(k,r+1)/b^{r}$, induction on $\nu_b(q)$ gives (ii). The first relation of (i) follows: $P_k(bq)=\pm P_{k+1}(q)^{b}\bigl(1+bL(k,1)\sigma_{k+1}(q)\bigr)$ and $1+bL(k,1)\sigma_{k+1}(q)=L(k,j+2)/L(k+1,j+1)$.
+
+(iii), (iv) In the proof of Theorem~\ref{B:weighted}, for the weights $\mathbf w^{(k)}$, the matrix $Z$ is built from the blocks $W^{g_k}$. For $\rho\in\{0,1\}$ we have $\det Z=\pm P_k(q)^{b-1}$, which is (iii); if moreover $\sS_{k+1}(n_0)=0$, then $H_k(n)=\det Z\cdot H_{k+1}(n_0)$, which gives the first two relations of (iv) (for the second one replace $q$ by $q+1\in\cD+1$, so that $n=b(q+1)+1$ and $n_0=q+2$). The last two relations are cases (3) and (2) of Proposition~\ref{B:redH} in the weighted form: $H_k(n)=\mp w_k^2\bigl(v^{T}\adj(Z)\one\bigr)\sS_{k+1}(q+1)$ with $v^{T}\adj(Z)\one=\pm\det C\cdot T_k(q)^2$.
+
+(v) For $n\in\cD+1$, $n\ge2$, we have $\rho\in\{0,1\}$, $Z=\Pi\otimes W^{g_k}_{q\times q}$ and $v^{T}Z^{-1}\one=\frac{b(b-1)}2\sigma_k(q)$, so the two formulas in the proof of Theorem~\ref{B:weighted} give the exact relation
+\[ \frac{H_k(n)}{\sS_k(n)}=\frac{H_{k+1}(n_0)}{\sS_{k+1}(n_0)}-\frac{b(b-1)}2\,w_k^2\,\sigma_k(q). \]
+Let $n=d+1$. If $\varepsilon_0=0$ then $q=\lfloor d/b\rfloor$ and $\nu_b(q)=r_0-1$; if $\varepsilon_0=b-1$ then $q=\lfloor d/b\rfloor+1$ and again $\nu_b(q)=r_0-1$ (for $d=b-1$ we have $q=1$). In both cases $n_0=\lfloor d/b\rfloor+1$ and, by (ii), $\sigma_k(q)=b^{r_0-1}/L(k,r_0)$. Induction on $K$, with $H_{k}(1)/\sS_k(1)=0$, gives (v).
+\end{proof}
+\begin{corollary}\label{B:zeroset}
+Let $b\ge3$, let the weights lie in a field of characteristic zero, and suppose that $w_k\ne0$ and $w_{k+r}\ne b^{r}w_k$ for all $k\ge0$, $r\ge1$. Then $\det H_n(\mathbf w)\ne0$ for all $n\in\cD\cup(\cD+2)$, $n\ge2$, and for $d\in\cD$, $d\ge1$, we have $\det H_{d+1}(\mathbf w)=0$ if and only if the sum in Theorem~\ref{B:values}\textup{(v)} (with $k=0$) vanishes.
+\end{corollary}
+\begin{proof}
+Under the hypothesis all $L(k,r)$ are nonzero, so by Theorem~\ref{B:values}(i),(iii),(iv) and induction $P_k(n)\ne0$ for $n\in\cD\cup(\cD+1)$, $T_k(n)\ne0$ for $n\in\cD$, $\sS_k(n)\ne0$ for $n\in\cD+1$ and $H_k(n)\ne0$ for $n\in\cD\cup(\cD+2)$, $n\ge2$.
+\end{proof}
+For instance, for real weights with $0<w_{k+1}<bw_k$ for all $k$, every term of the sum in (v) is negative, so $\det H_n(\mathbf w)\ne0$ exactly for $n\in\mathcal N$; this includes $w_j=t^j$ with $0<t<b$.
+
+\section{Numerical checks for Part II}\label{sec:bnum}
+The directory \texttt{supplement/base\_b/} contains four Python programs (python-flint 0.9.0).
+
+{\sloppy The program \texttt{verify\_recursions.py} checks every identity of Propositions~\ref{B:Wsys} and~\ref{B:redH} up to sign, and, with signs, the relations $\eta_n=\eta_{n_0}+\frac b2\sigma_q$, the formula for $\sigma_n$, and $\eta_n>0$, with exact integer determinants, for $b=3,\dots,7$ and $n$ up to between $60$ and $100$.\par}
+
+The program \texttt{check\_corank.py} compares the corank of $H_n$, computed modulo the prime $2^{61}-1$, with Corollary~\ref{B:corank} for $b=3$ ($n\le420$), $4$ ($n\le400$), $5$ ($n\le330$), $6$ ($n\le260$), $7$ ($n\le320$) and $10$ ($n\le220$). The program \texttt{check\_weighted.py} checks Theorem~\ref{B:weighted} for three random weight sequences modulo $2^{61}-1$ and $b=3,4,5$ ($n\le130$), $b=6$ ($n\le100$). The program \texttt{check\_values.py} checks Theorem~\ref{B:values} with exact integer determinants for random integer weights, $b=3,4,5$, $n\le60$ or $70$ and $k\le2$. No discrepancy was found. These checks are not part of the proof.
+
+\section*{Use of AI tools}
+This work was carried out with substantial assistance from an AI system: Claude Mythos 5.2 (Anthropic; model identifier \texttt{claude-mythos-5-2}, as reported by the session record on 19 December 2026), used through Claude Code version 2.1.348. The AI system found the statements of Part~II experimentally, proposed and wrote the proofs of both parts, wrote and ran all programs, searched for prior work, and drafted this text. A second AI system, OpenAI Codex (codex-cli 0.177.4, model \texttt{gpt-6.1-sol}), was used three times as a referee of drafts of Part~II; three of its remarks led to changes of wording. The author directed the project and is responsible for the content. The Lean formalisation cited as \cite{TR} is the work of others and was not re-compiled for this paper.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{AS} J.-P. Allouche and J. Shallit, \emph{Automatic Sequences: Theory, Applications, Generalizations}, Cambridge University Press, 2003.
+\bibitem{FKS} R.~Fokkink, C.~Kraaikamp and J.~Shallit, \emph{Hankel matrices for the period-doubling sequence}, Indag.\ Math.\ \textbf{28} (2017), 108--119.
+\bibitem{Iohvidov} I.~S. Iohvidov, \emph{Hankel and Toeplitz Matrices and Forms: Algebraic Theory}, Birkh\"auser, 1982.
+\bibitem{SU} B. Sobolewski and M. Ulas, \emph{Hankel determinants of weighted binary sums of digits}, preprint, arXiv:2607.09376v1, 2026.
+\bibitem{TR} The trureturing project, Lean~4 development \texttt{D5/S3/Combinatorics/DigitHankel}, files \texttt{Cyclotomic\-Digit\-Hankel\-Reflection.lean}, \texttt{Cyclotomic\-Digit\-Hankel\-Deletion.lean} and \texttt{Cyclotomic\-Digit\-Hankel.lean}; issues 12663, 12688, 12745, 12866.
+\url{https://github.com/the-omega-institute/trureturing}, accessed 19 December 2026.
+\bibitem{TR29614} The trureturing project, issue 29614, \emph{Research return: Sobolewski periodic odd-weight Hankel determinant automaticity}, 12 November 2026.
+\url{https://github.com/the-omega-institute/trureturing/issues/29614}, accessed 19 December 2026.
+\bibitem{L4H} Lean4Human, repositories \texttt{L4H-20261209-112326-82B3} (Conjecture 5.7), \texttt{L4H-20261209-153802-33C0} (Conjecture 4.7(2)), \texttt{L4H-20261209-153913-33C3} (Question 6.2).
+\url{https://github.com/lean4human}, accessed 19 December 2026.
+\end{thebibliography}
+\end{document}

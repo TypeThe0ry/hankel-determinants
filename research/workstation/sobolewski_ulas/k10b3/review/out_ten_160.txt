@@ -1,0 +1,3 @@
+reduction checked up to q = 160  failures so far: 0
+case lists checked, failures so far: 0
+closed forms checked for 2<=u<= 52  failures: 0

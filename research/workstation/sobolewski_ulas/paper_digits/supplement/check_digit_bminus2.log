@@ -1,0 +1,19 @@
+b=5 (1) table: 40 cases, 0 failures
+b=5 (2) D-sets q<=12000: 0 / 0 disagreements
+b=5 (3) recursion n<=60000: 0 disagreements; direct n<=400: 161 zeros, 0 disagreements
+b=6 (1) table: 48 cases, 0 failures
+b=6 (2) D-sets q<=10000: 0 / 0 disagreements
+b=6 (3) recursion n<=60000: 0 disagreements; direct n<=400: 278 zeros, 0 disagreements
+b=7 (1) table: 56 cases, 0 failures
+b=7 (2) D-sets q<=8571: 0 / 0 disagreements
+b=7 (3) recursion n<=60000: 0 disagreements; direct n<=400: 278 zeros, 0 disagreements
+b=8 (1) table: 64 cases, 0 failures
+b=8 (2) D-sets q<=7500: 0 / 0 disagreements
+b=8 (3) recursion n<=60000: 0 disagreements; direct n<=400: 338 zeros, 0 disagreements
+b=9 (1) table: 72 cases, 0 failures
+b=9 (2) D-sets q<=6666: 0 / 0 disagreements
+b=9 (3) recursion n<=60000: 0 disagreements; direct n<=400: 382 zeros, 0 disagreements
+b=10 (1) table: 80 cases, 0 failures
+b=10 (2) D-sets q<=6000: 0 / 0 disagreements
+b=10 (3) recursion n<=60000: 0 disagreements; direct n<=400: 382 zeros, 0 disagreements
+(4) interval facts sampled for 5<=b<=60: True

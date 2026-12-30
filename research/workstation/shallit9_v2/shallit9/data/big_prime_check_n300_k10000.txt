@@ -1,0 +1,5 @@
+p=1000000007: 0 zeros for 1<=n<=300, 0<=k<=10000 (direct-det fallbacks 0); first (n,k): []
+
+real	0m4.439s
+user	0m4.336s
+sys	0m0.072s

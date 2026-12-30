@@ -1,0 +1,8 @@
+reduction check b=4 a=2 n<60 bad=0
+reduction check b=4 a=1 n<60 bad=0
+reduction check b=5 a=1 n<60 bad=0
+reduction check b=5 a=2 n<60 bad=0
+reduction check b=3 a=1 n<60 bad=0
+reduction check b=3 a=2 n<60 bad=0
+reduction check b=6 a=1 n<60 bad=0
+reduction check b=7 a=3 n<60 bad=0

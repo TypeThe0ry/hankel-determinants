@@ -1,0 +1,21 @@
+RESULT p=3 parity=0 blocks=1..3 maps=21523360 passA=244 passB=80 passC=80 (Eclass 80, Oclass 0) written=80 time=0.7s
+RESULT p=3 parity=1 blocks=1..3 maps=21523360 passA=244 passB=80 passC=80 (Eclass 80, Oclass 0) written=80 time=0.7s
+RESULT p=7 parity=0 blocks=1..3 maps=250188380 passA=66001 passB=48 passC=8 (Eclass 8, Oclass 0) written=8 time=18.0s
+RESULT p=7 parity=1 blocks=1..3 maps=250188380 passA=65095 passB=36 passC=8 (Eclass 8, Oclass 0) written=8 time=18.2s
+RESULT p=11 parity=0 blocks=1..3 maps=707387352 passA=1756659 passB=1026 passC=14 (Eclass 14, Oclass 0) written=14 time=82.1s
+RESULT p=11 parity=1 blocks=1..3 maps=707387352 passA=1706612 passB=972 passC=14 (Eclass 14, Oclass 0) written=14 time=73.6s
+RESULT p=19 parity=0 blocks=1..3 maps=2307387152 passA=40578265 passB=7621 passC=1174 (Eclass 1174, Oclass 0) written=1174 time=466.4s
+RESULT p=19 parity=1 blocks=1..3 maps=2307387152 passA=39592727 passB=7400 passC=1174 (Eclass 1174, Oclass 0) written=1174 time=610.1s
+RESULT p=23 parity=0 blocks=1..3 maps=3450187980 passA=106799681 passB=12826 passC=3184 (Eclass 3184, Oclass 0) written=3184 time=1536.2s
+RESULT p=23 parity=1 blocks=1..3 maps=3450187980 passA=104504192 passB=12493 passC=3178 (Eclass 3178, Oclass 0) written=3178 time=1624.0s
+RESULT p=5 parity=0 blocks=1..3 maps=107289126 passA=4302 passB=0 passC=0 (Eclass 0, Oclass 0) written=0 time=7.7s
+RESULT p=5 parity=1 blocks=1..3 maps=107289126 passA=4296 passB=0 passC=0 (Eclass 0, Oclass 0) written=0 time=8.8s
+RESULT p=13 parity=0 blocks=1..3 maps=1021687070 passA=4680884 passB=0 passC=0 (Eclass 0, Oclass 0) written=0 time=182.0s
+RESULT p=13 parity=1 blocks=1..3 maps=1021687070 passA=4536879 passB=0 passC=0 (Eclass 0, Oclass 0) written=0 time=141.8s
+RESULT p=17 parity=0 blocks=1..3 maps=1821686970 passA=22672277 passB=1 passC=0 (Eclass 0, Oclass 0) written=0 time=360.4s
+RESULT p=17 parity=1 blocks=1..3 maps=1821686970 passA=21891304 passB=2 passC=0 (Eclass 0, Oclass 0) written=0 time=451.9s
+RESULT p=7 parity=0 blocks=4..4 maps=24051846140 passA=2899098 passB=1834 passC=528 (Eclass 528, Oclass 0) written=528 time=2882.9s
+RESULT p=7 parity=1 blocks=4..4 maps=24051846140 passA=2814540 passB=1714 passC=528 (Eclass 528, Oclass 0) written=528 time=2259.8s
+RESULT p=11 parity=0 blocks=4..4 maps=136064729592 passA=349031848 passB=97951 passC=1022 (Eclass 1022, Oclass 0) written=1022 time=27476.0s
+RESULT p=11 parity=1 blocks=4..4 maps=136064729592 passA=336875261 passB=93784 passC=1020 (Eclass 1020, Oclass 0) written=1020 time=17554.8s
+DONE

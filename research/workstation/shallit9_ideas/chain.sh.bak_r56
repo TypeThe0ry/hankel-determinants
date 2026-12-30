@@ -1,0 +1,100 @@
+#!/bin/bash
+# Supervisor for the Shallit Problem 9 Codex goal chain (rounds 56 onward).
+# Runs ONE Codex round at a time (no overlap), 90 min each, until a stop condition.
+# Started by the workstation Claude session on 2026-12-07 at the coordinator's request
+# (user TT handed the whole task to Codex as a goal until Wednesday afternoon SGT).
+#
+# Stop conditions: file $BASE/CHAIN_STOP; a round writes FINAL_RESULT.md / NEED_HUMAN.md /
+# SOLVED_BY_OTHERS.md in its own directory; deadline passed; /data low on space; 4 consecutive
+# failed (very short) rounds.
+#
+# This script never kills anything except processes whose cwd is under the finished round's
+# own directory $dir.
+set -u
+BASE=/data/projects/shallit9_ideas
+GOAL=$BASE/CODEX_GOAL_20261207.md
+LEDGER=$BASE/CODEX_LEDGER.tsv
+STATUS=$BASE/CHAIN_STATUS.md
+DEADLINE=$(date -d '2026-12-09 12:00:00 +0800' +%s)   # no new round starts after this (Wed noon SGT)
+PREV=/data/scratch/s9codex_1206bc                       # round 55 directory
+FIRST=56
+cd "$BASE" || exit 1
+exec 9>"$BASE/.chain.lock"
+flock -n 9 || { echo "another chain.sh holds the lock"; exit 1; }
+echo $$ > "$BASE/CHAIN_PID"
+[ -f "$LEDGER" ] || printf 'round\tstart\tend\trc\tdir\tmanifest_nonOK\tstray_killed\toutput\n' > "$LEDGER"
+[ -f "$STATUS" ] || printf '# Shallit P9 Codex chain status (appended by chain.sh)\n\nGoal: %s\n\n' "$GOAL" > "$STATUS"
+short=0
+r=$FIRST
+while true; do
+  [ -f "$BASE/CHAIN_STOP" ] && { echo "$(date -Is) CHAIN_STOP file" >> "$STATUS"; break; }
+  if [ "$(date +%s)" -ge "$DEADLINE" ]; then echo "$(date -Is) deadline reached, chain ends" >> "$STATUS"; touch "$BASE/CHAIN_DEADLINE_REACHED"; break; fi
+  free_gb=$(df -BG --output=avail /data | tail -1 | tr -dc '0-9')
+  if [ "${free_gb:-0}" -lt 20 ]; then echo "$(date -Is) /data free ${free_gb}G < 20G, chain stalls" >> "$STATUS"; touch "$BASE/CHAIN_STALLED_DISK"; break; fi
+  # no overlap: wait (up to 20 min) until no process has its cwd under another round directory
+  waited=0
+  while :; do
+    busy=0
+    for p in /proc/[0-9]*; do c=$(readlink "$p/cwd" 2>/dev/null); case "$c" in /data/scratch/s9codex_*) busy=1; break;; esac; done
+    [ "$busy" = 0 ] && break
+    sleep 30; waited=$((waited+30)); [ "$waited" -ge 1200 ] && break
+  done
+  dir=/data/scratch/s9codex_r$r
+  out=$BASE/codex_round${r}_$(date +%Y%m%d).md
+  mkdir -p "$dir"
+  {
+    cat "$GOAL"
+    printf '\n\n---\n# ROUND %s HEADER (written by chain.sh)\n\n' "$r"
+    printf 'This is round %s of the autonomous goal chain. Your directory: %s\n' "$r" "$dir"
+    printf 'Previous round directory (read its REPORT.md, PROOF_ATTEMPT.md, PREDICTIONS.md, PROOFS.md first): %s\n' "$PREV"
+    printf 'Chain log: %s ; ledger: %s ; goal file: %s\n' "$STATUS" "$LEDGER" "$GOAL"
+    printf 'Your final message is logged into CHAIN_STATUS.md by the supervisor and seeds the next round together with REPORT.md.\n'
+    printf 'Do not repeat what the previous round already did; take the best surviving direction deeper, or invent a different one.\n'
+    printf 'Round start (SGT): %s. Your 90-minute budget ends at about %s.\n' "$(date '+%F %H:%M')" "$(date -d '+90 minutes' '+%F %H:%M')"
+  } > "$dir/prompt.md"
+  start=$(date -Is); t0=$(date +%s)
+  echo "$(date -Is) round $r start dir=$dir" >> "$STATUS"
+  ( cd "$dir" && timeout --kill-after=60 5700 codex exec --sandbox workspace-write --skip-git-repo-check -C "$dir" - < "$dir/prompt.md" > "$out" 2> "$dir/codex.err" )
+  rc=$?
+  end=$(date -Is); dur=$(( $(date +%s) - t0 ))
+  echo "$rc" > "$dir/rc.txt"
+  # kill ONLY leftovers whose cwd is under this round's own directory
+  killed=0
+  for sig in TERM KILL; do
+    for p in /proc/[0-9]*; do
+      pid=${p#/proc/}; [ "$pid" = "$$" ] && continue
+      c=$(readlink "$p/cwd" 2>/dev/null)
+      case "$c" in "$dir"|"$dir"/*) kill -$sig "$pid" 2>/dev/null && killed=$((killed+1));; esac
+    done
+    sleep 5
+  done
+  nonok=NA
+  [ -f "$dir/SHA256SUMS" ] && nonok=$(cd "$dir" && sha256sum -c SHA256SUMS 2>&1 | grep -vc ': OK')
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$r" "$start" "$end" "$rc" "$dir" "$nonok" "$killed" "$out" >> "$LEDGER"
+  {
+    printf '\n## Round %s  (%s -> %s, rc=%s, %ss)\n' "$r" "$start" "$end" "$rc" "$dur"
+    printf 'dir: %s ; manifest non-OK entries: %s (after final cleanup) ; leftover processes killed under own dir: %s\n\n' "$dir" "$nonok" "$killed"
+    printf 'Codex claims (final message, first 80 lines):\n\n'
+    head -80 "$out" | sed 's/^/> /'
+    printf '\n'
+  } >> "$STATUS"
+  # stop conditions written by Codex inside its own directory
+  for f in FINAL_RESULT.md NEED_HUMAN.md SOLVED_BY_OTHERS.md; do
+    if [ -f "$dir/$f" ]; then
+      cp "$dir/$f" "$BASE/${f%.md}_r$r.md"
+      echo "$(date -Is) round $r wrote $f -> chain stops; copied to $BASE/${f%.md}_r$r.md" >> "$STATUS"
+      touch "$BASE/CHAIN_STOPPED_BY_ROUND"
+      exit 0
+    fi
+  done
+  if [ "$dur" -lt 300 ]; then
+    short=$((short+1)); echo "$(date -Is) round $r ended after ${dur}s (rc=$rc): short round $short/4" >> "$STATUS"
+    if [ "$short" -ge 4 ]; then echo "$(date -Is) 4 consecutive short rounds: chain stalled" >> "$STATUS"; touch "$BASE/CHAIN_STALLED"; break; fi
+    sleep 900
+  else
+    short=0
+  fi
+  PREV=$dir
+  r=$((r+1))
+done
+rm -f "$BASE/CHAIN_PID"

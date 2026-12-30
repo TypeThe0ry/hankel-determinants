@@ -1,0 +1,31 @@
+{
+  "resource_type": "Publication / Preprint",
+  "title": "Zero-avoiding integer sequences with seven values",
+  "publication_date": "DATE OF DEPOSIT (leave Zenodo's default = today)",
+  "creators": [
+    {
+      "name": "Fu, Yutian",
+      "affiliation": "UWCSEA Dover, Singapore",
+      "orcid": "TT TO FILL IF AVAILABLE (else leave empty)"
+    }
+  ],
+  "description": "A sequence of integers is called zero-avoiding if all of its shifted Hankel determinants are nonzero. Shallit and Shallit constructed such a sequence with eight values and stated, with details deferred to a future paper, a second one with seven values. We give a proof for their seven-value sequence and construct another zero-avoiding sequence with a different set of seven values. Both results follow from one criterion, which concerns perturbations of the paperfolding sequence by sequences of period four and reduces each case to a finite list of congruences. The proofs are self-contained. They combine a parity descent for the paperfolding sequence modulo primes $p\\equiv3\\pmod4$, due to Lai and Sprang, with a transfer to the perturbed sequences and an analysis of the determinants modulo $p^2$.",
+  "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "keywords": [
+    "Hankel determinant",
+    "zero-avoiding sequence",
+    "paperfolding sequence",
+    "number wall",
+    "P(t)-adic Littlewood conjecture"
+  ],
+  "msc2020": "",
+  "language": "English",
+  "version": "v1",
+  "publisher": "Zenodo",
+  "files": [
+    "paper.pdf",
+    "supplement.zip"
+  ],
+  "related_works": [],
+  "notes": ""
+}

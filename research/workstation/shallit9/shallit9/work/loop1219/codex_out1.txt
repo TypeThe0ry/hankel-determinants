@@ -1,0 +1,180 @@
+OpenAI Codex v0.177.4
+--------
+workdir: /data/projects/math/shallit9/shallit9/work/loop1219
+model: gpt-6.3-astra
+provider: custom
+approval: never
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none
+session id: 01a28d14-f58a-7120-8f91-d16bed7370c4
+--------
+user
+You are a research mathematician. Do NOT run long computations or modify files outside the current directory; just think and answer in text (under 900 words).
+
+Problem (Shallit open problem 9): a = fixed point of the 2-uniform morphism 1->12, 2->23, 3->14, 4->32 (letters are integer values). Prove all Hankel determinants H_n(k)=det(a_{k+i+j})_{0<=i,j<n} are nonzero for all n>=1,k>=0.
+
+Known facts:
+- det(Hankel(a+t)) = H + tS is linear in t (S = sum of cofactors). The sequence a+2 (values 3,4,5,6) has H_11(189)=0, so any proof must use the specific values; the question is equivalent to "integer shift t=0 is never the root t_W=-H/S".
+- sigma^3(c) has the same letter counts (2,3,2,1) for every letter c; aligned 8-blocks sum to 18; t_W concentrates near -9/4 but with heavy-tailed outliers of both signs at every n.
+- Number of distinct windows of size n is 14n-14. Signs of H look random; v_2(H), v_3(H) irregular and unbounded; mod p zero windows exist for all small p; gcd(H,S) stays tiny while H,S grow like exp(c n).
+- For windows with period n (squares uu) the Hankel matrix is anticirculant: det = ±(U(1)+tn)·prod_{zeta^n=1, zeta!=1} U(zeta). Only 2 such windows per n=2^j.
+- Dead routes: mod-p automaticity / number walls, H-fractions (Han), 2-kernel regularity of v_2, factorization of symbolic determinants in letter weights, condensation identities alone, size lower bounds, v_p(t_W - t0) (no difference between t0=0 and other integers).
+
+Task: propose 8 genuinely different, concrete, cheaply falsifiable ideas (each: the precise statement to test numerically, why it could distinguish shift 0 from shift 2, and what a proof would then look like). Prefer ideas using the pencil H+tS, the Mahler functional system of the generating function (4-dim, x->x^2), Pade/continued-fraction normality of the Mahler series, or structure over Z[i]/Z[zeta_8] etc. Be specific; no generic advice.
+
+warning: Under-development features enabled: local_thread_store_compression. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /root/.codex/config.toml.
+2026-12-19T06:54:52.384707Z  WARN codex_mcp_startup: MCP server unavailable server_name="ida-pro-mcp" reason="startup still pending; omitted from this turn"
+2026-12-19T06:55:00.312210Z ERROR codex_core::util: OutputTextDelta without active item
+codex
+I’ll frame each proposal as a small numerical test with a clear pass/fail outcome, then sketch the proof route it would support. I’ll keep these as research directions rather than claim any is already established.
+exec
+/bin/bash -lc 'ls -la' in /data/projects/math/shallit9/shallit9/work/loop1219
+ succeeded in 0ms:
+total 52
+drwxr-xr-x 2 root root 4096 Dec 19 14:54 .
+drwxr-xr-x 8 root root 4096 Dec 19 14:43 ..
+-rw-r--r-- 1 root root 2655 Dec 19 14:48 STATUS.md
+-rw-r--r-- 1 root root 2911 Dec 19 14:55 codex_out1.txt
+-rw-r--r-- 1 root root 1903 Dec 19 14:54 codex_prompt1.txt
+-rw-r--r-- 1 root root  454 Dec 19 14:47 dbl.py
+-rw-r--r-- 1 root root  555 Dec 19 14:47 den.py
+-rw-r--r-- 1 root root  695 Dec 19 14:47 h.py
+-rw-r--r-- 1 root root  511 Dec 19 14:47 ker.py
+-rw-r--r-- 1 root root  617 Dec 19 14:47 ord.py
+-rw-r--r-- 1 root root  617 Dec 19 14:47 sq.py
+-rw-r--r-- 1 root root  939 Dec 19 14:47 thmA.py
+-rw-r--r-- 1 root root 1095 Dec 19 14:47 vp.py
+
+exec
+/bin/bash -lc "cat STATUS.md; printf '\\n---prompt---\\n'; cat codex_prompt1.txt; printf '\\n---out---\\n'; cat codex_out1.txt" in /data/projects/math/shallit9/shallit9/work/loop1219
+ succeeded in 0ms:
+# Shallit P9 自主循环 STATUS（2026-12-19 起）
+约定：t_W=-H/S，det(H+tJ)=H+tS；(3,4,5,6)=a+2，反例窗口 (11,189) 即 t_W=2。脚本在本目录，venv 需 python-flint。
+
+## 日志（一行一条）
+- L1 [死] (H,S) 联合同余 / v_p(t_W−t0)：p=2,3,5,7，n≤69 全因子。max v_p(t_W−t0) 对 t0=0 与 t0=±1,±2,−3 无差别，约 log_p(窗口数)，无界迹象。vp.py
+- L2 [数据] t_W 的分母：n≥18 起最小分母指数增长（n=67 时 ≥4·10^30），gcd(H,S) 始终 ≤~10^8。更强猜想：n≥18 时 t_W 从不是整数（同时排除所有整数平移）。无证明抓手。den.py
+- L3 [死] 平移零窗口的核向量无结构（单因子偶然），ker.py
+- L4 [死] H_n(k) | H_{2n}(2k±) 倍增整除不存在，dbl.py
+- L5 [已证, 小族] 定理 A：若窗口有周期 n（方幂 uu），则 det(H+tJ)=±(U(1)+tn)·∏_{ζ^n=1,ζ≠1}U(ζ)，U=u 的多项式（反循环矩阵）。n=2^j 时 U(ζ)=0（ζ 本原 2^m 次）⇔ u 的长 2^{m−1} 分块交错和为零向量；对 u=σ^j(c) 交错和 = N1·D1+(N2−N4)·D2+N3·D3 ≠0。解释了二进方块处 t_W 恰为 −9/4。每个 n=2^j 只有 2 个这样的窗口；a 中方幂周期仅 n∈{1,2,3,4,2^j}。thmA.py 验证 21/21。
+- L6 [事实] σ^3(c) 的字母计数与 c 无关 (2,3,2,1)，故 M(1)^3 秩 1；U_j(ζ_m)=2^{j−m−3}·W_m(ζ_m)（j−m≥3）。(1+x) 在 U_j mod 2 中的阶 e_j=1,3,5,9,19,37,73,147…≈2^j/14。
+
+- L7 [死] 待办2：对齐窗口 σ^j(c)σ^j(d) 的 W 在 μ_{2n} 上的零点：只有 (2,2)（方幂，n 个零点）与 (4,2)（n/2 个零点，支撑 3n/2>n）。Heine 和无单项窗口。
+
+## 待办（≥10）
+1. 对齐二进窗口 M=½(C(u+v)+N(u−v))（循环+负循环），按字母对 (c,d) 找闭式
+2. Heine 公式：a_{k+s}=Σ_ζ μ_ζ ζ^s（ζ∈μ_N），H=Σ_{|T|=n}∏μ·Δ(T)²；找 μ 支撑恰为 n 点的窗口（单项⇒非零）
+3. 单缺陷近周期窗口：循环矩阵的秩一/低秩修正闭式
+4. Jacobi 互补子式：n ↔ N−n 与逆字（Z[x]/(x^N−1) 中的逆）对偶
+5. "t_W 非整数"猜想：找结构性素数 p 使 v_p(S)>v_p(H)
+6. gcd(H,S) 的 Smith 型刻画（加边矩阵）
+7. 符号权重下定理 A 的簇：(x1..x4) 何时落在周期窗口的零点集
+8. n=2^j±1、k 对齐的窗口：相对周期窗口是加/删一行列，用 Schur 补得闭式？
+9. S 单独的递推（S=加边行列式），对 n=2^j 族
+10. 用 μ_ζ 的矩阵乘积结构（W(ζ)=val·M(ζ)M(ζ²)…）估计 Heine 和的主项
+11. Codex 单次调用征集新想法（尚未用）
+12. 周期 <n 的窗口必 H=0：与临界指数的关系，是否给出 n 的必要条件族
+
+---prompt---
+You are a research mathematician. Do NOT run long computations or modify files outside the current directory; just think and answer in text (under 900 words).
+
+Problem (Shallit open problem 9): a = fixed point of the 2-uniform morphism 1->12, 2->23, 3->14, 4->32 (letters are integer values). Prove all Hankel determinants H_n(k)=det(a_{k+i+j})_{0<=i,j<n} are nonzero for all n>=1,k>=0.
+
+Known facts:
+- det(Hankel(a+t)) = H + tS is linear in t (S = sum of cofactors). The sequence a+2 (values 3,4,5,6) has H_11(189)=0, so any proof must use the specific values; the question is equivalent to "integer shift t=0 is never the root t_W=-H/S".
+- sigma^3(c) has the same letter counts (2,3,2,1) for every letter c; aligned 8-blocks sum to 18; t_W concentrates near -9/4 but with heavy-tailed outliers of both signs at every n.
+- Number of distinct windows of size n is 14n-14. Signs of H look random; v_2(H), v_3(H) irregular and unbounded; mod p zero windows exist for all small p; gcd(H,S) stays tiny while H,S grow like exp(c n).
+- For windows with period n (squares uu) the Hankel matrix is anticirculant: det = ±(U(1)+tn)·prod_{zeta^n=1, zeta!=1} U(zeta). Only 2 such windows per n=2^j.
+- Dead routes: mod-p automaticity / number walls, H-fractions (Han), 2-kernel regularity of v_2, factorization of symbolic determinants in letter weights, condensation identities alone, size lower bounds, v_p(t_W - t0) (no difference between t0=0 and other integers).
+
+Task: propose 8 genuinely different, concrete, cheaply falsifiable ideas (each: the precise statement to test numerically, why it could distinguish shift 0 from shift 2, and what a proof would then look like). Prefer ideas using the pencil H+tS, the Mahler functional system of the generating function (4-dim, x->x^2), Pade/continued-fraction normality of the Mahler series, or structure over Z[i]/Z[zeta_8] etc. Be specific; no generic advice.
+
+---out---
+OpenAI Codex v0.177.4
+--------
+workdir: /data/projects/math/shallit9/shallit9/work/loop1219
+model: gpt-6.3-astra
+provider: custom
+approval: never
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none
+session id: 01a28d14-f58a-7120-8f91-d16bed7370c4
+--------
+user
+You are a research mathematician. Do NOT run long computations or modify files outside the current directory; just think and answer in text (under 900 words).
+
+Problem (Shallit open problem 9): a = fixed point of the 2-uniform morphism 1->12, 2->23, 3->14, 4->32 (letters are integer values). Prove all Hankel determinants H_n(k)=det(a_{k+i+j})_{0<=i,j<n} are nonzero for all n>=1,k>=0.
+
+Known facts:
+- det(Hankel(a+t)) = H + tS is linear in t (S = sum of cofactors). The sequence a+2 (values 3,4,5,6) has H_11(189)=0, so any proof must use the specific values; the question is equivalent to "integer shift t=0 is never the root t_W=-H/S".
+- sigma^3(c) has the same letter counts (2,3,2,1) for every letter c; aligned 8-blocks sum to 18; t_W concentrates near -9/4 but with heavy-tailed outliers of both signs at every n.
+- Number of distinct windows of size n is 14n-14. Signs of H look random; v_2(H), v_3(H) irregular and unbounded; mod p zero windows exist for all small p; gcd(H,S) stays tiny while H,S grow like exp(c n).
+- For windows with period n (squares uu) the Hankel matrix is anticirculant: det = ±(U(1)+tn)·prod_{zeta^n=1, zeta!=1} U(zeta). Only 2 such windows per n=2^j.
+- Dead routes: mod-p automaticity / number walls, H-fractions (Han), 2-kernel regularity of v_2, factorization of symbolic determinants in letter weights, condensation identities alone, size lower bounds, v_p(t_W - t0) (no difference between t0=0 and other integers).
+
+Task: propose 8 genuinely different, concrete, cheaply falsifiable ideas (each: the precise statement to test numerically, why it could distinguish shift 0 from shift 2, and what a proof would then look like). Prefer ideas using the pencil H+tS, the Mahler functional system of the generating function (4-dim, x->x^2), Pade/continued-fraction normality of the Mahler series, or structure over Z[i]/Z[zeta_8] etc. Be specific; no generic advice.
+
+warning: Under-development features enabled: local_thread_store_compression. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /root/.codex/config.toml.
+2026-12-19T06:54:52.384707Z  WARN codex_mcp_startup: MCP server unavailable server_name="ida-pro-mcp" reason="startup still pending; omitted from this turn"
+2026-12-19T06:55:00.312210Z ERROR codex_core::util: OutputTextDelta without active item
+codex
+I’ll frame each proposal as a small numerical test with a clear pass/fail outcome, then sketch the proof route it would support. I’ll keep these as research directions rather than claim any is already established.
+exec
+/bin/bash -lc 'ls -la' in /data/projects/math/shallit9/shallit9/work/loop1219
+ succeeded in 0ms:
+total 52
+drwxr-xr-x 2 root root 4096 Dec 19 14:54 .
+drwxr-xr-x 8 root root 4096 Dec 19 14:43 ..
+-rw-r--r-- 1 root root 2655 Dec 19 14:48 STATUS.md
+-rw-r--r-- 1 root root 2911 Dec 19 14:55 codex_out1.txt
+-rw-r--r-- 1 root root 1903 Dec 19 14:54 codex_prompt1.txt
+-rw-r--r-- 1 root root  454 Dec 19 14:47 dbl.py
+-rw-r--r-- 1 root root  555 Dec 19 14:47 den.py
+-rw-r--r-- 1 root root  695 Dec 19 14:47 h.py
+-rw-r--r-- 1 root root  511 Dec 19 14:47 ker.py
+-rw-r--r-- 1 root root  617 Dec 19 14:47 ord.py
+-rw-r--r-- 1 root root  617 Dec 19 14:47 sq.py
+-rw-r--r-- 1 root root  939 Dec 19 14:47 thmA.py
+-rw-r--r-- 1 root root 1095 Dec 19 14:47 vp.py
+
+
+2026-12-19T06:55:09.965905Z ERROR codex_core::util: OutputTextDelta without active item
+codex
+Eight concrete directions, each intended as a falsifiable lemma candidate:
+
+1. **Pencil root misses every integer.** Test whether \(S_n(k)\neq0\) and \(\gcd(H_n(k),S_n(k))\nmid H_n(k)\) in the stronger form that the reduced root \(-H/S\) is nonintegral for every window. This directly separates the desired shift \(0\) from the known shift-2 failure. A proof would derive a structural denominator bound for \(H/S\), perhaps from a prime dividing \(S\) to higher order than \(H\). The supplied data makes this ambitious, but it is a crisp target.
+
+2. **A \(2\)-adic *pair* obstruction from the Mahler system.** Compute \((H,S)\) modulo \(2^r\) by window type and test whether every window has \(H\not\equiv0\pmod{2^r}\) for some \(r=r(n)\) that grows with \(n\). The known irregular valuations argue against a uniform \(r\), so test instead for a finite-state residue condition on the pair \((H,S)\) that excludes \((0,0)\) and distinguishes \(t=0\) from \(t=2\). A proof would lift the four-component Mahler recurrence to the exterior-power action governing minors and establish an invariant residue class.
+
+3. **Mahler companion minors avoid zero.** Write the four-dimensional functional system for the generating functions of the letter indicators, then test whether each Hankel determinant is a fixed linear combination of coordinates of an exterior-power Mahler state attached to the length-\(n\) window. If so, search for a cone or lattice invariant excluding zero at shift \(0\), while allowing it at shift \(2\). A proof would establish invariance under \(x\mapsto x^2\) and check the finitely many initial states.
+
+4. **Padé defect is uniformly one-sided.** For each window, compute the Padé table of its local generating series \(F_k(z)=\sum_{j\ge0}a_{k+j}z^j\). Test whether the first \(n\times n\) Hankel minor is nonzero exactly when the Padé approximant of type \((n-1,n)\) has its generic denominator degree, and whether shift \(2\) has a defect at \((n,k)=(11,189)\). A proof could show the Mahler series is normal in the relevant Padé sense by propagating defect states through the functional equation.
+
+5. **Continued-fraction convergent denominators have a sign/degree constraint.** Compute the formal continued fraction of the four Mahler component series and test whether its convergent denominators satisfy a recurrence whose leading coefficient cannot vanish at the specific initial vector for \(a\), though it can after adding 2. A proof would use the Mahler equation to propagate convergents and rule out a zero leading coefficient inductively. This differs from merely invoking normality: the test is for an explicit coefficient recurrence.
+
+6. **Cyclotomic norm obstruction on aligned blocks.** For blocks \(\sigma^j(c)\sigma^j(d)\), evaluate their polynomial \(U(X)\) at \(2^j\)-th roots of unity, then test whether the cyclotomic norm \(\prod_{\zeta\ne1}U(\zeta)\) has a residue or sign constraint incompatible with zero at shift 0. Since the square case is already understood, prioritize \(c\ne d\). A proof would factor the determinant into norms over \(\mathbb Z[\zeta_{2^m}]\) and show each factor is nonzero by a coefficient or ideal argument.
+
+7. **Gaussian-integer obstruction from paired positions.** Test whether pairing entries at indices \(r\) and \(r+2^{m-1}\) makes the determinant modulo \(1+i\) (or a higher power) depend on a simple parity statistic of the window, with a nonzero value for all windows at shift 0. Compare shift 2 on the same windows. A proof would express the paired Hankel matrix over \(\mathbb Z[i]\), use the \((1+i)\)-adic filtration, and show the first nonvanishing graded determinant persists.
+
+8. **A finite boundary-state recurrence for the pencil, not for \(H\) alone.** Build \((H,S)\) for all windows of a fixed length and test whether extending a window by one letter updates the pencil coefficients through a bounded set of small-rank border operations. Check whether the resulting projective states \([H:S]\) avoid \([0:1]\) at shift 0 but hit it after shift 2. A proof would classify the finitely many extension states and verify the update maps preserve the avoiding set. This is falsifiable by finding two prefixes with identical proposed states but incompatible extensions.
+tokens used
+48,730
+Eight concrete directions, each intended as a falsifiable lemma candidate:
+
+1. **Pencil root misses every integer.** Test whether \(S_n(k)\neq0\) and \(\gcd(H_n(k),S_n(k))\nmid H_n(k)\) in the stronger form that the reduced root \(-H/S\) is nonintegral for every window. This directly separates the desired shift \(0\) from the known shift-2 failure. A proof would derive a structural denominator bound for \(H/S\), perhaps from a prime dividing \(S\) to higher order than \(H\). The supplied data makes this ambitious, but it is a crisp target.
+
+2. **A \(2\)-adic *pair* obstruction from the Mahler system.** Compute \((H,S)\) modulo \(2^r\) by window type and test whether every window has \(H\not\equiv0\pmod{2^r}\) for some \(r=r(n)\) that grows with \(n\). The known irregular valuations argue against a uniform \(r\), so test instead for a finite-state residue condition on the pair \((H,S)\) that excludes \((0,0)\) and distinguishes \(t=0\) from \(t=2\). A proof would lift the four-component Mahler recurrence to the exterior-power action governing minors and establish an invariant residue class.
+
+3. **Mahler companion minors avoid zero.** Write the four-dimensional functional system for the generating functions of the letter indicators, then test whether each Hankel determinant is a fixed linear combination of coordinates of an exterior-power Mahler state attached to the length-\(n\) window. If so, search for a cone or lattice invariant excluding zero at shift \(0\), while allowing it at shift \(2\). A proof would establish invariance under \(x\mapsto x^2\) and check the finitely many initial states.
+
+4. **Padé defect is uniformly one-sided.** For each window, compute the Padé table of its local generating series \(F_k(z)=\sum_{j\ge0}a_{k+j}z^j\). Test whether the first \(n\times n\) Hankel minor is nonzero exactly when the Padé approximant of type \((n-1,n)\) has its generic denominator degree, and whether shift \(2\) has a defect at \((n,k)=(11,189)\). A proof could show the Mahler series is normal in the relevant Padé sense by propagating defect states through the functional equation.
+
+5. **Continued-fraction convergent denominators have a sign/degree constraint.** Compute the formal continued fraction of the four Mahler component series and test whether its convergent denominators satisfy a recurrence whose leading coefficient cannot vanish at the specific initial vector for \(a\), though it can after adding 2. A proof would use the Mahler equation to propagate convergents and rule out a zero leading coefficient inductively. This differs from merely invoking normality: the test is for an explicit coefficient recurrence.
+
+6. **Cyclotomic norm obstruction on aligned blocks.** For blocks \(\sigma^j(c)\sigma^j(d)\), evaluate their polynomial \(U(X)\) at \(2^j\)-th roots of unity, then test whether the cyclotomic norm \(\prod_{\zeta\ne1}U(\zeta)\) has a residue or sign constraint incompatible with zero at shift 0. Since the square case is already understood, prioritize \(c\ne d\). A proof would factor the determinant into norms over \(\mathbb Z[\zeta_{2^m}]\) and show each factor is nonzero by a coefficient or ideal argument.
+
+7. **Gaussian-integer obstruction from paired positions.** Test whether pairing entries at indices \(r\) and \(r+2^{m-1}\) makes the determinant modulo \(1+i\) (or a higher power) depend on a simple parity statistic of the window, with a nonzero value for all windows at shift 0. Compare shift 2 on the same windows. A proof would express the paired Hankel matrix over \(\mathbb Z[i]\), use the \((1+i)\)-adic filtration, and show the first nonvanishing graded determinant persists.
+
+8. **A finite boundary-state recurrence for the pencil, not for \(H\) alone.** Build \((H,S)\) for all windows of a fixed length and test whether extending a window by one letter updates the pencil coefficients through a bounded set of small-rank border operations. Check whether the resulting projective states \([H:S]\) avoid \([0:1]\) at shift 0 but hit it after shift 2. A proof would classify the finitely many extension states and verify the update maps preserve the avoiding set. This is falsifiable by finding two prefixes with identical proposed states but incompatible extensions.

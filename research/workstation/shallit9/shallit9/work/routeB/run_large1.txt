@@ -1,0 +1,17 @@
+n=151 windows=2100(14n-14=2100) maxwit_idx=4 p=11 argk=391 nomatch=0 hist: 2:1117 3:662 5:268 7:46 11:7
+n=200 windows=2786(14n-14=2786) maxwit_idx=4 p=11 argk=886 nomatch=0 hist: 2:1395 3:905 5:406 7:71 11:9
+n=255 windows=3556(14n-14=3556) maxwit_idx=4 p=11 argk=1765 nomatch=0 hist: 2:1692 3:1193 5:552 7:102 11:17
+n=256 windows=3570(14n-14=3570) maxwit_idx=5 p=13 argk=788 nomatch=0 hist: 2:1787 3:1192 5:479 7:98 11:13 13:1
+n=257 windows=3584(14n-14=3584) maxwit_idx=5 p=13 argk=3189 nomatch=0 hist: 2:1746 3:1200 5:534 7:95 11:8 13:1
+n=300 windows=4186(14n-14=4186) maxwit_idx=5 p=13 argk=828 nomatch=0 hist: 2:1973 3:1500 5:570 7:123 11:18 13:2
+n=400 windows=5586(14n-14=5586) maxwit_idx=5 p=13 argk=300 nomatch=0 hist: 2:2637 3:1957 5:823 7:143 11:24 13:2
+n=511 windows=7140(14n-14=7140) maxwit_idx=5 p=13 argk=5321 nomatch=0 hist: 2:3498 3:2471 5:934 7:203 11:31 13:3
+n=512 windows=7154(14n-14=7154) maxwit_idx=6 p=17 argk=3176 nomatch=0 hist: 2:3522 3:2408 5:983 7:210 11:28 13:2 17:1
+n=513 windows=7168(14n-14=7168) maxwit_idx=5 p=13 argk=3189 nomatch=0 hist: 2:3512 3:2430 5:970 7:217 11:34 13:5
+n=700 windows=9786(14n-14=9786) maxwit_idx=5 p=13 argk=5113 nomatch=0 hist: 2:4868 3:3234 5:1379 7:269 11:30 13:6
+n=1000 windows=13986(14n-14=13986) maxwit_idx=6 p=17 argk=1034 nomatch=0 hist: 2:6916 3:4724 5:1905 7:376 11:61 13:3 17:1
+n=1023 windows=14308(14n-14=14308) maxwit_idx=6 p=17 argk=48653 nomatch=0 hist: 2:7299 3:4630 5:1916 7:386 11:67 13:9 17:1
+n=1024 windows=14322(14n-14=14322) maxwit_idx=6 p=17 argk=11295 nomatch=0 hist: 2:7137 3:4731 5:1949 7:432 11:67 13:5 17:1
+n=1025 windows=14336(14n-14=14336) maxwit_idx=5 p=13 argk=1859 nomatch=0 hist: 2:7172 3:4846 5:1864 7:407 11:42 13:5
+n=1500 windows=20986(14n-14=20986) maxwit_idx=6 p=17 argk=3454 nomatch=0 hist: 2:10435 3:7029 5:2839 7:577 11:95 13:10 17:1
+( for n in 151 200 255 256 257 300 400 511 512 513 700 1000 1023 1024 1025 ; )  2283.28s user 6.20s system 4987% cpu 45.903 total

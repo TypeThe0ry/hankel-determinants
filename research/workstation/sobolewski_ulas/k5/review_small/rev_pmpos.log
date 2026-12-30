@@ -1,0 +1,5 @@
+b=4 q<70: 14 (q,k,t) cases ok (0s)
+b=5 q<130: 28 (q,k,t) cases ok (1s)
+b=6 q<40: 18 (q,k,t) cases ok (1s)
+b=7 q<55: 24 (q,k,t) cases ok (1s)
+b=8 q<70: 30 (q,k,t) cases ok (1s)

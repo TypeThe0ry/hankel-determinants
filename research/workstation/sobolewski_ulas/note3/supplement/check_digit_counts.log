@@ -1,0 +1,4 @@
+b=4 a=1: failures of the relations of Remark 2.3 for q<=28: []
+b=4 a=1: orders n<=120 with det[c(i+j)]_n = 0: [1]
+b=5 a=1: orders n<=150 with det[c(i+j)]_n = 0: [1, 3, 13, 63]
+b=4 a=1: ratio det/(1^T adj 1), 2<=n<=60: positive for 43 orders, negative for 16 orders

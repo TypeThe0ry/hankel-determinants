@@ -1,0 +1,2 @@
+n=131072 B=262144 depth=18 pairs=9 strips=72 primary=2305843009213693951 alternate=2147483647
+candidate_cells=309237645312 recurrence_cells=1546157555856 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 certified_N=131072

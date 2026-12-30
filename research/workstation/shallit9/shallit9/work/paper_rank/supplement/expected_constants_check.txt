@@ -1,0 +1,5 @@
+ratio check: min rho_shift/n = 16112/26227 = 0.614329 at n = 131135, rho = 80560
+allorders check: sup 2n/max(BASE,rho)-1 = 143098/65541 = 2.183336 at n = 208639, bound 131082
+tail check: max over m=19..90 of 2/(block ratio) - 1 = 2.10021
+large check: min over m=48..108 of block ratio = 0.97480 at m=48, gap 1.05170
+2.02 s

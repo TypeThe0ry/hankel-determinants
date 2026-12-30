@@ -1,0 +1,17 @@
+"""Scalar inequalities used in the k=11 bounds (sympy, exact)."""
+import sympy as sp
+t = sp.symbols('t', real=True)
+f = t**2*(2*t-1)/(2*(1+t)*(1+2*t))
+df = sp.factor(sp.diff(f, t)); print("f' =", df)
+print("f(3) =", f.subs(t, 3), " crit pts:", sp.solve(sp.numer(sp.together(sp.diff(f, t))), t))
+g = (7*t**2-4*t-2)/(2*(1+t)*(4*t-1))
+dg = sp.factor(sp.diff(g, t)); print("g' =", dg, " g(3) =", g.subs(t, 3), " g(4/3) =", g.subs(t, sp.Rational(4, 3)))
+print("numer g' roots:", sp.nroots(sp.numer(sp.together(sp.diff(g, t)))))
+s = sp.symbols('s', real=True)
+h = (9*s**2-2)/(2*(1+3*s-sp.Rational(6, 49)))
+print("h(3/4) =", h.subs(s, sp.Rational(3, 4)), float(h.subs(s, sp.Rational(3, 4))), " h' numer:", sp.expand(sp.numer(sp.together(sp.diff(h, s)))))
+print("-7/(2(4-27/49)) =", sp.Rational(-7, 2)/(4-sp.Rational(27, 49)), float(sp.Rational(-7, 2)/(4-sp.Rational(27, 49))))
+# check (9s'^2-2)(1+tau') = (7 tau'^2 - 4 tau' - 2)/(1+tau') with s'=tau'/(1+tau')
+sp_ = t/(1+t)
+print("identity:", sp.simplify((9*sp_**2-2)*(1+t) - (7*t**2-4*t-2)/(1+t)))
+print("K - 2/(1+t) =", sp.simplify(1+3*sp_ - 2/(1+t)), "; K - 1/(2(1+t)) - (4t-1)/(1+t) =", sp.simplify(1+3*sp_-1/(2*(1+t))-(4*t-1)/(1+t)))

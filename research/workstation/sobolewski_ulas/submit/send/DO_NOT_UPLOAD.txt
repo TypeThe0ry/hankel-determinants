@@ -1,0 +1,5 @@
+DO NOT UPLOAD (set 2026-12-23).
+The files in this folder predate the priority check of 23 December 2026.
+S. Schubr, Zenodo 10.5281/zenodo.25029102 (9 Dec 2026) already contains Theorems 1.1, 1.2 and 1.4
+of the binary paper. The binary bundle must not be uploaded in this form; the base-b bundle is
+superseded by the refreshed files in ../review_20261223/ (or later). TT decides any upload.

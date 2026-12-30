@@ -1,0 +1,10 @@
+# args: 2 400 1
+2 400 mismatches 0
+# args: 401 600 2
+401 600 mismatches 0
+# args: 601 760 3
+601 760 mismatches 0
+# args: 761 900 4
+761 900 mismatches 0
+# args: 901 1030 5
+901 1030 mismatches 0

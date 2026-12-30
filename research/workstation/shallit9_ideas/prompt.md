@@ -1,0 +1,9 @@
+You are a research mathematician. Give 5 genuinely NEW proof strategies (idea proposals only; do not try to verify them at length) for the following open problem, each with a concrete FIRST COMPUTATIONAL TEST (something runnable in Python/Sage/PARI in minutes–hours that would quickly confirm or kill the idea).
+
+PROBLEM (Shallit Problem 9). Let a = (a_t)_{t>=1} be the fixed point of the morphism 1->12, 2->23, 3->14, 4->32 over letters {1,2,3,4}, with letters read as the integers 1..4. Equivalently a_{2t}=f(a_t), a_{2t+1}=g(a_t) with f=(1,2,1,3) and g=(2,3,4,2) as maps on {1,..,4}. Define the Hankel determinants H_n(k)=det(a_{k+i+j})_{0<=i,j<n}. Prove H_n(k) != 0 over Z for ALL n>=1, k>=1.
+
+KNOWN: nonzero for all n<=131072 (all k, computationally proven). Subword complexity p(m)=7m-7; no overlaps; the letter-function basis {1, a, a(2.), a(2.+1)} generates a 4-dimensional 2-Mahler module; |H_n| ~ 3^n with no dominant term; Z-nonvanishing at generic aperiodic windows is the core obstacle.
+
+DEAD ROUTES (do NOT propose these or trivial variants): p-adic valuation bounds; Jacobi complement identity for periodic families; Han H-fraction mod p; exponential lower bound / Lyapunov exponent; doubling induction via 2x2 block / Schur complement; J-fraction 2-regularity; finite-state segment invariants; relation search (bilinear/quadratic/cubic); representation theory (78-element transformation monoid, irreducible 3-dim weight module); combinatorial / linear-complexity determinism (vacuous at order d~n); sign / total positivity; rank-one shift root r=-A/B.
+
+OUTPUT FORMAT: for each of the 5 ideas: (1) name, (2) mechanism in 5-10 lines (why it could give nonvanishing for all n,k), (3) why it is not one of the dead routes, (4) concrete first computational test with exact thing to compute and what outcome kills/confirms it, (5) estimated plausibility 0-100. Then rank the 5. Be concrete and mathematical; no filler. Do not modify any files; answer in text only.

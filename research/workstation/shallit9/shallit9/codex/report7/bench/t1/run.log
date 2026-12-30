@@ -1,0 +1,6 @@
+p=18446744073709551557 n=2048 block=4096 depth=12 threads=1
+start trail=423141 candidate_starts=20480
+completed trail=423141 n=2048
+start trail=32122 candidate_starts=16384
+completed trail=32122 n=2048
+candidates=75497472 auxiliary=8392704 first_pivot_target_zeros=0 zero_exact=0 certified_N=2048

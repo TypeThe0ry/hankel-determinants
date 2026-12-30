@@ -1,0 +1,2296 @@
+\documentclass[sn-mathphys-num]{sn-jnl}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{array,booktabs,amsmath,amssymb,amsthm}
+\usepackage{graphicx,needspace,placeins}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\AddToHook{cmd/section/before}{\needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\needspace{5\baselineskip}}
+\AddToHook{cmd/paragraph/before}{\needspace{2.5\baselineskip}}
+\AddToHook{env/theorem/begin}{\relpenalty=300\binoppenalty=500}
+\newcommand{\tabnum}[2]{#2}
+\setlength{\emergencystretch}{5em}
+\flushbottom
+\setlength{\maxdepth}{4pt}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\bottomfraction}{.75}
+\renewcommand{\textfraction}{.10}
+\renewcommand{\floatpagefraction}{.80}
+% Use small finite interline elasticity for flush-bottom text pages.
+\AddToHook{cmd/normalsize/after}{\baselineskip=\dimexpr\baselineskip\relax plus 1pt}
+\AtBeginDocument{\parskip=0pt plus 1.2pt\relax}
+\AddToHook{cmd/normalsize/after}{%
+  \abovedisplayskip=10pt plus 3pt minus 4pt
+  \belowdisplayskip=10pt plus 3pt minus 4pt
+  \abovedisplayshortskip=0pt plus 3pt
+  \belowdisplayshortskip=6pt plus 3pt minus 2pt}
+\relpenalty=500
+\ifdefined\WfiftyReading
+  \geometry{twoside=false,bindingoffset=0pt,hcentering,textwidth=31pc}
+\fi
+\let\WfiftyBibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\WfiftyBibliography{#1}\raggedright}
+% The class's visually empty running heads generate underfull output boxes.
+\makeatletter
+% TeX can retain the reservation glue at the selected heading break.
+% Strip that glue and terminal space before packing the full column.
+\def\WfiftyTrimBottom{%
+  \ifnum\lastnodetype=11 \unskip\expandafter\WfiftyTrimBottom
+  \else\ifnum\lastnodetype=13 \unpenalty\expandafter\expandafter\expandafter\WfiftyTrimBottom
+  \fi\fi}
+\AddToHook{build/column/before}{%
+  \setbox\@cclv=\vbox{\unvbox\@cclv\WfiftyTrimBottom}%
+  \ifdim\ht\@cclv<\dimexpr\@colht-25pt\relax
+    \setbox\@cclv=\vbox{\unvbox\@cclv\vfil}%
+  \fi
+}
+\AddToHook{cmd/ps@headings/after}{%
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty
+}
+\makeatother
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{computation}[theorem]{Computation}
+\newtheorem{heuristic}[theorem]{Heuristic}
+\newtheorem{estimate}[theorem]{Heuristic estimate}
+\newtheorem{openproblem}[theorem]{Problem}
+\newtheorem{conditional}[theorem]{Conditional result}
+\newcounter{floorcounterexample}
+\newcommand{\numdata}[2]{#2}
+\newcommand{\QQ}{\overline{\mathbb Q}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\arct}{\arctan}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\hypersetup{pdftitle={Finite Certified Exclusions and Open Problems for Mahler- and E-Function Representations of pi},pdfauthor={Yutian Fu}}
+\makeatletter
+\AddToHook{begindocument/end}{%
+  \typeout{Layout paper=\the\paperwidth,\the\paperheight; text=\the\textwidth,\the\textheight}%
+  \typeout{Layout two=\if@twoside yes\else no\fi; odd=\the\oddsidemargin; even=\the\evensidemargin}%
+  \typeout{Layout origin=\the\hoffset,\the\voffset; vertical=\the\topmargin,\the\headheight,\the\headsep; skips=\the\parskip,\the\abovedisplayskip,\the\belowdisplayskip; bottom=\meaning\@textbottom}%
+}
+\makeatother
+\ifdefined\WfiftyReading
+\newcommand{\ReadingDisplaySkips}{%
+  \abovedisplayskip=10pt plus 1pt\relax
+  \belowdisplayskip=10pt plus 1pt\relax
+  \abovedisplayshortskip=0pt plus 1pt\relax
+  \belowdisplayshortskip=6pt plus 1pt\relax}
+\AddToHook{begindocument/end}{%
+  \raggedbottom
+  \setlength{\parskip}{0pt}%
+  \ReadingDisplaySkips
+  \AddToHook{cmd/normalsize/after}{\ReadingDisplaySkips}}
+\fi
+\begin{document}
+\title{Finite Certified Exclusions and Open Problems for Mahler- and E-Function Representations of $\pi$}
+\author*[1]{\fnm{Yutian} \sur{Fu}}\email{yutian\_fu@icloud.com}
+\affil*[1]{\orgname{UWCSEA Dover}, \country{Singapore}; ORCID: \url{https://orcid.org/0009-0009-2573-2498}}
+\abstract{
+We study whether high-precision $\pi$ evaluation can avoid the logarithmic
+factor in the standard Gauss--Legendre cost bound. We certify a finite
+exclusion for structured values and derive an exact perturbation formula
+for the normalized arithmetic--geometric mean state. An interval-certified rounded filter
+with interval tests for survivors covers all $110{,}730{,}297{,}552$
+vector--row pairs from 56 separately tested real scalar vectors and all
+nonzero integer rows with $\|c\|_\infty\le3$. Each vector contains one
+component at a specified algebraic point and ten fixed comparison
+constants. In the normalized Gauss--Legendre state, accumulator differences
+on a common exact gap trajectory and at a common correction index scale
+by an explicit bounded multiplier even as the gap contracts quadratically.
+We use these results to formulate separate questions about fixed linear
+Mahler values and the cost of a certified independent residual.
+We make the complex embedding step in the fixed-data $O(M(P))$
+bound explicit for a supplied, certified Mahler presentation.
+We also give finite exclusions for specified linear Mahler quotient
+classes and a specified hypergeometric E-value class.
+}
+\keywords{Pi, Mahler functions, arithmetic--geometric mean, interval arithmetic, Newton iteration.}
+\pacs[2020 Mathematics Subject Classification]{Primary 11Y60; Secondary 11B85, 11J91, 65H05}
+\maketitle
+
+
+\section{Two routes to order-lowering evaluation}\label{sec:intro}
+\emph{Computation.} The coefficient-box certificate in
+Section~\ref{sec:certificate} excludes nonzero integer rows of height at
+most three for each of the 56 specified scalar vectors in its given
+additive comparison basis.
+
+\emph{Theorem.} Section~\ref{sec:lift} gives the exact multiplier for
+the difference between two accumulators on a shared exact gap trajectory
+at a common correction index. This gives an information bound for the
+stated input data.
+
+\emph{Heuristic estimate.} The evaluation-cost screens compare specified graphs
+at the reference workload. Section~\ref{sec:mah-evaluator} elaborates
+the fixed-data embedding step (Appendix~\ref{app:enclosure}) for a supplied presentation.
+Classical examples in Section~\ref{sec:inverse} locate the representation
+restrictions.
+
+Let $P$ be a positive integer denoting absolute bit precision. The output contract is a real enclosure
+of $\pi$ of radius at most $2^{-P}$. Let $M(P)$ be the bit cost of multiplying
+$P$-bit integers in a standard multitape model. Assume $M(P)\ge P$, $M(cP)=O(M(P))$ for fixed $c>0$, and
+$M(x)/x$ nondecreasing up to a fixed constant. In particular,
+$\sum_{j\ge0}M(\lceil P/2^j\rceil)=O(M(P))$, with the sum stopped when the
+working width reaches a fixed floor. Under the standard cost assumptions the Gauss--Legendre
+algorithm gives the reference upper bound $O(M(P)\log P)$.
+Here order lowering refers to improving that upper bound for this output
+contract. Exact decimal rounding requires a separate certificate.
+
+The standard bound is discussed by Brent and Borwein
+\cite[\S\,4, Algorithm GL1]{brentborwein}.
+
+\begin{definition}[Fixed algebraic-input linear Mahler data]\label{def:mah}
+Fix integers $k\ge2$ and $d\ge1$, $F\in\QQ\{z\}^d$ (convergent
+Taylor germs), $A\in\mathrm{GL}_d(\QQ(z))$, and an algebraic point
+$\alpha$ with $0<|\alpha|<1$. The system is $F(z^k)=A(z)F(z)$.
+The point is orbit-regular if $A$ and $A^{-1}$ are pole-free at every
+$\alpha^{k^j}$, $j\ge0$.
+\end{definition}
+
+Finite back-substitution from $z^{k^j}$ inside the disk of convergence
+continues the vector meromorphically to $|z|<1$. The expressions agree
+where both iterates enter the germ's disk, by the functional equation.
+A specified coordinate can have a removable singularity at $\alpha$
+even when another coordinate has a pole. The continuation of the whole
+vector is holomorphic near an orbit-regular point, where the original
+Taylor series need not converge. Specialization and
+homogeneous lifting at regular points are due to Nishioka and Philippon,
+respectively \cite[\S\,1, Theorems 1--2 and the attribution there]{afnishioka}.
+Section~\ref{sec:open} distinguishes arithmetic membership, regularization
+and a numerical cost certificate.
+
+The second route starts within a certified Newton neighborhood and seeks
+a stage that maps an enclosure of radius $2^{-p}$ to one of radius
+$2^{-(2p-C)}$ at cost $O(M(2p))$ for a fixed guard $C$. The resulting width
+sum gives $O(M(P))$ under the starting, stopping and readout conditions in
+Section~\ref{sec:open}. The accumulator calculation determines which uncertainty
+can persist even when an internal gap gains precision.
+
+\subsection{Roadmap}
+The paper begins with classical constructions (Section~\ref{sec:inverse}),
+then gives the finite coefficient-box certificate and the AGM lifting analysis
+(Sections~\ref{sec:certificate} and~\ref{sec:lift}).
+Section~\ref{sec:placeholders} describes the follow-on screens.
+Section~\ref{sec:open} states the open questions and places the finite
+exclusions and conditional results alongside them. Section~\ref{sec:mah-evaluator}
+ends the analysis with the evaluator for a supplied Mahler presentation.
+
+\section{Reverse construction from classical series and products}
+\label{sec:inverse}
+
+\begin{definition}[Literal orbit evaluation]\label{def:literal}
+A literal evaluation uses the indicated sequence of maps and its indicated
+readout or truncated sum. A depth bound counts the steps in that sequence.
+A full-width cost statement additionally assumes that the named steps are
+performed at the specified working width. Algebraic degree here means the
+degree of a specialized point over $\mathbb Q$ unless a rational-map degree
+or a generic correspondence degree is specified. The height $H$ of an
+integer polynomial is its maximum absolute coefficient. For an algebraic
+number $v$ with primitive minimal polynomial $f$ of degree $d$, the
+absolute logarithmic Weil height is $h(v)=d^{-1}\log M_{\rm Mahler}(f)$,
+where $M_{\rm Mahler}$ is the leading-coefficient magnitude times the
+product of $\max(1,|v'|)$ over the conjugates.
+\end{definition}
+
+The reverse-construction record in Online Resource~5 (\texttt{reverse\_constructions/}) gives the derivations, exact checks
+and corrected modular path counts.
+
+\subsection{Vi\`ete's product}
+\begin{theorem}[Vi\`ete inverse orbit]\label{thm:viete}
+Let $c_0=0$, $c_{n+1}=\sqrt{(1+c_n)/2}$, and
+$V_n=2/\prod_{j=1}^n c_j$. For $n\ge1$, the exact degree of $c_n$ is
+$2^n$ and $h(c_n)=(1-2^{-n})\log 2$. With $x=\pi/2^{n+1}$,
+\begin{equation}\label{eq:vietetail}
+  \frac{\pi^3}{24}4^{-n}-\frac{\pi^5}{1920}16^{-n}
+  \le \pi-V_n\le \frac{\pi^3}{24}4^{-n}.
+\end{equation}
+Thus $V_n$ needs $\Theta(P)$ inverse steps for $P$ bits.
+\end{theorem}
+\begin{proof}
+The positive branch of the double-angle identity gives $c_n=\cos x$
+\cite[eqs.~(4.21.27)--(4.21.28)]{dlmf}.
+Iterating sine doubling from $x$ to $\pi/2$ gives
+$V_n=2^{n+1}\sin x$. Alternating Taylor bounds $x-x^3/6\le\sin x
+\le x-x^3/6+x^5/120$ yield \eqref{eq:vietetail}. Both sides of
+\eqref{eq:vietetail} have positive lower and upper bounds proportional
+to $4^{-n}$ for $n\ge1$.
+
+For the algebraic assertion, write $2c_n=\zeta+\zeta^{-1}$ with
+$\zeta=\exp(i\pi/2^{n+1})$. The cyclotomic field has degree $2^{n+1}$,
+and $\zeta$ satisfies $X^2-2c_nX+1=0$ over its real subfield. Its
+nonrealness makes this quadratic irreducible over $\mathbb Q(c_n)$.
+Thus $c_n$ has degree $2^n$. Set $U_0(X)=X$ and
+$U_{n+1}(X)=U_n(X^2-2)$. The primitive part of $U_n(2X)$ vanishes at
+$c_n$ and has degree $2^n$. The numerator has leading coefficient
+$2^{2^n}$ and all its nonconstant coefficients are even. Its constant
+coefficient is $-2$ for $n=1$ and $2$ for $n\ge2$, since the map
+$X^2-2$ sends $0$ to $-2$ and then to the fixed point $2$. Hence the
+content is two. The conjugates are real cosines in $[-1,1]$, giving the
+claimed height from the primitive leading coefficient.
+\end{proof}
+
+The forward map in the cosine coordinate is the degree-two Chebyshev
+map. The evaluated orbit uses its inverse branch and converges linearly
+in the angle. The equivalent product $\sin z/z$ has an angle-halving
+functional identity, $S(z)=\cos(z/2)S(z/2)$. Theorem~\ref{thm:viete}
+gives the exact truncation-error scale for this classical orbit. Generalized
+Vi\`ete products are studied by Levin \cite[abstract]{levin}.
+
+\subsection{Euler's cotangent identity}
+\begin{theorem}[Cotangent inverse orbit]\label{thm:euler}
+Set $x=\pi/4$, $t_j=\tan(x/2^j)$, and $m\ge0$. Then
+\begin{equation}\label{eq:eulertail}
+  \frac4\pi=1+\sum_{j\ge1}2^{-j}t_j,\qquad
+  \frac{x}{3}4^{-m}\le \sum_{j>m}2^{-j}t_j\le\frac{2x}{3}4^{-m}.
+\end{equation}
+For $n\ge1$, $t_n$ has degree $2^n$ and primitive polynomial, up to sign,
+$Q_n(X)=\Rea(1+iX)^{2^n}-\Ima(1+iX)^{2^n}$, where real and imaginary
+parts are taken coefficientwise. In particular
+$H(Q_n)=\binom{2^n}{2^{n-1}}$. The literal depth is $\Theta(P)$.
+\end{theorem}
+\begin{proof}
+Use the half-angle identity $\cot(y/2)=2\cot y+\tan(y/2)$ and telescope. The terminal term
+$2^{-m}\cot(x/2^m)$ tends to $1/x$. For $0\le y\le\pi/8$,
+$y\le\tan y\le 2y$ follows by integrating $1\le\sec^2 y\le2$.
+Summing the resulting geometric bounds gives \eqref{eq:eulertail}.
+
+The recurrence chooses $t_{j+1}=t_j/(1+\sqrt{1+t_j^2})$.
+The map $D(t)=2t/(1-t^2)$ is conjugate by
+$\chi(t)=(1+it)/(1-it)$ to squaring. Here $\chi(t_n)$ is a primitive
+$2^{n+2}$-th root of unity. Its field contains $i$, and
+$\mathbb Q(t_n,i)=\mathbb Q(\chi(t_n))$. Since $t_n$ is real, the
+cyclotomic degree $2^{n+1}$ gives $[\mathbb Q(t_n):\mathbb Q]=2^n$.
+The argument of $(1+it_n)^{2^n}$ is $\pi/4$, so $Q_n(t_n)=0$.
+The leading coefficient is a unit, and each coefficient is a signed
+binomial coefficient. This proves the minimal-polynomial and height claims.
+\end{proof}
+This orbit lies on the unit circle in the Cayley coordinate, outside
+Definition~\ref{def:mah}'s domain. The contracting formula selects an
+inverse and has the depth in
+\eqref{eq:eulertail}.
+
+\subsection{Machin's formula and multiplication towers}
+\begin{proposition}[Literal Machin representations]\label{prop:machin}
+For integers $m\ge1$, the rational map
+$T_m$ is the rational continuation of $\tan(m\arct X)$ from real points
+away from tangent poles. It has degree $m$ and its coprime integer
+numerator and denominator, with joint content one, have maximum
+coefficient magnitude $\binom m{\lfloor m/2\rfloor}$. An
+$n$-fold composition has degree $m^n$ and combined height
+$\binom{m^n}{\lfloor m^n/2\rfloor}$. For Machin's fixed Taylor pair
+$\pi/4=4\arct(1/5)-\arct(1/239)$, the individual Taylor sums need
+$P/(2\log_2 u)+O(\log P)$ terms to achieve absolute error $2^{-P}$
+at $u^{-1}$ for $u=5,239$.
+\end{proposition}
+\begin{proof}
+The numerator and denominator of $T_m$ are the coefficientwise
+imaginary and real parts of $(1+iX)^m$. They are coprime, since a shared
+root would annul both $(1+iX)^m$ and $(1-iX)^m$. The denominator has
+constant coefficient one. Their union contains the signed coefficients
+of the binomial expansion. The identity $\chi(T_m(X))=\chi(X)^m$
+gives the formula for the composition. Direct substitution yields
+$T_4(1/5)=120/119$. Subtracting $\arct(1/239)$ then yields tangent one,
+with the angle in $(0,\pi/2)$ since $4\arct(1/5)<4/5$ and
+$4\arct(1/5)>\arct(1/239)$.
+
+For the classical arctangent Taylor series \cite[eq.~(4.24.3)]{dlmf}
+at $0<a<1$, the alternating tail after the term indexed by $L$ has
+magnitude between $(1-a^2)a^{2L+3}/(2L+3)$ and
+$a^{2L+3}/(2L+3)$. Apply these bounds at $a=u^{-1}$ and take binary
+logarithms. For the complete formula one can apply the same bounds with
+fixed error shares and the displayed integer weights.
+\end{proof}
+
+The closed-form map degree and coefficient height concern the exact
+symbolic tower. A rational seed has $|\chi(t)|=1$, so the conjugacy does
+not supply an algebraic input in the punctured unit disk. A small
+phase-correcting arctangent can arise by choosing a rational seed as a
+function of $m$. Its bit cost requires bounds for its exact rational
+height, evaluation and branch selection. Brent's high-precision elementary-function algorithms
+use different evaluation graphs \cite[\S\,7]{brent1976}.
+
+\subsection{Landen and Borwein recurrences}
+The Gauss--Legendre initialization, convergence, and classical full-width
+bound are supplied by Brent and Borwein. The normalized
+accumulator is treated in Section~\ref{sec:lift}. The algebraic modulus
+underlying the descending iteration also admits an exact scalar correspondence.
+The two statements concern different coordinates
+\cite[\S\,4, Algorithm GL1]{brentborwein}.
+
+\begin{proposition}[Named Landen and quartic branches]\label{prop:landen}
+For $0<X<1$ the descending Landen update
+$Y=((1-\sqrt{1-X})/(1+\sqrt{1-X}))^2$ satisfies
+\begin{equation}\label{eq:landen}
+ X^2(1+Y)^2=4Y(2-X)^2.
+\end{equation}
+For the Borwein quartic modulus $0<y<1$, with
+$r=(1-y^4)^{1/4}$ and $z=(1-r)/(1+r)$, one has
+\begin{equation}\label{eq:borwein}
+ y^4(1+z)^4=8z(1+z^2).
+\end{equation}
+The degrees of the selected next coordinates over their preceding fields
+are at most two and four, respectively. After $n$ steps the degree over
+an initial field is at most $2^n$ or $4^n$, respectively.
+\end{proposition}
+\begin{proof}
+Use $\sqrt Y=(1-\sqrt{1-X})/(1+\sqrt{1-X})$, which gives
+$X(1+Y)=2(2-X)\sqrt Y$. For the second identity substitute
+$r=(1-z)/(1+z)$ into $r^4=1-y^4$ and expand the difference of fourth
+powers. The branch fixes each root. The tower law bounds the degree
+without requiring these polynomials to remain irreducible at subsequent
+specializations.
+\end{proof}
+
+The selected modulus maps have local orders two and four at zero. In fact,
+$Y=X^2/(1+\sqrt{1-X})^4$ and
+$z=y^4/((1+r)^2(1+r^2))$. The branch update and the $1/\pi$ accumulator
+are separate. In the quartic algorithm, with $y_0=\sqrt2-1$ and
+$A_0=6-4\sqrt2$, the update is
+\[
+ A_{n+1}=(1+y_{n+1})^4 A_n
+ -2^{2n+3}y_{n+1}(1+y_{n+1}+y_{n+1}^2).
+\]
+Its limit is $1/\pi$. Brent's Corollary~1 gives the BB4 approximant to
+$\pi$ at index $n$ as $a_{2n+1}^2/s_{2n}$ in his GL notation. His
+Theorem~1 relates BB2 to the quadratic GL iteration
+\cite[\S\,5, Theorem 1 and Corollary 1]{brentborwein}.
+
+For the cubic and nonic Borwein--Garvan branches the reciprocal-$\pi$
+accumulator is a specialized $\alpha_p$ and the update involves the
+corresponding modular multiplier. With the notation of that source,
+$A=\alpha_p(r)$, $A^+=\alpha_p(p^2r)$ and $m=m_{p,p}(r)$ obey
+$A^+=mA+(1-m)\sqrt{rp}/3$. In their cubic and nonic recurrences the
+root and multiplier formulas supply $m$ and the next elliptic coordinate
+\cite[(3.18), (6.9)--(6.16), (8.5)--(8.18)]{borweingarvan}.
+The recurrence visibly contains an affine output normalization in addition
+to the changing modulus. The classical presentations use algebraic
+correspondences for their selected steps. The evaluator in
+Section~\ref{sec:mah-evaluator} requires a fixed linear system and a
+certified output readout in its own input coordinate.
+
+\subsection{Theta and Eisenstein coordinates}
+Write $q_{\theta}=e^{\pi i\tau}$ and $q=e^{2\pi i\tau}$, with
+$\operatorname{Im}\tau>0$. The $\lambda$ coordinate is
+$\theta_2(0,q_\theta)^4/\theta_3(0,q_\theta)^4$. For $\tau$ positive
+imaginary let $A=\theta_3(0,q_\theta^2)^2$ and $B=\theta_2(0,q_\theta^2)^2$.
+The duplication and addition identities give $\theta_3(0,q_\theta)^2=A+B$
+and $\theta_4(0,q_\theta)^2=A-B>0$. With $X=\lambda(\tau)$ this gives
+$\sqrt{1-X}=(A-B)/(A+B)$ and $Y=\lambda(2\tau)=(B/A)^2$, yielding
+\eqref{eq:landen} on the positive branch
+\cite[eqs.~(20.7.5), (20.7.11), (20.7.14)]{dlmf}.
+The direct Fourier definitions give $\lambda=16q_\theta+O(q_\theta^2)$
+at the cusp, so $q_\theta\mapsto q_\theta^k$ has local order $k$ in
+$\lambda$ \cite[\href{https://dlmf.nist.gov/20.2}{\S\,20.2}, eqs.~(20.2.2)--(20.2.3)]{dlmf}.
+
+\begin{proposition}[The CM input in the Fourier coordinate]\label{prop:nome}
+For $\tau\in\mathbb H$ use the two nomes above. The normalized Eisenstein series at $\tau=i$ gives
+$E_2(i)=3/\pi$. Its Fourier argument $q=e^{-2\pi}$ is transcendental.
+More generally, if $j(\tau)$ is algebraic then $q$ is transcendental.
+The same conclusion holds for $q_{\theta}$.
+\end{proposition}
+\begin{proof}
+The weight-two completion $E_2(\tau)-3/(\pi\operatorname{Im}\tau)$
+is almost holomorphic and obeys the weight-two transformation law
+\cite[\S\,2.3, eq.~(21)]{zagier}. At the fixed point $i$ of
+$\tau\mapsto-1/\tau$ its value is multiplied by $i^2=-1$. The completion
+therefore vanishes there, giving the asserted value
+\cite[\S\,2.4 and \S\,3, eq.~(9)]{chenglebov}. The algebraic-nome theorem of
+Barr\'e-Sirieix--Diaz--Gramain--Philibert gives that $j(\tau)$ is
+transcendental when $q$ is algebraic with $0<|q|<1$
+\cite{bareetal}\cite[p.~74 and \S\,4, pp.~85--88]{gramain}. This applies by contraposition whenever
+$j(\tau)$ is algebraic. In particular $j(i)=1728$, from the square
+lattice and $g_3(i)=0$. At the Chudnovsky CM point
+$\tau=(-1+i\sqrt{\numdata{cm-discriminant}{163}})/2$ the Fourier
+nome is $-e^{-\pi\sqrt{\numdata{cm-discriminant}{163}}}$ and
+$j(\tau)=-640320^3$ \cite[\S\,2.1, Table~2]{chenglebov}.
+Finally $q_\theta^2=q$.
+\end{proof}
+
+\begin{lemma}[Cyclic choices and iterated paths]\label{lem:moddegree}
+For integers $k\ge2$ and $n\ge1$ on a complex elliptic curve, the number of cyclic kernels of order $k$ is
+\[
+  \psi(k)=k\prod_{\substack{\ell\mid k\\ \ell\text{ prime}}}(1+1/\ell).
+\]
+An $n$-step tower of cyclic degree-$k$ isogenies has $\psi(k)^n$ paths
+counted with multiplicity. The direct cyclic degree-$k^n$ correspondence
+uses $\psi(k^n)$ cyclic choices in the standard $X_0(k^n)$ correspondence \cite[opening description]{sutherland}.
+\end{lemma}
+\begin{proof}
+The $k$-torsion is $(\mathbb Z/k\mathbb Z)^2$. Its elements of order $k$
+are those whose coordinates do not both vanish modulo any prime factor
+of $k$. The Chinese remainder theorem gives
+$k^2\prod_{\ell\mid k}(1-\ell^{-2})$ such elements. Each cyclic subgroup
+has $k\prod_{\ell\mid k}(1-\ell^{-1})$ generators. Divide to count kernels.
+Repeat the independent kernel count at each step to count paths. A
+composition can have a noncyclic kernel, and different paths can lead to
+the same endpoint. At $k=2,n=2$ there are nine paths and six direct cyclic
+kernels. Three dual-return paths have composite kernel $E[2]$.
+\end{proof}
+A specialized endpoint degree over the chosen starting field can drop
+below the generic correspondence degree. The classical algebraic $j$
+coordinate and the associated period expansions use different input and
+evaluation data from the Fourier series at the CM nome \cite[Theorems 3.2 and 4.2]{chenglebov}.
+
+\subsection{A Ramanujan germ and its weighted readout}
+Let
+\[
+ F(z)=\sum_{n\ge0} f_nz^n,
+ \qquad f_n=\frac{(1/4)_n(1/2)_n(3/4)_n}{(n!)^3},
+ \qquad \vartheta=z\frac{d}{dz},
+\]
+where $(a)_n$ is the rising factorial. In this convention the Ramanujan
+identity reads, with $z_0=99^{-4}$,
+\begin{equation}\label{eq:ram}
+ \frac{1}{\pi}=\frac{2\sqrt2}{9801}
+        \bigl(1103F+26390\vartheta F\bigr)(z_0).
+\end{equation}
+Ramanujan states the formula as equation (44). Brent gives it in the
+rising-factorial normalization used here
+\cite[eq.~(44)]{ramanujan}
+\cite[\S\,6, p.~18 of author version]{brentborwein}.
+
+\begin{theorem}[B\'ezivin obstruction for the Ramanujan germs]
+\label{thm:ram}
+Neither $F$ nor $G=1103F+26390\vartheta F$ satisfies a nonzero homogeneous
+linear Mahler equation over $\mathbb C(z)$ with any integral base
+$k\ge2$. In particular they cannot be coordinates or rational linear
+forms of a fixed linear Mahler system.
+\end{theorem}
+\begin{proof}
+The recurrence for $f_n$ gives
+$\vartheta^3F=z(\vartheta+1/4)(\vartheta+1/2)(\vartheta+3/4)F$.
+This is the generalized hypergeometric equation
+\cite[eq.~(16.8.3)]{dlmf}. Thus $F$ and its polynomial differential
+combination $G$ are D-finite. The gamma ratio, or Stirling's formula applied to each rising
+factorial, gives $f_n\sim Cn^{-3/2}$ for a positive constant $C$.
+The coefficients of $G$ are asymptotic to $26390C n^{-1/2}$.
+Both series have radius of convergence one, and the coefficients of each
+tend to zero. A rational germ of radius one has a pole on the unit circle.
+Its Taylor coefficients from all such poles are a finite sum of
+polynomial multiples of unimodular
+exponentials, plus exponentially decreasing terms. Divide by the highest
+power of $n$ among those polynomials. A nonzero sum of distinct
+unimodular exponentials cannot tend to zero, since the Ces\`aro mean of
+its squared modulus tends to the sum of the squared coefficient moduli.
+This excludes rationality of both germs. B\'ezivin's theorem for the
+simultaneous differential and Mahler equations now applies
+\cite[Th\'eor\`eme 1-3, p.~264, eqs.~(1.4)--(1.5)]{bezivin}, after
+clearing rational denominators. In a system of dimension $d$, write a
+candidate readout as $b(z)F(z)$. Its $j$th shift has row
+$b(z^{k^j})A(z^{k^{j-1}})\cdots A(z)$ for $j\ge1$. The first $d+1$
+rows (including $b$) are dependent over $\mathbb C(z)$ and give a scalar
+Mahler equation, contradicting the first assertion.
+\end{proof}
+
+The ratio of consecutive terms of $G(z_0)$ is bounded by $2z_0$ from
+index $n\ge1$, since the hypergeometric coefficient ratio is below one
+and $(1103+26390(n+1))/(1103+26390n)<2$ there. Grouping the four residue classes in $(4n)!$ gives
+$f_nz_0^n=(4n)!/[396^{4n}(n!)^4]$. For a sum stopped just
+before index $N\ge1$, the tail bound is
+$ (1103+26390N)f_N z_0^N/(1-2z_0)$. Theorem~\ref{thm:ram} concerns the
+germs in \eqref{eq:ram}. Another Mahler germ, if one exists, could have
+the same value at an algebraic point.
+
+\subsection{CM Latt\`es maps}
+\begin{theorem}[Degree and local dynamics of the multiplication map]
+\label{thm:lattes}
+Let $x:E\to\mathbb P^1$ be the quotient by negation on a complex elliptic
+curve, for example the CM curve $E:y^2=x^3-x$. For an integer $m\ge2$,
+let $L_m$ be the rational map determined by $L_m\circ x=x\circ[m]$.
+Then $\deg L_m^{\circ n}=m^{2n}$ and every periodic point is repelling.
+On the displayed curve, $L_2(X)=(X^2+1)^2/(4X(X^2-1))$.
+\end{theorem}
+\begin{proof}
+Multiplication commutes with negation and descends to the quotient.
+The kernel of $[m^n]$ over $\mathbb C$ is $(\mathbb Z/m^n\mathbb Z)^2$.
+Multiplicativity of degree and cancellation of the degree of the quotient
+map give $m^{2n}$. If $z$ has period $p$ choose a lift $v$ to the complex
+torus. Then $[m^p]v=\pm v$. In a local coordinate $w$ at $v$ the lifted
+return map, composed with the sign if necessary, has derivative
+$\pm m^p$. The quotient has a leading term of degree $r$, with $r=2$
+at a branch point and $r=1$ elsewhere. Hence the multiplier has modulus
+$m^{pr}>1$. This is the multiplication case of Milnor's quotient and
+multiplier formulas \cite[Remark~3.3, diagram (2), and Corollary~3.9]{milnor}.
+On the specified curve the tangent slope is $(3X^2-1)/(2y)$ and the
+$x$-coordinate of the double is the square of this slope minus $2X$.
+Simplifying with $y^2=X^3-X$ gives the displayed rational expression.
+\end{proof}
+
+There is no attracting fixed point for forward Latt\`es iteration.
+An inverse branch at a repelling periodic point has nonzero multiplier
+of modulus less than one. Neither direction supplies the superattracting
+forward local orbit used in Section~\ref{sec:intro}. A different rational
+map of local order $d\ge2$ would give an $O(M(P))$ evaluator only under
+additional hypotheses. The certified terminal readout must have radius
+$2^{-P}$. Each stage must propagate its input enclosure and pay for
+rounding, with total stage cost $O(M(w))$ at operand width $w$.
+A geometric schedule of such widths ending at $O(P)$ then gives the
+claimed cost sum.
+
+\section{A finite certificate for structured values}\label{sec:certificate}
+
+\begin{definition}[Series and points]\label{def:finite}
+For a sequence $a_n$, write
+\[F(z)=\sum_{n\ge0}a_n z^n.\]
+Use the usual binary expansion without leading zeros for $n>0$.
+At $n=0$ the expansion is the single digit 0, with $b(0)=0$ and
+no adjacent $11$. The Baum--Sweet value at zero is set separately.
+\begin{center}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.51\textwidth}@{}}
+\toprule
+Family & Coefficient at index $n$ \\
+\midrule
+Thue--Morse & $(-1)^{b(n)}$, with $b(n)$ the binary digit sum \\
+Rudin--Shapiro & $(-1)^{\#\text{ adjacent }11}$ in the binary expansion \\
+Baum--Sweet & Indicator that each binary zero run has even length, with $a_0=1$ \\
+Paperfolding & $+1$ if the odd part of $n+1$ is $1\pmod{4}$, and $-1$ otherwise \\
+Stern-derived & $a_0=0$ and $a_n=d(n+1)$ for $n\ge1$, with $d$ Stern's diatomic sequence \\
+Binary digit sum & $b(n)$ \\
+Hadamard product & Termwise product of Thue--Morse and Rudin--Shapiro \\
+Cauchy product & Convolution of Thue--Morse and Baum--Sweet \\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $d(0)=0$, $d(1)=1$, $d(2n)=d(n)$ and
+$d(2n+1)=d(n)+d(n+1)$ for $n\ge1$. In the archive the Stern-derived
+row is named \texttt{stern}.
+The six points are the four unique roots in $(0,1)$ of
+$1-z-z^2-\cdots-z^d=0$, $d=3,4,5,6$, the unique root in $(0,1)$ of
+$1-z-z^2-z^3+z^4=0$, and $z=(\sqrt 2+i\sqrt3)/8$.
+\end{definition}
+
+For the first four real polynomials uniqueness on $(0,1)$ follows
+from strict decrease and the opposite signs at the endpoints. For
+the quartic let $y=z+1/z$. Dividing by $z^2$ gives $y^2-y-3=0$,
+with one root greater than two and the other in $(-2,2)$. The first
+root gives exactly one $z\in(0,1)$. The complex point has magnitude
+$\sqrt5/8$ and is the stated embedding of a root of
+$4096z^4+128z^2+25$. The exact embedding records and coefficients are
+in the frozen evidence (see Online Resource~5 (\texttt{coefficient\_box\_certificate/})).
+
+For each real point the target $v$ is $F(z)$. For the complex point
+both $v=\Rea F(z)$ and $v=\Ima F(z)$ are tested separately. Each is the
+first entry of the same ordered real vector
+\begin{equation}\label{eq:basis}
+  \bigl(v,\pi,\pi^{-1},\pi^2,\Gamma(1/4),\Gamma(1/3),\log 2,\log 3,
+  \zeta(3),G_{\rm Cat},1\bigr).
+\end{equation}
+Here $G_{\rm Cat}=\sum_{n\ge0}(-1)^n/(2n+1)^2$ is Catalan's constant.
+An imaginary-part query uses the imaginary component as its
+first real entry and uses the displayed real constants in the remaining
+entries. Neither query includes both components. The vector is additive,
+with each comparison constant in its own slot and no products of those
+constants with $v$.
+
+\begin{lemma}[Series enclosures]\label{lem:tail}
+For $r=|z|<1$ and truncation before index $N$, uniform coefficient
+bound $|a_n|\le1$ gives tail bound $r^N/(1-r)$. Coefficient bound
+$|a_n|\le n+1$ gives tail bound
+\begin{equation}\label{eq:tail}
+ \frac{r^N((N+1)-Nr)}{(1-r)^2}.
+\end{equation}
+Use $r^0=1$ even when $r=0$. The complex absolute bound also bounds
+each component. These bounds cover every series of Definition~\ref{def:finite}.
+They give Taylor convergence throughout the open unit disk for these eight
+series.
+\end{lemma}
+\begin{proof}
+Sum the geometric series and its derivative. The convolution has at
+most $n+1$ summands of absolute value at most one. The binary digit sum
+is bounded by $n+1$. The recursion for $d$ gives $0\le d(j)\le j$ by
+induction on $j$, including the sum $d(n)+d(n+1)\le2n+1$ in the odd
+case. The rest of the coefficient rules give the bound one.
+\end{proof}
+
+\begin{lemma}[Finite rounded screen]\label{lem:screen}
+Let $v_j$ be real numbers enclosed in intervals and let $q_j$ be
+integers certified to satisfy $|s v_j-q_j|<1/2$ at a common positive
+scale $s$. An integer relation $\sum_{j=1}^d c_jv_j=0$ with
+$\|c\|_\infty\le H$ has $|\sum_j c_j q_j|\le\lceil Hd/2\rceil$.
+A meet-in-the-middle enumeration over all coefficient rows in the
+box and all integer dot products in this window includes every
+such relation.
+\end{lemma}
+\begin{proof}
+An exact zero gives $\sum c_j q_j=\sum c_j(q_j-sv_j)$, and the triangle
+inequality bounds its magnitude by $Hd/2$. Split the indices into
+two lists. For each left coefficient tuple retain its dot product and
+retain every tuple with that product. For each right coefficient tuple
+of dot product $w$, query all left dot products $-w+\delta$ in the
+specified integer window for $\delta$. A relation appears in this
+enumeration with its own two tuples and integer $\delta=\sum c_jq_j$.
+Discard the zero row. For a surviving nonzero row, an interval for
+the unscaled dot product excludes a relation if it excludes zero.
+\end{proof}
+
+\begin{computation}[Certified coefficient box]\label{comp:box}
+For each of the component vectors in \eqref{eq:basis}, the archived
+interval computation excludes every nonzero integer row with
+$\|c\|_\infty\le\numdata{cert-cap}{3}$. At the complex point, the same
+integer box is also excluded for the vector with first entry $F(z)$ itself:
+taking real parts sends any such relation to the tested real-part vector
+with the same integer row. The conclusion is specific to the displayed
+series, points, components, and basis. The box contains only ordinary
+integer coefficients, so it does not cover Gaussian integers or general
+complex coefficients (see Online Resource~5 (\texttt{coefficient\_box\_certificate/})).
+\end{computation}
+
+The evaluator encloses each truncated series by Arb or Acb Horner
+arithmetic and adds the tail from Lemma~\ref{lem:tail}. After certifying
+strict rounding errors below $1/2$, it splits the eleven slots into
+five and six. A relation would have an integer rounded dot product of
+magnitude strictly less than $3\cdot11/2=16.5$, hence at most 16. The
+symmetric window $[-\numdata{window}{17},\numdata{window}{17}]$ is safe.
+Surviving nonzero rows are tested by interval dot products. If a row
+remains unresolved, the replay rebuilds the point, target and constants
+at 7200 working bits with a 2050-decimal-digit tail target.
+
+In the frozen replay, all 56 queries passed with zero nonzero window
+rows, zero higher-precision fallbacks and zero unresolved rows. The row
+coverage counts exclusions by the certified filter and any subsequent
+interval tests. It is the full query-by-row product. The original archive
+reports zero final failures and does not record fallback use. The
+frozen certificate replay records per-query
+point and tail enclosures, cutoffs, rounded entries, strict margins
+and the environment (see Online Resource~5 (\texttt{coefficient\_box\_certificate/})).
+
+\begin{table}[htbp]
+\centering
+\caption{Computation. Finite certificate settings. The recheck target is a fallback setting. Coverage is limited to the listed vectors and coefficient box.}
+\label{tab:certificate}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Certificate parameter & Value\\
+\midrule
+Series families & \numdata{families}{8}\\
+Algebraic points & \numdata{points}{6}\\
+Family--point pairs & \numdata{pairs}{48}\\
+Real component vectors & \numdata{components}{56}\\
+Basis entries per vector & \numdata{basis-size}{11}\\
+Nonzero rows per vector & \numdata{row-count}{1,977,326,742}\\
+Component-vector--row coverage & \numdata{coverage}{110,730,297,552}\\
+Screen working precision (bits) & \numdata{arb-bits}{2300}\\
+Integer scaling exponent (base ten) & \numdata{scale-digits}{540}\\
+Recheck target (decimal digits, if needed) & \numdata{verify-digits}{2050}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The per-vector count is $7^{11}-1$. The complex point contributes
+one extra component vector per series family. The target-free coefficient
+rows are included in the same certificate. Distinct series and points are
+considered in separate queries, so the result concerns one series component
+at a time.
+
+The bounded scalar-germ search of Appendix~\ref{app:enclosure} used a different additive vector
+with $1$, seven standalone comparison constants and either one germ value
+or values along a single orbit. Its height bound of $10^6$ applies to the
+whole integer row, including the slot for $1$. The search excludes rows
+in that box with a nonzero coefficient on any of the seven constants and
+retains exact dependencies with all seven coefficients zero. A rational
+row is covered only if it has a cleared integer representative within the
+box (see Appendix~\ref{app:enclosure}). Multiplying an exact
+dependency such as $2f(1/2)-1=0$ by $\pi$ gives $2\pi f(1/2)-\pi=0$,
+which requires a product slot absent from both tests.
+
+\begin{heuristic}[Larger coefficient search]\label{heur:pslq}
+The archived PSLQ search returned no integer vector on the same component
+vectors at coefficient cap \numdata{pslq-height}{10,000}, with
+\numdata{pslq-steps}{250} steps permitted and tolerance
+$10^{-\numdata{pslq-exp}{620}}$. The cap is positive and bounds the
+absolute coefficient size in this archived search, which used a
+640-decimal-digit truncation target and 680 decimal working digits in
+\texttt{mpmath}. The certificate replay checks the height-three result
+separately. An independent PSLQ rerun is unverified
+(see Online Resource~5 (\texttt{coefficient\_box\_certificate/})).
+\end{heuristic}
+
+\section{Precision lifting in the AGM state}\label{sec:lift}
+
+\begin{definition}[Normalized output state]\label{def:state}
+In Gauss--Legendre at correction index $k\ge0$, set
+$m=(a+b)/2$, $g=(a-b)/(a+b)$, $u=t/m^2$ and $s=\sqrt{1-g^2}$.
+For the classical start $a_0=1$, $b_0=2^{-1/2}$, $t_0=1/4$, the
+standard limiting readout is $u_*=1/\pi$.
+For an information model, fix a starting correction index $k_0$, an
+exact gap $g_0$ and a record $\mathcal D$ of all other information supplied
+to the estimator. The admissible set $U(\mathcal D,k_0,g_0)$ consists of
+initial values $u_0$ compatible with those data and the chosen class of
+states. The common gap trajectory is determined by $g_0$.
+\end{definition}
+
+\begin{theorem}[Persistence of the normalized accumulator difference]
+\label{thm:lift}
+For $a,b>0$ the exact state update is
+\begin{equation}\label{eq:lift}
+ g'=\frac{g^2}{(1+s)^2},\qquad
+ u'=\frac{4(u-2^k g^2)}{(1+s)^2}.
+\end{equation}
+For two states with the same exact starting gap and the same starting
+correction index $k_0$, the difference at a common step satisfies
+\begin{equation}\label{eq:delta}
+ \Delta u'=\frac{4}{(1+s)^2}\Delta u.
+\end{equation}
+After $n\ge0$ steps, $\Delta u_n=P_n\Delta u_0$, where
+\begin{equation}\label{eq:deltabound}
+ P_n=\prod_{j<n}\frac{4}{(1+s_j)^2}
+     =\left(\frac{m_0}{m_n}\right)^2,\qquad
+ 1\le P_n\le\frac{1}{1-g_0^2}.
+\end{equation}
+Here the means can be taken from either trajectory. The product
+converges, and a nonempty admissible set has image diameter
+$P_n\operatorname{diam}U$, with the usual interpretation for infinite diameter.
+\end{theorem}
+\begin{proof}
+The classical update gives $a'=m$, $b'=ms$ and
+$t'=m^2(u-2^kg^2)$, since $a-a'=mg$. Hence $m'=m(1+s)/2$ and
+$g'=(1-s)/(1+s)=g^2/(1+s)^2$. This yields \eqref{eq:lift}.
+The common index $k_0+j$ makes the translation cancel in subtraction,
+giving \eqref{eq:delta}. Each multiplier is $(m_j/m_{j+1})^2$.
+For $n\ge1$ monotonicity of the ordered means gives
+$m_0\sqrt{1-g_0^2}=b_1\le m_n\le m_0$, so the product telescopes,
+increases and has the stated upper bound. For $n=0$ it is one.
+If $g_0=0$, all multipliers are one and all corrections vanish.
+
+Dividing the affine update by $P_{j+1}$ gives
+\[
+  \frac{u_n}{P_n}=u_0-\sum_{j<n}\frac{2^{k_0+j}g_j^2}{P_j}.
+\]
+Since $|g_j|\le |g_0|^{2^j}$ and $P_j\ge1$, the series converges.
+Thus the accumulator converges and its finite-step image map is affine
+with slope $P_n$. For two nonzero limiting accumulators the reciprocal
+readouts differ by $|\Delta u_\infty|/|u_\infty\widetilde u_\infty|$.
+\end{proof}
+
+If $u,v\in U$ with $u\ne v$ supply identical stage data, an estimator
+using those data gives the same estimate for both. The triangle inequality
+forces absolute error at least $P_n|u-v|/2$ for one of their images.
+The bound is positive only under the admissible-pair hypothesis. On the
+canonical orbit the exact gap can determine its index, and the
+associated admissible set can be a singleton. The formula concerns
+uncertainty under propagation and establishes no bit-cost lower bound
+for a gap-dependent readout. The normalized persistence derivation is given in the proof of Theorem~\ref{thm:lift}.
+
+\begin{lemma}[A certified local precision lift]\label{lem:newton}
+Let $I$ be a fixed real interval containing $u_*$ in its interior. Let
+$R\in C^2(I)$ have $R(u_*)=0$ and suppose $|R'|\ge b>0$,
+$|R'|\le B$, and $|R''|\le L$ on $I$. Let $x\in I$ satisfy
+$|x-u_*|\le\delta$. If $\widehat R,\widehat D$ approximate $R(x),R'(x)$
+with errors $\varepsilon_R,\varepsilon_D$, respectively, and
+$\varepsilon_D\le b/2$, then
+\begin{equation}\label{eq:newtonerr}
+ \left|x-\frac{\widehat R}{\widehat D}-u_*\right|
+ \le \frac{L}{2b}\delta^2+\frac{2}{b}\varepsilon_R
+          +\frac{2B}{b^2}\delta\varepsilon_D.
+\end{equation}
+If the computed dyadic center $y$ satisfies
+$|y-(x-\widehat R/\widehat D)|\le\varepsilon_{\rm arith}$, add that
+allowance to the right-hand side to obtain a certified radius about $y$.
+It covers division, subtraction and final center rounding together.
+For $\delta=2^{-p}$, suppose $b,B,L$ have certified numerical bounds
+as above and certified nonnegative constants $A_R,A_D,A_{\rm arith}$ give
+$\varepsilon_R\le A_R2^{-2p}$, $\varepsilon_D\le A_D2^{-p}$ and
+$\varepsilon_{\rm arith}\le A_{\rm arith}2^{-2p}$. For precisions with
+$A_D2^{-p}\le b/2$, the radius is at most $2^{-(2p-C)}$. A fixed
+nonnegative integer $C$ is computable by choosing
+\[
+ 2^C\ge \frac{L}{2b}+\frac{2A_R}{b}+\frac{2BA_D}{b^2}+A_{\rm arith}.
+\]
+If the bound on the right is zero, take $C=0$.
+\end{lemma}
+\begin{proof}
+Taylor's theorem along the segment between $u_*$ and $x$ gives
+$|R(x)-R'(x)(x-u_*)|\le L\delta^2/2$ and the mean value theorem gives
+$|R(x)|\le B\delta$. The denominator estimates yield
+\[
+ \left|\frac{\widehat R}{\widehat D}-\frac{R(x)}{R'(x)}\right|
+ \le \frac{\varepsilon_R}{|\widehat D|}
+      +\frac{|R(x)|\varepsilon_D}{|\widehat D|\,|R'(x)|}.
+\]
+Use $|\widehat D|\ge b/2$ and add the exact Newton bound. Continuity and
+$|R'|\ge b$ also imply uniqueness of the root on $I$.
+\end{proof}
+
+The precision-lifting derivations state the precision targets
+(see Online Resource~6 (\texttt{precision\_lifting/})). The explicit bound
+\eqref{eq:newtonerr} allows an error of order $\delta$ when the residual
+error is of that order. The actual error may be smaller or cancel. To use
+this bound for lifting, the residual and the computed update need
+certified errors on the scale of $\delta^2$.
+
+\subsection{Finite-size lifting gates}
+\emph{Heuristic estimate.} The finite proxy uses $E=55.8159731$ seconds for a
+balanced multiply at the target width of
+\numdata{lift-calibration-digits}{1,000,000,000} decimal places. The balanced-multiplication
+calibration gives normalized prices $M=1$, $S=0.647668424$,
+$Q=2.017708650$ and $D=2.328486320$ for multiplication, squaring,
+square root and division. The single-thread run of the reference Chudnovsky
+implementation from a separate cohort took $1116.515362$ seconds in its evaluation phase.
+Let $B$ be this time divided by $55.8159731$ seconds and let $F=S+D$
+be the finish reserve. The linear width proxy charges at most $2C+F$
+for geometric doubling
+with own-width stage charge $C$ at the largest width. Requiring ten
+percent headroom gives $(0.9B-F)/2\simeq\numdata{lift-cap}{7.51350}$
+multiplication equivalents per own-width doubling.
+(see Online Resource~6 (\texttt{calibration/}))
+
+\begin{estimate}[Stage charges]\label{est:lift}
+Write $p$ for incoming precision and $q=2p$ for nominal outgoing width.
+The mixed proxy charges a shared AGM block of two squares and a square
+root at width $q$. The staggered proxy puts that block at width $p$ and
+adds tail products at widths $p$ and $p/2$. Both feed a hypothetical
+independent correction block with a product and a division at width $q$,
+with the result feeding the next state or the reserved finish. Linear
+pricing gives these optimistic arithmetic charges:
+\begin{align*}
+ C_{\rm mixed}&=2S+Q+M+D\simeq\numdata{lift-mixed}{6.64}\,E,\\
+ C_{\rm staggered}&=S+\tfrac12 Q+\tfrac34 M+M+D
+                         \simeq\numdata{lift-staggered}{5.74}\,E.
+\end{align*}
+Crossing the proxy gate requires the assumed widths to preserve the
+accuracy of Lemma~\ref{lem:newton}. The correction block still needs a
+residual and derivative dependency graph with certified errors. The
+remaining allowance must also cover the seed, branch checks, guards,
+update arithmetic, memory and endpoint certification. This proxy is
+calibrated to one finite workload and two cohorts. An end-to-end crossover
+requires the complete width-labelled graph and a matched comparison.
+(see Online Resource~6 (\texttt{calibration/}))
+\end{estimate}
+
+\needspace{12\baselineskip}
+\section{Follow-on screens}\label{sec:placeholders}
+\subsection{Independent residual screen}
+\emph{Computation.} The independent residual screen assessed \numdata{resid-routes}{13} specified
+constructions and recorded \numdata{resid-promising}{0} promising dispositions.
+The three gates were a certified simple target root, a certified branch
+or basin, and a fully charged residual evaluator within the proxy budget. The 13 closed dispositions concern those routes and do
+not supply a universal lower bound. The complete census is in the frozen
+report (see Online Resource~6 (\texttt{residual\_prototype/})).
+
+\emph{Theorem.} Sine has a unique simple zero at $\pi$ on $[3,22/7]$.
+On the positive real nome branch the self-dual theta residual
+$\theta_3(0,e^{-x})-2^{1/4}\theta_4(0,e^{-x})$ has a unique positive
+simple zero at $\pi$. For the Chebyshev polynomial $\mathcal T_k$,
+$\mathcal T_k(\cos(x/k))+1=\cos x+1$ gives a double zero at $\pi$.
+At the fixed algebraic nome $1/2$, the affine residual calls a complete
+$\theta$--AGM--log evaluation.
+
+\emph{Computation.} Directed bounds
+$-0.219<R'(x)<-0.150$ and $0.150<R''(x)<0.219$ for the self-dual theta
+residual on $[3,10/3]$ support a certified Newton basin there.
+\emph{Heuristic estimate.} Direct theta summation exceeds the proxy through
+its term count, and the screened inverse-Landen graph exceeds it in
+square roots and divisions alone.
+(see Online Resource~6 (\texttt{residual\_prototype/}))
+
+\emph{Computation.} At $10^7$ decimal places, the sine solve took $178.971257$
+seconds. The total was $180.637265$ seconds and the certified floor
+digest matched the reference.
+
+The one-million-place exponential mode
+actually solves $\Ima(e^{ix}+1)=\sin x$ as shown by the prototype.
+Its real component $\cos x+1$ has a double zero at $\pi$. The measured Chebyshev
+subcase instead solves $\mathcal T_2(\cos(x/2))=0$ at $x=\pi/2$ and reads out
+$2x$.
+
+\emph{Heuristic estimate.} The ten-million-place solve costs about
+$675.635\,E$ when divided by the separate balanced-multiplication calibration time
+at that output width. This whole-solve ratio and the one-billion-place
+own-stage proxy have different widths and measurement cohorts. The
+four- and five-flat-stage tariff at the latter width is about $3.75675\,E$
+and $3.00540\,E$ per stage respectively. A matched end-to-end advantage
+is unverified.
+(see Online Resource~6 (\texttt{precision\_lifting/}))
+
+\subsection{Literature screen}
+\emph{Computation.} The literature screen assessed \numdata{literature-routes}{29}
+mechanisms. It closed \numdata{literature-closed}{25} in their stated
+forms and selected \numdata{literature-followups}{4} for bounded follow-up.
+The frozen report records the route-specific dispositions
+(see Online Resource~6 (\texttt{literature\_gates/})). The four
+selected forms were subsequently priced and closed at their respective
+gates, as detailed in the follow-up subsection below.
+
+\section{Open problems}\label{sec:open}
+\begin{table}[!ht]
+\caption{Finite certified exclusions. Not covered: unlisted equations, functions or points, and heights outside the stated bounds.}
+\label{tab:finite-exclusions}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}@{}}
+\toprule
+Result & Equation or function class & Points & Relation height & Size & Replay coverage \\
+\midrule
+\ref{comp:box} & Structured series in the coefficient box & Listed points & $\tabnum{cert-cap}{3}$ & Listed component vectors & Archived interval certificate \\
+\ref{thm:c1} & Order one, degree at most one & \tabnum{c1-full-points}{134}; \tabnum{c1-old-points}{11} & $\tabnum{c1-height}{10^6}$ & \tabnum{c1-equations}{16,560} equations per sweep & All flags \\
+\ref{thm:c1} & Degree-zero boxes & Same sets & Any & Two boxes & Exact identities \\
+\ref{thm:t2} & Order two, degree at most one & \tabnum{c1-old-points}{11} & $\tabnum{c1-height}{10^6}$ & \tabnum{t2-equations}{174,816} equations & All flags \\
+\ref{thm:full-order-two} & Order two, degree at most one & \tabnum{c1-full-points}{134} & $\tabnum{c1-height}{10^6}$ & \tabnum{census-order-two}{174,816} equations & All flags and nonregular pairs; \tabnum{census-order-two-sample}{1,749} equations alternate \\
+\ref{thm:degree-two-order-one} & Order one, degree at most two & \tabnum{c1-full-points}{134} & $\tabnum{c1-height}{10^6}$ & \tabnum{census-order-one}{2,356,870} equations & All flags and nonregular pairs; \tabnum{census-order-one-sample}{23,569} equations alternate \\
+\ref{thm:hecke-screen} & Hecke--Mahler & Listed points & $\tabnum{c1-height}{10^6}$ & \tabnum{hecke-pairs}{200} pairs & All pairs independently recertified \\
+\ref{thm:hecke-first} & First radical grid & \tabnum{census-hm-first-points}{111} & $\tabnum{c1-height}{10^6}$ & \tabnum{census-hm-first-pairs}{5,661} pairs & All pairs; alternate evaluator \\
+\ref{thm:hecke-second} & Second radical grid & \tabnum{census-hm-second-points}{361} & $\tabnum{c1-height}{10^6}$ & \tabnum{census-hm-second-pairs}{206,131} pairs & All pairs; alternate evaluator \\
+\ref{thm:e-screen} & Hypergeometric singleton; augmented & \tabnum{e-nonzero-points}{182}; listed augmented points & $\tabnum{c1-height}{10^6}$ & \tabnum{e-singleton-pairs}{1{,}123{,}486}; \tabnum{e-legacy-pairs}{610} pairs & Taylor: \tabnum{e-taylor-pairs}{12{,}265} singleton pairs; both augmented modes regenerated \\
+\ref{thm:e-widened} & Widened hypergeometric & \tabnum{census-e-points}{406} & $\tabnum{c1-height}{10^6}$ & \tabnum{census-e-pairs}{11,020,870} pairs & All pairs; shared evaluator \\
+\ref{thm:e-zero} & Hypergeometric bases at zero & Zero & Any & \tabnum{e-zero-point-pairs}{6{,}234} pairs & Exact rationality \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\needspace{2.5\baselineskip}
+Figure~\ref{fig:census-coverage} compares the sizes of the widened censuses.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.77\linewidth]{figures/census_coverage.pdf}
+\caption{Computation. Sizes of the five widened finite censuses. The Mahler
+counts enumerate equations. The other counts enumerate cases or
+presentation--point pairs.}
+\label{fig:census-coverage}
+\end{figure}
+\FloatBarrier
+
+\begin{table}[!htbp]
+\caption{Status map for the questions stated in this section. A dash means no separate question is stated in that cell.}
+\label{tab:status-map}
+\centering\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.28\linewidth}@{}}
+\toprule
+Target & Linear Mahler value & Strict $E$-value & Modular value at an algebraic nome \\
+\midrule
+$\pi$ & finite exclusion (Thm~\ref{thm:c1}); open (Problem~\ref{open:m}) & open (Problem~\ref{open:e}) & conditional (Cond~\ref{cond:p2}); open (Problem~\ref{open:m-prime}) \\
+$1/\pi$ & open (Problem~\ref{open:m}) & --- & --- \\
+$\pi^2$ & open (Problem~\ref{open:m}) & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\begin{openproblem}[Finite $E$-value membership]\label{open:e}
+Does there exist a strict Siegel $E$-function $F$ and a finite algebraic
+$\alpha$ such that $F(\alpha)=\pi$? In the convention
+$F(z)=\sum_{n\ge0}a_nz^n/n!$, strictness means that there is a constant
+$C\ge1$ such that for every $n\ge0$ all conjugates of $a_n$ have modulus
+at most $C^{n+1}$ and some positive common denominator (clearing all to algebraic integers) of
+$a_0,\ldots,a_n$ is at most $C^{n+1}$. The function satisfies a homogeneous
+linear differential equation over $\QQ(z)$.
+\end{openproblem}
+The convergent arcsine series gives $\pi=6\arcsin(1/2)$, a $G$-value.
+The conjecture that the $E$- and $G$-value rings intersect in $\QQ$ would
+therefore exclude $\pi$ from the $E$-value ring. This intersection statement
+is unnumbered and immediately precedes the $E$/$D$ Conjecture~1 of
+Fischler--Rivoal. Their 2016 discussion poses the stronger statement for
+fraction fields \cite[\S\,1, just before Conjecture~1]{fischlerrivoal}
+\cite[p.~37, after Theorem~3]{fischlerrivoal2016}.
+An affirmative membership answer would leave the cost of a certified
+evaluator as a separate question.
+
+\begin{openproblem}[Fixed linear Mahler value]\label{open:m}
+For each $c\in\{\pi,1/\pi,\pi^2\}$ independently, is there a finite
+coordinate value $F_i(\alpha)=c$ on the meromorphic continuation of some
+data as in Definition~\ref{def:mah}? In the positive case, obtain a
+regular presentation with the fixed certificates of
+Definition~\ref{def:mah-evaluator}.
+\end{openproblem}
+In 2019, Adamczewski recorded the general question for classical constants
+\cite[\S\,8.1, p.~115]{adamczewski}. Given an original finite coordinate,
+Adamczewski--Faverjon's Lemma~11.1 supplies another vector $G$ whose first
+coordinate has that value, with base $k^\ell$, $\ell\ge1$, and with
+$\alpha$ regular. In the orientation of Definition~\ref{def:mah} its
+matrix is $B(z)^{-1}$ from their equation (11.1)
+\cite[Definition~3.2, p.~464, and Lemma~11.1, pp.~524--525]{afregular}.
+This replacement preserves the specified finite value. Here regularity
+refers to the orbit of $\alpha$, while regular singularity is a property
+of a system at zero. Polynomial value separation for a common base at a
+common nonzero algebraic argument of modulus less than one uses the
+well-definedness hypotheses in \cite[Theorem~2.3, p.~5]{afliouville}.
+The disjointness theorem uses algebras indexed by pairwise inequivalent
+base--point pairs over the specified coefficient field. The decomposition
+uses one representative per equivalence class over $\QQ$
+\cite[Theorem~1.1 and Corollary~1.3, pp.~3--4]{afdisjoint}. The three
+individual membership questions are unresolved by these results.
+
+For a supplied presentation with those certificates,
+Theorem~\ref{thm:mah-readout} gives the absolute enclosure at bit cost
+$O(M(P))$. For a real target use the real projection. If the coordinate
+is $1/\pi$ or $\pi^2$, first certify a fixed positive interval $[a,b]$ for it. The respective maps have sensitivity
+bounds $a^{-2}$ and $(2\sqrt a)^{-1}$. A fixed number of extra input bits
+plus outward rounding by fast division or square root suffices to enclose
+$\pi$ at the requested precision. Proposition~\ref{prop:decimal-floor}
+gives a separate exact-floor test.
+
+\begin{openproblem}[Independent residual for $1/\pi$]\label{open:r}
+Construct a fixed, independently normalized $R$ with the certified root
+$u_*=1/\pi$, on a fixed real interval $I$ and with the uniform bounds of
+Lemma~\ref{lem:newton}. Give a fixed rational inner interval $J$ containing
+the root at positive distance from the boundary of $I$. At each precision
+$p$, the input is a dyadic center $x$ encoded in $O(p)$ bits and a certified
+interval $[x-2^{-p},x+2^{-p}]\subset I$ containing $u_*$. Specify the fixed
+data and any additional incoming state, including its encoding, certified
+errors and cost of producing it. At the exact encoded $x$ evaluate
+$R(x)$ to absolute error at most $A_R2^{-2p}$ and $R'(x)$ to at most
+$A_D2^{-p}$, with fixed certified constants. Return a center and radius as
+in the lemma, charging all operations, including branch/seed work as
+applicable, propagation of incoming errors, quotient, roundoff and
+certification, within $O(M(2p))$ per stage.
+\end{openproblem}
+Use fixed data and the charged incoming state to certify the branch and
+name each operand width. In particular, supplying a fresh higher-precision
+$\pi$ enclosure would require charging its construction. A system version
+would require a certified root domain and uniform inverse-Jacobian and
+Lipschitz-Jacobian bounds, residual and Jacobian errors at the same two
+scales, and a charged certified linear solve and complete update
+(see Online Resource~6 (\texttt{residual\_prototype/})).
+For example, $R(u)=\sin(1/u)$ on $[1/4,1/3]$ has a simple root and a
+uniform derivative bound away from zero since $\cos(1/u)<0$ there. The
+cost contract is separate from that analytic fact.
+
+For a uniform stage contract, choose a fixed certified incoming precision
+$p_0>C$ large enough that $A_D2^{-p_0}\le b/2$ and twice the initial
+radius is smaller than the distance from $J$ to the boundary of $I$.
+Set $p_{j+1}=2p_j-C$. The lemma's new enclosure lies in $I$ because it
+contains $u_*$ and has diameter at most twice the initial radius.
+Take the first $p_j\ge P+g$ for a fixed reciprocal guard $g$.
+If a step is needed, $p_j<2(P+g)$, and $p_j-C=2^j(p_0-C)$ provides the
+geometric width sum. A fixed positive lower bound for the final
+$u$ interval and an outward rounded reciprocal give a real
+$\pi$ enclosure of radius at most $2^{-P}$. With a seed and final enclosure
+within the stated cost bound this proves the conditional $O(M(P))$
+absolute-enclosure result. The finite proxy prices in Section~\ref{sec:lift}
+ask a separate crossover question.
+
+\subsection{Four cost screens priced and closed}
+\emph{Heuristic estimate.} All four forms are priced and closed
+against the one-billion-place single-thread proxy of Section~\ref{sec:lift}
+(balanced-multiplication calibration and the reference Chudnovsky run), with ten percent headroom and
+route-specific finish allowances (see Online Resource~6 (\texttt{calibration/})).
+The ranges express model sensitivity for the screened graphs at this
+workload.
+
+\begin{description}
+\setlength{\itemsep}{0.8\baselineskip}
+\item[Bai's paired linear form.]
+The form supplies a rational
+approximant \cite[eqs.~(2.4), (4.5) and Propositions~4.2 and~4.5]{bai}.
+\emph{Computation.} The cutoff $n=91{,}733$ was certified without
+materializing the large endpoint coefficients. Removing the certified
+common factor of degree $7{,}433$ leaves coefficients of degree
+$20{,}420$. The integer factorization of the residual coefficients is
+incomplete.
+
+\emph{Heuristic estimate.} The paired extraction and seed are priced
+at $778.60\,E$ (range $775.46$--$883.75\,E$), against the net gate of
+$\numdata{bai-gate}{15.02700}\,E$ before the square-plus-division reserve (see Online Resource~6 (\texttt{pricing\_bai/})).
+
+\item[Rogers--Ramanujan two-jet.]
+The quintic logarithmic-derivative readout is due
+to Chan--Cooper--Liaw
+\cite[Theorem~1.1 and eqs.~(2.12), (3.8)]{ccl}.
+\emph{Theorem.} The initial screen gives a 13-stage analytic tail bound.
+\emph{Computation.} A small directed interval cross-check supports it.
+\emph{Heuristic estimate.} The homogeneous two-jet with the final orbit output
+omitted costs $533.42\,E$ at flat width (scenario range
+$467.31$--$660.60\,E$), against the stage gate of
+$\numdata{rr-gate}{15.02700}\,E$. This stage price excludes the seed,
+certification and digit conversion (see Online Resource~6 (\texttt{pricing\_rr/})).
+
+\item[Four-block $\zeta(2)$ approximation.]
+The four-block preprint direction produces a
+rational $\zeta(2)$ approximant \cite[\S\,6.3, Theorem~6.16,
+Lemmas~6.18--6.21 and Appendix~B.3]{dir}.
+
+\emph{Heuristic estimate.} The
+asymptotic rate suggests about $588$ million literal steps.
+\emph{Computation.} Exact elimination compresses the graph to a
+degree-$32$ projective $3\times3$ polynomial macro-step. The signed
+maximal minors form the right null vector in the scalar elimination.
+\emph{Heuristic estimate.} The conventional endpoint-pair
+product tree costs $51.51\,E$ (range $29.70$--$229.22\,E$).
+It exceeds both endpoint gates: $\numdata{zeta-gate}{13.65696}\,E$
+after charging division and square root for $\sqrt{6p_n/q_n}$, or
+$\numdata{zeta-reserve-gate}{11.65696}\,E$ after charging those operations and a $2\,E$ residual
+reserve. The reserve-inclusive total is $57.86\,E$ (range
+$36.05$--$235.57\,E$) (see Online Resource~6 (\texttt{pricing\_zeta2/})). A finite large-index tail
+certificate remains open.
+
+\item[Accelerated six-angle Machin formula.]
+Combine Craig-Wood's six-angle Machin identity
+with Zuniga's accelerated arctangent series
+\cite[\S\,2.2.1 and Table~1]{craigwood}\cite[\S\,2.3, eq.~(5)]{zuniga2}.
+\emph{Computation.} The certified conservative total truncation cutoff
+is $212{,}383{,}305$ terms.
+
+\emph{Heuristic estimate.} Joint binary splitting
+with bounded exact cancellation and six separately rounded divisions
+has a modeled total of $156.31\,E$ (range $40.26$--$410.87\,E$), against
+the all-in gate of $\numdata{cw-gate}{18.00316}\,E$ (see Online Resource~6 (\texttt{pricing\_machin/})).
+\end{description}
+
+A matched end-to-end advantage over the Chudnovsky reference remains
+unverified for each of these constructions.
+
+\subsection{Finite quotient exclusions for linear Mahler values}
+Write the scalar equation as
+\(\sum_{i=0}^m a_i(z)f(z^{k^i})=r(z)\), with $a_i,r\in\mathbb Z[z]$,
+$a_0a_m\ne0$, and positive $\operatorname{lc}(a_0)$. Primitive means
+that all coefficients of the tuple, including $r$, have gcd one.
+The degree and coefficient-height bounds apply to the whole tuple;
+both homogeneous and inhomogeneous equations are included.
+A point is regular for this scalar equation if
+$a_0(\alpha^{k^j})\ne0$ for all $j\ge0$. Values are taken by meromorphic
+continuation from the convergent germs at zero and are analytic at regular
+points; the Taylor series need not converge at the evaluation point.
+
+For each nonempty formal solution set over $\mathbb Q[[z]]$, use the
+canonical list $f_1,\ldots,f_s$: solve for the jet through the actual
+maximum degree $D$ using the equations through $D+\ord_0 a_0$;
+use the rational reduced row echelon particular jet with free coordinates
+zero (omit it if zero), followed by the homogeneous basis jets in free
+coordinate order. Extend them by the coefficient recurrence. The list is
+empty if zero is the unique solution. Set $f_0=1$,
+$g=[\mathbb Q(\alpha):\mathbb Q]$, and let $u$ be the vector of
+$\alpha^h f_i(\alpha)$ in germ-major, increasing-power order, for
+$0\le i\le s$ and $0\le h<g$.
+
+For a positive integer height bound $B$, let $V_B$ be the rational span
+of the integer rows $c$ of sup-norm at most $B$ with $c\cdot u=0$.
+A \emph{genuine $\pi$ relation} is an integer row of sup-norm at most $B$
+that annihilates $(u,\pi u,u/\pi,\pi^2 u)$ and has nonzero class modulo
+$V_B^{\oplus4}$. This excludes blockwise lifts of untwisted base-value
+relations by definition. For example, $f(z)=z$ solves
+$(1+2z)f(z)+f(z^2)=z+3z^2$; at the regular point $1/2$ the row
+$2\pi f(1/2)-\pi=0$ is the $\pi$-block lift of $2f(1/2)-1=0$.
+The example illustrates the quotient outside the box of
+Theorem~\ref{thm:c1}, since its right-hand side has degree two and
+height three. Height is measured on the original integer power-basis coordinates, not
+in the quotient or an integral basis. If $y=f_i(\alpha)$ and
+$y(c\pi+d)=a\pi+b$ is a row in the tested box, blockwise vanishing gives
+$dy=b$ and $cy=a$, hence $ad-bc=0$.
+
+\begin{theorem}[Order-one computational certificate]\label{thm:c1}
+For primitive equations of order $m=1$ with $k\in\{2,3,5,6,7\}$,
+degree at most $1$, coefficient height $H\le2$, and
+$\operatorname{lc}(a_0)=2$, there is no genuine $\pi$ relation at
+height $B=\numdata{c1-height}{10^6}$ for a nonempty formal solution set
+at a regular point of either of these sets:
+\begin{enumerate}
+\item The \numdata{c1-full-points}{134}-point set: all
+\numdata{c1-full-rationals}{90} nonzero reduced rationals in $(-1,1)$
+with positive denominator at most $12$ and all roots in $(0,1)$ of
+primitive irreducible integer quadratics and cubics of coefficient
+height at most $2$ with positive leading coefficient
+(\numdata{c1-full-quadratics}{6} quadratic and
+\numdata{c1-full-cubics}{38} cubic points).
+\item The \numdata{c1-old-points}{11}-point set:
+$\pm1/2,\pm1/3,\pm2/3,\pm1/4,\sqrt2-1,(\sqrt5-1)/2,1/\sqrt3$.
+The sets overlap but $1/\sqrt3$ is outside the first set.
+\end{enumerate}
+At either set, the exclusion holds at every height in two primitive
+degree-zero boxes: $m=1$, $k\in\{2,3,5,6,7\}$, $H\le4$,
+$a_0\in\{2,3,4\}$; and $m=2$, $k\in\{2,3\}$, $H\le2$, $a_0=2$.
+\end{theorem}
+
+\paragraph{Certificate.}
+Online Resource~2 (\texttt{order\_one\_two\_ledgers/}) supplies the enclosure tails,
+the exact lattice-prefix bound and the replay. The order-one census has
+\numdata{c1-equations}{16,560} equations in each sweep. The respective
+regular tests with nonempty solution spaces number
+\numdata{c1-full-regular}{1,602,000} and \numdata{c1-old-regular}{127,000}; all
+\numdata{c1-full-flags}{213,026} and \numdata{c1-old-flags}{18,294}
+original flags were explained, with \numdata{c1-unresolved}{0}
+unresolved in either sweep. Exact untwisted identities and lattice
+containment discharge equality and the bounded quotient test. The
+numerical intervals supply enclosures. The archived replay certifies
+a resolved bounded exclusion for each flag. The replay reproduced the
+original ``explained'' verdict for every flag: \numdata{c1-full-flags}
+flags on the 134-point sweep and \numdata{c1-old-flags} flags on the
+11-point sweep, with zero changed verdicts. Online Resource~2 (\texttt{agreement\_receipts/}) supplies the
+individual receipts and their independent union recount. In each
+degree-zero box the formal solutions are rational constants, so multiplying
+a tensor relation by $\pi$ reduces it to a polynomial over $\QQ$;
+transcendence forces each block to vanish at any relation height.
+
+\paragraph{Outside the order-one certificate.}
+singular orbits; inconsistent
+affine spaces; classes outside the listed orders, bases, degrees,
+height bounds, RHS bounds or normalization; points outside the two sets
+(in particular complex nonreal points); order two with positive-degree
+coefficients; matrix systems not reduced to these boxes; other constants,
+RHSs or joint orbit vectors. There is no separate original-height bound
+after an arbitrary affine combination or basis change, and no claim at
+greater heights for the degree-at-most-one order-one box.
+
+\needspace{5\baselineskip}
+\begin{theorem}[Order-two computational certificate]\label{thm:t2}
+Use the same primitivity, regularity, nonempty-solution and quotient
+conditions as in Theorem~\ref{thm:c1}. For order $m=2$, bases
+$k\in\{2,3\}$, degree at most $1$, coefficient height $H\le2$ and
+$\operatorname{lc}(a_0)=2$, there is no genuine $\pi$ relation, in the
+quotient sense defined above, of height at most $10^6$ in the original
+integer power-basis coordinates at the eleven points in the second set
+of Theorem~\ref{thm:c1}.
+\end{theorem}
+
+\paragraph{Certificate.}
+The independent shard recount in
+Online Resource~2 (\texttt{order\_one\_two\_ledgers/}) gives \numdata{t2-equations}{174,816} equations and
+\numdata{t2-regular}{1,422,480} regular tests with nonempty solution
+spaces. The original census classified all \numdata{t2-flags}{152,684}
+flags as explained, with \numdata{t2-unresolved}{0} unresolved. The
+archived replay certifies a resolved bounded exclusion for each flag.
+The replay reproduced the original ``explained'' verdict for all
+\numdata{t2-flags} flags, with zero changed verdicts. Online Resource~2 (\texttt{agreement\_receipts/}) supplies
+the individual receipts and their independent union recount, together
+with the exact germ deduplication. As in Theorem~\ref{thm:c1}, the
+untwisted identities and lattice test are exact.
+This certificate covers the eleven-point set.
+
+\begin{theorem}[computer-assisted, order two on the full point set]\label{thm:full-order-two}
+For $\sum_{i=0}^2 a_i(z)f(z^{k^i})=r(z)$, take $k\in\{2,3\}$ and
+integer polynomials of degree at most $1$ and coefficient sup norm at
+most $2$, with $a_0a_2\ne0$, $\operatorname{lc}(a_0)=2$, and joint
+coefficient gcd $1$ including $r$. The intermediate polynomial and $r$
+may be zero. At every regular point of a consistent equation on the
+134-point set of Theorem~\ref{thm:c1}, the canonical germ test above
+excludes genuine $\pi$ relations at original integer height $B=10^6$.
+Online Resource~2 (\texttt{search\_code\_and\_receipts/points2\_full.jsonl}) gives the exact point manifest.
+\end{theorem}
+
+\emph{Computation.} The census has \numdata{census-order-two}{174,816}
+equations. Replay covered all \numdata{census-order-two-flags}{1,894,774}
+flags using the primary certificate path and all
+\numdata{census-order-two-nonregular}{90,000} nonregular pairs. The
+alternate certificate ran on a \numdata{census-order-two-sample}{1,749}-equation
+sample at its regular consistent points.
+
+\begin{theorem}[computer-assisted, order one through degree two]\label{thm:degree-two-order-one}
+For $a_0(z)f(z)+a_1(z)f(z^k)=r(z)$, take $k\in\{2,3,5,6,7\}$ and
+integer polynomials of degree at most $2$ and coefficient sup norm at
+most $2$, with $a_0a_1\ne0$, $\operatorname{lc}(a_0)=2$, and joint
+coefficient gcd $1$ including $r$. The right-hand side may be zero.
+At every regular point of a consistent equation on the eleven-point set
+of Theorem~\ref{thm:c1}, the same test excludes genuine $\pi$ relations
+at original integer height $B=10^6$. Online Resource~2 (\texttt{search\_code\_and\_receipts/points2\_old.jsonl}) gives the exact point manifest.
+\end{theorem}
+
+\emph{Computation.} The census has \numdata{census-order-one}{2,356,870}
+equations. Replay covered all \numdata{census-order-one-flags}{581,324}
+flags using the primary certificate path and all
+\numdata{census-order-one-nonregular}{538,990} nonregular pairs. The
+alternate certificate ran on a \numdata{census-order-one-sample}{23,569}-equation
+sample at its regular consistent points.
+
+The primary and alternate screens use \numdata{census-mahler-primary}{720}
+and \numdata{census-mahler-alternate}{725} decimal working digits.
+Flagged certificate checks use \numdata{census-mahler-check}{2,000}
+working digits and require final candidate residual radii below
+$10^{-\numdata{census-mahler-radius}{1930}}$. Certified lattice spans
+bound true relations, and the test checks their four block projections
+against exact base identities. The replay found zero exact base
+generators above $B$ in either census.
+
+\paragraph{Scope of the two extensions.}
+The exclusions leave out other
+equations or points, nonregular or inconsistent pairs, other germ bases,
+higher relation heights, and tensor coordinates outside the specified vector.
+
+\subsection{Structural corollaries for possible Mahler witnesses}
+Here a finite value of a scalar Mahler germ means its value by
+meromorphic continuation at a point where that germ is holomorphic.
+The given system need not be regular there.
+
+\begin{corollary}[positive algebraic radius]\label{cor:n1}
+Suppose $f$ is a linear $k$-Mahler germ over $\QQ$ and $f(\alpha)$ is
+finite, real and transcendental for algebraic $0<|\alpha|<1$.
+Then $\alpha=\zeta\rho$ with $\rho=|\alpha|$ positive algebraic and
+$\zeta$ a root of unity. The same value is attained by a scalar germ in
+base $k$ at $\rho$ and by a real-algebraic-coefficient coordinate of an
+orbit-regular system in base $k^\ell$ for some $\ell\ge1$.
+If the original scalar germ and equation have coefficients in a number
+field $F$, the twist has coefficients in $F(\zeta)$. The value can also
+be realized as an algebraic linear combination of coordinates of an
+orbit-regular rational Taylor system in base $K=k^\ell$ at $\rho$.
+\end{corollary}
+
+\begin{proof}
+The conjugate germ has the same finite value at $\bar\alpha$.
+Adamczewski--Faverjon's point purity for two transcendental values
+requires no independence of the bases and does not require an
+orbit-regular or regular singular presentation
+\cite[Theorem~1.1(i), pp.~457--458]{afregular}
+\cite[Theorem~A.1, p.~536]{afaddendum}.
+The two points are multiplicatively dependent. Taking moduli in
+$\alpha^u\bar\alpha^v=1$ gives $u=-v\ne0$, so
+$\rho=\sqrt{\alpha\bar\alpha}$ and $(\alpha/\rho)^{2u}=1$.
+The twist $f(\zeta z)$ stays in base $k$
+\cite[Lemma~A.4, pp.~536--537]{afaddendum}. Its Taylor coefficients
+lie in $F(\zeta)$, and an equation over that field follows by applying
+an $F(\zeta)$-linear coefficient projection to any polynomial-coefficient
+equation over a larger field. Lemma~11.1 at this same
+$\rho$ gives a replacement coordinate in base $K=k^\ell$, preserving
+its finite value \cite[pp.~524--525, eqs.~(11.1)--(11.4)]{afregular}.
+Both this system and its conjugate are regular on the real orbit.
+Their direct sum, changed to real and imaginary coordinates by a
+constant basis change, is over the real algebraic numbers and retains
+the given real value as a coordinate. Work in a common Galois
+coefficient field. Choose $b$ so every conjugate matrix and inverse is
+pole-free at all $\rho^{K^{b+j}}$ and these points lie within every
+conjugate Taylor disk. Restrict the shifted system to scalars over
+$\mathbb Q$ in base $K$. A fixed algebraic row transports its tail
+coordinates back to the original value. See Appendix~\ref{app:proofs}.
+\end{proof}
+
+\begin{corollary}[uniqueness of the address classes]\label{cor:n2}
+Across all hypothetical finite linear Mahler addresses for any of
+$\pi,1/\pi,\pi^2$, any two bases share a positive power and any two
+points share a positive power. Thus there is at most one class of bases
+and at most one class of points. The replacement in Corollary~\ref{cor:n1}
+preserves both classes.
+\end{corollary}
+
+\begin{proof}
+Each pair of values is transcendental and algebraically dependent,
+by equality, product one, squaring, or $X^2Y=1$. Apply
+Adamczewski--Faverjon's Theorem~1.1(i) and (ii) separately to the two
+finite values \cite[pp.~457--458]{afregular}. For points in the punctured
+disk multiplicative dependence gives equality of positive powers by the
+modulus test; the same holds for the bases, which are integers greater
+than one. These are equivalence relations. The phase is torsion and
+the replacement base is a power. Tensor product permits squaring a
+value; inversion and extraction of square roots are not asserted.
+\end{proof}
+
+The purity principle behind Corollary~\ref{cor:n2} was proposed in Adamczewski's 2019
+survey \cite[Conjecture~5.4, p.~108, just before \S\,5.2]{adamczewski}. The stronger
+fixed-address algebra statements are in the unrefereed preprint
+\cite[Theorem~1.1(a)--(b) and Corollary~1.3]{afdisjoint}; they are not
+needed for this corollary.
+
+\begin{corollary}[exclusion of specified germs]\label{cor:n3}
+In the series variable, neither ordinary kernel
+\({}_3F_2(1/2,1/2,1/2;1,1;t)\) nor
+\({}_3F_2(1/6,1/2,5/6;1,1;t)\), nor a nonzero constant linear weight
+$AH+B\theta H$ of either ($\theta=t\,d/dt$), is a linear Mahler germ
+in any integer base $k\ge2$. The exclusion also holds for the usual
+nome pullbacks, weighted with $A\ne0$, and for $E_2,E_4,E_6,\Delta$
+and $Qj$, with $Q=e^{2\pi i\tau}$.
+\end{corollary}
+
+The series-variable proof uses the D-finite obstruction of
+B\'ezivin \cite[Th\'eor\`eme~1-3, pp.~264--265]{bezivin} and
+Sch\"afke--Singer \cite[Theorem~2 and Corollary~3, case~M]{schafkesinger}.
+The coefficients of the weighted kernels tend to zero with nth-root
+limit one, which is impossible for a rational series by partial fractions
+and the mean-square orthogonality of distinct unit phases. The general
+differential-algebraic obstruction is Adamczewski--Dreyfus--Hardouin
+\cite[\S\,1.1, case~M, Theorem~1.2 and eq.~(1.2)]{adh}.
+For the nome pullbacks use $t=1728/j(Q)$ in the Chudnovsky kernel, and
+$t=4\lambda(1-\lambda)$ in the Ramanujan kernel with Jacobi nome
+$q=e^{\pi i\tau}$, so $Q=q^2$. The Gauss identities use Zagier
+\cite[eqs.~(72)--(74)]{zagier}, the quadratic transformation for the
+Ramanujan pullback, and Clausen's identity for both squares
+\cite[eqs.~15.8.18 and 16.12.2]{dlmf}. For the appropriate native
+nome, write $D$ for its Euler derivative and $T$ for the substitution
+into the series variable. Then $(\theta H)(T)=D(H(T))/(DT/T)$.
+Weight-two growth at infinitely many cusps, with the derivative term
+smaller by a factor $O(y)$ at radial distance parameter $y$,
+gives nonrationality for $A\ne0$; see Appendix~\ref{app:proofs} for the details and the
+scalar modular functions. This excludes the indicated germs, not an
+unrelated Mahler germ with an equal special value.
+
+\begin{corollary}[lacunary irrationality-exponent filters]\label{cor:n4}
+For integers $b,d\ge2$, the regular Mahler value
+$x_{b,d}=\sum_{j\ge0}b^{-d^j}$ is not a rational M\"obius image of
+$\pi$ when $d\ge\numdata{n4-pi-cutoff}{8}$, nor a rational M\"obius
+image of $\pi^2$ when $d\ge\numdata{n4-pisq-cutoff}{6}$.
+\end{corollary}
+
+The base-$b$ expansion has nonzero digits at the positions $d^j$ and
+unbounded gaps between them, so is nonperiodic and $x_{b,d}$ is
+irrational. The numerator of the $J$th truncation with denominator
+$b^{d^J}$ is $1\bmod b$, hence the fraction is reduced. The omitted
+exponents increase by at least one, so the positive tail is at most
+$b^{-d^{J+1}}/(1-b^{-1})$. For each $\varepsilon>0$ this gives exponent
+$d-\varepsilon$ at infinitely many distinct reduced denominators, hence
+$\mu(x_{b,d})\ge d$ \cite[\S\S\,1 and~5, eq.~(1)]{bugeaudkriegershallit}.
+For $M(x)=(ax+b)/(cx+e)$ with integral entries and determinant
+$\Delta_M\ne0$, the gcd of $ap+bq$ and $cp+eq$ divides $\Delta_M$
+for primitive $(p,q)$. For $p/q\to x$ irrational the reduced denominator
+of $M(p/q)$ is comparable to $q$. The difference is
+$\Delta_M(x-p/q)/((cx+e)(cp/q+e))$ and so has comparable absolute size.
+Applying the same argument to $M^{-1}$ proves exponent invariance.
+The stated cutoffs use the published bounds
+$\mu(\pi)\le\numdata{n4-pi-upper}{7.103205334137}\ldots$
+\cite[opening p.~407]{zeilbergerzudilin} and
+$\mu(\pi^2)=\mu(\zeta(2))\le\numdata{n4-pisq-upper}{5.09541178}\ldots$
+\cite[Theorem~1 and final bound in \S\,7]{zudilinzeta}.
+Separately, the preprint bound $\mu(\zeta(2))<\numdata{n4-preprint-upper}{4.62675}$ of Leibtag et al.
+\cite[arXiv v1, \S\,6.3, Theorem~6.16]{dir} would give the cut-off
+$d\ge\numdata{n4-preprint-cutoff}{5}$ for $\pi^2$ by the same comparison.
+
+\begin{conditional}[stronger cutoff for $\pi$]\label{cond:n4}
+If $\mu(\pi)=\numdata{n4-pi-conditional-mu}{2}$, as asserted in the
+unrefereed September 24, 2026 preprint \cite[Theorem~1.1]{piirrpreprint},
+the $\pi$ exclusion holds when $d\ge\numdata{n4-pi-conditional-cutoff}{3}$.
+At $d=2$ the exponent comparison is inconclusive.
+\end{conditional}
+
+\begin{openproblem}[mixed degree-one exclusion]\label{open:n5}
+For each $c\in\{\pi,1/\pi,\pi^2\}$ fix a $G$-germ $H_c$ with
+$H_c(t_c)=c$: use $6\arcsin t$ and its square at $t_c=1/2$, and for
+$1/\pi$ use $\frac1{16}\sum_{n\ge0}(42n+5)\binom{2n}{n}^3t^n$
+at $t_c=1/4096$ \cite[\S\,13, eq.~(29)]{ramanujan}
+\cite[Definition~1 and \S\,2.2, p.~319]{fischlerrivoalgvalues}.
+For every real-algebraic-coefficient coordinate $U$
+of an orbit-regular linear Mahler system at a positive algebraic
+$\rho\in(0,1)$ with $U(\rho)$ transcendental, can one exclude the single
+relation $U(\rho)-H_c(t_c)=0$? This exclusion is equivalent, target by
+target, to a negative answer to the membership question in
+Problem~\ref{open:m}.
+\end{openproblem}
+
+For the equivalence, the iterates of any system coordinate lie in the
+finite-dimensional $\QQ(z)$-span of the original coordinates, by
+iteration of the inverse system. Linear dependence gives a scalar
+Mahler equation. If the coordinate takes the target value, then it is
+finite, real and transcendental there, so Corollary~\ref{cor:n1}
+supplies a real-algebraic orbit-regular coordinate attaining it at a
+positive algebraic radius. Conversely, a coordinate satisfying the
+mixed relation already gives membership at $\alpha=\rho$ over $\QQ$,
+which denotes the algebraic closure of $\mathbb Q$. The equivalence
+concerns membership alone.
+
+The question does not require full mixed algebraic independence. The
+separate $E$- and Mahler-function settings of
+\cite[Theorem~1 and Corollary~3]{afemahler} do not give such a mixed
+$G$/Mahler statement. See Appendix~\ref{app:proofs} for the specified $G$-germs.
+
+\subsection{Modular germs and an open question on modular values}
+\paragraph{Modular class and Fourier coordinate.}
+
+Use finite sums on a finite-index subgroup $\Gamma\le\mathrm{SL}_2(\mathbb Z)$
+of scalar modular terms and terms polynomial in $E_2$ of finite depth.
+A term of weight $w\in\mathbb Q$ is $\sum_{r=0}^{d} g_r E_2^r$,
+with scalar modular coefficients $g_r$ of weights $w-2r$ and one
+finite-order scalar multiplier for the term. The definition includes
+only weights admitting these transformation laws with a consistent
+choice of branches on the upper half-plane. The coefficients are
+meromorphic there, allowing interior poles, and meromorphic at the
+cusps in the sense of convergent Fourier expansions with finite
+principal parts in ramified cusp coordinates. Intersect subgroups if
+necessary for a finite sum. Use a \emph{common} Fourier coordinate
+$z=e^{2\pi i\tau/L_\infty}$ at infinity, where $L_\infty$ is a cusp
+width enlarged by an integer factor to clear all multiplier phases
+and Fourier ramification. At zero use the analogous common $L_0$
+after inversion $\tau\mapsto-1/\tau$. These conditions hold for the
+usual weakly holomorphic forms, classical eta quotients and theta
+constants in the class.
+
+\begin{theorem}[modular and hypergeometric germ incompatibility]\label{thm:p2}
+In every integer base $k\ge2$, a nonconstant member of the modular
+class just defined, in its common Fourier coordinate at infinity,
+satisfies no nonzero homogeneous linear Mahler equation over
+$\mathbb C(z)$. In its series variable $t$, a nonrational convergent
+ordinary hypergeometric kernel of a Ramanujan--Sato identity also
+satisfies no such equation, including a nonrational D-finite readout
+$aH+btH'$ of such a kernel.
+\end{theorem}
+
+\begin{proof}
+\emph{Differential-algebraic proof.} For a scalar coefficient of
+weight $v$, choose a power $m$ killing its multiplier and making
+$m v/12$ integral, then divide that power by $\Delta^{m v/12}$.
+The quotient is a meromorphic modular function with finite cusp poles.
+The elementary symmetric functions of its finite coset orbit are
+meromorphic on the full modular curve and therefore rational in $j$.
+The Ramanujan differential system makes $E_2,E_4,E_6$ and $j$
+differentially algebraic for $z\,d/dz$, which is $L_\infty$ times the
+Euler derivative in the native nome. Algebraic extension and the finite
+$E_2$ polynomials preserve differential algebraicity. See Zagier
+\cite[\S\,2.4, eq.~(23), Proposition~15/eq.~(54) and Proposition~20(ii)]{zagier}
+and the eta and theta transformations
+\cite[\S\,23.18, (23.18.5), and \S\,20.7(viii)]{dlmf}.
+
+If the form were rational in a Fourier root $z^{1/h}$, fix a generic
+$\tau$ and apply $\tau\mapsto\tau/(Nn\tau+1)$ for positive integers $n$
+and a lower unipotent with lower-left entry $N>0$ in $\Gamma$. In
+$x=1/n$ the rational-root expression at these images extends as a
+meromorphic germ at $x=0$. The modular transformation expresses the
+values as a finite sum of rational powers of $1+Nn\tau$ and integral
+powers of $n$, using the $E_2$ anomaly and an infinite subsequence
+with fixed multiplier phases. After clearing poles and ramification,
+the germs agree by the identity theorem at the accumulating sequence.
+Inverting $x\mapsto\tau x/(x+N\tau)$ makes the form algebraic in its
+upper-half-plane argument. An algebraic periodic meromorphic function
+is constant: in a nonzero polynomial relation $P(\tau,F(\tau))=0$,
+$P(\tau,a)$ has infinitely many roots for every attained finite value
+$a$ by translation through the period. A nonconstant $F$ would give
+infinitely many $a$ for which this polynomial vanishes identically,
+forcing $P=0$. This excludes rationality even after further Fourier
+ramification. Replacing a coordinate by an integer root preserves an
+equation's base by substitution. The rational-or-hypertranscendental
+alternative now applies \cite[\S\,1.1, case~M, Theorem~1.2]{adh}.
+The hypergeometric branch is already D-finite and nonrational by
+hypothesis, so the same alternative applies. See also
+\cite[Th\'eor\`eme~1-3]{bezivin}\cite[Corollary~3, case~M]{schafkesinger}.
+
+\emph{Radial-cusp and natural-boundary proof.} Write $F(\tau)$ for the
+upper-half-plane form. A putative Mahler equation lifts from the
+Fourier germ to the identity
+\[
+ \sum_j A_j(e^{2\pi i\tau/L_\infty})F(k^j\tau)=0,
+ \qquad A_j\in\mathbb C(z),
+\]
+valid first for sufficiently large $\operatorname{Im}\tau$. Every term
+is meromorphic on the connected upper half-plane, so the identity
+holds meromorphically there. Now put $\tau=iy$ and let $y\downarrow0$.
+The convergent expansion in the common coordinate after inversion is
+$F(iy)=\sum_{n\ge n_*}P_n(y)e^{-cn/y}$ with $c=2\pi/L_0$, a finite
+lower index, and $P_n(y)$ in the span of finitely many fixed rational
+powers of $y$. This follows from the transformation at zero including
+the $E_2$ anomaly \cite[\S\S\,1.1 and 5.1--5.2, eq.~(19), Proposition~20]{zagier}.
+The convergent Laurent series give exponentially separated remainder
+bounds after any fixed index, up to a power of $y$. If only the zero
+mode were present, meromorphic continuation would make $F$ a finite
+Puiseux sum in $\tau$, hence algebraic and constant by periodicity.
+
+Each nonzero $A_j(e^{-2\pi y/L_\infty})$ contributes a finite
+leading power of $y$. A negative mode of smallest index, if present,
+therefore gives the uniquely fastest growing term at the smallest
+active $j$, because the shift rescales $y$ to $k^j y$. If there are no
+negative modes, the sum of the zero modes is meromorphic in a root
+of $y$ at zero and exponentially small by the identity and tail
+bounds. It must vanish. The positive mode of smallest index then
+produces the uniquely slowest decay at the largest active $j$.
+Both unique leading terms contradict the identity.
+
+In the series variable, Rand\'e's theorem implies that the unit circle
+is a natural boundary for a nonrational Taylor Mahler solution
+\cite[Theorem~2 and \S\,3]{bellcoonsrowland}. A D-finite solution can be
+continued across an arc avoiding the finitely many singularities of
+its rational differential equation. This supplies the contradiction
+for the hypergeometric kernel and the stated D-finite readouts. See
+Appendix~\ref{app:proofs} for the two arguments.
+\end{proof}
+
+For a numerical argument $q_0$, put
+\[
+ QM(q_0)=\QQ[\theta_3(q_0)^2,\theta_4(q_0)^2,
+             E_2(q_0),E_4(q_0),E_6(q_0)].
+\]
+The theta constants take the Jacobi nome as their argument and the
+Eisenstein series take the Fourier nome as theirs; the same numerical
+$q_0$ is used for both. Write $K_0=\QQ(E_2(q_0),E_4(q_0),E_6(q_0))$.
+For algebraic $0<|q_0|<1$, the triple $E_2(q_0),E_4(q_0),E_6(q_0)$
+is algebraically independent by Nesterenko
+\cite[Corollary~2, p.~1320]{nesterenko}.
+Choose $\tau$ in the upper half-plane with $q_0=e^{2\pi i\tau}$
+and set $r=e^{\pi i\tau}$. For the lattice $2\pi i(\mathbb Z+\tau\mathbb Z)$,
+the invariants are $g_2=E_4(q_0)/12$ and $g_3=-E_6(q_0)/216$
+\cite[proof of Corollary~3, p.~1321]{nesterenko}.
+The half-period values $e_1,e_2,e_3$ are the roots of
+$4X^3-g_2X-g_3$ \cite[eq.~23.3.3]{dlmf}. Since the first half-period
+is $\pi i$, the standard half-period formulas give
+\[
+ \theta_3(r)^4=-4(e_1-e_3),\qquad \theta_4(r)^4=-4(e_1-e_2)
+\]
+\cite[eqs.~20.7.5 and 23.6.1--4]{dlmf}. In particular
+$\theta_3(r)^2,\theta_4(r)^2$ are algebraic over $K_0$. Duplication gives
+\[
+ \theta_3(r^2)^2=\frac{\theta_3(r)^2+\theta_4(r)^2}{2},\qquad
+ \theta_4(r^2)^4=\theta_3(r)^2\theta_4(r)^2
+\]
+\cite[eqs.~20.7.11 and 20.7.14]{dlmf}. Thus the two theta squares at
+the numerical argument $q_0=r^2$ are algebraic over $K_0$ and
+$\operatorname{Frac}QM(q_0)$ is an algebraic extension of $K_0$
+of transcendence degree three over $\QQ$.
+
+\begin{openproblem}[$m'$: modular values at algebraic nomes]\label{open:m-prime}
+Is $\pi$ algebraic over $\operatorname{Frac}QM(q_0)$ for some algebraic
+$q_0$ with $0<|q_0|<1$? Equivalently, is it algebraic over $K_0$ at
+some such $q_0$? The equivalence follows by transitivity of algebraicity.
+The germ-level incompatibility does not decide this value question.
+\end{openproblem}
+
+\begin{conditional}[conditional exclusion for $m'$]\label{cond:p2}
+Either Bertolin's one-curve modular conjecture for a non-CM model over
+$\mathbb Q(j(q_0))$, or Andr\'e's numerical generalized period
+conjecture, implies that $\pi$ is transcendental over
+$\operatorname{Frac}QM(q_0)$ for every algebraic $0<|q_0|<1$.
+In fact each implies algebraic independence of
+$\pi,\log q_0,E_2(q_0),E_4(q_0),E_6(q_0)$ for any logarithm of $q_0$.
+\end{conditional}
+
+\begin{proof}
+Put $L=2\pi i$, $\ell=L\tau$ and $E_k=E_k(q_0)$, and let
+$F=\QQ(L,\ell,E_2,E_4,E_6)$. A change of logarithm replaces $\ell$ by
+$\ell+nL$ for $n\in\mathbb Z$. This preserves $F$ and the independence
+assertion. Write $J=j(q_0)$. Nesterenko's Corollary~2 also gives the
+transcendence of $J$, so the elliptic curve is non-CM because CM
+$j$-invariants are algebraic \cite[Corollary~2, p.~1320]{nesterenko}
+\cite[\S\,6.1]{zagier}.
+
+Use the ordered full periods $(L,\ell)$ and the corresponding zeta
+increments $\eta_1,\eta_2$, defined by
+$\zeta(z+L)-\zeta(z)=\eta_1$ and $\zeta(z+\ell)-\zeta(z)=\eta_2$.
+The Eisenstein formula and the oriented Legendre relation give
+\[
+ \eta_1=-LE_2/12,\qquad \ell\eta_1-L\eta_2=L,\qquad
+ \eta_2=-\ell E_2/12-1
+\]
+\cite[proof of Corollary~3, p.~1321]{nesterenko}
+\cite[eqs.~23.2.11, 23.2.14 and 23.8.5]{dlmf}.
+
+For Bertolin, apply Remark~1.4(2), display (CM), where (CM) stands
+for \emph{conjecture modulaire} \cite[pp.~207--208]{bertolinperiods}.
+The model convention is given in the preprint
+\cite[\S\,III, displays labelled (III.1?) and (III.3?) in the source]{bertolinconjectures}.
+Since $J\ne 0,1728$, put $s=J/(J-1728)$. The invariants $(3s,s)$
+give a model over $\mathbb Q(J)$ with $j$-invariant $J$.
+Choose $u$ with $u^4=g_2/(3s)$. Equality of the $j$-invariants
+implies $(u^6)^2=(g_3/s)^2$, so multiplication by a fourth root of
+unity lets us arrange $u^6=g_3/s$. The scaled lattice then has full
+periods $(uL,u\ell)$ and zeta increments $(u^{-1}\eta_1,u^{-1}\eta_2)$.
+All the conjecture's generators are algebraic over $F$. The subgroup
+generated by $q_0$ modulo roots of unity has rank one, since $0<|q_0|<1$.
+The conjectural bound gives $\operatorname{trdeg}_{\mathbb Q}F\ge 1+3+1=5$.
+
+For Andr\'e, use the numerical hypothesis in his letter for a motive
+$M$ over any $K\subset\mathbb C$
+\cite[author version v2, p.~24 and p.~26, display labelled (?!) in the source]{bertolinletter}.
+It asserts the total transcendence-degree bound
+\[
+ \operatorname{trdeg}_{\mathbb Q}K(\mathrm{periods}(M))
+ \ge \dim G_{\mathrm{mot}}(M).
+\]
+Here take $K=\mathbb Q(q_0,E_4,E_6)$ and use the curve $\mathcal E$
+with invariants $(g_2,g_3)$ above. The $1$-motive
+$[\mathbb Z\to\mathcal E\times\mathbb G_m]$ with $1\mapsto(0,q_0)$
+is the direct sum of the elliptic and Kummer motives. The period
+matrix \cite[Proposition~4.2]{bertolinperiods} gives the elliptic
+periods and zeta increments, up to the choice of sign for the
+second-kind differential, and the Kummer periods $L,\ell$. The period
+field over $K$ after adjoining $\QQ$ is $F$, since $E_2=-12\eta_1/L$.
+The non-CM pure factor has Mumford--Tate dimension four, including its
+determinant Tate torus. The Kummer extension contributes one
+unipotent dimension because $\ell\notin L\mathbb Q$.
+The elliptic point is zero and the two factors share the Tate torus
+\cite[\S\,5.4, eq.~(5.4.4), and Corollary~5.5]{bertolinperiods}.
+The motivic group has dimension at least this Mumford--Tate dimension,
+so Andr\'e's bound again yields $\operatorname{trdeg}_{\mathbb Q}F\ge 5$.
+
+In either case the five generators of $F$ are algebraically
+independent over $\QQ$. Since $L=2\pi i$, this gives the asserted
+independence and, by the algebraic extension above, the exclusion over
+$\operatorname{Frac}QM(q_0)$. Appendix~\ref{app:proofs} gives the reductions.
+\end{proof}
+
+\subsection{Conditional landscape for Mahler and modular values}
+
+Write $K=\QQ$, let $\mathcal G$ be the ring of finite values at algebraic
+points of analytic continuations of strict Siegel $G$-functions, and let
+$\mathcal M$ be the set of finite coordinate values in
+Problem~\ref{open:m}. Each fixed base--point address gives an algebra.
+The set of single values is their union
+\cite[Theorem~1.1 and Corollary~1.3, pp.~3--4]{afdisjoint}.
+
+\begin{conditional}[$\mathcal G$-unit separation]\label{cond:c2-units}
+Suppose every member of $\mathcal M$ that is a unit of $\mathcal G$ is
+algebraic. Then none of $\pi$, $1/\pi$ and $\pi^2$ is a linear Mahler
+value at an algebraic point in the sense of Problem~\ref{open:m}.
+\end{conditional}
+
+This is a routine conditional corollary of Rivoal's stronger expectation
+$\mathcal G\cap\mathcal M=K$, stated as a belief in his 2017 public
+preprint, HAL \texttt{hal-01619235v2}
+\cite[\S\,2, p.~3, last paragraph (PDF p.~4 including the cover)]{rivoal2017mahler}.
+
+\begin{proof}
+The arcsine and Ramanujan evaluations give $\pi,1/\pi\in\mathcal G$
+\cite[\S\,2.2, p.~319]{fischlerrivoalgvalues}
+\cite[\S\,13, eq.~(29)]{ramanujan}. They are inverse elements there,
+and both squares belong to $\mathcal G$. All three targets are
+transcendental units of $\mathcal G$. The premise excludes their
+membership in $\mathcal M$.
+\end{proof}
+
+\begin{conditional}[algebraic multipliers]\label{cond:c2-hl}
+Assume $H_L$: for every $\mu\in\mathcal M\setminus K$ and every
+$\beta\in K^\times$, $\exp(\beta\mu)$ is transcendental. Then
+$\pi\notin\mathcal M$, and joint membership of $1/\pi$ and $\pi^2$ in
+$\mathcal M$ is excluded.
+\end{conditional}
+
+\begin{proof}
+For $\pi$, take the multiplier $i$ and use $e^{i\pi}=-1$. For the joint
+assertion put $x=1/\pi$ and $y=\pi^2$. If their witness addresses were
+inequivalent, $x^2\otimes y-1\otimes1$ would be a nonzero element of
+the tensor product over $K$ mapping to zero under multiplication.
+Indeed, a $K$-linear functional on the first factor taking $1$ to $0$
+and $x^2$ to $1$ sends this tensor to $y$. The preprint's
+Theorem~1.1(b) forces equivalent addresses, and Theorem~1.1(a)
+identifies their algebras
+\cite[\S\,1.1, Theorem~1.1(a) and (b), p.~3]{afdisjoint}.
+Their product $xy=\pi$ would thus belong to one address, contradicting
+$H_L$. For $1/\pi$ and $\pi^2$ individually, the same exponential
+would require the transcendental multipliers $i\pi^2$ and $i/\pi$,
+respectively. This argument leaves each individual question unresolved.
+\end{proof}
+
+\begin{conditional}[a degree-at-most-two strengthening]\label{cond:c2-hl2}
+Assume that for every $\mu\in\mathcal M\setminus K$ and every
+$\lambda\in\mathbb C^\times$ with $[K(\mu,\lambda):K(\mu)]\le 2$,
+$\exp(\lambda)$ is transcendental. Then none of $\pi$, $1/\pi$ and
+$\pi^2$ belongs to $\mathcal M$.
+\end{conditional}
+
+\begin{proof}
+Take $\lambda=i\pi$ in all three cases. For $\mu=\pi$ and $\mu=1/\pi$
+the degree is one. For $\mu=\pi^2$ it is two, since $\lambda$ solves
+$X^2+\mu=0$ and the involution $\pi\mapsto-\pi$ fixes $K(\pi^2)$ and
+moves $\lambda$. In every case $\exp(\lambda)=-1$.
+\end{proof}
+
+In the paperfolding example, the
+$G$-value assertion for $\tfrac18\mathrm B(1/4,1/2)$ uses
+Fischler--Rivoal \cite[\S\,2.2, Proposition~1(i), p.~319]{fischlerrivoalgvalues}.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Conditional landscape for Problems~\ref{open:n5} and~\ref{open:m-prime}. Each exclusion depends on the hypothesis in its row.}
+\label{tab:conditional-landscape}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.38\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}@{}}
+\toprule
+Hypothesis & Exclusion & Source \\
+\midrule
+$\mathcal G$-unit separation & Mahler membership of $\pi,1/\pi,\pi^2$ &
+  Rivoal's expectation \cite{rivoal2017mahler} \\
+$H_L$ & Mahler membership of $\pi$ and joint membership of $1/\pi,\pi^2$ &
+  $e^{i\pi}=-1$ and \cite[Thm.~1.1(a), (b)]{afdisjoint} \\
+Degree-$\le 2$ strengthening & Mahler membership of $\pi,1/\pi,\pi^2$ &
+  Conditional~\ref{cond:c2-hl2} \\
+Bertolin's one-curve modular conjecture & Algebraicity of $\pi$ over
+  $\operatorname{Frac}QM(q_0)$ & \cite[Remark~1.4(2), (CM)]{bertolinperiods} \\
+Andr\'e's numerical generalized period conjecture & Algebraicity of $\pi$ over
+  $\operatorname{Frac}QM(q_0)$ & \cite[display labelled (?!) in the source]{bertolinletter} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Without the respective hypotheses, Problems~\ref{open:n5} and~\ref{open:m-prime} remain open. Problem~\ref{open:e} remains open beyond
+the finite hypergeometric exclusions below.
+
+\subsection{Several-variable Mahler and Hecke--Mahler values}\label{sec:hecke-values}
+For a real base $u$, let $V_H(u)$ be the $\mathbb Q$-span of its exact
+integer relations of sup norm at most $H$. The tensor uses four multiplier
+slots $(1,\pi,1/\pi,\pi^2)$ and a relation is genuine if its coefficient
+row has a nonzero class modulo $V_H(u)^4$. In particular, a nondegenerate
+rational M\"obius relation between a coordinate and $\pi$ gives a genuine
+row if its cleared coefficients fit the height bound. The finite censuses use
+the bounded quotient from the order-one Mahler census and the earlier
+exact lattice certificate. Online Resource~4 (\texttt{hecke\_mahler\_primary/}) gives the scope, certificate and audit.
+
+\begin{theorem}[computer-assisted]\label{thm:hecke-screen}
+Let $F_\omega(z)=\sum_{n\ge1}\lfloor n\omega\rfloor z^n$. The
+\numdata{hecke-pairs}{200} pairs in the following Cartesian product have
+zero bounded base and tensor relation spaces on the original coordinates
+of $u=(1,F_\omega(z))$ at $H=10^{\numdata{hecke-height-power}{6}}$.
+Each base and tensor ball has radius below
+$10^{-\numdata{hecke-radius-power}{700}}$. The slopes are
+\[
+\varphi,\ \sqrt2,\ \sqrt3,\ (1+\sqrt3)/2,\ 1+\sqrt2,\ \sqrt5,\ \sqrt6,\
+\sqrt7,\ (1+\sqrt{13})/2,\ (1+\sqrt{17})/2,
+\]
+where $\varphi=(1+\sqrt5)/2$. The rational points are
+\[
+2/5,\ 2/7,\ 2/9,\ 3/5,\ 3/7,\ 3/8,\ 3/10,\ 4/7,\ 4/9,\ 5/12.
+\]
+The quadratic points are
+\begin{gather*}
+\varphi^{-1},\ \sqrt2-1,\ \sqrt2/2,\ \sqrt2/3,\ \sqrt3/3,\\
+\sqrt5/4,\ \sqrt6/4,\ \sqrt7/4,\ (\sqrt{13}-1)/6,\ (\sqrt{17}-1)/8.
+\end{gather*}
+The scope excludes point powers as coordinates, additional values,
+generalized systems, Fibonacci-gap series, other points or slopes,
+complex arguments, unbounded or algebraic coefficients, and additional
+multiplier slots.
+
+\emph{Computation.} An independent implementation
+recertified every pair. S22 gives separate alias and planted controls.
+\end{theorem}
+
+\begin{theorem}[computer-assisted, first Hecke--Mahler radical grid]\label{thm:hecke-first}
+Take the Cartesian product of the \numdata{census-hm-first-slopes}{51}
+slopes and \numdata{census-hm-first-points}{111} points in the exact
+manifest in S27. Each slope and point is the value $(A+\sqrt D)/C$
+of its respective row. For $u=(1,F_\omega(z))$ the bounded tensor relation
+space is zero at all \numdata{census-hm-first-pairs}{5,661} pairs at
+original integer height $B=10^6$.
+\end{theorem}
+
+\begin{theorem}[computer-assisted, second Hecke--Mahler radical grid]\label{thm:hecke-second}
+Take the Cartesian product of the \numdata{census-hm-second-slopes}{571}
+slopes and \numdata{census-hm-second-points}{361} points in the exact
+manifest in S28, with the same radical convention and vector. The bounded
+tensor relation space is zero at all \numdata{census-hm-second-pairs}{206,131}
+pairs at original integer height $B=10^6$.
+\end{theorem}
+
+\emph{Computation.} Direct and replay verdicts agree at every pair of
+each grid. They use \numdata{census-hm-direct}{738} and
+\numdata{census-hm-replay}{762} decimal working digits, respectively,
+enclosure radii below $10^{-700}$, and lattice scale
+$10^{\numdata{census-hm-scale}{650}}$. Replay uses the alternate evaluator
+and the exact Gram test.
+
+\paragraph{Scope of the radical grids.}
+The exclusions leave out slopes or
+points absent from the respective manifest, including integer reciprocals,
+cross-value tuples and products, higher heights, and other tensor powers.
+
+\begin{theorem}[fixed-input evaluation]\label{thm:hecke-eval}
+For fixed positive quadratic irrational $\omega$ and fixed algebraic
+$0<|z|<1$, the cleared recurrence and its width bound in S22 give absolute
+error at most $2^{-P}$ in $O(M(P))$ bit operations, where $M$ is integer
+multiplication cost, $M(cn)=O_c(M(n))$ for fixed $c$, and $M(n)/n$ is
+nondecreasing up to a constant factor. The cone recurrence is classical in
+the Mahler and Loxton--van der Poorten tradition, as presented by
+Bugeaud--Laurent \cite[\S\,1]{blhecke}. Exact decimal rounding requires a
+separate boundary-gap check.
+\end{theorem}
+\emph{Heuristic and computational cost model.} At one billion digits the
+orbit-plus-prefix model combines the earlier operand-shape calibration
+and reference-orbit budget documented in S22. It gives
+$\numdata{hecke-cost-min}{3.877}$--$\numdata{hecke-cost-max}{33.457}\,E$
+for \numdata{hecke-cost-inputs}{12} rational inputs, with
+\numdata{hecke-cost-under}{9} below the modeled orbit allowance
+$\numdata{hecke-cost-gate}{15.00263}\,E$. The comparison covers these
+extrapolated core charges. Finishing and identity extraction are separate
+costs. The cost screen closes on the empty census.
+
+\begin{theorem}[integer-reciprocal fingerprint]\label{thm:hecke-fingerprint}
+Let $b\ge2$ be an integer, $m=\lfloor\omega\rfloor$, and $\theta=\{\omega\}$.
+With $\xi_b(\theta)=(b-1)\sum_{j\ge1}b^{-\lfloor j/\theta\rfloor}$,
+\[
+ F_\omega(1/b)=\frac{mb+\xi_b(\theta)}{(b-1)^2},\qquad
+ \mu(\xi_b(\theta))=1+\limsup_{k\to\infty} q_k/q_{k-1},
+\]
+where $q_k$ are the convergent denominators of $\theta$. The exponent
+formula is B\"ohmer's, as given by Bugeaud--Laurent, whose historical
+account also credits rediscoveries including Adams--Davison
+\cite[\S\,1 and Thm.~2.2]{blsturmian}. At a quadratic slope the limit
+superior is the maximum of the reversed cyclic continued fractions, so
+$\mu(F_\omega(1/b))>2$. If the largest period digit
+$A\ge\numdata{hecke-period-cutoff}{6}$, the exponent exceeds
+$1+A+1/(A+1)\ge 50/7$, above the published upper bound
+$\numdata{hecke-pi-upper}{7.103205334137}\ldots$ for $\mu(\pi)$
+\cite{zeilbergerzudilin}. Invariance of $\mu$ under rational M\"obius
+maps of nonzero determinant excludes $F_\omega(1/b)=T(\pi)$ for such a map.
+That bound leaves $A\le\numdata{hecke-period-unresolved}{5}$ undecided.
+\end{theorem}
+\emph{Conditional result.} If $\mu(\pi)=\numdata{hecke-conditional-mu}{2}$, as
+asserted in OpenAI's unrefereed September 24, 2026 preprint
+\cite{piirrpreprint}, this exclusion holds for every positive quadratic
+irrational slope at $1/b$. S22 distinguishes the external formalization
+materials from the referee checks. Both exclusions concern this M\"obius
+subclass at integer reciprocals. The general tensor can encode rational
+functions of degree up to three in $\pi$.
+
+\subsection{An audited hypergeometric class of $E$-values}\label{sec:e-value-screen}
+\begin{theorem}[computer-assisted]\label{thm:e-screen}
+Use the standard $1/n!$ normalization of
+$y={}_pF_q(\boldsymbol a;\boldsymbol b;\varepsilon x^m)$.
+Let $\mathcal P=\{u/v:1\le u\le v\le\numdata{e-alphabet-cap}{12},\ (u,v)=1\}$
+and $\mathcal S=\{1/12,1/3,1/2,2/3,1\}$. Use sorted parameter multisets
+with repetition, separately for the upper and lower parameters. The table
+gives the exact audited parameter shapes and pullbacks. The $(0,2)$
+shape already includes third-order differential equations. The certificate covers the parameter
+shapes in the table.
+\begin{center}
+\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$(p,q)$ & Alphabet & $(m,\varepsilon)$ & Presentations \\
+\midrule
+$(0,0)$ & empty & $(1,+)$ & $\numdata{e-shape-00}{1}$ \\
+$(1,1)$ & $\mathcal P$ & $(1,+)$ & $\numdata{e-shape-11}{2{,}116}$ \\
+$(0,1)$ & $\mathcal P$ & $(1,+),(2,+),(2,-)$ & $\numdata{e-shape-01}{138}$ \\
+$(0,2)$ & $\mathcal P$ & $(1,+),(3,+),(3,-)$ & $\numdata{e-shape-02}{3{,}243}$ \\
+$(1,2)$ & $\mathcal S$ & $(1,+),(2,+),(2,-)$ & $\numdata{e-shape-12}{225}$ \\
+$(2,2)$ & $\mathcal S$ & $(1,\pm)$ & $\numdata{e-shape-22}{450}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The \numdata{e-presentations}{6{,}173} presentations at the
+\numdata{e-nonzero-points}{182} nonzero reduced rationals $x=u/v$ with
+$|u|\le\numdata{e-point-numerator-cap}{12}$, $1\le v\le\numdata{e-point-denominator-cap}{12}$ give \numdata{e-singleton-pairs}{1{,}123{,}486}
+pairs. At $H=10^{\numdata{e-height-power}{6}}$, the base $(1,y)$ and the
+tensor have zero bounded relation spaces for every pair. The augmented
+earlier census takes the \numdata{e-legacy-functions}{61} presentations in
+S23 at $\pm1,\pm2,\pm1/2,\pm1/3,\pm2/3$ with base $(1,e^x,y)$. It has
+\numdata{e-legacy-zero-rank}{506} zero-rank pairs,
+\numdata{e-legacy-explained}{104} pairs with relations explained by exact
+identities $y=a+be^x$, and \numdata{e-legacy-genuine}{0} genuine pairs.
+Here zero rank means both bounded spaces vanish. An explained lift means
+the bounded tensor span lies in $V_H(u)^4$ and the base has a nonzero
+bounded relation. The certificate covers only these parameter shapes,
+parameter and argument choices and augmented bases. Its scope omits general
+algebraic or complex inputs, tuples of multiple single values, products or
+powers of values, algebraic coefficient rows, larger heights at nonzero
+points, and extra $\pi$ slots.
+\end{theorem}
+
+\emph{Computation (precision and replay).} Initial pairs of working
+decimal digits and $\log_{10}S$ are
+$(\numdata{e-primary-digits}{93},\numdata{e-primary-scale}{64})$ for primary,
+$(\numdata{e-replay-digits}{150},\numdata{e-replay-scale}{110})$ for replay,
+and $(\numdata{e-taylor-digits}{140},\numdata{e-taylor-scale}{100})$ for
+Taylor, with retries at
+$(\numdata{e-retry-digits}{300},\numdata{e-retry-scale}{215})$ and
+$(\numdata{e-final-digits}{2020},\numdata{e-final-scale}{1200})$.
+The numerical certificate checks $|Sv_i-q_i|<1$ for each lattice
+coordinate. The ledgers record statuses. Successful precision, pass
+branch, coordinate radii, and graph bases per pair are unavailable from
+the ledgers. The exhaustive primary ledger and the alternate Taylor
+replay of \numdata{e-taylor-pairs}{12{,}265} singleton pairs have distinct
+coverage. Both modes of the \numdata{e-legacy-pairs}{610}-pair earlier
+census were regenerated byte for byte. The independent implementation
+recertified \numdata{e-independent-singletons}{26} singleton and
+\numdata{e-independent-legacy}{3} earlier pairs. Fresh full regeneration
+of the singleton primary run is unverified in the audit.
+
+\begin{theorem}[computer-assisted, widened hypergeometric class]\label{thm:e-widened}
+Use the same standard normalization, sorted parameter multisets, and
+shapes and pullbacks in the table, with
+$\mathcal P=\{a/b:1\le a\le b\le\numdata{census-e-cap}{18},\ (a,b)=1\}$
+and the same $\mathcal S=\{1/12,1/3,1/2,2/3,1\}$. Take $x=a/b$ with
+$0<|a|\le18$, $1\le b\le18$, and $(|a|,b)=1$. For $u=(1,y)$ the
+bounded tensor relation space at original integer height $B=10^6$ is
+zero for all \numdata{census-e-presentations}{27,145} presentations at
+all \numdata{census-e-points}{406} points.
+\end{theorem}
+
+\emph{Computation.} Both modes cover all \numdata{census-e-pairs}{11,020,870}
+pairs and share the Arb hypergeometric evaluator. Replay uses the exact
+Gram test. The working decimal digit and lattice scale exponent pairs
+start at $(93,64)$ for primary and $(150,110)$ for replay, with fallbacks
+$(300,215)$ and $(2020,1200)$. The ledgers record verdicts without
+per-pair precision tiers. Online Resource~4 (\texttt{e\_value\_widened/}) contains the evidence.
+
+\paragraph{Scope of the widened census.}
+The exclusion leaves out zero,
+other parameter shapes or alphabets, other pullbacks or points,
+extensions of the earlier augmented class, cross-kernel tuples or products,
+higher heights, and other tensor powers.
+
+\begin{theorem}[class and zero point]\label{thm:e-zero}
+Siegel's strict $E$-function
+construction in the form used by Fischler--Rivoal and Delaygue applies
+with an extra lower parameter $1$ for the factorial normalization and
+pullback degree $q-p+1$ \cite[eq.~(1.1)]{fsiegelproblem,delayguee}.
+There are \numdata{e-strict-pullbacks}{4{,}971} designated strict
+$E$-germ presentations and \numdata{e-other-presentations}{1{,}202}
+remaining presentations with $E$-value witnesses by algebraic rescaling
+and roots of the argument. Presentations can repeat germs. All entries
+of every base at zero are rational across the
+\numdata{e-zero-point-pairs}{6{,}234} zero-point pairs. Independence of
+the four $\pi$ multipliers by transcendence then gives a zero quotient
+at every height there.
+\end{theorem}
+
+\begin{theorem}[real witnesses and ordinary equations]\label{thm:e-witness}
+Every real strict $E$-value $c$ has a real algebraic-coefficient witness
+at any fixed nonzero real algebraic $\beta$. Rescale and average with its
+conjugate. Andr\'e's theorems give a homogeneous annihilator ordinary at
+every finite nonzero point, which may have higher order than the minimal
+one \cite[Thms.~4.2 and 4.3(i)]{andregevreyone}
+\cite[alternate proof via Thm.~1.5]{beukerse}.
+For $c\ne0$, Fischler--Rivoal interpolation gives a witness whose minimal
+homogeneous equation is ordinary at $\beta$ \cite[Thm.~4 and remark]{freinterp}.
+A nonzero witness vanishing at $\beta$ has a singular minimal homogeneous
+equation there. The zero function has the global annihilator property.
+The coefficient field cannot in general be prescribed to be $\mathbb Q$
+\cite[Thm.~2.5]{beukerse}\cite[coefficient-field discussion]{arexceptional}.
+\end{theorem}
+
+\begin{theorem}[evaluation and addresses]\label{thm:e-address}
+Evaluation of the strict $E$-function ring over $\overline{\mathbb Q}$
+at any nonzero algebraic $\beta$ maps onto the strict $E$-value ring with
+kernel generated by $z-\beta$, by rescaling and Beukers's divisibility
+result \cite[Prop.~4.1]{beukerse}. Interpolation permits the same value
+at distinct, even multiplicatively independent, arguments when the
+witness is unrestricted \cite[Thm.~4]{freinterp}. For a fixed
+hypergeometric kernel under Delaygue's hypotheses, distinct transformed
+algebraic arguments with transcendental values give distinct values
+\cite[Thm.~1.4]{delayguee}.
+\end{theorem}
+
+The finite exclusions leave unrestricted strict $E$-value membership of
+$\pi$ in Problem~\ref{open:e} open. Lifting concerns coordinates
+in a common strict $E$-system at a nonzero algebraic point satisfying
+the requisite regularity \cite[Thms.~1.2--1.3]{beukerse}. The
+Fischler--Rivoal intersection hypothesis above concerns the value rings.
+A nondegenerate M\"obius readout in strict $E$-values would place $\pi$
+in the fraction field, which requires a separate exclusion.
+
+{\raggedright
+\section{What Mahler membership would buy}\label{sec:mah-evaluator}
+
+The audited Hecke--Mahler and hypergeometric $E$-value routes are closed as cost routes.
+
+Appendix~\ref{app:enclosure} gives the orbit-product and height analysis,
+the norm-based guard principle and the final fixed-data enclosure estimate.
+Here we spell out the certified Newton invariant and exact signed rounding
+for the selected complex embedding.
+
+\begin{definition}[Fixed-data evaluator and output]\label{def:mah-evaluator}
+Fix a system $F(z)=B(z)F(z^k)$ for a vector of analytic germs $F$ at zero,
+with integers $k\ge2$ and $d\ge1$, $B\in K(z)^{d\times d}$ and $K=\mathbb Q(\theta)$
+for an integral primitive element $\theta$. Supply its monic minimal
+polynomial and a closed isolating disk with rational real and imaginary
+center coordinates and positive rational radius. The selected root lies
+in its interior and no other root lies in the closed disk. Use that
+embedding throughout. Supply $B$, the exact $\alpha\in K$ with
+$\rho=|\alpha|\in(0,1)$ and a coordinate $i$. Assume the backward matrix
+$B$ is pole-free along the orbit $x_j=\alpha^{k^j}$ generated by $\alpha$.
+
+The finite analytic data are an exact Taylor jet $T\in K[z]^d$ through
+degree $J-1$, a certified closed disk $|z|\le r$ inside the germ disk
+with $r>0$ and $\|F(z)-T(z)\|\le K_0|z|^J$ for some $K_0>0$, and a
+constant $C\ge1$ certifying $\|B(x_j)\|\le C\rho^{-s k^j}$ along the
+orbit. Use the maximum coordinate norm on vectors and its induced
+maximum row-sum norm on matrices. Here $s\ge0$ bounds the pole orders of $B$ at zero and
+$J>s/(k-1)$. Also supply a certified rational bound
+$0<a\le-\log_2\rho$ and rational upper bounds on $\log_2 K_0$ and
+$\log_2 C$.
+For $P\in\mathbb Z_{\ge1}$ the output is a closed disk with complex dyadic
+center and dyadic radius at most $2^{-P}$ containing the continuation
+value $F_i(\alpha)$. Only $P$ varies. The field, embedding, system, point,
+jet and certificates belong to the fixed data.
+\end{definition}
+
+\begin{lemma}[Certified complex quotient readout]\label{lem:mah-readout}
+Let $p$ be the monic minimal polynomial from
+Definition~\ref{def:mah-evaluator}, of degree $g$, with selected root
+$\zeta=\sigma(\theta)$. Given $a_*,b_*\in\mathbb Z[\theta]$ in the
+power basis, $b_*\ne0$, let $H\ge1$ bound the bit lengths of the absolute
+values of their integer coefficients. For any positive integer $P$,
+the algorithm below returns a complex dyadic $w$ with
+$|w-\sigma(a_*/b_*)|\le 2^{-P-2}$ at bit cost $O(M(P+H))$ after fixed setup.
+\end{lemma}
+\begin{proof}
+\emph{Isolating setup.} Becker, Sagraloff, Sharma and Yap treat certified
+complex isolation by subdivision and Newton acceleration with
+input-dependent complexity \cite[arXiv v4, abstract and \S\,1]{beckersagraloff}.
+The setup here starts with one fixed simple root in a supplied isolator.
+Write $D(c,r)=\{z:|z-c|\le r\}$. Let $R\ge1$
+be an integer that bounds the modulus on the supplied disk and of all
+roots of $p$, using the monic Cauchy bound for the latter. With $p_j$ the
+coefficients of $p$, set $B_2=\sum_{j=2}^{g}j(j-1)|p_j|R^{j-2}$.
+Use $U(v)=|\Rea v|+|\Ima v|$ and $L(v)=\max(|\Rea v|,|\Ima v|)$
+as rational upper and lower bounds for $|v|$. At stage $N=1,2,\ldots$,
+test the centers $c=(u+iv)2^{-N}$ with integers $|u|,|v|\le R2^N$ and
+radii $r_0=2^{-q_0}$ for $1\le q_0\le N$. Require $D(c,4r_0)$ strictly inside the supplied disk, as tested by
+squaring the center distance and the positive radius difference.
+Set $\lambda=L(p'(c))$ and $\mu=\lambda-4B_2r_0$. Require
+$\mu>0$ and
+\begin{equation}\label{eq:mah-setup}
+ U(p(c))+B_2r_0^2/2<\lambda r_0.
+\end{equation}
+The disk test for the fixed-slope Newton map $z\mapsto z-p(z)/p'(c)$
+uses the left side of \eqref{eq:mah-setup} divided by $\lambda$ as its
+image radius about $c$, by Taylor's formula on the disk. Its Lipschitz
+constant there is at most $B_2r_0/\lambda<1$. The inclusion and
+contraction certify a unique root in $D(c,r_0)$, identified by the
+supplied isolator. Take the least $h\ge0$ with $2^h\ge B_2/(2\mu)$
+and require $q_0\ge h+3$ as the last setup test.
+All these tests use exact rational inequalities. The enumeration
+terminates because the minimal polynomial is separable and $\zeta$ is
+interior. Take the center mesh finer than the radius by choosing
+$N-q_0\to\infty$ as $q_0\to\infty$. Then $|c-\zeta|=o(r_0)$,
+$U(p(c))/r_0\to0$, $\mu$ stays bounded away from zero and $h$ stays
+bounded. These setup costs depend on the fixed isolator and polynomial.
+
+\emph{Rounded Newton steps.} Start at $z_0=c$ and use
+\begin{equation}\label{eq:mah-newton}
+ q_{n+1}=2q_n-h-\numdata{mah-newton-offset}{2},\qquad
+ z_{n+1}=\operatorname{floor}_{2^{-(q_{n+1}+\numdata{mah-newton-grid}{2})}}
+         \left(z_n-\frac{p(z_n)}{p'(z_n)}\right),
+\end{equation}
+where the subscript denotes the grid spacing and the floor acts on
+both coordinates. If $|z_n-\zeta|\le 2^{-q_n}$, then $z_n$ and the
+segment to $\zeta$ lie in $D(c,4r_0)$, where $|p'|\ge\mu$.
+Taylor expansion at $z_n$ gives an exact Newton error at most
+$B_2 2^{-2q_n}/(2\mu)\le 2^{-q_{n+1}-2}$.
+The complex modulus of the rounding error is less than
+$2^{-q_{n+1}-1}$. Thus the next radius $2^{-q_{n+1}}$ is certified and
+the invariant holds by induction. The integer $q_n-h-2$ doubles.
+For a requested $Q\ge1$, stop at the first $q_n\ge Q$. Horner evaluation
+of $p,p'$ on a dyadic center is exact with $O(q_n)$-bit integers since
+$g$ is fixed. Multiply by the complex conjugate of the denominator to
+form the exact rational components and round each by integer floor
+division at the indicated grid. Numerators and denominators have
+$O(q_{n+1})$ bits. For a signed numerator $n$ (including grid scaling)
+and positive denominator $d$, the required integer is the floor of
+$n/d$. If $n$ and $d$ have at most $N$ bits, scale both by $2^{-b}$
+with $b$ the bit length of $d$, so $d'=2^{-b}d\in[1/2,1)$.
+The normalized Newton reciprocal of $d'$ to $N+O(1)$ bits, multiplied
+by $2^{-b}n$ with adequate guard bits, gives a signed approximation
+$x$ with $|x-n/d|<1/4$. With $q_0'=\lfloor x\rfloor$, choose the
+largest $q\in\{q_0'-1,q_0',q_0'+1\}$ satisfying $qd\le n$ by exact
+signed comparisons. This gives floor rounding also for negative and
+near-integral quotients. Reciprocal doubling and the fixed number of
+$O(N)$-bit products cost $O(M(N))$
+\cite[author v0.5.9, \S\,1.4.4 and \S\S\,3.4.1--3.4.2,
+ Algorithm~3.5 and Lemma~3.8]{brentzimmermann}.
+The last width is
+$O(Q)$ for the fixed input and summation over the doubling widths is
+$O(M(Q))$ under Section~\ref{sec:intro}'s assumptions.
+
+\emph{Guard precision.} Write $A(z)$ and $D(z)$ for the degree-$<g$
+integer polynomials representing $a_*,b_*$ in the power basis. Put
+\begin{equation}\label{eq:mah-guard}
+ \ell=\lceil\log_2((1+g^2)R^g)\rceil,\quad E=H+\ell,\quad
+ \beta=(g-1)E,\quad Q=P+2E+2\beta+\numdata{mah-guard-slack}{6}.
+\end{equation}
+The coefficient majorant bounds $|A|,|A'|,|D|,|D'|$ by $2^E$ on
+$|z|\le R$, in particular at every conjugate. The product of $D$ over
+the $g$ conjugates of $\theta$ is the nonzero integer field norm of
+$b_*$, so $|D(\zeta)|\ge2^{-\beta}$. At the output $z_n$ of the
+root refinement let $a'=A(z_n)$ and $b'=D(z_n)$ by exact Horner
+evaluation. Each differs from its root value by at most
+$\epsilon=2^{E-Q}=2^{-P-E-2\beta-6}$. The denominator disk about $b'$
+of radius $\epsilon$ excludes zero, since $2\epsilon<2^{-\beta}$, and
+$|b'|\ge2^{-\beta-1}$. The quotient error satisfies
+\begin{align*}
+ \left|\frac{a'}{b'}-\frac{A(\zeta)}{D(\zeta)}\right|
+ &\le 2^{\beta+1}\epsilon+2^{E+2\beta+1}\epsilon \\
+ &\le 2^{-P-4}.
+\end{align*}
+Floor both components of $a'/b'$ to the $2^{-(P+\numdata{mah-quotient-grid}{5})}$ grid. This incurs
+less than $2^{-P-4}$ in modulus, giving the stated error bound.
+These fixed-degree evaluations and component divisions use
+$O(P+H)$-bit integers. The explicit guard is $Q=P+2g(H+\ell)+6$.
+If $H\le h_1P+h_0$, then $Q\le(1+2g h_1)P+2g(h_0+\ell)+6$.
+The algorithm uses the actual coefficient lengths.
+\end{proof}
+
+\begin{theorem}[Fixed-data Mahler enclosure]\label{thm:mah-readout}
+The disk is computable in
+$O(M(P))$ bit operations and has an $O(P)$-bit description, with the
+fixed-data assumptions of Definition~\ref{def:mah-evaluator} and the multiplication
+assumptions of Section~\ref{sec:intro}.
+\end{theorem}
+\begin{proof}
+Use the continuation, jet cutoff, tail and exact-arithmetic bounds in
+Appendix~\ref{app:enclosure}.
+Start with $F_m=F|_{U_m}$ on a neighborhood $U_m$ of $x_m$ in the germ
+disk. For $j=m-1,\ldots,0$, choose $U_j$ about $x_j$ with $B$ holomorphic
+there and $z^k\in U_{j+1}$ for $z\in U_j$. Define
+$F_j(z)=B(z)F_{j+1}(z^k)$. Induction using the backward identity for
+the meromorphic continuation gives agreement on each $U_j$.
+Evaluating at the $x_j$ gives the ordered product below.
+Write $u,v\ge0$ for the certified upper bounds on $\log_2 K_0$ and
+$\log_2 C$, and set $a_{\rm eff}=a(J-s/(k-1))>0$. Choose the first $m\ge m_0$
+with $a_{\rm eff}k^m\ge P+2+u+vm$, where $m_0$ is a fixed local entry cutoff.
+Then the propagated jet error in the maximum norm is at most
+$2^{-P-2}$. The same bound holds on coordinate $i$, since projection
+has norm one. Also $k^m=\Theta(P)$,
+so the geometrically increasing stage costs $O(M(k^j))$, including the
+terminal jet, sum to $O(M(P))$. The chosen coordinate $a_*/b_*$ of
+$B(x_0)\cdots B(x_{m-1})T(x_m)$ has integer coefficient widths $O(P)$.
+Lemma~\ref{lem:mah-readout} makes the embedding step explicit.
+Add the two error bounds and return the disk about $w$ of dyadic radius
+$2^{-P-\numdata{mah-output-slack}{1}}$. The center has grid exponent $P+5$ and
+modulus at most $2^{E+\beta}+1$. Its signed dyadic encoding uses $O(P)$
+bits since $H=O(P)$ and $g$ is fixed. This proves the fixed-data
+absolute-enclosure bound.
+\end{proof}
+
+\begin{proposition}[Decimal-floor boundary certificate]\label{prop:decimal-floor}
+Let a closed disk $D(c,r)$ enclose a real value $y$, and let
+$t\in\mathbb Z_{\ge0}$. If the real projection of $10^tD(c,r)$ is
+contained in $[j,j+1)$ for an integer $j$, then $\lfloor 10^ty\rfloor=j$.
+The test is $j\le 10^t(\Rea c-r)$ and $10^t(\Rea c+r)<j+1$.
+In the units of $y$, write $\delta=\operatorname{dist}(y,10^{-t}\mathbb Z)$.
+A bound $|c-y|\le\eta$ and $\eta+r<\delta$ suffice for this test. With
+containment alone, $2r<\delta$ suffices. The exact projection test allows
+an attained lower boundary. At $\delta=0$ the strict-margin conditions
+give no certificate.
+\end{proposition}
+\begin{proof}
+The projected interval contains $10^ty$. For every point $u$ in the
+unscaled real projection, $|u-y|\le|\Rea c-y|+r\le\eta+r$. Hence under
+the stated margin the projection lies between the same two boundaries
+as $y$. Containment gives $\eta=r$ as a valid bound.
+\end{proof}
+
+\refstepcounter{floorcounterexample}\label{ex:floor-margin}%
+\paragraph{Computation (counterexample to the radius-only margin).}
+The radius-only criterion $r<\delta$ fails in the following example.
+At $t=\numdata{mah-floor-scale}{0}$, $y=\numdata{mah-floor-y}{1/4}$ has
+$\delta=\numdata{mah-floor-delta}{1/4}$. The disk
+with center $\numdata{mah-floor-center}{1/20}$ and radius
+$\numdata{mah-floor-radius}{1/5}$ contains $y$ and has $r<\delta$.
+Its real projection is $[\numdata{mah-floor-left}{-3/20},\numdata{mah-floor-right}{1/4}]$,
+which meets both the floor $\numdata{mah-floor-first}{-1}$ and floor
+$\numdata{mah-floor-last}{0}$ cells.
+
+
+\begin{theorem}[attribution]\label{thm:attribution}
+The published ordered
+iteration and orbit-height estimates used for the enclosure are given by
+Adamczewski--Faverjon \cite[product before Theorem~1.9, p.~58]{aflin}
+\cite[\S\,2.2, eq.~(2), and \S\,2.3, Step~(LB)]{afnishioka}.
+Chyzak--Dreyfus--Dumas--Mezzarobba prolong a sufficiently accurate
+formal solution by forward substitution in coefficient-field arithmetic
+\cite[author PDF, \S\,2.5, Algorithm~3 and Proposition~2.13, p.~15]{cddm2018}.
+Faverjon--Poulet document computations of formal fundamental-matrix
+ingredients \cite[p.~1]{fpnote}. Adamczewski--Faverjon give
+zero-or-lower-bound alternatives for integer-polynomial evaluations
+under their respective hypotheses. These include regularity at the
+argument in the Mahler case of Theorem~1.1 and well-definedness in
+Theorem~1.3 \cite[arXiv v1, pp.~2--4]{afmeasures}. Theorem~2.3 requires
+well-definedness for a common base and a common nonzero algebraic point
+of modulus less than one \cite[arXiv v1, p.~5]{afliouville}.
+\end{theorem}
+
+}
+
+\needspace{5\baselineskip}
+\section*{Conclusion}
+Two questions remain for order-lowering evaluation: fixed linear Mahler
+value membership and the cost of a certified independent residual.
+Section~\ref{sec:open} states the membership questions and their
+conditional reductions.
+
+\section*{Use of artificial intelligence}
+Large language models were used substantially in this research. The AI tools were Claude Opus 5.5 and Claude Sonnet 5.5 (Anthropic) through Claude Code, with a Claude Fable model as research planner, and Codex (OpenAI) running GPT-6.2 Sol (\texttt{gpt-6.2-sol}). Neither is an author. The author directed the work and takes full responsibility for the content. A Claude Fable planner produced a research-route plan. Codex agents developed and drafted the arguments and implemented or replayed computations in Python/FLINT/Arb scripts. In Sections~2--5 this included reverse constructions from classical identities, the finite structured-search certificate, AGM accumulator persistence, and follow-on screens. In Section~6 it included finite linear Mahler quotient exclusions, the structural corollaries, the modular/hypergeometric germ comparison and the conditional landscape, and several-variable, Hecke--Mahler and hypergeometric $E$-value screens. In Section~7 it included the fixed-data enclosure proof, the decimal-floor boundary certificate and the worked example. Further model-based reviews were run on successive revisions, and the five added censuses were recounted by independent scripts. \textbf{[TT: state which proofs and computations you personally checked.]}
+
+\section*{Statements and Declarations}
+\paragraph{Funding.} The author received no specific funding for this work.
+\paragraph{Competing interests.} The author declares no competing interests.
+
+\paragraph{Data and code availability.} The verification scripts, certificates, point manifests and SHA-256 receipts supporting this paper are deposited in a public archive~\cite{evidence}. The proofs of all theorems are contained in this article, including its appendices; the archive is needed only to rerun the finite computer-assisted certificates.
+
+\paragraph{Author contributions.} Yutian Fu is the sole author.
+
+\input{appA}
+\input{appB}
+
+{\raggedright
+
+\bibliography{refs}
+}
+\end{document}

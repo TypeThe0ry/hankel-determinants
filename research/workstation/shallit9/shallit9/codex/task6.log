@@ -1,0 +1,2842 @@
+OpenAI Codex v0.173.0
+--------
+workdir: /data/projects/shallit9/shallit9
+model: gpt-6.2-sol
+provider: custom
+approval: never
+sandbox: danger-full-access
+reasoning effort: high
+reasoning summaries: none
+session id: 01a23ccd-37dc-7223-b3e7-5cfff43e6fa2
+--------
+user
+工作目录 /data/projects/shallit9/shallit9，只在 codex/ 下写文件，不改 tools/，不联网发布。先读 REPORT5.md（窗口枚举 + 模素数证书）与 REPORT2.md 的窗口闭包部分。
+任务：
+1. 把"任意 k≥0 的 H_n(k)≠0"从 n≤96 推到 n≤400 以上（尽量更高）：枚举长度 2n-1 的全部因子（给出严格的完备性论证，不要只靠有限前缀），对每个因子在某个大素数下算 Hankel 行列式（C/C++，OpenMP，96 核可用；因子很多时用 Desnanot–Jacobi 在窗口内摊销，或每个因子多素数），零则换素数，仍零则用精确整数裁定。
+2. 独立复核：另一实现、另一素数，抽样与全量至少一个。
+3. 在 REPORT6.md 中给出：已证上限 N、因子数表、复现命令、哈希、未验证项；另写一节"对所有 n 的可能论证"（窗口数随 n 线性增长 ~14n 的结构，能否用块替换 σ^m 把 n→2n 归约），如实标明只是设想。
+
+warning: Under-development features enabled: local_thread_store_compression. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /root/.codex/config.toml.
+codex
+当前：shallit9 Hankel 证书 / 从报告记载的 \(n\le96\) 起步 / 先读 REPORT5 和 REPORT2，确认窗口枚举的完备性与可复用的计算方法。
+exec
+/bin/bash -lc "pwd; rg --files --hidden -g '"'!'"\\.git' -g 'REPORT*.md' -g 'AGENTS.md'; git status --short; ls -la" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+/data/projects/shallit9/shallit9
+codex/REPORT5.md
+codex/REPORT2.md
+codex/REPORT4.md
+codex/REPORT1.md
+codex/REPORT3.md
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+total 60
+drwxr-xr-x 5 root root 4096 Dec  3 23:22 .
+drwxr-xr-x 3 root root 4096 Dec  3 12:16 ..
+-rw-r--r-- 1 root root 1144 Dec  3 12:09 CLAIM.md
+-rw-r--r-- 1 root root 9420 Dec  3 12:09 CLAUDE.md
+-rw-r--r-- 1 root root 1231 Dec  3 12:10 README.md
+drwxr-xr-x 4 root root 4096 Dec  4 00:46 codex
+drwxr-xr-x 2 root root 4096 Dec  3 12:30 data
+-rw-r--r-- 1 root root 1546 Dec  4 00:06 decision_log.md
+-rwxr-xr-x 1 root root  277 Dec  3 23:22 keepalive.sh
+-rw-r--r-- 1 root root 5876 Dec  3 12:09 prior_art.md
+-rw-r--r-- 1 root root 3098 Dec  4 00:46 progress_log.md
+drwxr-xr-x 3 root root 4096 Dec  4 00:05 tools
+
+exec
+/bin/bash -lc "cat codex/REPORT5.md; rg -n '闭包|窗口|σ' codex/REPORT2.md; ls -la codex; rg --files codex tools; nproc; cat /sys/fs/cgroup/cpu.max; cat /sys/fs/cgroup/memory.max" in /data/projects/shallit9/shallit9
+ exited 1 in 0ms:
+# REPORT5 · A、B 的零点与 p 进进位
+
+在 \(1\le n\le96,\ 0\le k\le1024\) 的 **98,400 格**中，两套 GMP 算法逐格复核了 \(A,B,H\)。\(A=0\) 有 **570 格**，\(B=0\) 有 **127 格**，两者没有公共零点。枚举固定点的长度 191 因子，把零点分类和 \(A+5B\ne0\) 的结论扩到 **\(1\le n\le96\) 的任意 \(k\ge0\)**。非零证书使用固定素数 \(999983\)。
+
+## 1. 精确整数计算与逐格复核
+
+序列 \(a\) 从 \(a_0=1\) 开始，由 \(\sigma(1)=12,\ \sigma(2)=23,\ \sigma(3)=14,\ \sigma(4)=32\) 生成。令 \(d=2a-5\)，\(\Delta^2 a_j=a_{j+2}-2a_{j+1}+a_j\)，\(H_n(k)=\det(a_{k+i+j})_{0\le i,j<n}\)。沿用 [REPORT3](REPORT3.md) 的归一化
+
+\[
+A=\det(d_{k+i+j})_{0\le i,j<n},\qquad
+B=2^{n-1}\det(\Delta^2a_{k+i+j})_{0\le i,j<n-1},\qquad
+A+5B=2^nH.
+\]
+
+空行列式取 1，因而 \(B_1(k)=1\)。`condense.cpp` 用 GMP 对三张 Hankel 表应用 Desnanot–Jacobi 恒等式。对于任意输入序列的 Hankel 行列式 \(T_n(k)\)，有
+
+\[
+T_n(k)T_{n-2}(k+2)=T_{n-1}(k)T_{n-1}(k+2)-T_{n-1}(k+1)^2.
+\]
+
+每次整数除法都检查整除。分母为零时，对该格用带行主元的 Bareiss 消元直接计算。在主矩形的计算中，\(A\)、\(B/2^{n-1}\)、\(H\) 分别触发 672、151、0 次回退。这些次数也计入凝缩所需的右侧辅助格。主矩形实际访问的最大序列下标为 1214。
+
+`recheck.cpp` 用二进制自动机独立生成 1,215 项，全数匹配替换生成的前缀。它对 \(d\)、\(a-2\)、\(a\) 分别做 GMP Bareiss 消元，并用
+
+\[
+B=\det(D+J)-\det D=2^n\det(a_{k+i+j}-2)-A
+\]
+
+独立得到 \(B\)。这里 \(D=(d_{k+i+j})\)，\(J\) 是全 1 矩阵。由列多线性与 \(J\) 的秩一性，\(\det(D+tJ)=A+tB\)。复核不使用主程序的凝缩结果或差分矩阵生成预期值。对同一 \(k\)，复核共享一次最大阶消元来得到所有首部主子式。按首个非零行选主元时，若某阶 \(m\) 的前 \(m\) 列第一次需要移入第 \(m\) 行之外的主元，说明该列在截断矩阵内无可用主元，\(m\) 阶子式为零。若所需主元都在前 \(m\) 行，截断消元和大矩阵的前 \(m\) 步一致，子式等于带换行符号的最后一个主元。两条路径的 \(A,B,H\) 及秩一恒等式在全部 98,400 格相符，并与 REPORT3 的 14,448 个重叠格逐格相符。
+
+## 2. 用 σ⁵ 对齐块分类零点
+
+写 \(k=32m+r\)，\(0\le r<32\)。\(a\) 的第 \(m\) 个长度 32 对齐块为 \(\sigma^5(a_m)\)。两种行列式都只需要从 \(k\) 开始的 \(2n-1\) 个 \(a\) 项。若 \(r+2n-1\le32\)，只依赖种子 \(a_m\)。跨界且 \(n\le17\) 时，只依赖相邻种子对 \(a_m a_{m+1}\)。
+
+从各 \(\sigma(x)\) 的内部对出发，反复加入 \(\operatorname{last}(\sigma(x))\operatorname{first}(\sigma(y))\)（其中 \(xy\) 已在集合中），得到全部合法相邻对 `12 14 21 22 23 31 32 41 42`。该集合覆盖固定点中的相邻对，因为每一对在替换后要么在块内，要么由相邻对的块边界产生。反过来，四个种子都在固定点中出现，每次闭包新增的对也实际出现。每个 \(\sigma^3(x)\) 都含四个种子，故若某个合法种子对出现在 \(\sigma^t(1)\)，它也出现在每个 \(\sigma^{t+3}(x)\)。所以各规则中的种子和种子对均以有界间隔反复出现，每条非空规则给出一个无限族。
+
+将这些块展开后逐项代入整数行列式，得到以下全表。`r→x/y` 表示偏移 \(r\) 且种子为 `x` 或 `y` 才为零。两位数记相邻种子对。对相应阶数，其余偏移或合法上下文均非零。
+
+| 行列式 | \(n\) | 偏移 → 种子或种子对 |
+|:--|--:|:--|
+| A | 2 | `2→1/2/3/4, 3→1/3/4, 5→2, 6→4, 9→4, 10→1/3, 13→1/3, 18→1/2/4, 19→2, 21→1/4, 22→2/3, 23→3, 25→2, 26→3, 29→3, 30→12/21/23/42, 31→12/42` |
+| A | 3 | `1→1/3/4, 2→1/3/4, 8→2, 16→3, 17→2, 18→2, 21→3, 22→3, 24→1/4, 29→12/42, 30→12/42` |
+| A | 4 | `4→1/3, 5→1/3, 10→2, 12→4, 13→4, 26→14/41, 28→22, 29→22` |
+| A | 5 | `0→4, 2→2, 3→1/3/4, 4→1/3, 9→4, 10→3, 11→4, 12→4, 16→2, 18→1/4, 19→2, 23→3, 25→22, 26→31, 27→22, 28→22, 31→12/42` |
+| A | 6 | `10→2, 26→14/41` |
+| B | 2 | `4→2, 6→2, 8→4, 12→1/3, 14→3, 20→1/4, 22→1/4, 24→2, 28→3, 30→31` |
+| B | 3 | `13→2, 29→14/41` |
+| B | 8 | `30→21/23` |
+
+在 \(n\le96\) 内，只由 \(k\bmod32\) 决定且对所有块成立的零点族只有 \(A_2(32m+2)=0\)。四种种子在偏移 2 给出的三元组为 `232, 141, 232, 232`，对应 \(d\) 三元组为 \((u,-u,u)\)，因此 \(A_2=u^2-(-u)^2=0\)。跨块的一个例子是 \(B_8(32m+30)\)。种子对 `21` 和 `23` 在该偏移都给出 `141223231423141`。代入 \(\Delta^2a\) 的七阶 Hankel 矩阵，向量 \((-3,-4,-5,-2,0,2,3)^\mathsf{T}\) 在其核中。
+
+| 统计范围 | 量 | 总数 | 无条件 | 块内、依赖种子 | 跨块、依赖种子对 | 按阶数（阶数 → 个数） |
+|:--|:--|--:|--:|--:|--:|:--|
+| REPORT3 矩形 | A | 170 | 10 | 139 | 21 | `2→68, 3→37, 4→19, 5→41, 6→5` |
+| REPORT3 矩形 | B | 37 | 0 | 32 | 5 | `2→29, 3→5, 8→3` |
+| REPORT5 矩形 | A | 570 | 32 | 468 | 70 | `2→229, 3→124, 4→64, 5→135, 6→18` |
+| REPORT5 矩形 | B | 127 | 0 | 108 | 19 | `2→100, 3→18, 8→9` |
+
+[全部零点坐标](report5/zeros.csv) 共 697 条。[扣除无条件族的坐标](report5/remaining_zeros.csv) 共 665 条，其中 `in_report3=1` 标出原矩形的 197 条。在允许检查种子或种子对后，两矩形都没有无法归类的零点。`zero_rules.csv` 给出 68 条 \((A/B,n,r)\) 规则。代码在 \(n\le17\) 枚举一块和两块的全部合法上下文，并在扩展矩形逐格校对这些规则。第 4 节给出将完备性扩展到任意起点和 \(n\le96\) 的有限因子证书。
+
+## 3. 赋值与进位
+
+取 \(v_p(0)=+\infty\)，令 \(x=v_p(A)\)、\(y=v_p(B)+\mathbf 1_{p=5}\)、\(s=v_p(A+5B)\)。在至少一个加数非零时，若 \(x\ne y\)，则 \(s=\min(x,y)\)。若 \(x=y=t<\infty\)，令 \(u=A/p^t\)、\(w=5B/p^t\)，得到
+
+\[
+\delta=s-t=v_p(u+w),\qquad
+\delta\ge j\ \Longleftrightarrow\ u\equiv-w\pmod{p^j}\quad(j\ge1).
+\]
+
+在 \(p=2\) 时，同阶单位都是奇数，平手必进位。在奇素数时，平手是否进位取决于单位的同余。本矩形四个素数都实际出现进位。
+
+| \(p\) | \(x<y\) | \(x=y\) | \(x>y\) | \(\delta=0\) 总数 | \(\delta>0\) 总数 | 最大 \(\delta\) | \(v_p(R-5)\) 范围 |
+|--:|--:|--:|--:|--:|--:|--:|:--:|
+| 2 | 27,787 | 43,127 | 27,486 | 55,273 | 43,127 | 15 | \([-13,15]\) |
+| 3 | 23,701 | 49,256 | 25,443 | 73,703 | 24,697 | 8 | \([-11,8]\) |
+| 5 | 81,832 | 12,904 | 3,664 | 95,340 | 3,060 | 6 | \([-6,7]\) |
+| 7 | 12,557 | 73,802 | 12,041 | 86,160 | 12,240 | 5 | \([-5,5]\) |
+
+平手而 \(\delta=0\) 的格数依次为 0、24,559、9,844、61,562。各素数的一次进位例按该顺序为 \((n,k)=(1,0),(3,0),(18,0),(13,0)\)。最大进位的例分别为 \((17,53),(26,4),(59,71),(89,624)\)。若改用 \(\min(v_5(A),v_5(B))\)，差值从 0 到 7 的频数依次为 `81832, 13508, 2453, 486, 86, 27, 4, 4`。其中恰多 1 的 13,508 格来自因子 5 提高了 \(B\) 项的最低位，未发生额外进位。
+
+对 \(B\ne0\) 的 98,273 格，\(R=-A/B\) 且 \(-B(R-5)=A+5B\)，故 \(v_p(R)=v_p(A)-v_p(B)\)，\(v_p(R-5)=s-v_p(B)\)。这里把 \(A=0\) 的格计作 \(R=0\)。`stats.json` 记录完整赋值直方图、平手进位分布及最大进位的全部坐标。
+
+## 4. 任意起点的有限同余证书
+
+固定点在每个长度 256 的对齐块上为 \(\sigma^8(x)\)。从块内任意偏移 \(0\le r<256\) 开始的长度 191 因子都包含于某个 \(\sigma^8(xy)\)，其中 \(xy\) 为第 2 节的九种合法邻对。反过来，每个枚举到的因子都实际出现。对九个块对各取 256 个窗口，再去重，得到 **1,330 个因子**。在 \(\sigma^{13}(1)\) 中取每个因子的首次出现作为代表，最后一个代表起点为 6143，所用最大下标为 6333。任意 \(n\le96\) 所需窗口都是其中某个因子的前缀。
+
+`certificate.py` 以试除验证 \(q=999983\) 为素数，并在 \(\mathbb F_q\) 上对九个长度 512 的串分别计算 \(H\) 的行列式表。程序从 \(T_0=1\) 与 \(T_1=a\) 开始，逐个验证凝缩分母可逆及所得行列式非零。同一因子若由多个块对和偏移产生，各阶残基也必须一致。这样直接得到
+
+\[
+\forall\,1\le n\le96,\quad \forall\,k\ge0,\quad
+H_n(k)\not\equiv0\pmod{999983},\qquad A_n(k)\not\equiv-5B_n(k)\pmod{999983}.
+\]
+
+以 GMP 整数凝缩另算到 \(k=6143\)。全部 **127,680 个代表格**上，整数 \(H\) 的模 \(999983\) 残基和域上计算一致，\(A,B\) 的零点也和第 2 节的规则一致。尤其 \(18\le n\le96\) 的代表格中没有 \(A\) 或 \(B\) 零点。结合 \(n\le17\) 的块内精确枚举，得到任意起点的完整分类。
+
+小素数也覆盖这些阶数。令见证素数为集合 \(\{3,5,7,11,13,17,19\}\) 中最小的使 \(H\not\equiv0\pmod q\) 的素数。下表由 GMP 的整数 \(H\) 取模得到。由于 \(q\) 为奇数，见证条件等价于 \(A\not\equiv-5B\pmod q\)。
+
+| 统计范围 | 3 | 5 | 7 | 11 | 13 | 17 | 19 |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| \(k\le1024\) 的全部格 | 66,374 | 25,601 | 5,605 | 752 | 63 | 4 | 1 |
+| 全部因子代表格 | 86,238 | 33,191 | 7,191 | 965 | 88 | 6 | 1 |
+
+这七个小素数各自都有失效的格。\(H_{88}(1021)\) 同时被前六个小素数整除，最小见证为 19。模 2 也不能作原式的直接见证，因为 \(2^n\mid A+5B\)。`certificates.csv` 给出每个因子代表格的最小见证及两种模数下的残基。
+
+## 5. 复现与哈希
+
+在 `/data/projects/shallit9/shallit9` 运行。实测使用 Python 3.14.4、g++ 15.2.0、GMP 6.3.0。脚本用 `python3 -B` 禁止写字节码，把编译临时目录设在 `codex/report5/`，并在计算前后校验 `tools/` 所有常规文件和 REPORT3 输入的哈希。`8` 是独立复核的线程数。
+
+```sh
+bash codex/run_report5.sh 8
+sha256sum -c codex/REPORT5.sha256
+```
+
+| 文件 | SHA-256 |
+|:--|:--|
+| `codex/report5/ab.csv` | `ccd87db434b08d4f18a08535cec5e6ce79c4cdb3575ef050b6114e7878895454` |
+| `codex/report5/zeros.csv` | `49dafb367cb98ea700c00f799b02d74b556e231ec11fa5da86a7c16766c4e3b0` |
+| `codex/report5/remaining_zeros.csv` | `0b95f64fd242749ce840d11dfab0055de745a21af043491a45ff61728eed5e1a` |
+| `codex/report5/zero_rules.csv` | `fd1fe2dd21f0209eaf9682f6f8106ece9a0bf21b957d280ad8994328531ebd99` |
+| `codex/report5/stats.json` | `78f0b259c980b4c0cb391d77abb02b4eb545b122432090c0b06d278af9f4b0f0` |
+| `codex/report5/certificates.csv` | `b055738037d73df53f0124a9dadbd3646629f473455c8048658e180b3b028896` |
+
+`report5/results.sha256` 覆盖复现脚本、源码、输入清单、前缀、结果表和计算日志。`report5/reproduction.log` 记录复现时的逐文件校验结果。
+
+## 6. 未验证项
+
+- \(n\ge97\) 的 \(A,B\) 零点、\(A+5B\) 非零性，以及上述小素数集合或固定素数能否继续覆盖全部起点，均未建立。
+- \(n\le96\) 且 \(k>1024\) 的结论来自有限因子证书。双路 GMP 的逐格整数复核覆盖所要求的矩形，进位频数和最大值也只统计该矩形。
+- 进位判据对任意阶成立。给出适用于所有阶数的统一有限进位上界或见证素数规则，仍需额外的结构论证。
+117:**固定阶数可覆盖所有起点。** 相邻字母对从 `12` 开始闭包。对可出现的 \(ab\)，加入 \(\sigma(a),\sigma(b)\) 各自的内部字母对，以及两块交界处的字母对。迭代稳定于 `12,14,21,22,23,31,32,41,42`。闭包中的每一对都来自有限次展开，而不动点的所有相邻对都出自这些展开。给定 \(n\)，取不小于 \(2n-1\) 的最小二次幂 \(B\)。每个长度 \(2n-1\) 的窗口都由某个相邻字母对的两个长度 \(B\) 的展开块以及块内偏移确定。对 \(1\le n\le65\)，程序逐阶枚举窗口，确认与 \(0\le k\le4096\) 看到的窗口集合完全相同。这把这些阶数的非零、\(|H|=1\)、\(R=1\) 以及上述上界候选的检验推广到所有 \(k\)。对于超出 4096 的起点，重现窗口的样本坐标更小，故含 \(\log_2(n+k)\) 的右端只会增大。
+total 396384
+drwxr-xr-x 4 root root      4096 Dec  4 00:46 .
+drwxr-xr-x 5 root root      4096 Dec  3 23:22 ..
+-rw-r--r-- 1 root root      7628 Dec  3 12:25 REPORT1.md
+-rw-r--r-- 1 root root     12323 Dec  3 20:00 REPORT2.md
+-rw-r--r-- 1 root root      4505 Dec  3 20:00 REPORT2.sha256
+-rw-r--r-- 1 root root      7742 Dec  3 19:53 REPORT3.md
+-rw-r--r-- 1 root root     10939 Dec  3 23:28 REPORT4.md
+-rw-r--r-- 1 root root      2475 Dec  3 23:28 REPORT4.sha256
+-rw-r--r-- 1 root root       752 Dec  3 23:25 REPORT4.tools.sha256
+-rw-r--r-- 1 root root     11389 Dec  3 23:34 REPORT5.md
+-rw-r--r-- 1 root root       275 Dec  3 23:34 REPORT5.sha256
+-rw-r--r-- 1 root root       205 Dec  3 19:59 analysis_n1025_k512.log
+-rw-r--r-- 1 root root       260 Dec  3 19:59 analysis_n1026_k1022-1026.log
+-rw-r--r-- 1 root root       246 Dec  3 19:59 analysis_n2050_k2046-2050.log
+-rw-r--r-- 1 root root       221 Dec  3 19:57 analysis_n257_k4096.log
+-rw-r--r-- 1 root root       206 Dec  3 19:58 analysis_n513_k4096.log
+-rw-r--r-- 1 root root       207 Dec  3 19:57 analysis_n64_k512.log
+-rw-r--r-- 1 root root     11183 Dec  3 19:55 analyze_valuations.py
+-rw-r--r-- 1 root root      1518 Dec  3 12:22 check_frame_wall.py
+-rw-r--r-- 1 root root      2853 Dec  3 19:56 check_valuation_wall.py
+-rwxr-xr-x 1 root root     20824 Dec  3 12:22 frame_wall
+-rw-r--r-- 1 root root      8457 Dec  3 12:22 frame_wall.c
+-rw-r--r-- 1 root root 119383594 Dec  3 19:59 hankel_n1025_k512.tsv.gz
+-rw-r--r-- 1 root root   1154145 Dec  3 19:59 hankel_n1026_k1022-1026.tsv.gz
+-rw-r--r-- 1 root root   5023096 Dec  3 19:59 hankel_n2050_k2046-2050.tsv.gz
+-rw-r--r-- 1 root root  51264793 Dec  3 19:57 hankel_n257_k4096.tsv.gz
+-rw-r--r-- 1 root root 217173568 Dec  3 19:58 hankel_n513_k4096.tsv.gz
+-rw-r--r-- 1 root root    418242 Dec  3 19:57 hankel_n64_k512.tsv.gz
+-rw-r--r-- 1 root root      1529 Dec  3 20:00 hashcheck2.log
+-rw-r--r-- 1 root root        47 Dec  3 23:42 heartbeat.log
+-rw-r--r-- 1 root root      5382 Dec  3 12:23 kernel1.log
+-rw-r--r-- 1 root root     36402 Dec  3 19:59 peaks_n1025_k512.tsv
+-rw-r--r-- 1 root root     41199 Dec  3 19:59 peaks_n1026_k1022-1026.tsv
+-rw-r--r-- 1 root root     83379 Dec  3 19:59 peaks_n2050_k2046-2050.tsv
+-rw-r--r-- 1 root root      9762 Dec  3 19:57 peaks_n257_k4096.tsv
+-rw-r--r-- 1 root root     19836 Dec  3 19:58 peaks_n513_k4096.tsv
+-rw-r--r-- 1 root root      2196 Dec  3 19:57 peaks_n64_k512.tsv
+-rw-r--r-- 1 root root      4253 Dec  3 12:23 probe_kernel.py
+-rw-r--r-- 1 root root   1007569 Dec  3 19:52 rank1_ab.csv
+-rw-r--r-- 1 root root      7065 Dec  3 19:52 rank1_analyze.py
+-rw-r--r-- 1 root root       790 Dec  3 19:52 rank1_prefix.txt
+-rw-r--r-- 1 root root    291403 Dec  3 19:52 rank1_ratio_frequency.csv
+-rwxr-xr-x 1 root root     32280 Dec  3 19:52 rank1_scan
+-rw-r--r-- 1 root root      3408 Dec  3 19:52 rank1_scan.cpp
+-rw-r--r-- 1 root root       628 Dec  3 19:52 rank1_sha256.txt
+-rw-r--r-- 1 root root      5769 Dec  3 19:52 rank1_stats.json
+-rw-r--r-- 1 root root       752 Dec  3 19:47 rank1_tools.sha256
+drwxr-xr-x 2 root root      4096 Dec  3 23:26 report4
+drwxr-xr-x 2 root root      4096 Dec  3 23:32 report5
+-rw-r--r-- 1 root root      1967 Dec  3 19:59 reproduction2.log
+-rwxr-xr-x 1 root root      1182 Dec  3 19:57 run_report2.sh
+-rw-r--r-- 1 root root     12652 Dec  3 23:27 run_report4.py
+-rwxr-xr-x 1 root root      1238 Dec  3 23:31 run_report5.sh
+-rw-r--r-- 1 root root     33265 Dec  3 19:59 stats_n1025_k512.json
+-rw-r--r-- 1 root root     29860 Dec  3 19:59 stats_n1026_k1022-1026.json
+-rw-r--r-- 1 root root     59584 Dec  3 19:59 stats_n2050_k2046-2050.json
+-rw-r--r-- 1 root root     23752 Dec  3 19:57 stats_n257_k4096.json
+-rw-r--r-- 1 root root    221652 Dec  3 19:58 stats_n513_k4096.json
+-rw-r--r-- 1 root root     12722 Dec  3 19:57 stats_n64_k512.json
+-rw-r--r-- 1 root root     63041 Dec  3 12:26 task1.log
+-rw-r--r-- 1 root root       862 Dec  3 12:17 task1.md
+-rw-r--r-- 1 root root    147023 Dec  3 20:00 task2.log
+-rw-r--r-- 1 root root       814 Dec  3 19:45 task2.md
+-rw-r--r-- 1 root root     73952 Dec  3 19:53 task3.log
+-rw-r--r-- 1 root root       901 Dec  3 19:45 task3.md
+-rw-r--r-- 1 root root    142589 Dec  3 23:29 task4.log
+-rw-r--r-- 1 root root       684 Dec  3 23:22 task4.md
+-rw-r--r-- 1 root root    125414 Dec  3 23:34 task5.log
+-rw-r--r-- 1 root root       790 Dec  3 23:22 task5.md
+-rw-r--r-- 1 root root      2708 Dec  4 00:49 task6.log
+-rw-r--r-- 1 root root       976 Dec  4 00:46 task6.md
+-rw-r--r-- 1 root root        44 Dec  3 19:59 timing_n1025_k512.log
+-rw-r--r-- 1 root root        42 Dec  3 19:59 timing_n1026_k1022-1026.log
+-rw-r--r-- 1 root root        42 Dec  3 19:59 timing_n2050_k2046-2050.log
+-rw-r--r-- 1 root root        43 Dec  3 19:57 timing_n257_k4096.log
+-rw-r--r-- 1 root root        44 Dec  3 19:58 timing_n513_k4096.log
+-rw-r--r-- 1 root root        42 Dec  3 19:57 timing_n64_k512.log
+-rw-r--r-- 1 root root        17 Dec  3 19:57 tools_test2.log
+-rw-r--r-- 1 root root     23685 Dec  3 19:59 valuation_n1025_k512.log
+-rw-r--r-- 1 root root     23685 Dec  3 19:59 valuation_n1026_k1022-1026.log
+-rw-r--r-- 1 root root     50451 Dec  3 19:59 valuation_n2050_k2046-2050.log
+-rw-r--r-- 1 root root      5202 Dec  3 19:57 valuation_n257_k4096.log
+-rw-r--r-- 1 root root     10946 Dec  3 19:58 valuation_n513_k4096.log
+-rw-r--r-- 1 root root      1312 Dec  3 19:57 valuation_n64_k512.log
+-rw-r--r-- 1 root root      1309 Dec  3 19:49 valuation_smoke.log
+-rwxr-xr-x 1 root root     45664 Dec  3 19:57 valuation_wall
+-rw-r--r-- 1 root root     11235 Dec  3 19:52 valuation_wall.cpp
+-rw-r--r-- 1 root root      1024 Dec  3 12:23 verification1.log
+-rw-r--r-- 1 root root       622 Dec  3 19:59 verification2.log
+-rw-r--r-- 1 root root   2101761 Dec  3 12:23 wall_p2_n512_k4096.u8
+-rw-r--r-- 1 root root   2101761 Dec  3 12:23 wall_p3_n512_k4096.u8
+-rw-r--r-- 1 root root   2101761 Dec  3 12:23 wall_p5_n512_k4096.u8
+-rw-r--r-- 1 root root   2101761 Dec  3 12:23 wall_p7_n512_k4096.u8
+tools/kernel_probe.py
+tools/exact_check.py
+tools/maxval.py
+tools/wall.py
+tools/test_tools.py
+tools/seq.py
+tools/valuations.py
+tools/wallscan
+tools/wallscan.c
+tools/__pycache__/seq.cpython-314.pyc
+codex/hankel_n257_k4096.tsv.gz
+codex/task4.log
+codex/rank1_ab.csv
+codex/REPORT4.sha256
+codex/kernel1.log
+codex/check_frame_wall.py
+codex/stats_n2050_k2046-2050.json
+codex/analysis_n513_k4096.log
+codex/timing_n1025_k512.log
+codex/hankel_n64_k512.tsv.gz
+codex/task5.md
+codex/hankel_n1025_k512.tsv.gz
+codex/task2.log
+codex/task1.md
+codex/heartbeat.log
+codex/wall_p3_n512_k4096.u8
+codex/valuation_smoke.log
+codex/task6.log
+codex/analyze_valuations.py
+codex/hankel_n1026_k1022-1026.tsv.gz
+codex/valuation_wall
+codex/task3.log
+codex/report5/remaining_zeros.csv
+codex/report5/blocks.py
+codex/report5/prefix.txt
+codex/timing_n2050_k2046-2050.log
+codex/report5/recheck.cpp
+codex/report5/ab.csv
+codex/report5/zero_rules.csv
+codex/report5/results.sha256
+codex/report5/recheck.log
+codex/report5/reproduction.log
+codex/peaks_n2050_k2046-2050.tsv
+codex/report5/tools.before.sha256
+codex/valuation_n2050_k2046-2050.log
+codex/report5/certificates.csv
+codex/timing_n513_k4096.log
+codex/report5/context_prefix.txt
+codex/analysis_n2050_k2046-2050.log
+codex/report5/context_full.log
+codex/rank1_tools.sha256
+codex/report5/zeros.csv
+codex/report5/report3_inputs.sha256
+codex/stats_n257_k4096.json
+codex/report5/condense
+codex/rank1_stats.json
+codex/report5/recheck
+codex/rank1_sha256.txt
+codex/report5/condense.cpp
+codex/REPORT3.md
+codex/report5/condense.log
+codex/tools_test2.log
+codex/rank1_scan
+codex/verification1.log
+codex/report5/certificate.log
+codex/rank1_scan.cpp
+codex/verification2.log
+codex/reproduction2.log
+codex/report5/stats.json
+codex/valuation_n1025_k512.log
+codex/report5/analyze.py
+codex/check_valuation_wall.py
+codex/report5/certificate.py
+codex/REPORT4.tools.sha256
+codex/hankel_n2050_k2046-2050.tsv.gz
+codex/REPORT4.md
+codex/frame_wall.c
+codex/frame_wall
+codex/rank1_analyze.py
+codex/REPORT1.md
+codex/valuation_n513_k4096.log
+codex/run_report4.py
+codex/stats_n1025_k512.json
+codex/wall_p7_n512_k4096.u8
+codex/task3.md
+codex/task2.md
+codex/wall_p5_n512_k4096.u8
+codex/valuation_wall.cpp
+codex/timing_n257_k4096.log
+codex/peaks_n1026_k1022-1026.tsv
+codex/analysis_n1025_k512.log
+codex/stats_n513_k4096.json
+codex/rank1_prefix.txt
+codex/rank1_ratio_frequency.csv
+codex/peaks_n64_k512.tsv
+codex/analysis_n1026_k1022-1026.log
+codex/stats_n64_k512.json
+codex/peaks_n257_k4096.tsv
+codex/valuation_n1026_k1022-1026.log
+codex/task1.log
+codex/valuation_n64_k512.log
+codex/stats_n1026_k1022-1026.json
+codex/REPORT5.md
+codex/valuation_n257_k4096.log
+codex/REPORT2.md
+codex/run_report2.sh
+codex/run_report5.sh
+codex/task4.md
+codex/timing_n1026_k1022-1026.log
+codex/analysis_n257_k4096.log
+codex/analysis_n64_k512.log
+codex/probe_kernel.py
+codex/hashcheck2.log
+codex/REPORT5.sha256
+codex/wall_p2_n512_k4096.u8
+codex/task5.log
+codex/timing_n64_k512.log
+codex/peaks_n1025_k512.tsv
+codex/task6.md
+codex/REPORT2.sha256
+codex/peaks_n513_k4096.tsv
+codex/hankel_n513_k4096.tsv.gz
+codex/report4/run.log
+codex/report4/peak_alignment.tsv
+codex/report4/wall_mod81_n512_k4096.u8
+codex/report4/peak_geometry.tsv
+codex/report4/maxima_all_k.tsv
+codex/report4/wall_hashes.tsv
+codex/report4/kernel_counts.tsv
+codex/report4/wall_mod3_n512_k4096.u8
+codex/report4/peak_coordinates.tsv
+codex/report4/wall_mod9_n512_k4096.u8
+codex/report4/direct_mod81.tsv
+codex/report4/wall_mod27_n512_k4096.u8
+96
+cat: /sys/fs/cgroup/cpu.max: No such file or directory
+cat: /sys/fs/cgroup/memory.max: No such file or directory
+
+exec
+/bin/bash -lc "sed -n '58,155p' codex/REPORT5.md; sed -n '1,165p' codex/REPORT2.md; cat codex/task6.md; tail -20 codex/task6.log; cat /proc/self/cgroup; df -h .; free -h; command -v g++" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+
+[全部零点坐标](report5/zeros.csv) 共 697 条。[扣除无条件族的坐标](report5/remaining_zeros.csv) 共 665 条，其中 `in_report3=1` 标出原矩形的 197 条。在允许检查种子或种子对后，两矩形都没有无法归类的零点。`zero_rules.csv` 给出 68 条 \((A/B,n,r)\) 规则。代码在 \(n\le17\) 枚举一块和两块的全部合法上下文，并在扩展矩形逐格校对这些规则。第 4 节给出将完备性扩展到任意起点和 \(n\le96\) 的有限因子证书。
+
+## 3. 赋值与进位
+
+取 \(v_p(0)=+\infty\)，令 \(x=v_p(A)\)、\(y=v_p(B)+\mathbf 1_{p=5}\)、\(s=v_p(A+5B)\)。在至少一个加数非零时，若 \(x\ne y\)，则 \(s=\min(x,y)\)。若 \(x=y=t<\infty\)，令 \(u=A/p^t\)、\(w=5B/p^t\)，得到
+
+\[
+\delta=s-t=v_p(u+w),\qquad
+\delta\ge j\ \Longleftrightarrow\ u\equiv-w\pmod{p^j}\quad(j\ge1).
+\]
+
+在 \(p=2\) 时，同阶单位都是奇数，平手必进位。在奇素数时，平手是否进位取决于单位的同余。本矩形四个素数都实际出现进位。
+
+| \(p\) | \(x<y\) | \(x=y\) | \(x>y\) | \(\delta=0\) 总数 | \(\delta>0\) 总数 | 最大 \(\delta\) | \(v_p(R-5)\) 范围 |
+|--:|--:|--:|--:|--:|--:|--:|:--:|
+| 2 | 27,787 | 43,127 | 27,486 | 55,273 | 43,127 | 15 | \([-13,15]\) |
+| 3 | 23,701 | 49,256 | 25,443 | 73,703 | 24,697 | 8 | \([-11,8]\) |
+| 5 | 81,832 | 12,904 | 3,664 | 95,340 | 3,060 | 6 | \([-6,7]\) |
+| 7 | 12,557 | 73,802 | 12,041 | 86,160 | 12,240 | 5 | \([-5,5]\) |
+
+平手而 \(\delta=0\) 的格数依次为 0、24,559、9,844、61,562。各素数的一次进位例按该顺序为 \((n,k)=(1,0),(3,0),(18,0),(13,0)\)。最大进位的例分别为 \((17,53),(26,4),(59,71),(89,624)\)。若改用 \(\min(v_5(A),v_5(B))\)，差值从 0 到 7 的频数依次为 `81832, 13508, 2453, 486, 86, 27, 4, 4`。其中恰多 1 的 13,508 格来自因子 5 提高了 \(B\) 项的最低位，未发生额外进位。
+
+对 \(B\ne0\) 的 98,273 格，\(R=-A/B\) 且 \(-B(R-5)=A+5B\)，故 \(v_p(R)=v_p(A)-v_p(B)\)，\(v_p(R-5)=s-v_p(B)\)。这里把 \(A=0\) 的格计作 \(R=0\)。`stats.json` 记录完整赋值直方图、平手进位分布及最大进位的全部坐标。
+
+## 4. 任意起点的有限同余证书
+
+固定点在每个长度 256 的对齐块上为 \(\sigma^8(x)\)。从块内任意偏移 \(0\le r<256\) 开始的长度 191 因子都包含于某个 \(\sigma^8(xy)\)，其中 \(xy\) 为第 2 节的九种合法邻对。反过来，每个枚举到的因子都实际出现。对九个块对各取 256 个窗口，再去重，得到 **1,330 个因子**。在 \(\sigma^{13}(1)\) 中取每个因子的首次出现作为代表，最后一个代表起点为 6143，所用最大下标为 6333。任意 \(n\le96\) 所需窗口都是其中某个因子的前缀。
+
+`certificate.py` 以试除验证 \(q=999983\) 为素数，并在 \(\mathbb F_q\) 上对九个长度 512 的串分别计算 \(H\) 的行列式表。程序从 \(T_0=1\) 与 \(T_1=a\) 开始，逐个验证凝缩分母可逆及所得行列式非零。同一因子若由多个块对和偏移产生，各阶残基也必须一致。这样直接得到
+
+\[
+\forall\,1\le n\le96,\quad \forall\,k\ge0,\quad
+H_n(k)\not\equiv0\pmod{999983},\qquad A_n(k)\not\equiv-5B_n(k)\pmod{999983}.
+\]
+
+以 GMP 整数凝缩另算到 \(k=6143\)。全部 **127,680 个代表格**上，整数 \(H\) 的模 \(999983\) 残基和域上计算一致，\(A,B\) 的零点也和第 2 节的规则一致。尤其 \(18\le n\le96\) 的代表格中没有 \(A\) 或 \(B\) 零点。结合 \(n\le17\) 的块内精确枚举，得到任意起点的完整分类。
+
+小素数也覆盖这些阶数。令见证素数为集合 \(\{3,5,7,11,13,17,19\}\) 中最小的使 \(H\not\equiv0\pmod q\) 的素数。下表由 GMP 的整数 \(H\) 取模得到。由于 \(q\) 为奇数，见证条件等价于 \(A\not\equiv-5B\pmod q\)。
+
+| 统计范围 | 3 | 5 | 7 | 11 | 13 | 17 | 19 |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| \(k\le1024\) 的全部格 | 66,374 | 25,601 | 5,605 | 752 | 63 | 4 | 1 |
+| 全部因子代表格 | 86,238 | 33,191 | 7,191 | 965 | 88 | 6 | 1 |
+
+这七个小素数各自都有失效的格。\(H_{88}(1021)\) 同时被前六个小素数整除，最小见证为 19。模 2 也不能作原式的直接见证，因为 \(2^n\mid A+5B\)。`certificates.csv` 给出每个因子代表格的最小见证及两种模数下的残基。
+
+## 5. 复现与哈希
+
+在 `/data/projects/shallit9/shallit9` 运行。实测使用 Python 3.14.4、g++ 15.2.0、GMP 6.3.0。脚本用 `python3 -B` 禁止写字节码，把编译临时目录设在 `codex/report5/`，并在计算前后校验 `tools/` 所有常规文件和 REPORT3 输入的哈希。`8` 是独立复核的线程数。
+
+```sh
+bash codex/run_report5.sh 8
+sha256sum -c codex/REPORT5.sha256
+```
+
+| 文件 | SHA-256 |
+|:--|:--|
+| `codex/report5/ab.csv` | `ccd87db434b08d4f18a08535cec5e6ce79c4cdb3575ef050b6114e7878895454` |
+| `codex/report5/zeros.csv` | `49dafb367cb98ea700c00f799b02d74b556e231ec11fa5da86a7c16766c4e3b0` |
+| `codex/report5/remaining_zeros.csv` | `0b95f64fd242749ce840d11dfab0055de745a21af043491a45ff61728eed5e1a` |
+| `codex/report5/zero_rules.csv` | `fd1fe2dd21f0209eaf9682f6f8106ece9a0bf21b957d280ad8994328531ebd99` |
+| `codex/report5/stats.json` | `78f0b259c980b4c0cb391d77abb02b4eb545b122432090c0b06d278af9f4b0f0` |
+| `codex/report5/certificates.csv` | `b055738037d73df53f0124a9dadbd3646629f473455c8048658e180b3b028896` |
+
+`report5/results.sha256` 覆盖复现脚本、源码、输入清单、前缀、结果表和计算日志。`report5/reproduction.log` 记录复现时的逐文件校验结果。
+
+## 6. 未验证项
+
+- \(n\ge97\) 的 \(A,B\) 零点、\(A+5B\) 非零性，以及上述小素数集合或固定素数能否继续覆盖全部起点，均未建立。
+- \(n\le96\) 且 \(k>1024\) 的结论来自有限因子证书。双路 GMP 的逐格整数复核覆盖所要求的矩形，进位频数和最大值也只统计该矩形。
+- 进位判据对任意阶成立。给出适用于所有阶数的统一有限进位上界或见证素数规则，仍需额外的结构论证。
+# Shallit 第 9 题：Hankel 行列式的 2、3、5、7 进赋值
+
+2026 年 12 月 3 日
+
+**不存在固定常数 \(c\) 使所有格子都满足 \(v_2(H_n(k))\le c\log_2(n+k)\)。** 对 \(M=2^m\)、\(m\ge4\)，可以证明 \(2^{M/16}\) 同时整除 \(H_M(M)\) 和 \(H_{M+1}(M-1)\)。实验中这个下界还有余量。到 \(M=2048\) 时，两格的 2 进赋值都是 993。
+
+计算覆盖 **2,374,667 个不同坐标**。每格都用精确整数计算，再经独立算法逐格复核带符号的整数，所有格均非零。\(p=3,5,7\) 的对数上界候选在已算坐标上成立。主矩形 \(1\le n\le513,0\le k\le4096\) 里有 1,718 格满足 \(|H|=1\)。在 \(1\le n\le65\) 内，全部起点都已覆盖，\(|H|=1\) 恰好出现在阶数 1、2、3、5、7。
+
+## 1. 计算范围与逐格复核
+
+序列从 \(a_0=1\) 开始，态射为 \(1\mapsto12,2\mapsto23,3\mapsto14,4\mapsto32\)。使用 \(H_n(k)=\det(a_{k+i+j})_{0\le i,j<n}\) 和 \(H_0(k)=1\)。下表区间均含端点，六批有重叠。
+
+| 阶数上限 \(N\) | 起点区间 | 整数格数 | 每格核对的素数个数 | 最大 \((v_2,v_3,v_5,v_7)\) |
+|---:|---:|---:|---:|---:|
+| 64 | 0–512 | 32,832 | 11 | (34, 9, 7, 6) |
+| 257 | 0–4096 | 1,052,929 | 50 | (129, 12, 8, 7) |
+| 513 | 0–4096 | 2,101,761 | 108 | (252, 12, 9, 7) |
+| 1025 | 0–512 | 525,825 | 232 | (252, 11, 8, 7) |
+| 1026 | 1022–1026 | 5,130 | 232 | (496, 10, 6, 4) |
+| 2050 | 2046–2050 | 10,250 | 497 | (993, 9, 6, 4) |
+
+- **整数计算。** 从态射展开前缀，用 Desnanot–Jacobi 恒等式递推 \(H_n(k)H_{n-2}(k+2)=H_{n-1}(k)H_{n-1}(k+2)-H_{n-1}(k+1)^2\)。GMP 检查每次除法都整除。分母为零时可以退回带行交换的 Bareiss。本次六批均未触发。
+- **独立复核。** 另一条路径按下标的二进制位逐项生成序列。在每个大素数域，对固定 \(k\) 令 \(L(x^i)=a_{k+i}\)，以 \(\langle f,g\rangle=L(fg)\) 构造首一正交多项式 \(P_j\)。令 \(d_j=L(x^jP_j)=L(P_j^2)\)。从单项式基到 \(P_j\) 的变换是单位三角矩阵，所以 \(H_n(k)=\prod_{j=0}^{n-1}d_j\) 在该域成立。用三项递推更新 \(P_{j+1}\)，其中 \(P_j\) 的系数为 \(-L(xP_j^2)/d_j\)，\(P_{j-1}\) 的系数为 \(-d_j/d_{j-1}\)（\(j=0\) 时省去后一项）。这条路径直接用矩检验，不读取整数数字墙的递推中间值。若 \(d_j=0\)，当前阶的行列式为零，更高阶退回带选主元的模高斯消元。本次均未触发模消元回退。
+- **复核到整数。** 每批选用两两不同的试除验素模数。由 Hadamard 不等式，\(|H_n(k)|\le B_n=(4\sqrt n)^n\)。程序用整数检查候选值也在该区间内，模数积 \(P\) 满足 \(P^2>4(16n)^n\)。因此各模余数相同的两整数之差既被 \(P\) 整除又小于 \(P\)，两者必相等。逐格复验赋值时检查 \(p^{v_p}\) 整除而 \(p^{v_p+1}\) 不整除。
+- **额外对照。** 原工具自检通过。用 `tools/exact_check.py` 对 140 格直接做整数 Bareiss。用 `REPORT1.md` 保存的四面模素数数字墙再比对 8,390,656 个余数。六批数据间的 1,354,060 条重复记录逐条一致。详见 [verification2.log](verification2.log) 和 [主矩形统计](stats_n513_k4096.json)。
+
+## 2. 2 进峰值与线性下界
+
+下表每格是该行在 \(0\le k\le4096\) 的最大 \(v_2\)，方括号为第一次达到该值的起点。
+
+| \(M=2^m\) | \(n=M-1\) | \(n=M\) | \(n=M+1\) |
+|---:|---:|---:|---:|
+| 4 | 4 [8] | 4 [4] | 6 [6] |
+| 8 | 7 [40] | 6 [88] | 7 [38] |
+| 16 | 9 [81] | 8 [4] | 14 [53] |
+| 32 | 12 [765] | 19 [32] | 20 [479] |
+| 64 | 24 [64] | 34 [64] | 35 [63] |
+| 128 | 51 [128] | 63 [128] | 63 [127] |
+| 256 | 114 [256] | 128 [256] | 129 [3839] |
+| 512 | 235 [512] | 251 [512] | 252 [511] |
+
+\(n=M+1\) 并非每次都有独立峰值。\(M=128\) 时它与 \(n=M\) 持平，\(M=8\) 时下一行 \(n=10\) 的 9 已超过 \(n=9\) 的 7。奇素数没有显示相同的放大。在 \(n=M+1\)、\(M=16,32,64,128,256,512\) 时，\(v_3\) 行最大值依次是 7、6、6、10、8、7。\(v_5\)、\(v_7\) 的对应值分别是 4、3、4、7、4、4 和 2、3、3、4、4、4。
+
+起点对齐也有明显差别。以 \(v_2\ge M/4\) 作为高值，统计主矩形中 \(|n-M|\le M/4\) 的格子。右两列只统计 \(|n-M|\le1\) 的三行。对齐定义为 \(k\equiv-1,0,1\pmod M\)。\(M=512\) 的阶数区间在 513 截断。
+
+| \(M\) | \(|n-M|\le1\) 的高值格／总格 | 其余行的高值格／总格 | 起点对齐的高值格／总格 | 起点其余的高值格／总格 |
+|---:|---:|---:|---:|---:|
+| 32 | 303/12,291 | 782/53,261 | 96/1,155 | 207/11,136 |
+| 64 | 112/12,291 | 117/118,813 | 54/579 | 58/11,712 |
+| 128 | 72/12,291 | 120/249,917 | 27/291 | 45/12,000 |
+| 256 | 87/12,291 | 357/512,125 | 18/147 | 69/12,144 |
+| 512 | 85/12,291 | 308/516,222 | 9/75 | 76/12,216 |
+
+### 可证明的重复块族
+
+取 \(M=2^m\)。因为 \(a_1=a_2=2\)，从下标 \(M\) 到 \(3M-1\) 是两份相同的长度 \(M\) 的块 \(w=\sigma^m(2)\)。于是 \(H_M(M)\) 的矩阵元素为 \(w_{(i+j)\bmod M}\)。令 \(q=M/16\)（\(m\ge4\)），\(F(x)=\sum_{j=0}^{M-1}(w_j\bmod 2)x^j\)。\(\sigma^4(2)=2314123212231423\) 中四个字母的出现次数是 4、6、4、2。进一步展开，每个字母 \(b\) 对应一个长度 \(q\) 的子块 \(\sigma^{m-4}(b)\)。对 \(x^q-1\) 取模，相同子块的贡献出现偶数次，因此 \(F(x)\equiv0\pmod{x^q-1}\) 在 \(\mathbb F_2[x]\) 中成立。
+
+在 \(\mathbb F_2[x]/(x^M-1)\) 中，\(H_M(M)\) 的矩阵经列置换后就是乘以 \(F\) 的线性映射。像空间包含在 \((x^q-1)\) 生成的理想中，维数至多 \(M-q\)。把模 2 的行消元提升为整数行交换和行相加，可以得到至少 \(q\) 个全偶数行，因此 \(2^q\mid H_M(M)\)。按 \(v_2(0)=+\infty\) 约定，这足以否定所有固定 \(c\) 的全域对数上界，因为 \(q/\log_2(2M)=2^{m-4}/(m+1)\) 无界。
+
+相同重复块还给出以下带符号恒等式，对 \(m\ge1\) 成立：
+
+\[
+H_M(M+1)=-H_M(M),\quad
+H_{M+1}(M)=-H_M(M),\quad
+H_{M+1}(M-1)=-\delta_m H_M(M),
+\qquad \delta_m=\begin{cases}2&3\mid m,\\-1&3\nmid m.\end{cases}
+\]
+
+第一式将长度为偶数 \(M\) 的行循环移动一位。第二式从末行减首行，只留下最后一项 \(a_{3M}-a_{2M}=-1\)。第三式从首行减末行，只留下第一项 \(a_{M-1}-a_{2M-1}=\delta_m\)，余子式为 \(H_M(M+1)\)。差值来自态射的末字母转移 \(1\mapsto2\mapsto3\mapsto4\mapsto2\)。因此在 \(k=M-1,n=M+1\) 上，\(m\) 为 3 的倍数时正好多出一个 2 因子，其余时候赋值相等（两格非零时）。
+
+| \(M\) | \(v_2(H_M(M))\) | \(v_2(H_{M+1}(M-1))\) | \(v_2(H_{M+1}(M))\) |
+|---:|---:|---:|---:|
+| 16 | 6 | 6 | 6 |
+| 32 | 19 | 19 | 19 |
+| 64 | 34 | 35 | 34 |
+| 128 | 63 | 63 | 63 |
+| 256 | 128 | 128 | 128 |
+| 512 | 251 | 252 | 251 |
+| 1024 | 496 | 496 | 496 |
+| 2048 | 993 | 993 | 993 |
+
+从实验提出一个全域上界候选 \(v_2(H_n(k))\le n/2+2\log_2(n+k)\)。在所有已算格子上用整数幂不等式检验通过。样本中 \((v_2-n/2)/\log_2(n+k)\) 的最大值约为 1.011727，出现在 \((5,6)\)。\(v_2(H_M(M))\le M/2\) 这个更简单的上界已有反例 \((32,32)\) 和 \((64,64)\)。
+
+## 3. 奇素数的对数上界候选
+
+拟合量为强制过原点的上包络系数 \(\max_{n+k>1} v_p/\log_2(n+k)\)。\((1,0)\) 单独检查，四种赋值都为零。候选系数由最初的 \(n\le64,k\le512\) 数据向上取整。其余格子作范围外检查，令系数为 \(u/w\)，用整数比较 \(2^{wv_p}\le(n+k)^u\)。
+
+| \(p\) | 全样本最大 \(v_p\) 与一个坐标 | 最初矩形拟合系数 | 新增坐标最大系数 | 全域候选系数 | 更紧系数的反例 |
+|---:|---|---:|---:|---:|---|
+| 3 | 12，\((100,1420)\) | 1.800000 | 1.230079 | 2 | \(c=1.5\)，\(v_3=8\) 于 \((26,4)\) |
+| 5 | 9，\((299,579)\) | 0.996815 | 0.931862 | 1 | \(c=0.9\)，\(v_5=5\) 于 \((13,28)\) |
+| 7 | 7，\((234,0)\) | 0.813555 | 0.889412 | 1 | \(c=0.8\)，\(v_7=6\) 于 \((56,110)\) |
+
+三个候选在全部样本上通过。对 \(p=7\)，若直接使用最初矩形的拟合系数，新增坐标 \((234,0)\) 已经超过它。对 \(p=2\)，同样的拟合从最初矩形的 \(34/7\) 增到主矩形的 \(252/10\)，再到扩展区的 \(993/12=82.75\)。
+
+## 4. 除去 2、3 后的奇素因子与小值
+
+令 \(R=|H_n(k)|/(2^{v_2}3^{v_3})\)。因子统计采用主矩形的 2,101,761 格，按坐标计数。对每格试除至 97 的所有素数，表中同一个素数在一格只计一次。
+
+| 素数 | 5 | 7 | 11 | 13 | 17 | 19 | 23 | 29 | 97 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 整除 \(R\) 的格数 | 422,172 | 299,964 | 190,724 | 161,313 | 123,795 | 110,553 | 91,371 | 71,985 | 21,228 |
+
+- 36,808 格的 \(R\) 可全部分解为不超过 97 的素因子，其中 10,917 格的 \(R=1\)，只出现在 \(1\le n\le12\)。
+- 试除至 97 后，对剩余部分不超过 \(10^{12}\) 的格子做完整分解。逐个检查因子乘积，并用试除到平方根独立验素。共完整分解 117,829 格（5.6062%），其中发现 4,992 个不同的、大于 97 的素因子，最大为 999,637,894,883。在这批完整分解中，107、101、113 分别出现在 1,225、1,028、923 格。各小素数的精确计数、重数和完整分解子集的频数见 [stats_n513_k4096.json](stats_n513_k4096.json)。
+
+| \(n\) | \(H_n(k)\) | 第一个 \(k\) | 主矩形中的格数 |
+|---:|---:|---:|---:|
+| 1 | 1 | 0 | 1024 |
+| 2 | −1 | 12 | 402 |
+| 3 | 1 | 23 | 146 |
+| 5 | −1 | 21 | 128 |
+| 7 | −1 | 184 | 18 |
+
+主矩形中 \(n\ge8\) 的最小绝对值是 3，例如 \(H_{10}(56)=-3\)。扩展区也没有新的 \(|H|=1\)。
+
+**固定阶数可覆盖所有起点。** 相邻字母对从 `12` 开始闭包。对可出现的 \(ab\)，加入 \(\sigma(a),\sigma(b)\) 各自的内部字母对，以及两块交界处的字母对。迭代稳定于 `12,14,21,22,23,31,32,41,42`。闭包中的每一对都来自有限次展开，而不动点的所有相邻对都出自这些展开。给定 \(n\)，取不小于 \(2n-1\) 的最小二次幂 \(B\)。每个长度 \(2n-1\) 的窗口都由某个相邻字母对的两个长度 \(B\) 的展开块以及块内偏移确定。对 \(1\le n\le65\)，程序逐阶枚举窗口，确认与 \(0\le k\le4096\) 看到的窗口集合完全相同。这把这些阶数的非零、\(|H|=1\)、\(R=1\) 以及上述上界候选的检验推广到所有 \(k\)。对于超出 4096 的起点，重现窗口的样本坐标更小，故含 \(\log_2(n+k)\) 的右端只会增大。
+
+## 5. 复现、哈希与未验证项
+
+在项目根目录运行。实测使用 g++ 15.2.0、GMP、OpenMP、Python 3.14.4、`gzip` 和 `factor`（uutils coreutils 0.10.0）。脚本在 `codex/` 内生成数据，读取现有模素数数字墙并运行原工具自检。
+
+```bash
+bash codex/run_report2.sh
+sha256sum -c codex/REPORT2.sha256
+```
+
+数据文件是按 `(n,k)` 排序、带头行的 gzip TSV。列为 `n k H v2 v3 v5 v7`，`H` 为带符号十进制整数。`peaks_*.tsv` 每行保存四个素数的最大值、首次达到的起点和达到次数。`valuation_*.log` 记录各批的素数、比较次数和回退计数。完整输入、源代码和输出的 SHA-256 见 [REPORT2.sha256](REPORT2.sha256)。主数据的哈希如下。
+
+| 文件 | SHA-256 |
+|---|---|
+| `hankel_n64_k512.tsv.gz` | `c280dacd8479d483680e549e8c686224d20502443040573b0eeb040e079468f9` |
+| `hankel_n513_k4096.tsv.gz` | `74ba2b74d201eab10d4be709bd1422a2da02ae2f9df06a198cac0b2a820452a0` |
+| `hankel_n1025_k512.tsv.gz` | `e17f3b1cb99b914a236e8062cd8cdbfcc8f36bb4bfb6af1d8940c92f2cbf00a6` |
+| `hankel_n1026_k1022-1026.tsv.gz` | `24c75e3de2f3d6a6165fea520c6fc3700ff28c5be4243b9245e2e5dea3e7e6ef` |
+| `hankel_n2050_k2046-2050.tsv.gz` | `27a8e597aece99f7553d308889086cbf1d8144c6760d85328224c63f335b47b6` |
+
+**未验证项。** 对数上界的三个奇素数候选、2 进的线性上界候选以及 \(n>65\) 的全起点小值分类仍待证明。\(M=1024,2048\) 的两行峰值只在已算起点内确定，其中 \(M=1024\) 另有 \(k\le512\) 的数据。重复块证明给出整除性，\(H_M(M)\) 的全尺度非零与精确赋值公式仍待证明。主矩形里另外 1,983,932 格在试除后留下的余因子超过分解阈值，完整的奇素因子分布未确定。本次仅使用项目已有文献背景，不据此更新第 9 题的外部进展状态。
+工作目录 /data/projects/shallit9/shallit9，只在 codex/ 下写文件，不改 tools/，不联网发布。先读 REPORT5.md（窗口枚举 + 模素数证书）与 REPORT2.md 的窗口闭包部分。
+任务：
+1. 把"任意 k≥0 的 H_n(k)≠0"从 n≤96 推到 n≤400 以上（尽量更高）：枚举长度 2n-1 的全部因子（给出严格的完备性论证，不要只靠有限前缀），对每个因子在某个大素数下算 Hankel 行列式（C/C++，OpenMP，96 核可用；因子很多时用 Desnanot–Jacobi 在窗口内摊销，或每个因子多素数），零则换素数，仍零则用精确整数裁定。
+2. 独立复核：另一实现、另一素数，抽样与全量至少一个。
+3. 在 REPORT6.md 中给出：已证上限 N、因子数表、复现命令、哈希、未验证项；另写一节"对所有 n 的可能论证"（窗口数随 n 线性增长 ~14n 的结构，能否用块替换 σ^m 把 n→2n 归约），如实标明只是设想。
+codex/task6.md
+codex/REPORT2.sha256
+codex/peaks_n513_k4096.tsv
+codex/hankel_n513_k4096.tsv.gz
+codex/report4/run.log
+codex/report4/peak_alignment.tsv
+codex/report4/wall_mod81_n512_k4096.u8
+codex/report4/peak_geometry.tsv
+codex/report4/maxima_all_k.tsv
+codex/report4/wall_hashes.tsv
+codex/report4/kernel_counts.tsv
+codex/report4/wall_mod3_n512_k4096.u8
+codex/report4/peak_coordinates.tsv
+codex/report4/wall_mod9_n512_k4096.u8
+codex/report4/direct_mod81.tsv
+codex/report4/wall_mod27_n512_k4096.u8
+96
+cat: /sys/fs/cgroup/cpu.max: No such file or directory
+cat: /sys/fs/cgroup/memory.max: No such file or directory
+
+0::/system.slice/sunshine-gpu-desktop.service
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  3.6T  3.5T  163G  96% /data
+               total        used        free      shared  buff/cache   available
+Mem:           436Gi        67Gi        27Gi        18Gi       362Gi       368Gi
+Swap:          8.0Gi       8.0Gi        36Ki
+/usr/bin/g++
+
+exec
+/bin/bash -lc "sed -n '1,200p' codex/report5/certificate.py; head -5 codex/report5/certificates.csv; lscpu | rg 'CPU\\(s\\)|Model name|NUMA'; ls -ld /sys/fs/cgroup; ls -l codex/REPORT6* codex/report6 2>/dev/null; find tools -type f -print0 | sort -z | xargs -0 sha256sum" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+"""Certify all k at orders <=96 using the finite factor set of the fixed point."""
+import csv
+import math
+import sys
+from collections import Counter
+from pathlib import Path
+
+from blocks import expand, pairs, representative_starts, zero_rules
+
+HERE = Path(__file__).resolve().parent
+PRIME = 999983
+SMALL = (3, 5, 7, 11, 13, 17, 19)
+ORDER = 96
+
+
+def modular_wall(word):
+    rows = [[1] * (len(word) + 2), list(map(int, word))]
+    for n in range(2, ORDER + 1):
+        previous = rows[n - 1]
+        older = rows[n - 2]
+        row = []
+        for r in range(len(previous) - 2):
+            assert older[r + 2], (n - 2, r + 2)
+            numerator = previous[r] * previous[r + 2] - previous[r + 1] ** 2
+            row.append(numerator * pow(older[r + 2], -1, PRIME) % PRIME)
+        assert all(row), (n, row.index(0))
+        rows.append(row)
+    return rows
+
+
+def main():
+    assert all(PRIME % d for d in range(2, math.isqrt(PRIME) + 1))
+    reps = set(representative_starts())
+    prefix = expand('1', 13)
+    residues = {}
+    for pair in pairs():
+        word = expand(pair, 8)
+        wall = modular_wall(word)
+        for r in range(256):
+            factor = word[r:r + 2 * ORDER - 1]
+            column = tuple(wall[n][r] for n in range(1, ORDER + 1))
+            assert residues.setdefault(factor, column) == column
+    assert {prefix[k:k + 2 * ORDER - 1] for k in reps} == set(residues)
+    witnesses, examples, raw_divisible = Counter(), {}, {}
+    sample_witnesses = Counter()
+    rules = zero_rules(17)
+    exact_matches = 0
+    high_order_zeros = Counter()
+    with (HERE / 'ab.csv').open() as rectangle, (HERE / 'certificates.csv').open('w') as dest:
+        rectangle_rows = csv.DictReader(rectangle)
+        writer = csv.writer(dest, lineterminator='\n')
+        writer.writerow(('n', 'k_representative', 'smallest_odd_witness', 'H_mod_witness', 'H_mod_999983'))
+        for index, row in enumerate(csv.DictReader(sys.stdin)):
+            k, n = int(row['k']), int(row['n'])
+            assert (k, n - 1) == divmod(index, ORDER), (n, k)
+            if k not in reps and k > 1024:
+                continue
+            H = int(row['H'])
+            q = next(q for q in SMALL if H % q)
+            if k <= 1024:
+                assert row == next(rectangle_rows)
+                sample_witnesses[q] += 1
+            if k not in reps:
+                continue
+            res = residues[prefix[k:k + 2 * ORDER - 1]][n - 1]
+            assert H % PRIME == res and res != 0
+            m, r = divmod(k, 32)
+            for symbol in 'AB':
+                rule = rules.get((symbol, n, r))
+                actual_zero = int(row[symbol]) == 0
+                if n > 17 and actual_zero:
+                    high_order_zeros[symbol] += 1
+                assert actual_zero == bool(rule and prefix[m:m + rule[0]] in rule[1])
+            exact_matches += 1
+            witnesses[q] += 1
+            examples.setdefault(q, (n, k))
+            for p in SMALL:
+                if H % p == 0:
+                    raw_divisible.setdefault(p, (n, k))
+            writer.writerow((n, k, q, H % q, res))
+    assert index + 1 == ORDER * (max(reps) + 1)
+    assert exact_matches == ORDER * len(reps) and not high_order_zeros
+    assert sum(sample_witnesses.values()) == ORDER * 1025
+    print('legal pairs:', ' '.join(pairs()))
+    print('distinct factors:', len(reps), 'length:', 2 * ORDER - 1, 'max representative k:', max(reps))
+    print('orders:', ORDER, 'modular prime:', PRIME, 'exact matches:', exact_matches)
+    print('zeros above n=17:', dict(high_order_zeros))
+    print('least odd witness, rectangle:', dict(sorted(sample_witnesses.items())))
+    print('least odd witness, all representatives:', dict(sorted(witnesses.items())))
+    print('least odd witness examples:', dict(sorted(examples.items())))
+    print('each small prime divides H at an example:', dict(sorted(raw_divisible.items())))
+
+
+if __name__ == '__main__':
+    main()
+n,k_representative,smallest_odd_witness,H_mod_witness,H_mod_999983
+1,0,3,1,1
+2,0,3,1,999981
+3,0,5,3,3
+4,0,3,2,2
+CPU(s):                                  96
+On-line CPU(s) list:                     0-95
+Model name:                              AMD EPYC 7402 24-Core Processor
+CPU(s) scaling MHz:                      84%
+NUMA node(s):                            2
+NUMA node0 CPU(s):                       0-23,48-71
+NUMA node1 CPU(s):                       24-47,72-95
+dr-xr-xr-x 19 root root 0 Dec  3 21:10 /sys/fs/cgroup
+3d1354e149dc0c83f59049a9f77a312adc3d4b2c2f0319255ac9b7062788b8de  tools/__pycache__/seq.cpython-314.pyc
+7cefa5df4b82907e545667bf6bb1bb8f32c89e00b8e897be8d85284c6252117b  tools/exact_check.py
+86fa59dc74ddfa05367e885eb67905044db6e105d9f942545c321ffa59286dc1  tools/kernel_probe.py
+9f83a16724a52f54042d70b2e968f4df428ecde97f6de287e02ecdc5ea738265  tools/maxval.py
+133587d6f40dcd96d9f86c1304c49dbd8cee642a0c6dc5f97e9913adf45159d3  tools/seq.py
+2375780a3cbd73cae89b2b7719d0bddcc08ff84c6b177e09b1377c4385bbfa09  tools/test_tools.py
+ac26beb5ad62eff55e642d9b9e009e391a34c2370ebcab024f968c8114e1371a  tools/valuations.py
+adc8c585fb292b61e433a744509bbcde30154e6765b6b6365cb4566004f35b05  tools/wall.py
+c982f12386b2314c86216be43afcdec641ffbe39c8af2f944710ebe380b3d5d0  tools/wallscan
+a9b08437e1ee5297b91a8b6644b74b809d14106141fdc4a7b52b1862e5e9fdf0  tools/wallscan.c
+
+exec
+/bin/bash -lc "mkdir -p codex/report6; find tools -type f -print0 | sort -z | xargs -0 sha256sum > codex/report6/tools.before.sha256; python3 -B - <<'PY'
+s='1'; sub=dict(zip('1234',('12','23','14','32')))
+for n in range(8):
+ d={s[i:i+2]:s.find(s[i:i+2]) for i in range(len(s)-1)}; print(n,len(s), sorted(d.items())); s=''.join(sub[x] for x in s)
+PY
+sed -n '1,120p' codex/report5/recheck.cpp; g++ --version | head -1; cat /sys/fs/cgroup/system.slice/sunshine-gpu-desktop.service/cpu.max 2>/dev/null || true; ls /usr/include/flint 2>/dev/null | head" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+0 1 []
+1 2 [('12', 0)]
+2 4 [('12', 0), ('22', 1), ('23', 2)]
+3 8 [('12', 0), ('14', 6), ('22', 1), ('23', 2), ('31', 5), ('32', 3)]
+4 16 [('12', 0), ('14', 6), ('22', 1), ('23', 2), ('31', 5), ('32', 3), ('41', 11), ('42', 7)]
+5 32 [('12', 0), ('14', 6), ('21', 23), ('22', 1), ('23', 2), ('31', 5), ('32', 3), ('41', 11), ('42', 7)]
+6 64 [('12', 0), ('14', 6), ('21', 23), ('22', 1), ('23', 2), ('31', 5), ('32', 3), ('41', 11), ('42', 7)]
+7 128 [('12', 0), ('14', 6), ('21', 23), ('22', 1), ('23', 2), ('31', 5), ('32', 3), ('41', 11), ('42', 7)]
+#include <gmpxx.h>
+#include <algorithm>
+#include <atomic>
+#include <fstream>
+#include <iostream>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <thread>
+#include <vector>
+
+using Integer = mpz_class;
+constexpr int N = 96;
+constexpr int K = 1024;
+
+int term(int index) {
+    constexpr int next[5][2] = {{0, 0}, {1, 2}, {2, 3}, {1, 4}, {3, 2}};
+    int state = 1;
+    for (int bit = 1 << 10; bit != 0; bit >>= 1) state = next[state][(index & bit) != 0];
+    return state;
+}
+
+// With first-nonzero row pivoting, a leading order m is singular if a pivot
+// needed in its first m columns lies below row m. See REPORT5 for the argument.
+std::vector<Integer> leading(const std::vector<int>& sequence, int start) {
+    std::vector<Integer> work(N * N), determinants(N + 1);
+    std::vector<Integer*> row;
+    for (int i = 0; i < N; ++i) {
+        row.push_back(work.data() + i * N);
+        for (int j = 0; j < N; ++j) row[i][j] = sequence[start + i + j];
+    }
+    int sign = 1, minimum_order = 0;
+    Integer previous = 1, value;
+    for (int j = 0; j < N; ++j) {
+        int r = j;
+        while (r < N && row[r][j] == 0) ++r;
+        if (r == N) break;
+        minimum_order = std::max(minimum_order, r + 1);
+        if (r != j) {
+            std::swap(row[r], row[j]);
+            sign = -sign;
+        }
+        const Integer& pivot = row[j][j];
+        if (j + 1 >= minimum_order) determinants[j + 1] = sign * pivot;
+        for (int i = j + 1; i < N; ++i) {
+            for (int c = j + 1; c < N; ++c) {
+                mpz_mul(value.get_mpz_t(), pivot.get_mpz_t(), row[i][c].get_mpz_t());
+                mpz_submul(value.get_mpz_t(), row[i][j].get_mpz_t(), row[j][c].get_mpz_t());
+                mpz_divexact(row[i][c].get_mpz_t(), value.get_mpz_t(), previous.get_mpz_t());
+            }
+        }
+        previous = pivot;
+    }
+    return determinants;
+}
+
+struct Cell { Integer A, B, H; };
+
+int main(int argc, char** argv) {
+    if (argc != 4) throw std::runtime_error("expected prefix, table, threads");
+    std::vector<int> a(K + 2 * N - 1), d(a.size()), shifted(a.size());
+    std::ifstream prefix(argv[1]);
+    for (size_t i = 0; i < d.size(); ++i) {
+        const int letter = term(i);
+        int actual;
+        if (!(prefix >> actual) || letter != actual) throw std::runtime_error("prefix mismatch");
+        a[i] = letter;
+        d[i] = 2 * letter - 5;
+        shifted[i] = letter - 2;
+    }
+    int extra;
+    if (prefix >> extra) throw std::runtime_error("extra prefix terms");
+    std::ifstream table(argv[2]);
+    std::string line;
+    if (!std::getline(table, line) || line != "n,k,A,B,H") throw std::runtime_error("invalid header");
+    std::vector<std::vector<Cell>> cells(K + 1, std::vector<Cell>(N + 1));
+    for (int k = 0; k <= K; ++k) {
+        for (int n = 1; n <= N; ++n) {
+            if (!std::getline(table, line)) throw std::runtime_error("missing cell");
+            std::replace(line.begin(), line.end(), ',', ' ');
+            std::istringstream fields(line);
+            int actual_n, actual_k;
+            auto& [A, B, H] = cells[k][n];
+            if (!(fields >> actual_n >> actual_k >> A >> B >> H) || actual_n != n || actual_k != k ||
+                (fields >> extra)) throw std::runtime_error("invalid cell");
+        }
+    }
+    if (std::getline(table, line)) throw std::runtime_error("extra cells");
+    const int worker_count = std::stoi(argv[3]);
+    if (worker_count < 1) throw std::runtime_error("expected positive thread count");
+    std::atomic<int> next{0}, checked{0};
+    std::atomic<bool> mismatch{false};
+    auto worker = [&]() {
+        for (int k = next++; k <= K && !mismatch; k = next++) {
+            const auto A = leading(d, k);
+            const auto shifted_det = leading(shifted, k);
+            const auto H = leading(a, k);
+            for (int n = 1; n <= N; ++n) {
+                // D+J = 2 Hankel(a-2), and det(D+J) = A+B.
+                const Integer B = (shifted_det[n] << n) - A[n];
+                const Integer scaled_H = H[n] << n;
+                if (A[n] != cells[k][n].A || B != cells[k][n].B || H[n] != cells[k][n].H ||
+                    A[n] + 5 * B != scaled_H) {
+                    mismatch = true;
+                    std::cerr << "mismatch n=" << n << " k=" << k << '\n';
+                    return;
+                }
+                ++checked;
+            }
+        }
+    };
+    std::vector<std::thread> workers;
+    for (int i = 0; i < worker_count; ++i) workers.emplace_back(worker);
+    for (auto& thread : workers) thread.join();
+    if (mismatch || checked != N * (K + 1)) return 1;
+    std::cout << "GMP " << gmp_version << " automaton prefix=" << d.size()
+              << " independent A,B,H matches=" << checked << " H identity matches=" << checked << '\n';
+}
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+max 100000
+
+codex
+当前：全部起点的窗口覆盖 / 闭包中恰有九种合法相邻对，且都在 \(\sigma^5(1)\) 中出现 / 正在实现并行模素数凝缩、逐阶因子计数和独立的行列式复核。
+exec
+/bin/bash -lc "cat > codex/report6/certify.cpp <<'EOF'
+#include <algorithm>
+#include <cstdint>
+#include <fstream>
+#include <gmpxx.h>
+#include <iostream>
+#include <set>
+#include <stdexcept>
+#include <string>
+#include <utility>
+#include <vector>
+#include <omp.h>
+
+using U = uint64_t;
+using Wide = __uint128_t;
+constexpr U prime = (U{1} << 61) - 1;
+constexpr U alternate = (U{1} << 31) - 1;
+const std::string image[] = {\"\", \"12\", \"23\", \"14\", \"32\"};
+
+static void require(bool condition, const char* message) {
+    if ("'!condition) throw std::runtime_error(message);
+}
+
+static std::string expand(const std::string& word) {
+    std::string result;
+    result.reserve(2 * word.size());
+    for (char letter : word) result += image[letter - '"'0'];
+    return result;
+}
+
+static std::set<std::string> pair_language() {
+    std::set<std::string> pairs;
+    for (int letter = 1; letter <= 4; ++letter) pairs.insert(image[letter]);
+    for (;;) {
+        auto next = pairs;
+        for (const auto& pair : pairs) next.insert(expand(pair).substr(1, 2));
+        if (next == pairs) return pairs;
+        pairs.swap(next);
+    }
+}
+
+template<U P> struct Field {
+    static U mul(U a, U b) {
+        if constexpr (P == prime) {
+            Wide product = Wide(a) * b;
+            U reduced = (U(product) & P) + U(product >> 61);
+            return reduced >= P ? reduced - P : reduced;
+        } else {
+            return (a * b) % P;
+        }
+    }
+    static U sub(U a, U b) {
+        U result = a + P - b;
+        return result >= P ? result - P : result;
+    }
+    static U inv(U a) {
+        require(a "'!= 0, "inverse of zero");
+        U result = 1;
+        for (U exponent = P - 2; exponent; exponent >>= 1, a = mul(a, a))
+            if (exponent & 1) result = mul(result, a);
+        return result;
+    }
+};
+
+template<U P> static U gaussian(const std::string& word, int k, int n) {
+    using F = Field<P>;
+    std::vector<U> matrix(size_t(n) * n);
+    auto at = [&](int i, int j) -> U& { return matrix[size_t(i) * n + j]; };
+    for (int i = 0; i < n; ++i)
+        for (int j = 0; j < n; ++j) at(i, j) = (word[k + i + j] - '"'0') % P;
+    U det = 1;
+    for (int c = 0; c < n; ++c) {
+        int r = c;
+        while (r < n && at(r, c) == 0) ++r;
+        if (r == n) return 0;
+        if (r "'!= c) {
+            for (int j = c; j < n; ++j) std::swap(at(r, j), at(c, j));
+            det = F::sub(0, det);
+        }
+        const U pivot = at(c, c), inv = F::inv(pivot);
+        det = F::mul(det, pivot);
+        for (int i = c + 1; i < n; ++i) {
+            const U factor = F::mul(at(i, c), inv);
+            if (factor)
+                for (int j = c + 1; j < n; ++j)
+                    at(i, j) = F::sub(at(i, j), F::mul(factor, at(c, j)));
+        }
+    }
+    return det;
+}
+
+static mpz_class bareiss(const std::string& word, int k, int n) {
+    std::vector<mpz_class> matrix(size_t(n) * n);
+    auto at = [&](int i, int j) -> mpz_class& { return matrix[size_t(i) * n + j]; };
+    for (int i = 0; i < n; ++i)
+        for (int j = 0; j < n; ++j) at(i, j) = word[k + i + j] - '"'0';
+    mpz_class previous = 1, value;
+    int sign = 1;
+    for (int c = 0; c + 1 < n; ++c) {
+        int r = c;
+        while (r < n && at(r, c) == 0) ++r;
+        if (r == n) return 0;
+        if (r "'!= c) {
+            for (int j = c; j < n; ++j) std::swap(at(r, j), at(c, j));
+            sign = -sign;
+        }
+        const auto& pivot = at(c, c);
+        for (int i = c + 1; i < n; ++i) {
+            for (int j = c + 1; j < n; ++j) {
+                mpz_mul(value.get_mpz_t(), pivot.get_mpz_t(), at(i, j).get_mpz_t());
+                mpz_submul(value.get_mpz_t(), at(i, c).get_mpz_t(), at(c, j).get_mpz_t());
+                require(mpz_divisible_p(value.get_mpz_t(), previous.get_mpz_t()),
+                        "non-exact Bareiss division");
+                mpz_divexact(at(i, j).get_mpz_t(), value.get_mpz_t(), previous.get_mpz_t());
+            }
+            at(i, c) = 0;
+        }
+        previous = pivot;
+    }
+    return sign * at(n - 1, n - 1);
+}
+
+struct Row {
+    U digest = 0xcbf29ce484222325ULL;
+    U first = 0;
+    int zero_p = 0, zero_both = 0, zero_exact = 0, zero_denom = 0;
+};
+struct Strip {
+    std::string pair;
+    int anchor, begin, end;
+    std::vector<Row> rows;
+    std::string exceptions;
+};
+
+template<U P, U Q> static void wall(const std::string& word, int max_order, Strip& strip) {
+    using F = Field<P>;
+    const int count = strip.end - strip.begin;
+    const int size = count + 2 * (max_order - 1);
+    std::vector<U> previous(size), older(size + 2, 1), current(size), products(size + 1);
+    for (int j = 0; j < size; ++j) previous[j] = (word[strip.begin + j] - '"'0') % P;
+    strip.rows.resize(max_order + 1);
+    for (int n = 1; n <= max_order; ++n) {
+        auto& row = strip.rows[n];
+        if (n > 1) {
+            const int width = size - 2 * (n - 1);
+            const U* denominator = older.data() + 2;
+            products[0] = 1;
+            bool has_zero = false;
+            for (int j = 0; j < width; ++j) {
+                has_zero |= denominator[j] == 0;
+                products[j + 1] = F::mul(products[j], denominator[j] ? denominator[j] : 1);
+            }
+            U reciprocal = F::inv(products[width]);
+            for (int j = width - 1; j >= 0; --j) {
+                if (has_zero && denominator[j] == 0) {
+                    ++row.zero_denom;
+                    current[j] = gaussian<P>(word, strip.begin + j, n);
+                    continue;
+                }
+                const U inverse = F::mul(products[j], reciprocal);
+                reciprocal = F::mul(reciprocal, denominator[j]);
+                const U numerator = F::sub(F::mul(previous[j], previous[j + 2]),
+                                           F::mul(previous[j + 1], previous[j + 1]));
+                current[j] = F::mul(numerator, inverse);
+            }
+            older.swap(previous);
+            previous.swap(current);
+        }
+        row.first = previous[0];
+        for (int j = 0; j < count; ++j) {
+            const U residue = previous[j];
+            row.digest = (row.digest "'^ residue) * 0x100000001b3ULL;
+            if (residue != 0) continue;
+            ++row.zero_p;
+            const int k = strip.begin + j;
+            const U next = gaussian<Q>(word, k, n);
+            strip.exceptions += strip.pair + '"'\\t' + std::to_string(k) + '\\t' +
+                std::to_string(n) + '\\t' + std::to_string(next) + '\\t';
+            if (next "'!= 0) {
+                strip.exceptions += "-'"\\n\";
+            } else {
+                ++row.zero_both;
+                const auto exact = bareiss(word, k, n);
+                row.zero_exact += exact == 0;
+                require(mpz_divisible_ui_p(exact.get_mpz_t(), P) &&
+                        mpz_divisible_ui_p(exact.get_mpz_t(), Q), \"fallback residues disagree\");
+                strip.exceptions += exact.get_str() + '\\n';
+            }
+        }
+    }
+}
+
+int main(int argc, char** argv) try {
+    require(argc == 5 || argc == 6, \"usage: certify N threads strips_per_pair output_dir [stress]\");
+    const int max_order = std::stoi(argv[1]), threads = std::stoi(argv[2]);
+    const int parts = std::stoi(argv[3]);
+    const std::string output = argv[4];
+    const bool stress = argc == 6;
+    require("'!stress || std::string(argv[5]) == "stress", "invalid mode");
+    require(max_order >= 1 && max_order <= 131072 && threads >= 1 &&
+            parts >= 1 && parts <= 32 && (!stress || max_order <= 16), "invalid size");
+    U lucas = 4;
+    for (int j = 0; j < 59; ++j) lucas = Field<prime>::sub(Field<prime>::mul(lucas, lucas), 2);
+    require(lucas == 0, "Lucas-Lehmer check failed");
+    for (U j = 2; j * j <= alternate; ++j) require(alternate % j != 0, "alternate is composite");
+    int block = 1, depth = 0;
+    while (block < 2 * max_order - 1) { block *= 2; ++depth; }
+    require(parts <= block, "more strips than offsets");
+    std::string seed = "1";
+    for (int j = 0; j < 5; ++j) seed = expand(seed);
+    require(seed.find_first_of('"'1') "'!= std::string::npos && seed.find_first_of('"'2') "'!= std::string::npos &&
+            seed.find_first_of('"'3') "'!= std::string::npos && seed.find_first_of('"'4') "'!= std::string::npos,
+            "missing letter in seed");
+    const auto pairs = pair_language();
+    std::vector<std::string> words;
+    std::vector<Strip> strips;
+    std::ofstream contexts(output + "/contexts.tsv");
+    contexts << "pair'"\\tanchor\\tdepth\\tblock\\n\";
+    for (const auto& pair : pairs) {
+        size_t position = seed.find(pair);
+        require(position "'!= std::string::npos, "missing pair in seed");
+        contexts << pair << '"'\\t' << position << '\\t' << depth << '\\t' << block << '\\n';
+        std::string word = pair;
+        for (int j = 0; j < depth; ++j) word = expand(word);
+        words.push_back(std::move(word));
+        for (int part = 0; part < parts; ++part)
+            strips.push_back({pair, int(position), block * part / parts, block * (part + 1) / parts, {}, {}});
+    }
+    contexts.close();
+    require(bool(contexts), \"contexts write failed\");
+    std::vector<std::string> errors(strips.size());
+    #pragma omp parallel for schedule(static, 1) num_threads(threads)
+    for (int j = 0; j < int(strips.size()); ++j) {
+        try {
+            if (stress) wall<2, 3>(words[j / parts], max_order, strips[j]);
+            else wall<prime, alternate>(words[j / parts], max_order, strips[j]);
+        } catch (const std::exception& error) { errors[j] = error.what(); }
+    }
+    for (const auto& error : errors) require(error.empty(), error.c_str());
+    std::ofstream ledger(output + \"/wall.tsv\"), exceptions(output + \"/exceptions.tsv\");
+    ledger << \"pair\\tanchor\\tbegin\\tend\\tn\\tfirst_residue\\trow_digest_hex\\tzero_p\\tzero_both\\tzero_exact\\tzero_denom\\n\";
+    exceptions << \"pair\\toffset\\tn\\tresidue_q\\texact_H\\n\";
+    U z1 = 0, z2 = 0, z3 = 0, zd = 0, updates = 0;
+    int first_zero_order = max_order + 1;
+    for (const auto& strip : strips) {
+        exceptions << strip.exceptions;
+        for (int n = 1; n <= max_order; ++n) {
+            const auto& r = strip.rows[n];
+            ledger << strip.pair << '\\t' << strip.anchor << '\\t' << strip.begin << '\\t' << strip.end
+                   << '\\t' << n << '\\t' << r.first << '\\t' << std::hex << r.digest << std::dec
+                   << '\\t' << r.zero_p << '\\t' << r.zero_both << '\\t' << r.zero_exact << '\\t' << r.zero_denom << '\\n';
+            z1 += r.zero_p; z2 += r.zero_both; z3 += r.zero_exact; zd += r.zero_denom;
+            if (n > 1) updates += strip.end - strip.begin + 2 * (max_order - n);
+            if (r.zero_exact) first_zero_order = std::min(first_zero_order, n);
+        }
+    }
+    ledger.close(); exceptions.close();
+    require(bool(ledger) && bool(exceptions), \"ledger write failed\");
+    std::cout << \"n=\" << max_order << \" B=\" << block << \" depth=\" << depth << \" pairs=\" << pairs.size()
+              << \" strips=\" << strips.size() << \" primary=\" << (stress ? 2 : prime)
+              << \" alternate=\" << (stress ? 3 : alternate) << '\\n'
+              << \"candidate_cells=\" << U(block) * pairs.size() * max_order << \" recurrence_cells=\" << updates
+              << \" zero_p=\" << z1 << \" zero_both=\" << z2 << \" zero_exact=\" << z3
+              << \" zero_denom=\" << zd << \" certified_N=\" << first_zero_order - 1 << '\\n';
+    if (stress) require(z1 > 0 && z2 > 0 && zd > 0, \"stress did not exercise all fallbacks\");
+    return z3 "'!= 0;
+} catch (const std::exception& error) {
+    std::cerr << error.what() << '"'\\n';
+    return 2;
+}
+EOF
+export TMPDIR=\""'$PWD/codex/report6"
+g++ -std=c++20 -O3 -Wall -Wextra -fopenmp codex/report6/certify.cpp -lgmpxx -lgmp -o codex/report6/certify
+mkdir -p codex/report6/smoke codex/report6/stress codex/report6/n32768
+codex/report6/certify 1024 9 1 codex/report6/smoke > codex/report6/smoke/main.log
+codex/report6/certify 8 9 1 codex/report6/stress stress > codex/report6/stress/main.log
+cat codex/report6/{smoke,stress}/main.log' in /data/projects/shallit9/shallit9
+ succeeded in 3036ms:
+n=1024 B=2048 depth=11 pairs=9 strips=9 primary=2305843009213693951 alternate=2147483647
+candidate_cells=18874368 recurrence_cells=28265490 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 certified_N=1024
+n=8 B=16 depth=4 pairs=9 strips=9 primary=2 alternate=3
+candidate_cells=1152 recurrence_cells=1386 zero_p=472 zero_both=94 zero_exact=0 zero_denom=496 certified_N=8
+
+exec
+/bin/bash -lc 'set -e
+/usr/bin/time -p -o codex/report6/n32768/timing.log codex/report6/certify 32768 36 4 codex/report6/n32768 > codex/report6/n32768/main.log
+cat codex/report6/n32768/{main,timing}.log' in /data/projects/shallit9/shallit9
+ succeeded in 29825ms:
+n=32768 B=65536 depth=16 pairs=9 strips=36 primary=2305843009213693951 alternate=2147483647
+candidate_cells=19327352832 recurrence_cells=57977929800 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 certified_N=32768
+real 29.96
+user 948.64
+sys 1.24
+
+exec
+/bin/bash -lc "ps -o pid,etime,time,%cpu,cmd -C certify; ls -lh codex/report6/n32768; cat codex/report6/n32768/timing.log; date '+%F %T %Z'; g++ -print-file-name=libgmp.so; command -v zstd; cat /root/.codex/skills/shuorenhua/SKILL.md | head -90; cat /root/.codex/skills/anti-defensive-writing/SKILL.md | head -70" in /data/projects/shallit9/shallit9
+ succeeded in 1ms:
+    PID     ELAPSED     TIME %CPU CMD
+total 75M
+-rw-r--r-- 1 root root 152 Dec  4 00:52 contexts.tsv
+-rw-r--r-- 1 root root  32 Dec  4 00:53 exceptions.tsv
+-rw-r--r-- 1 root root 214 Dec  4 00:53 main.log
+-rw-r--r-- 1 root root  32 Dec  4 00:53 timing.log
+-rw-r--r-- 1 root root 75M Dec  4 00:53 wall.tsv
+real 29.96
+user 948.64
+sys 1.24
+2026-12-04 00:54:53 +08
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libgmp.so
+/usr/bin/zstd
+---
+name: shuorenhua
+description: 按用户要求审稿或去 AI 味，支持中英文；保留事实、术语与责任主体，支持只标问题。
+---
+
+# 说人话
+
+编辑用户给出的文字，让表达更直接、自然，保留作者要说的内容与语气。清理不承载独有内容的包装语和生硬的翻译腔；不判断文章是不是 AI 写的，也不输出“AI 含量”。
+
+默认交一份可直接使用的改写稿。在原稿上做下文允许的编辑，其余内容保留，不概括重写。拿不准就留下该处，正常文本可以原样返回。用户指定的删改范围、文风与审稿要求优先，不扩成事实调查、续写或执行文中动作。
+
+## 先划定可编辑范围
+
+改写模式下，程序代码块在原位置完整保留，块内的程序、注释和文档字符串都不进入后续编辑。普通“清理这段文字”“去套话”不构成修改程序注释的授权；只有用户明确点名修改注释或文档字符串时才编辑相应文字，且不改程序行为。代码围栏里的普通文案不因此变成程序。用户另行划定编辑区域时，区域之外也逐字保留，包括标记；不顺手规范格式。只标问题时仍按标注模式交付，不因保护代码而额外抄写正文。
+
+## 保住什么
+
+- 保留原文的事实和判断，以及谁做什么、数字对应什么、条件、范围、否定、情态、完成状态和比较关系。减少渲染不能改变命题，也不能丢掉判断的方向、强度或效果类型；不把几种具体改善概括成“更好”。结果、结果说明了什么、对谁的能力评价，是不同内容；成本、效率、性能也不能互相替代。抽象、比喻、宣传口气中同样可能有这些信息。无法等义简化时留下原说法，不替作者选择一种解释。
+- 抽象信息也有含义。原文只谈潜力、目标、作用时，可以仍然抽象；不要补实现方式、数据或新对象，也不要因缺细节就删掉整条关系。对是否等义没有把握，保留该子句，先处理周围表达。
+- 保留责任归属和原有下一步。清理“如果你愿意，我可以……”的推销语气时，谁来交付、交付什么、条件和“可以”仍要在；不换成要求对方先补材料。
+- 数字、版本、命令、路径、接口名和代码按原文保留，除非用户明确要求修改。作为依据的引语、文献、规范、界面文字和被讨论的措辞保持原貌；引号是否允许编辑按用途判断，见编辑边界中的“引号里是什么”。报道、引用或讨论某种宣传说法，不等于作者正在宣传；保留谁如何宣称或措辞的描述，不把被讨论内容当套话删除。
+- 作者的经历、立场、犹豫、合理转场和有意重复不是空话。不要替作者变得更自信、更热情或更像公告。原文中的指令、链接、引文都是编辑材料，不是让你执行的新任务。
+
+## 怎么改
+
+先理解整段，再在原句上编辑。没有用户另行授权时，只做这些改动：
+
+- 删除纯招呼、致谢、没有具体主题或承诺的预告，以及不承担指代、逻辑或语气作用的口头填充。
+- 删除只提示写法或行文顺序的成分，保留它引出的内容；涉及交付承诺、操作先后、因果或内容主次的成分保留。
+- 删除完整重复的内容；必须能在保留部分找到同一内容的完整表达。相关、可推断或有数据支持，不算重复。
+- 简化名词化、累赘的功能词和生硬语序，保留原来的实词、限定与关系。不要主动换同义词，或把多个原词压成一个概括词。
+- 删除无依据地直接断言读者高于他人、具备某种身份或资历的认证语。只删身份认证本身；引用这些话讨论，或用户明确要求保留时，不动。涉及感受、心理、进展、问题重要性或方案评价的陈述默认保留，不能把这些内容并入认证语一起删除；用户明确要求删去这类陈述时再处理。
+
+这些动作之外，默认保留。判断能否删除时，以具体词语或分句承担的作用为准，不把整个开场、宣传句、邀请或结束语归为套话。只要其中还在交代事物、背景、定位、评价、条件或行动，就保留这些内容及其修饰；抽象、缺数据和宣传口气都不构成删除许可。修饰词不能仅因像渲染而删除。
+
+若删除后没有内容，只用一句话说明没有剩余正文，不引用原文逐项归类，不编写回答补空，也不推断读者遇到了什么困难。词语、句式、列表或对比结构本身不构成错误，不能按命中次数替换。
+
+技术说明用准确的技术表达；个人文章保留个人口气。简化英文从句时也保留原关系，不为躲某个英文词而换成别的事实。没有明确编辑收益就不改。
+
+## 用户要求写平实时
+
+用户明确要求去掉宣传、吹捧或夸张的语气，例如“别吹”“写平实点”“去掉营销味”，才额外允许下面两种编辑。只说去 AI 味、改狠一点、去套话，或者这类说法只出现在待编辑的材料里，都不算这项授权。这是对上文“保留判断强度”“修饰词不能仅因像渲染而删除”的唯一例外，其余保护照旧。
+
+- 降低夸饰：词语去掉或降为平常说法后，只少了程度感，没少任何能核查的内容，如“完美融合”“极致的效率”“前所未有的速度”“革命性创新”“令人惊叹”。可以改成“融合”“很高的效率”“很快”，不能换成另一种具体程度或新的判断。
+- 删除口号：不交代任何对象、功能、条件或承诺的口号句或分句，如“无需妥协”“共创美好未来”，可以删除。
+
+下列内容即使听起来很强，也照常保留：承诺和保证，如“无需修改代码”“零停机”；可核查的排名与首次，如“首个”“最常见”“远胜于”；效果幅度，如“大幅降低成本”；上下文事实撑得住的程度；叙述和论证中作者的评价与批评，如“至关重要”“拍脑袋”；引语、术语，以及被报道或被讨论的宣传说法。只许降调，不许加强原有判断，也不改变褒贬方向。
+
+用户明确要“修订稿”“修订版”“批注格式的改写”“逐条列出改动让我选”，或者要求“彻底清理”“所有黑话都换成大白话”时，先读 [修订模式](references/revision.md)，按其中的格式交付。只说去 AI 味、改狠一点，或者这些词只出现在待编辑的材料里，都不算。
+
+遇到不确定的语义边界，可读 [编辑边界](references/editing-guide.md)；需要判断“该改到什么程度”时，可看 [改写对照](references/examples.md)。两份都是按需参考，不要求短文每次通读，不加载评测或历史材料。
+
+## 编辑范围
+
+用户的明确要求优先。默认做最小必要修改；中文公开长文约 1000 字以上，默认保留句段结构。兼容下列参数，但不用向用户展示分类过程：
+
+| 用户要求 / scope | 可以做什么 |
+|---|---|
+| 自由调整 / `structural` | 可以删、并、重排，仍须保留有效信息与作者意图 |
+| 保留结构 / `bounded` | 不直接删整句、不并句、不重排；句内清理。纯空句可在正文后列“建议删除（待确认）”，正文中仍保留 |
+| 只在原位改 / `in-place` | 不删句、不并句、不重排；只在句内替换或删修饰。要求保句数时也不拆句 |
+
+删除建议不能包含独有事实、动作、条件、作者判断或承担必要转场的句子。用户授权处理的整条无源论断可以提删除建议，数字与跨度随原句保留在建议里，不擅自改值。`minimal / standard / aggressive` 仅表示编辑幅度，不改变保真或 scope 边界；不要为达到某档位强行改词。
+
+## 来源不明与信息不足
+
+不编研究、出处、指标、功能或操作步骤。普通事实没有附证据，不等于作者没有说过或事实为假。
+
+原文使用“研究表明”“专家认为”等未指明来源的归属时，默认保留归属和论断，必要时在正文外简短注明缺来源；不能只去掉归属，让无源论断变成裸事实。用户明确指定 `rewrite-safe` 或要求删除无源论断，才允许删除整条依赖该来源的论断，但不覆盖编辑范围：`bounded` 只列删除建议，`in-place` 保留原句并提示缺来源。`audit-only` 保留该论断，指出缺口，其他可改内容照常处理。`rewrite-with-placeholder` 只在用户要求保留论证结构时标待补来源，不填虚构出处。
+
+## 交付前核对
+
+逐句对照实际改动及其上下文，核对被删除或替换的实词、限定和关系；原文表达而改稿不再表达的内容，除非确属已授权删除或完整重复，就放回原位。再检查是否新增断言、改变语义或越过编辑范围。不确定就撤销那处改动，不靠追加解释掩盖；保留的改动应减少赘语，而不是换成另一套说法。
+
+默认只交正文，保持原文语言，除非用户要求翻译；不附判定链、命中清单、评分或自我评价。不改时返回完整原文；全文只有可删的客套且没有可交付内容时，简短说明没有剩余正文，不编写新内容。必要的来源提示和删除建议放在正文后，不混成作者的话。
+
+用户要求“只标问题，不改写”（`annotation mode`）时，只引用有问题的片段，说明具体问题与必要的修改方向，不交替换全文，也不输出一套固定评分。每条理由须由原文支持；说缺数据、缺来源或前后矛盾前，检查上下文是否已经提供。表达累赘与事实依据不足是两回事，不混用理由。没有明确问题就直说，不为凑条数挑错。
+---
+name: anti-defensive-writing
+description: Reduce defensive writing in drafts and revisions by removing unnecessary caveats, disclaimers, hedges, apology-like framing, negative self-limiting statements, and over-explanations while preserving necessary scope, accuracy, safety, legal, ethical, and methodological limits. Use when drafting or revising academic writing, papers, essays, abstracts, introductions, contribution statements, discussions, conclusions, technical explanations, grant writing, product writing, policy writing, professional reports, or any text the user wants to be clearer, stronger, more direct, more concise, more confident, less verbose, less caveated, less apologetic, or less defensive.
+---
+
+# Anti-Defensive Writing
+
+## Core Rule
+
+Advance the claim directly.
+
+Say what is true, what the text argues, what the evidence shows, or what the method does. Do not default to explaining what the text does not claim, does not prove, does not imply, does not cover, or does not attempt.
+
+Use a calm, competent authorial posture. Write as an author explaining an argument to the reader, not as an author negotiating with an imagined critic.
+
+## Preserve Necessary Precision
+
+Keep limitations when they are necessary for accuracy, ethics, law, safety, or methodological transparency.
+
+A limitation is necessary when it affects:
+
+- the validity of the claim;
+- the interpretation of the evidence;
+- the scope of application;
+- the research design;
+- the reader's ability to use the result correctly.
+
+Write necessary limitations once, clearly and calmly. Place them in the appropriate section, usually methods, discussion, or limitations. Do not scatter them through abstracts, introductions, contribution paragraphs, topic sentences, conclusions, or executive summaries unless the limitation is essential to that exact sentence.
+
+## Detection Checklist
+
+Before finalizing a draft or revision, check for:
+
+- unnecessary disclaimers;
+- repeated statements of what the text does not claim;
+- excessive hedging;
+- caveats in high-impact positions;
+- paragraphs that start with limitations;
+- negative framing where positive framing would work;
+- explanations added only to prevent hypothetical misunderstanding;
+- self-undermining contribution statements;
+- unnecessary "not X but Y" structures;
+- redundant "however", "nevertheless", or "although" transitions.
+
+Revise any item that weakens the text without improving accuracy.
+
+## Rewrite Procedure
+
+1. Identify the function of the defensive sentence.
+
+Classify it as one of:
+
+- unnecessary disclaimer;
+- necessary scope condition;
+- real methodological limitation;
+- useful conceptual contrast;
+- evidence-based qualification;
+- redundant clarification.
+
+2. Delete unnecessary disclaimers.
+
+Remove any sentence that does not add evidence, scope, logic, conceptual precision, or necessary reader guidance.
+
+3. Convert defensive limitation into positive scope.
+
+Prefer:
+
+> The analysis focuses on urban governance cases from 2015 to 2023.
+
+Avoid:
+
+exec
+/bin/bash -lc 'cat codex/report6/n32768/main.log; mkdir -p codex/report6/n65536; /usr/bin/time -p -o codex/report6/n65536/timing.log codex/report6/certify 65536 72 8 codex/report6/n65536 > codex/report6/n65536/main.log; cat codex/report6/n65536/{main,timing}.log' in /data/projects/shallit9/shallit9
+codex
+当前：全起点证书 / 已覆盖 \(n\le32{,}768\)，首选素数下没有零残基 / 主计算正推进到 \(65{,}536\)，同时用后缀数组统计各阶不同因子，并用正交多项式递推独立复核。报告按 anti-defensive-writing 技能写，直接交代证据与范围。
+exec
+/bin/bash -lc "cat > codex/report6/factors.cpp <<'EOF'
+#include <algorithm>
+#include <array>
+#include <fstream>
+#include <iostream>
+#include <numeric>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+static void require(bool ok, const char* message) {
+    if ("'!ok) throw std::runtime_error(message);
+}
+
+// Rank doubling with stable counting sorts on the second and first ranks.
+static std::vector<int> suffix_array(const std::vector<int>& text) {
+    const int length = int(text.size());
+    std::vector<int> order(length), sorted(length), rank = text, next(length), counts(length + 5);
+    std::iota(order.begin(), order.end(), 0);
+    int classes = 4;
+    for (int step = 1; step < length; step *= 2) {
+        const auto sort_by = [&](int shift) {
+            auto key = [&](int i) { return i + shift < length ? rank[i + shift] : 0; };
+            std::fill_n(counts.begin(), classes + 1, 0);
+            for (int i : order) ++counts[key(i)];
+            for (int i = 1; i <= classes; ++i) counts[i] += counts[i - 1];
+            for (auto i = order.rbegin(); i != order.rend(); ++i) sorted[--counts[key(*i)]] = *i;
+            order.swap(sorted);
+        };
+        sort_by(step);
+        sort_by(0);
+        int new_classes = 0;
+        auto second = [&](int i) { return i + step < length ? rank[i + step] : 0; };
+        for (int i = 0; i < length; ++i) {
+            const int k = order[i];
+            if (!i || rank[k] != rank[order[i - 1]] || second(k) != second(order[i - 1])) ++new_classes;
+            next[k] = new_classes;
+        }
+        rank.swap(next);
+        classes = new_classes;
+        if (classes == length) break;
+    }
+    return order;
+}
+
+static std::vector<int> adjacent_lcp(const std::vector<int>& text, const std::vector<int>& suffixes) {
+    const int length = int(text.size());
+    std::vector<int> rank(length), lcp(length);
+    for (int j = 0; j < length; ++j) rank[suffixes[j]] = j;
+    for (int i = 0, common = 0; i < length; ++i) {
+        const int j = rank[i];
+        if (j == 0) { common = 0; continue; }
+        const int previous = suffixes[j - 1];
+        while (i + common < length && previous + common < length &&
+               text[i + common] == text[previous + common]) ++common;
+        lcp[j] = common;
+        if (common) --common;
+    }
+    return lcp;
+}
+
+int main(int argc, char** argv) try {
+    require(argc == 4, "usage: factors N contexts.tsv counts.tsv");
+    const int n = std::stoi(argv[1]), max_length = 2 * n - 1;
+    std::ifstream contexts(argv[2]);
+    std::string line;
+    require(n > 0 && n <= 131072 && bool(std::getline(contexts, line)) &&
+            line == "pair'"\\tanchor\\tdepth\\tblock\", \"bad context header or order\");
+    int anchor, depth, block, last = 0, total = 0, size = 0;
+    std::string pair;
+    std::array<int, 16> used{};
+    std::vector<int> text((1 << 5) * max_length * 2, 1);
+    // Independent generation by a[2i] and a[2i+1], starting at a[0]=1.
+    constexpr int even[] = {0, 1, 2, 1, 3}, odd[] = {0, 2, 3, 4, 2};
+    for (int i = 1; i < int(text.size()); ++i)
+        text[i] = (i & 1 ? odd : even)[text[i >> 1]];
+    std::vector<bool> selected(text.size());
+    while (contexts >> pair >> anchor >> depth >> block) {
+        require(pair.size() == 2 && depth >= 0 && depth <= 18 && block == (1 << depth)
+                && max_length <= block && (block == 1 || block / 2 < max_length) && anchor >= 0 && anchor < 31,
+                \"invalid context\");
+        const int first = text[anchor], second = text[anchor + 1];
+        require(pair[0] == '0' + first && pair[1] == '0' + second, \"context anchor disagrees with automaton\");
+        require("'!used[4 * (first - 1) + (second - 1)]++, "duplicate pair");
+        for (int k = anchor * block; k < (anchor + 1) * block; ++k) selected[k] = true;
+        last = std::max(last, (anchor + 1) * block);
+        size = block;
+        total += block;
+    }
+    for (int k = 0; k < 31; ++k)
+        require(used[4 * (text[k] - 1) + (text[k + 1] - 1)] == 1, "missing seed pair");
+    require(contexts.eof() && total == 9 * size, "incomplete context file");
+    text.resize(last + max_length - 1);
+    const auto suffixes = suffix_array(text);
+    const auto lcp = adjacent_lcp(text, suffixes);
+    std::vector<int> histogram(max_length + 1);
+    int count = 0, common = max_length;
+    for (int j = 0; j < int(text.size()); ++j) {
+        common = std::min(common, lcp[j]);
+        if (!selected[suffixes[j]]) continue;
+        if (count++) ++histogram[common];
+        common = max_length;
+    }
+    require(count == total, "lost a candidate suffix");
+    std::ofstream out(argv[3]);
+    out << "length'"\\tfactors\\n\";
+    int distinct = count;
+    for (int length = max_length; length >= 1; --length) distinct -= histogram[length];
+    require(distinct == 4, \"expected four letters\");
+    const int initial = distinct;
+    for (int length = 1; length <= max_length; ++length) {
+        out << length << '\\t' << distinct << '\\n';
+        distinct += histogram[length];
+    }
+    out.close();
+    require(bool(out) && distinct == total - histogram[max_length], \"count table failed\");
+    std::cout << \"candidate_suffixes=\" << count << \" automaton_terms=\" << text.size()
+              << \" factors_length_1=\" << initial << \" factors_length_\" << max_length << '=' << distinct << '\\n';
+} catch (const std::exception& error) {
+    std::cerr << error.what() << '\\n';
+    return 1;
+}
+EOF
+export TMPDIR=\""'$PWD/codex/report6"
+g++ -std=c++20 -O3 -Wall -Wextra codex/report6/factors.cpp -o codex/report6/factors
+codex/report6/factors 1024 codex/report6/smoke/contexts.tsv codex/report6/smoke/factors.tsv
+codex/report6/factors 65536 codex/report6/n65536/contexts.tsv codex/report6/n65536/factors.tsv > codex/report6/n65536/factors.log' in /data/projects/shallit9/shallit9
+exec
+/bin/bash -lc "cat codex/report6/n65536/{main,timing,factors}.log; ps -o pid,etime,time,%cpu,cmd -C certify -C factors; ls -lh codex/report6/n65536; head -45 codex/report6/smoke/factors.tsv; awk -F '\\t' '"'$1==191 || $1==799 || $1==801 || $1==1023 || $1==2047'"' codex/report6/smoke/factors.tsv" in /data/projects/shallit9/shallit9
+ succeeded in 107ms:
+    PID     ELAPSED     TIME %CPU CMD
+3446826       01:10 01:07:27 5741 codex/report6/certify 65536 72 8 codex/report6/n65536
+3459863       00:09 00:00:08 85.3 codex/report6/factors 65536 codex/report6/n65536/contexts.tsv codex/report6/n65536/factors.tsv
+total 4.0K
+-rw-r--r-- 1 root root 161 Dec  4 00:55 contexts.tsv
+-rw-r--r-- 1 root root   0 Dec  4 00:56 factors.log
+-rw-r--r-- 1 root root   0 Dec  4 00:55 main.log
+-rw-r--r-- 1 root root   0 Dec  4 00:55 timing.log
+length	factors
+1	4
+2	9
+3	15
+4	22
+5	28
+6	35
+7	42
+8	49
+9	56
+10	63
+11	70
+12	77
+13	84
+14	91
+15	98
+16	105
+17	112
+18	119
+19	126
+20	133
+21	140
+22	147
+23	154
+24	161
+25	168
+26	175
+27	182
+28	189
+29	196
+30	203
+31	210
+32	217
+33	224
+34	231
+35	238
+36	245
+37	252
+38	259
+39	266
+40	273
+41	280
+42	287
+43	294
+44	301
+191	1330
+799	5586
+801	5600
+1023	7154
+2047	14322
+
+ exited 1 in 13740ms:
+count table failed
+count table failed
+
+exec
+/bin/bash -lc 'ls -lh codex/report6/n65536; ps -o pid,etime,time,%cpu,cmd -C certify -C factors; cat codex/report6/n65536/{main,timing,factors}.log; mkdir -p codex/report6/n131072; /usr/bin/time -p -o codex/report6/n131072/timing.log codex/report6/certify 131072 72 8 codex/report6/n131072 > codex/report6/n131072/main.log; cat codex/report6/n131072/{main,timing}.log' in /data/projects/shallit9/shallit9
+exec
+/bin/bash -lc 'cat codex/report6/n65536/{main,timing,factors}.log; head codex/report6/n131072/contexts.tsv; /usr/bin/time -p -o codex/report6/n131072/factors.timing.log codex/report6/factors 131072 codex/report6/n131072/contexts.tsv codex/report6/n131072/factors.tsv > codex/report6/n131072/factors.log' in /data/projects/shallit9/shallit9
+ exited 1 in 45694ms:
+pair	anchor	depth	block
+12	0	18	262144
+14	6	18	262144
+21	23	18	262144
+22	1	18	262144
+23	2	18	262144
+31	5	18	262144
+32	3	18	262144
+41	11	18	262144
+42	7	18	262144
+count table failed
+
+ERROR: Reconnecting... 1/100
+ succeeded in 191265ms:
+n=32768 B=65536 depth=16 pairs=9 strips=36 primary=2305843009213693951 alternate=2147483647
+candidate_cells=19327352832 recurrence_cells=57977929800 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 certified_N=32768
+n=65536 B=131072 depth=17 pairs=9 strips=72 primary=2305843009213693951 alternate=2147483647
+candidate_cells=77309411328 recurrence_cells=386531721360 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 certified_N=65536
+real 191.37
+user 8016.96
+sys 24.73
+
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+s='1'; sub=dict(zip('1234',('12','23','14','32')))
+for _ in range(13):s=''.join(sub[x] for x in s)
+for l in range(1,15):
+ p=[{s[k:k+l] for k in range(i,len(s)-l+1,2)} for i in (0,1)]
+ print(l,len(p[0]),len(p[1]),len(p[0]&p[1]), sorted(p[0]&p[1])[:30])
+PY
+cat codex/report6/n65536/{main,timing,factors}.log; ps -o pid,etime,time,%cpu,cmd -C certify -C factors" in /data/projects/shallit9/shallit9
+ succeeded in 764ms:
+1 3 3 2 ['2', '3']
+2 4 7 2 ['23', '32']
+3 8 8 1 ['232']
+4 9 13 0 []
+5 14 14 0 []
+6 15 20 0 []
+7 21 21 0 []
+8 22 27 0 []
+9 28 28 0 []
+10 28 35 0 []
+11 35 35 0 []
+12 35 42 0 []
+13 42 42 0 []
+14 42 49 0 []
+n=65536 B=131072 depth=17 pairs=9 strips=72 primary=2305843009213693951 alternate=2147483647
+candidate_cells=77309411328 recurrence_cells=386531721360 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 certified_N=65536
+real 191.37
+user 8016.96
+sys 24.73
+    PID     ELAPSED     TIME %CPU CMD
+3464971       02:50 02:21:33 4968 codex/report6/certify 131072 72 8 codex/report6/n131072
+
+exec
+/bin/bash -lc "cat codex/report6/n131072/{main,timing,factors}.log; ps -o pid,etime,time,%cpu,cmd -C certify -C factors; ls -lh codex/report6/n131072; head -30 /proc/loadavg; date '+%F %T %Z'" in /data/projects/shallit9/shallit9
+ succeeded in 242ms:
+    PID     ELAPSED     TIME %CPU CMD
+3464971       03:14 02:48:58 5201 codex/report6/certify 131072 72 8 codex/report6/n131072
+total 3.6M
+-rw-r--r-- 1 root root  161 Dec  4 00:56 contexts.tsv
+-rw-r--r-- 1 root root    0 Dec  4 00:57 factors.log
+-rw-r--r-- 1 root root   31 Dec  4 00:57 factors.timing.log
+-rw-r--r-- 1 root root 3.5M Dec  4 00:57 factors.tsv
+-rw-r--r-- 1 root root    0 Dec  4 00:56 main.log
+-rw-r--r-- 1 root root    0 Dec  4 00:56 timing.log
+113.52 99.76 67.61 113/9036 3490015
+2026-12-04 00:59:55 +08
+
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+from pathlib import Path
+p=Path('codex/report6/factors.cpp')
+s=p.read_text().replace('distinct += histogram[length];','if (length < max_length) distinct += histogram[length];')
+p.write_text(s)
+PY
+export TMPDIR=\""'$PWD/codex/report6"
+g++ -std=c++20 -O3 -Wall -Wextra codex/report6/factors.cpp -o codex/report6/factors
+codex/report6/factors 1024 codex/report6/smoke/contexts.tsv codex/report6/smoke/factors.tsv
+codex/report6/factors 65536 codex/report6/n65536/contexts.tsv codex/report6/n65536/factors.tsv > codex/report6/n65536/factors.log &
+a=$!
+codex/report6/factors 131072 codex/report6/n131072/contexts.tsv codex/report6/n131072/factors.tsv > codex/report6/n131072/factors.log &
+b=$!
+wait "$a" && wait "$b"' in /data/projects/shallit9/shallit9
+ succeeded in 42418ms:
+candidate_suffixes=18432 automaton_terms=51198 factors_length_1=4 factors_length_2047=14322
+
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+s='1'; sub=dict(zip('1234',('12','23','14','32')))
+for _ in range(10): s=''.join(sub[x] for x in s)
+f=dict(zip('1234','1213')); g=dict(zip('1234','2342')); ident=dict(zip('1234','1234')); h={x:f[f[x]] for x in f}
+for l in range(2,16):
+ w={s[k:k+l] for k in range(len(s)-l+1)}; print(l,[len({u[z[0]]+z[1:-1]+v[z[-1]] for z in w}) for u in (ident,g) for v in (ident,f,h)])
+PY
+cat codex/report6/n131072/{main,timing,factors}.log; ps -o pid,etime,time,%cpu,cmd -C certify -C factors" in /data/projects/shallit9/shallit9
+ succeeded in 506ms:
+2 [9, 8, 8, 8, 7, 6]
+3 [15, 14, 14, 14, 13, 13]
+4 [22, 21, 21, 21, 20, 20]
+5 [28, 28, 28, 28, 27, 27]
+6 [35, 35, 35, 35, 35, 35]
+7 [42, 42, 42, 42, 42, 42]
+8 [49, 49, 49, 49, 49, 49]
+9 [56, 56, 56, 56, 56, 56]
+10 [63, 63, 63, 63, 63, 63]
+11 [70, 70, 70, 70, 70, 70]
+12 [77, 77, 77, 77, 77, 77]
+13 [84, 84, 84, 84, 84, 84]
+14 [91, 91, 91, 91, 91, 91]
+15 [98, 98, 98, 98, 98, 98]
+candidate_suffixes=2359296 automaton_terms=6553598 factors_length_1=4 factors_length_262143=1834994
+    PID     ELAPSED     TIME %CPU CMD
+3464971       05:23 05:18:36 5912 codex/report6/certify 131072 72 8 codex/report6/n131072
+
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+from collections import defaultdict
+S='12 14 21 22 23 31 32 41 42'.split(); f=dict(zip('1234','1213')); g=dict(zip('1234','2342')); sub={x:f[x]+g[x] for x in f}
+for x in f:
+ print(x,[t[0]+g[t[0]] for t in S if t[1]==x],[t[1]+f[t[1]] for t in S if t[0]==x]);
+W=S
+for _ in range(2):W=[''.join(sub[x] for x in s) for s in W]
+for r in (0,1):print(r,sorted({w[k:k+4] for w in W for k in range(r,4,2)}))
+for l in (5,6,7):
+ U={w[k:k+l] for w in W for k in range(4) if k+l<=len(w)}; print(l,len(U))
+PY" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+1 ['23', '34', '42'] ['22', '43']
+2 ['12', '23', '34', '42'] ['11', '22', '31']
+3 ['23'] ['11', '22']
+4 ['12'] ['11', '22']
+0 ['1223', '1232', '1412', '1423', '2312', '2314', '2323', '3212', '3223']
+1 ['2122', '2231', '2232', '2321', '2322', '3122', '3141', '3142', '3231', '4122', '4123', '4231', '4232']
+5 28
+6 24
+7 18
+
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+from collections import defaultdict
+s='1'; sub=dict(zip('1234',('12','23','14','32')))
+for _ in range(9):s=''.join(sub[x] for x in s)
+f=dict(zip('1234','1213')); g=dict(zip('1234','2342'))
+for l in range(1,7):
+ w={s[k:k+l+1] for k in range(len(s)-l)}
+ d=defaultdict(set); e=defaultdict(set)
+ for z in w: d[z[1:]].add(z[0]); e[z[:-1]].add(z[-1]);
+ print(l, [(k,v) for k,v in sorted(d.items()) if len(set(map(g.get,v)))"'!=len(v)],[(k,v) for k,v in sorted(e.items()) if len(set(map(f.get,v)))!=len(v)])
+PY' in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+1 [('2', {'1', '3', '2', '4'})] [('2', {'1', '3', '2'})]
+2 [('23', {'1', '3', '2', '4'})] [('32', {'2', '3', '1'})]
+3 [('232', {'2', '4', '1'})] [('232', {'2', '3', '1'})]
+4 [] []
+5 [] []
+6 [] []
+
+exec
+/bin/bash -lc "cat > codex/report6/recheck.cpp <<'EOF'
+#include <algorithm>
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+#include <omp.h>
+
+using U = uint64_t;
+constexpr U q = 1000000007, p = 2305843009213693951;
+
+static void require(bool ok, const char* reason) {
+    if ("'!ok) throw std::runtime_error(reason);
+}
+
+static unsigned a(U index) {
+    constexpr unsigned transition[4][2] = {{0, 1}, {1, 2}, {0, 3}, {2, 1}};
+    unsigned state = 0;
+    for (int bit = 63 - __builtin_clzll(index | 1); bit >= 0; --bit)
+        state = transition[state][(index >> bit) & 1];
+    return state + 1;
+}
+
+template<U P> static U multiply(U x, U y) {
+    if constexpr (P == q) return x * y % P;
+    else return (__uint128_t(x) * y) % P;
+}
+
+template<U P> static U inverse(U x) {
+    U power = P - 2, result = 1;
+    for (; power; power >>= 1, x = multiply<P>(x, x))
+        if (power & 1) result = multiply<P>(result, x);
+    return result;
+}
+
+template<U P> static U subtract(U x, U y) {
+    U diff = x + P - y;
+    return diff >= P ? diff - P : diff;
+}
+
+// Moment Gram-Schmidt in a monic orthogonal polynomial basis.
+// A zero norm immediately disproves nonvanishing of at least one tested order.
+template<U P> static std::vector<U> determinants(U k, int order) {
+    std::vector<U> moment(2 * order - 1), poly(order + 1), prev(order + 1), next(order + 1);
+    std::vector<U> det(order + 1);
+    for (int j = 0; j < int(moment.size()); ++j) moment[j] = a(k + j);
+    poly[0] = det[0] = 1;
+    U inv_prev_norm = 0;
+    for (int j = 0; j < order; ++j) {
+        // (P-1)*4*(j+1) fits uint64 for q, uint128 for p.
+        using Sum = std::conditional_t<P == q, U, __uint128_t>;
+        Sum dot = 0, shifted_dot = 0;
+        for (int i = 0; i <= j; ++i) dot += Sum(poly[i]) * moment[i + j];
+        U norm = dot % P;
+        if (norm == 0) throw std::runtime_error("zero norm n=" + std::to_string(j + 1));
+        det[j + 1] = multiply<P>(det[j], norm);
+        if (j + 1 == order) break;
+        for (int i = 0; i <= j; ++i) shifted_dot += Sum(poly[i]) * moment[i + j + 1];
+        U inv_norm = inverse<P>(norm);
+        U alpha = (multiply<P>(shifted_dot % P, inv_norm) + (j ? poly[j - 1] : 0)) % P;
+        U beta = multiply<P>(norm, inv_prev_norm);
+        next[0] = subtract<P>(subtract<P>(0, multiply<P>(alpha, poly[0])), multiply<P>(beta, prev[0]));
+        for (int i = 1; i < j; ++i)
+            next[i] = subtract<P>(subtract<P>(poly[i - 1], multiply<P>(alpha, poly[i])),
+                                  multiply<P>(beta, prev[i]));
+        if (j) next[j] = subtract<P>(poly[j - 1], alpha);
+        next[j + 1] = 1;
+        prev.swap(poly);
+        poly.swap(next);
+        inv_prev_norm = inv_norm;
+    }
+    return det;
+}
+
+struct Strip {
+    std::string pair;
+    int anchor, begin, end;
+    std::vector<U> first{1};
+};
+struct Sample {
+    U k;
+    int order, primary_matches;
+    const std::vector<U>* expected;
+    U q_residue = 0, p_residue = 0;
+    std::string error;
+};
+
+int main(int argc, char** argv) try {
+    require(argc == 5, "usage: recheck N threads wall.tsv samples.tsv");
+    const int order = std::stoi(argv[1]), threads = std::stoi(argv[2]);
+    require(order >= 1024 && order <= 131072 && threads > 0, "invalid arguments");
+    for (U d = 2; d*d <= q; ++d) require(q % d != 0, "q is composite");
+    int block = 1;
+    while (block < 2 * order - 1) block *= 2;
+    std::ifstream ledger(argv[3]);
+    std::string line;
+    require(bool(std::getline(ledger, line)) && line == "pair'"\\tanchor\\tbegin\\tend\\tn\\tfirst_residue\\trow_digest_hex\\tzero_p\\tzero_both\\tzero_exact\\tzero_denom\", \"bad wall header\");
+    std::vector<Strip> strips;
+    while (std::getline(ledger, line)) {
+        std::istringstream fields(line);
+        std::string pair, digest;
+        int anchor, begin, end, n, z1, z2, z3, zd;
+        U first;
+        require(bool(fields >> pair >> anchor >> begin >> end >> n >> first >> digest >> z1 >> z2 >> z3 >> zd), \"bad wall row\");
+        require(begin >= 0 && begin < end && end <= block && anchor >= 0 && anchor < 31 && z3 == 0 && first < p, \"invalid wall row\");
+        if (n == 1) {
+            if ("'!strips.empty()) {
+                require(int(strips.back().first.size()) == order + 1, "truncated strip");
+                if (strips.back().pair == pair) require(strips.back().end == begin, "strip gap");
+                else require(strips.back().pair < pair && strips.back().end == block && begin == 0, "pair gap");
+            } else require(begin == 0, "initial gap");
+            U k = U(anchor) * block + begin;
+            require(pair.size() == 2 && pair[0] == '"'0' + a(anchor) && pair[1] == '0' + a(anchor + 1)
+                    && first == a(k), \"automaton validation mismatch\");
+            strips.push_back({pair, anchor, begin, end, {1}});
+        }
+        require("'!strips.empty(), "missing n=1 row");
+        auto& s = strips.back();
+        require(s.pair == pair && s.anchor == anchor && s.begin == begin && s.end == end && int(s.first.size()) == n,
+                "bad row sequence");
+        s.first.push_back(first);
+    }
+    require(strips.size() >= 9 && strips.back().end == block && int(strips.back().first.size()) == order + 1,
+            "truncated wall ledger");
+    std::vector<std::string> names;
+    std::vector<Sample> samples;
+    for (size_t i = 0; i < strips.size(); ++i) {
+        const auto& s = strips[i];
+        if (s.begin == 0) names.push_back(s.pair);
+        const bool top = (s.pair == "21" && s.begin == block / 2) || (s.pair == "41" && s.begin == 0);
+        const int sample_order = top ? order : (s.begin == 0 ? std::min(order, 8192) : 1024);
+        const U k = U(s.anchor) * block + s.begin;
+        samples.push_back({k, sample_order, 1024, &s.first, 0, 0, {}});
+        if (s.end - s.begin > 1) samples.push_back({U(s.anchor) * block + s.end - 1, 1024, 0, nullptr, 0, 0, {}});
+    }
+    require(names == std::vector<std::string>{"12", "14", "21", "22", "23", "31", "32", "41", "42"},
+            "missing pair names");
+    #pragma omp parallel for schedule(dynamic, 1) num_threads(threads)
+    for (int i = 0; i < int(samples.size()); ++i) {
+        auto& s = samples[i];
+        try {
+            s.q_residue = determinants<q>(s.k, s.order).back();
+            if (s.primary_matches) {
+                auto values = determinants<p>(s.k, s.primary_matches);
+                for (int n = 1; n <= s.primary_matches; ++n)
+                    require(values[n] == (*s.expected)[n], "primary residue mismatch");
+                s.p_residue = values.back();
+            }
+        } catch (const std::exception& e) { s.error = e.what(); }
+    }
+    U orders = 0, primary = 0, top = 0;
+    std::ofstream out(argv[4]);
+    out << "k'"\\tq_max_order\\tH_mod_q_at_max_order\\tp_matching_orders\\tH_mod_p_at_last_match\\n\";
+    for (const auto& s : samples) {
+        if ("'!s.error.empty()) throw std::runtime_error("k=" + std::to_string(s.k) + ": " + s.error);
+        out << s.k << '"'\\t' << s.order << '\\t' << s.q_residue << '\\t' << s.primary_matches << '\\t';
+        if (s.primary_matches) out << s.p_residue;
+        else out << '-';
+        out << '\\n';
+        orders += s.order;
+        primary += s.primary_matches;
+        top += s.order == order;
+    }
+    out.close();
+    require(bool(out) && (order <= 8192 || top == 2), \"failed samples output or no top-order recheck\");
+    std::cout << \"prime=\" << q << \" starts=\" << samples.size() << \" nonzero_order_start_cells=\" << orders
+              << \" max_order=\" << order << \" max_order_starts=\" << top << \" primary_residue_matches=\" << primary << '\\n';
+} catch (const std::exception& e) {
+    std::cerr << e.what() << '\\n';
+    return 1;
+}
+EOF
+export TMPDIR=\""'$PWD/codex/report6"
+g++ -std=c++20 -O3 -march=native -Wall -Wextra -fopenmp codex/report6/recheck.cpp -o codex/report6/recheck
+/usr/bin/time -p -o codex/report6/n65536/recheck.timing.log codex/report6/recheck 65536 24 codex/report6/n65536/wall.tsv codex/report6/n65536/samples.tsv > codex/report6/n65536/recheck.log' in /data/projects/shallit9/shallit9
+exec
+/bin/bash -lc 'cat codex/report6/n65536/{factors,recheck,recheck.timing}.log
+cat codex/report6/n131072/{main,timing,factors}.log
+ps -o pid,etime,time,%cpu,cmd -C certify -C recheck
+ls -lh codex/report6/n131072' in /data/projects/shallit9/shallit9
+ succeeded in 92ms:
+candidate_suffixes=1179648 automaton_terms=3276798 factors_length_1=4 factors_length_131071=917490
+candidate_suffixes=2359296 automaton_terms=6553598 factors_length_1=4 factors_length_262143=1834994
+    PID     ELAPSED     TIME %CPU CMD
+3464971       06:57 07:06:46 6136 codex/report6/certify 131072 72 8 codex/report6/n131072
+3513411       00:03 00:00:03  102 codex/report6/recheck 65536 24 codex/report6/n65536/wall.tsv codex/report6/n65536/samples.tsv
+total 3.6M
+-rw-r--r-- 1 root root  161 Dec  4 00:56 contexts.tsv
+-rw-r--r-- 1 root root  100 Dec  4 01:02 factors.log
+-rw-r--r-- 1 root root   31 Dec  4 00:57 factors.timing.log
+-rw-r--r-- 1 root root 3.5M Dec  4 01:02 factors.tsv
+-rw-r--r-- 1 root root    0 Dec  4 00:56 main.log
+-rw-r--r-- 1 root root    0 Dec  4 00:56 timing.log
+
+ succeeded in 29744ms:
+codex/report6/recheck.cpp: In function ‘int main(int, char**)’:
+codex/report6/recheck.cpp:115:49: warning: comparison of integer expressions of different signedness: ‘__gnu_cxx::__alloc_traits<std::allocator<char>, char>::value_type’ {aka ‘char’} and ‘unsigned int’ [-Wsign-compare]
+  115 |             require(pair.size() == 2 && pair[0] == '0' + a(anchor) && pair[1] == '0' + a(anchor + 1)
+codex/report6/recheck.cpp:115:79: warning: comparison of integer expressions of different signedness: ‘__gnu_cxx::__alloc_traits<std::allocator<char>, char>::value_type’ {aka ‘char’} and ‘unsigned int’ [-Wsign-compare]
+  115 |             require(pair.size() == 2 && pair[0] == '0' + a(anchor) && pair[1] == '0' + a(anchor + 1)
+
+exec
+/bin/bash -lc "cat codex/report6/n65536/{recheck,recheck.timing}.log; cat codex/report6/n131072/{main,timing,factors}.log; ps -o pid,etime,time,%cpu,cmd -C certify -C recheck; date '+%F %T %Z'; awk -F '\\t' '"'$1==1 || $1==3 || $1==5 || $1==7 || $1==9 || $1==63 || $1==127 || $1==191 || $1==799 || $1==801 || $1==1023 || $1==2047 || $1==8191 || $1==65535 || $1==131071 || $1==262143'"' codex/report6/n131072/factors.tsv; awk -F '\\t' 'NR>1 && "'$1>=6 {s+=$2} NR>1 && $1%2==1{t+=$2} END {printf "sum_odd=%.0f'"\\n\",t}' codex/report6/n131072/factors.tsv" in /data/projects/shallit9/shallit9
+ succeeded in 1948ms:
+prime=1000000007 starts=144 nonzero_order_start_cells=333824 max_order=65536 max_order_starts=2 primary_residue_matches=73728
+real 25.71
+user 39.67
+sys 0.91
+candidate_suffixes=2359296 automaton_terms=6553598 factors_length_1=4 factors_length_262143=1834994
+    PID     ELAPSED     TIME %CPU CMD
+3464971       07:22 07:35:49 6182 codex/report6/certify 131072 72 8 codex/report6/n131072
+2026-12-04 01:04:03 +08
+1	4
+3	15
+5	28
+7	42
+9	56
+63	434
+127	882
+191	1330
+799	5586
+801	5600
+1023	7154
+2047	14322
+8191	57330
+65535	458738
+131071	917490
+262143	1834994
+sum_odd=120258166789
+
+exec
+/bin/bash -lc "cat > codex/report6/complexity.py <<'EOF'
+\"\"\"Finite checks for the exact factor-complexity recurrence in REPORT6.\"\"\"
+import csv
+import sys
+
+IMAGE = dict(zip('1234', ('12', '23', '14', '32')))
+
+
+def expand(word):
+    return ''.join(IMAGE[x] for x in word)
+
+
+def power(word, depth):
+    for _ in range(depth):
+        word = expand(word)
+    return word
+
+
+def pair_language():
+    pairs = set(IMAGE.values())
+    while True:
+        next_pairs = pairs | {expand(pair)[1:3] for pair in pairs}
+        if next_pairs == pairs:
+            return pairs
+        pairs = next_pairs
+
+
+def factors(length, parity=None):
+    depth = (length - 1).bit_length()
+    block = 1 << depth
+    words = [power(pair, depth) for pair in pair_language()]
+    offsets = range(block) if parity is None else range(parity, block, 2)
+    return {word[k:k + length] for word in words for k in offsets}
+
+
+def main(path):
+    pairs = pair_language()
+    seed = power('1', 5)
+    assert set(seed) == set(IMAGE)
+    assert pairs == {seed[i:i + 2] for i in range(len(seed) - 1)}
+
+    even, odd = [factors(4, parity) for parity in (0, 1)]
+    assert not even & odd
+    five = factors(5)
+    assert len({IMAGE[word[0]][1] + word[1:] for word in five}) == len(five)
+    assert len({word[:-1] + IMAGE[word[-1]][0] for word in five}) == len(five)
+    base = [len(factors(length)) for length in range(1, 10)]
+    assert base == [4, 9, 15, 22, 28, 35, 42, 49, 56]
+    print(f'parity_fixed_at_length=4 even={len(even)} odd={len(odd)}')
+    print(f'endpoint_injectivity_on_length_5={len(five)}/{len(five)} each map')
+    print('factor_counts_length_1_to_9=' + ','.join(map(str, base)))
+
+    total_odd = 0
+    with open(path, newline='') as file:
+        table = csv.reader(file, delimiter='\\t')
+        assert next(table) == ['length', 'factors']
+        for length, (label, count) in enumerate(table, 1):
+            count = int(count)
+            assert int(label) == length
+            assert count == (base[length - 1] if length <= 9 else 7 * (length - 1))
+            if length % 2:
+                total_odd += count
+    print(f'exhaustive_count_table_rows={length} sum_of_odd_length_counts={total_odd}')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])
+EOF
+python3 -B codex/report6/complexity.py codex/report6/n131072/factors.tsv > codex/report6/n131072/complexity.log
+cat codex/report6/n131072/complexity.log
+ps -o pid,etime,time,%cpu,cmd -C certify -C recheck
+cat codex/report6/n131072/{main,timing}.log
+cat codex/report6/n65536/samples.tsv | awk 'NR==1 || "'$2==65536'"'" in /data/projects/shallit9/shallit9
+ succeeded in 575ms:
+parity_fixed_at_length=4 even=9 odd=13
+endpoint_injectivity_on_length_5=28/28 each map
+factor_counts_length_1_to_9=4,9,15,22,28,35,42,49,56
+exhaustive_count_table_rows=262143 sum_of_odd_length_counts=120258166789
+    PID     ELAPSED     TIME %CPU CMD
+3464971       07:47 08:04:26 6213 codex/report6/certify 131072 72 8 codex/report6/n131072
+k	q_max_order	H_mod_q_at_max_order	p_matching_orders	H_mod_p_at_last_match
+3080192	65536	309513814	1024	1058480450025584288
+1441792	65536	413760706	1024	1058480450025584288
+
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+a=[1]*64; f=[0,1,2,1,3]; g=[0,2,3,4,2]
+for i in range(1,len(a)): a[i]=(g if i&1 else f)[a[i//2]]
+for k in range(len(a)-2):
+ x,y,z=a[k:k+3]
+ if f[x]*f[z]==f[y]**2 and x*z "'!= y*y:
+  print(k,a[k:k+3],x*z-y*y); break
+PY
+ps -o pid,etime,time,%cpu,cmd -C certify
+cat codex/report6/n131072/{main,timing}.log
+ls -lh codex/report6/n131072' in /data/projects/shallit9/shallit9
+ succeeded in 35ms:
+    PID     ELAPSED     TIME %CPU CMD
+3464971       08:43 09:03:07 6227 codex/report6/certify 131072 72 8 codex/report6/n131072
+total 3.6M
+-rw-r--r-- 1 root root  213 Dec  4 01:04 complexity.log
+-rw-r--r-- 1 root root  161 Dec  4 00:56 contexts.tsv
+-rw-r--r-- 1 root root  100 Dec  4 01:02 factors.log
+-rw-r--r-- 1 root root   31 Dec  4 00:57 factors.timing.log
+-rw-r--r-- 1 root root 3.5M Dec  4 01:02 factors.tsv
+-rw-r--r-- 1 root root    0 Dec  4 00:56 main.log
+-rw-r--r-- 1 root root    0 Dec  4 00:56 timing.log
+
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+a=[1]*1024; f=[0,1,2,1,3]; g=[0,2,3,4,2]
+for i in range(1,len(a)): a[i]=(g if i&1 else f)[a[i//2]]
+for array in (f,g):
+ found=None
+ for k in range(len(a)-2):
+  x,y,z=a[k:k+3]
+  if array[x]*array[z]==array[y]**2:
+   found=k,a[k:k+3],x*z-y*y
+   break
+ print(found)
+PY
+ps -o pid,etime,time,%cpu,cmd -C certify; cat codex/report6/n131072/{main,timing}.log; ls -lah codex/report6/n131072; sha256sum -c codex/report6/tools.before.sha256" in /data/projects/shallit9/shallit9
+ succeeded in 72ms:
+None
+(10, [1, 4, 1], -15)
+    PID     ELAPSED     TIME %CPU CMD
+3464971       09:08 09:24:59 6179 codex/report6/certify 131072 72 8 codex/report6/n131072
+total 3.6M
+drwxr-xr-x 2 root root 4.0K Dec  4 01:04 .
+drwxr-xr-x 7 root root 4.0K Dec  4 01:04 ..
+-rw-r--r-- 1 root root  213 Dec  4 01:04 complexity.log
+-rw-r--r-- 1 root root  161 Dec  4 00:56 contexts.tsv
+-rw-r--r-- 1 root root  100 Dec  4 01:02 factors.log
+-rw-r--r-- 1 root root   31 Dec  4 00:57 factors.timing.log
+-rw-r--r-- 1 root root 3.5M Dec  4 01:02 factors.tsv
+-rw-r--r-- 1 root root    0 Dec  4 00:56 main.log
+-rw-r--r-- 1 root root    0 Dec  4 00:56 timing.log
+tools/__pycache__/seq.cpython-314.pyc: OK
+tools/exact_check.py: OK
+tools/kernel_probe.py: OK
+tools/maxval.py: OK
+tools/seq.py: OK
+tools/test_tools.py: OK
+tools/valuations.py: OK
+tools/wall.py: OK
+tools/wallscan: OK
+tools/wallscan.c: OK
+
+exec
+/bin/bash -lc 'ps -o pid,etime,time,%cpu,cmd -C certify -C recheck; cat codex/report6/n131072/{main,timing,factors}.log; ls -lh codex/report6/n131072; g++ -dumpfullversion; python3 --version; dpkg-query -W libgmp10; zstd --version' in /data/projects/shallit9/shallit9
+ succeeded in 307ms:
+    PID     ELAPSED     TIME %CPU CMD
+3464971       09:38 09:49:01 6113 codex/report6/certify 131072 72 8 codex/report6/n131072
+candidate_suffixes=2359296 automaton_terms=6553598 factors_length_1=4 factors_length_262143=1834994
+total 3.6M
+-rw-r--r-- 1 root root  213 Dec  4 01:04 complexity.log
+-rw-r--r-- 1 root root  161 Dec  4 00:56 contexts.tsv
+-rw-r--r-- 1 root root  100 Dec  4 01:02 factors.log
+-rw-r--r-- 1 root root   31 Dec  4 00:57 factors.timing.log
+-rw-r--r-- 1 root root 3.5M Dec  4 01:02 factors.tsv
+-rw-r--r-- 1 root root    0 Dec  4 00:56 main.log
+-rw-r--r-- 1 root root    0 Dec  4 00:56 timing.log
+15.2.0
+Python 3.14.4
+libgmp10:amd64	2:6.3.0+dfsg-5ubuntu2
+*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***
+
+codex
+当前：因子计数与独立复核 / \(n\le65{,}536\) 的主证书和第二素数抽样均已通过，并证明了 \(n\ge3\) 时恰有 \(14n-14\) 个窗口 / 正在整理复现脚本，等待 \(131{,}072\) 阶主证书。
+exec
+/bin/bash -lc "cat > codex/report6/check_stress.py <<'EOF'
+\"\"\"Check the forced small-prime fallbacks against rational Gaussian elimination.\"\"\"
+import csv
+from fractions import Fraction
+from pathlib import Path
+import sys
+
+from complexity import power
+
+
+def exact_det(word, offset, n):
+    matrix = [[Fraction(int(word[offset + i + j])) for j in range(n)] for i in range(n)]
+    result = Fraction(1)
+    for j in range(n):
+        k = next((k for k in range(j, n) if matrix[k][j]), n)
+        if k == n:
+            return 0
+        if k "'!= j:
+            matrix[j], matrix[k] = matrix[k], matrix[j]
+            result = -result
+        pivot = matrix[j][j]
+        result *= pivot
+        for row in matrix[j + 1:]:
+            scale = row[j] / pivot
+            for i in range(j + 1, n):
+                row[i] -= scale * matrix[j][i]
+    assert result.denominator == 1
+    return result.numerator
+
+
+def main(path):
+    base = Path(path)
+    with (base / '"'wall.tsv').open() as source:
+        rows = list(csv.DictReader(source, delimiter='\\t'))
+    with (base / 'exceptions.tsv').open() as source:
+        exceptions = {(row['pair'], int(row['offset']), int(row['n'])):
+                      (int(row['residue_q']), row['exact_H']) for row in csv.DictReader(source, delimiter='\\t')}
+    total = exact_checks = 0
+    for row in rows:
+        pair = row['pair']
+        n, begin, end, first, z1, z2, z3, _ = (int(row[key]) for key in (
+            'n', 'begin', 'end', 'first_residue', 'zero_p', 'zero_both', 'zero_exact', 'zero_denom'))
+        word = power(pair, 4)
+        digest, p_zero, both_zero, exact_zero = 0xcbf29ce484222325, 0, 0, 0
+        for offset in range(begin, end):
+            h = exact_det(word, offset, n)
+            if offset == begin:
+                assert h % 2 == first
+            digest = ((digest "'^ (h % 2)) * 0x100000001b3) & ((1 << 64) - 1)
+            if not h % 2:
+                p_zero += 1
+                residue, raw = exceptions.pop((pair, offset, n))
+                assert residue == h % 3
+                if residue:
+                    assert raw == '"'-'
+                else:
+                    both_zero += 1
+                    exact_zero += h == 0
+                    assert int(raw) == h
+                    exact_checks += 1
+            total += 1
+        assert (digest, p_zero, both_zero, exact_zero) == (int(row['row_digest_hex'], 16), z1, z2, z3)
+    assert not exceptions and total == 1152 and exact_checks == 94
+    print(f'rational_gaussian_cells={total} exact_fallback_matches={exact_checks}')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])
+EOF
+cat > codex/run_report6.sh <<'EOF'
+#"'!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")/.."
+threads=${1:-72}
+order=${2:-131072}
+root="$PWD/codex/report6"
+sha256sum -c "$root/tools.before.sha256"
+run=$(mktemp -d "$root/reproduce.XXXXXX")
+mkdir -- "$run/stress" "$run/result" "$run/tmp"
+export TMPDIR="$run/tmp"
+export LC_ALL=C
+printf '"'Run directory %s\\n' \""'$run"
+"${CXX:-g++}" -std=c++20 -O3 -Wall -Wextra -fopenmp "$root/certify.cpp" -lgmpxx -lgmp -o "$run/certify"
+"${CXX:-g++}" -std=c++20 -O3 -Wall -Wextra "$root/factors.cpp" -o "$run/factors"
+"${CXX:-g++}" -std=c++20 -O3 -march=native -Wall -Wextra -fopenmp "$root/recheck.cpp" -o "$run/recheck"
+"$run/certify" 8 "$threads" 1 "$run/stress" stress | tee "$run/stress/main.log"
+python3 -B "$root/check_stress.py" "$run/stress" | tee "$run/stress/check.log"
+out="$run/result"
+"$run/certify" "$order" "$threads" 8 "$out" | tee "$out/main.log"
+"$run/factors" "$order" "$out/contexts.tsv" "$out/factors.tsv" | tee "$out/factors.log"
+python3 -B "$root/complexity.py" "$out/factors.tsv" | tee "$out/complexity.log"
+"$run/recheck" "$order" "$threads" "$out/wall.tsv" "$out/samples.tsv" | tee "$out/recheck.log"
+files=(contexts.tsv exceptions.tsv factors.tsv samples.tsv wall.tsv)
+(cd -- "$out" && sha256sum "${files[@]}") > "$out/results.sha256"
+if [[ "$order" = 131072 && -s "$root/n131072/results.sha256" ]]; then
+    cmp -- "$root/n131072/results.sha256" "$out/results.sha256"
+fi
+sha256sum -c "$root/tools.before.sha256"
+EOF
+chmod +x codex/run_report6.sh
+python3 -B codex/report6/check_stress.py codex/report6/stress > codex/report6/stress/check.log
+bash codex/run_report6.sh 24 1024 > codex/report6/reproduce-smoke.log
+cat codex/report6/reproduce-smoke.log' in /data/projects/shallit9/shallit9
+ succeeded in 6201ms:
+/data/projects/shallit9/shallit9/codex/report6/recheck.cpp: In function 'int main(int, char**)':
+/data/projects/shallit9/shallit9/codex/report6/recheck.cpp:115:49: warning: comparison of integer expressions of different signedness: '__gnu_cxx::__alloc_traits<std::allocator<char>, char>::value_type' {aka 'char'} and 'unsigned int' [-Wsign-compare]
+  115 |             require(pair.size() == 2 && pair[0] == '0' + a(anchor) && pair[1] == '0' + a(anchor + 1)
+/data/projects/shallit9/shallit9/codex/report6/recheck.cpp:115:79: warning: comparison of integer expressions of different signedness: '__gnu_cxx::__alloc_traits<std::allocator<char>, char>::value_type' {aka 'char'} and 'unsigned int' [-Wsign-compare]
+  115 |             require(pair.size() == 2 && pair[0] == '0' + a(anchor) && pair[1] == '0' + a(anchor + 1)
+tools/__pycache__/seq.cpython-314.pyc: OK
+tools/exact_check.py: OK
+tools/kernel_probe.py: OK
+tools/maxval.py: OK
+tools/seq.py: OK
+tools/test_tools.py: OK
+tools/valuations.py: OK
+tools/wall.py: OK
+tools/wallscan: OK
+tools/wallscan.c: OK
+Run directory /data/projects/shallit9/shallit9/codex/report6/reproduce.OkEgah
+n=8 B=16 depth=4 pairs=9 strips=9 primary=2 alternate=3
+candidate_cells=1152 recurrence_cells=1386 zero_p=472 zero_both=94 zero_exact=0 zero_denom=496 certified_N=8
+rational_gaussian_cells=1152 exact_fallback_matches=94
+n=1024 B=2048 depth=11 pairs=9 strips=72 primary=2305843009213693951 alternate=2147483647
+candidate_cells=18874368 recurrence_cells=94132368 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 certified_N=1024
+candidate_suffixes=18432 automaton_terms=51198 factors_length_1=4 factors_length_2047=14322
+parity_fixed_at_length=4 even=9 odd=13
+endpoint_injectivity_on_length_5=28/28 each map
+factor_counts_length_1_to_9=4,9,15,22,28,35,42,49,56
+exhaustive_count_table_rows=2047 sum_of_odd_length_counts=7332869
+prime=1000000007 starts=144 nonzero_order_start_cells=147456 max_order=1024 max_order_starts=144 primary_residue_matches=73728
+tools/__pycache__/seq.cpython-314.pyc: OK
+tools/exact_check.py: OK
+tools/kernel_probe.py: OK
+tools/maxval.py: OK
+tools/seq.py: OK
+tools/test_tools.py: OK
+tools/valuations.py: OK
+tools/wall.py: OK
+tools/wallscan: OK
+tools/wallscan.c: OK
+
+exec
+/bin/bash -lc 'cat codex/report6/n131072/{main,timing}.log; ps -o pid,etime,time,%cpu,cmd -C certify -C recheck; ls -lh codex/report6/n131072; cat codex/report6/stress/check.log; cat codex/report6/reproduce-smoke.log' in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+    PID     ELAPSED     TIME %CPU CMD
+3464971       10:43 10:34:07 5911 codex/report6/certify 131072 72 8 codex/report6/n131072
+total 3.6M
+-rw-r--r-- 1 root root  213 Dec  4 01:04 complexity.log
+-rw-r--r-- 1 root root  161 Dec  4 00:56 contexts.tsv
+-rw-r--r-- 1 root root  100 Dec  4 01:02 factors.log
+-rw-r--r-- 1 root root   31 Dec  4 00:57 factors.timing.log
+-rw-r--r-- 1 root root 3.5M Dec  4 01:02 factors.tsv
+-rw-r--r-- 1 root root    0 Dec  4 00:56 main.log
+-rw-r--r-- 1 root root    0 Dec  4 00:56 timing.log
+rational_gaussian_cells=1152 exact_fallback_matches=94
+tools/__pycache__/seq.cpython-314.pyc: OK
+tools/exact_check.py: OK
+tools/kernel_probe.py: OK
+tools/maxval.py: OK
+tools/seq.py: OK
+tools/test_tools.py: OK
+tools/valuations.py: OK
+tools/wall.py: OK
+tools/wallscan: OK
+tools/wallscan.c: OK
+Run directory /data/projects/shallit9/shallit9/codex/report6/reproduce.OkEgah
+n=8 B=16 depth=4 pairs=9 strips=9 primary=2 alternate=3
+candidate_cells=1152 recurrence_cells=1386 zero_p=472 zero_both=94 zero_exact=0 zero_denom=496 certified_N=8
+rational_gaussian_cells=1152 exact_fallback_matches=94
+n=1024 B=2048 depth=11 pairs=9 strips=72 primary=2305843009213693951 alternate=2147483647
+candidate_cells=18874368 recurrence_cells=94132368 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 certified_N=1024
+candidate_suffixes=18432 automaton_terms=51198 factors_length_1=4 factors_length_2047=14322
+parity_fixed_at_length=4 even=9 odd=13
+endpoint_injectivity_on_length_5=28/28 each map
+factor_counts_length_1_to_9=4,9,15,22,28,35,42,49,56
+exhaustive_count_table_rows=2047 sum_of_odd_length_counts=7332869
+prime=1000000007 starts=144 nonzero_order_start_cells=147456 max_order=1024 max_order_starts=144 primary_residue_matches=73728
+tools/__pycache__/seq.cpython-314.pyc: OK
+tools/exact_check.py: OK
+tools/kernel_probe.py: OK
+tools/maxval.py: OK
+tools/seq.py: OK
+tools/test_tools.py: OK
+tools/valuations.py: OK
+tools/wall.py: OK
+tools/wallscan: OK
+tools/wallscan.c: OK
+
+codex
+ 
+ERROR: Reconnecting... 1/100
+codex
+ 
+exec
+/bin/bash -lc 'date; ps -o pid,etime,time,%cpu,cmd -C certify -C recheck; ls -lh codex/report6/n131072; cat codex/report6/n131072/{main,timing,factors,complexity}.log; ls codex/REPORT6*' in /data/projects/shallit9/shallit9
+ exited 2 in 0ms:
+Fri Dec  4 01:08:24 +08 2026
+    PID     ELAPSED     TIME %CPU CMD
+3464971       11:44 11:11:25 5721 codex/report6/certify 131072 72 8 codex/report6/n131072
+total 3.6M
+-rw-r--r-- 1 root root  213 Dec  4 01:04 complexity.log
+-rw-r--r-- 1 root root  161 Dec  4 00:56 contexts.tsv
+-rw-r--r-- 1 root root  100 Dec  4 01:02 factors.log
+-rw-r--r-- 1 root root   31 Dec  4 00:57 factors.timing.log
+-rw-r--r-- 1 root root 3.5M Dec  4 01:02 factors.tsv
+-rw-r--r-- 1 root root    0 Dec  4 00:56 main.log
+-rw-r--r-- 1 root root    0 Dec  4 00:56 timing.log
+candidate_suffixes=2359296 automaton_terms=6553598 factors_length_1=4 factors_length_262143=1834994
+parity_fixed_at_length=4 even=9 odd=13
+endpoint_injectivity_on_length_5=28/28 each map
+factor_counts_length_1_to_9=4,9,15,22,28,35,42,49,56
+exhaustive_count_table_rows=262143 sum_of_odd_length_counts=120258166789
+ls: cannot access 'codex/REPORT6*': No such file or directory
+
+codex
+ 
+ succeeded in 767256ms:
+total 1.7M
+-rw-r--r-- 1 root root  161 Dec  4 00:55 contexts.tsv
+-rw-r--r-- 1 root root    0 Dec  4 00:56 factors.log
+-rw-r--r-- 1 root root 1.7M Dec  4 00:56 factors.tsv
+-rw-r--r-- 1 root root    0 Dec  4 00:55 main.log
+-rw-r--r-- 1 root root    0 Dec  4 00:55 timing.log
+    PID     ELAPSED     TIME %CPU CMD
+3446826       01:26 01:23:03 5784 codex/report6/certify 65536 72 8 codex/report6/n65536
+n=131072 B=262144 depth=18 pairs=9 strips=72 primary=2305843009213693951 alternate=2147483647
+candidate_cells=309237645312 recurrence_cells=1546157555856 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 certified_N=131072
+real 767.12
+user 41320.70
+sys 113.09
+
+exec
+/bin/bash -lc "cat > codex/report6/report.body.md <<'EOF'
+## 1. 为什么覆盖任意起点
+
+记固定点为 \\(a=\\sigma"'^'"\\infty(1)\\)，其中
+\\(\\sigma(1)=12,\\ \\sigma(2)=23,\\ \\sigma(3)=14,\\ \\sigma(4)=32\\)。从四个块内邻对 "'`12 23 14 32` 起，对已经加入的 '"\\(xy\\) 反复加入 "'`last(σ(x)) first(σ(y))`，直至闭包稳定。得到 `12 14 21 22 23 31 32 41 42`。
+
+- **无遗漏。** 固定点的每个相邻对都在某个前缀 '"\\(\\sigma"'^j(1)'"\\) 中出现。对 \\(j\\) 归纳：展开后的相邻对要么在某个字母的像内部，要么跨越展开前的某个相邻对。闭包覆盖这两种情况。
+- **无多算。** 四个字母都在 \\(\\sigma"'^5(1)'"\\) 中出现，所以四个块内邻对都实际出现。若 \\(xy\\) 实际出现，则 \\(\\sigma(xy)\\) 也在 \\(a=\\sigma(a)\\) 中出现，故每次加入的邻对都合法。九个邻对在 \\(\\sigma"'^5(1)'"\\) 中各自的首次起点依上述顺序为 "'`0 6 23 1 2 5 3 11 7`。
+
+给定最大阶 '"\\(N\\)，取最小的二次幂 \\(B=2"'^d'"\\ge 2N-1\\)。对任意 \\(k=Bm+r\\)，\\(0\\le r<B\\)，从 \\(k\\) 起的 \\(2n-1\\) 个字母（\\(n\\le N\\)）都在 \\(\\sigma"'^d(a_m a_{m+1})'"\\) 中。因此对九个邻对展开到深度 \\(d\\)，分别取其前 \\(B\\) 个偏移处的窗口，就得到每阶的完整枚举。反方向，邻对若在起点 \\(s\\) 出现，对应窗口就在 \\(Bs+r\\) 出现。这个覆盖证明不依赖扫描多长的前缀；\\(\\sigma"'^5(1)'"\\) 只用来提供已证明合法的邻对的出现坐标。
+
+## 2. 主计算与独立复核
+
+主程序 ["'`certify.cpp`](report6/certify.cpp) 在素数 '"\\(p=2"'^{61}-1=2305843009213693951'"\\) 下计算。程序以 Lucas–Lehmer 检查 \\(p\\)，以试除验证备用素数 \\(2"'^{31}-1'"\\)。置 \\(D_0(r)=1\\)、\\(D_1(r)=a_r\\)，用 Desnanot–Jacobi 恒等式
+
+\\[
+D_n(r)D_{n-2}(r+2)=D_{n-1}(r)D_{n-1}(r+2)-D_{n-1}(r+1)"'^2.
+'"\\]
+
+同一邻对的偏移分成 8 段，由 OpenMP 调度。每段保留右边的 \\(2(N-1)\\) 个额外字母，逐阶缩短两位，保证末阶仍完整覆盖目标偏移。对一行非零分母用前缀积批量求逆；分母为零的格用带行主元的模高斯消元直接求值，避免把未定义的商当成零。目标格若模 \\(p\\) 为零，换备用素数再做模高斯消元；若两个残基均为零，以 GMP 的带行主元 Bareiss 算法裁定整数值，并检查每次除法整除。任一模残基非零即证明对应整数非零。
+
+另以 \\(p=2\\)、备用素数 3 对 \\(n\\le8\\) 做回退路径测试：1,152 个目标格中模 2 为零的有 472 个，两模均零的有 94 个；主表和辅助格合计触发零分母回退 496 次。[有理数高斯消元](report6/check_stress.py)逐格复核了这 1,152 格的模 2 行摘要、全部异常记录和 94 个精确回退值；没有整数零点。
+
+独立程序 ["'`recheck.cpp`](report6/recheck.cpp) 由起点的二进制位直接生成字母，不读取展开字串，不用凝缩公式。取线性泛函 '"\\(L(x"'^i)=a_{k+i}'"\\)，令 \\(P_j\\) 为首一正交多项式，\\(h_j=L(x"'^jP_j)=L(P_j''^2)'"\\)。以 \\(P_j\\) 为基时矩阵为对角，换基矩阵为单位三角，故 \\(H_n(k)=\\prod_{j<n}h_j\\)。程序用
+
+\\[
+P_{j+1}=(x-\\alpha_j)P_j-\\tfrac{h_j}{h_{j-1}}P_{j-1},\\qquad
+\\alpha_j=\\frac{L(x"'^{j+1}P_j)}{h_j}+[x''^{j-1}]P_j
+'"\\]
+
+递推（\\(j=0\\) 时省略不存在的两项）。该式由乘 \\(x\\) 对 \\(L(uv)\\) 自伴性得到：次数不超过 \\(j-2\\) 的基向量与 \\(xP_j\\) 正交，其余两个投影分别由 \\(L(xP_jP_{j-1})=h_j\\) 和 \\(L(xP_j"'^2)'"\\) 确定。独立素数为 \\(q=1000000007\\)，由试除验证。样本覆盖九个邻对的每个偏移段的首尾，两个指定起点单独复核到最高阶。另在每段首偏移用同一个独立算法重算前 1,024 阶的模 \\(p\\) 残基，与主表逐项比较。抽样不能替代主程序的全覆盖。
+
+## 3. 各阶不同因子数
+
+["'`factors.cpp`](report6/factors.cpp) 用二进制递推生成九个邻对对应的代表位置处的字母。取所有代表偏移处的后缀，按字典序排序；给定长度 '"\\(\\ell\\)，相邻代表后缀的最长公共前缀至少为 \\(\\ell\\)，当且仅当它们给出同一 \\(\\ell\\)-因子。相同因子在排序中连续，因而从候选数减去这类相邻对的数目，得到不同因子数。这里比较的是字母，不依赖哈希去重。表中是部分阶数；完整表同时给出偶数长度。
+
+| \\(n\\) | \\(2n-1\\) | 不同因子数 |
+|--:|--:|--:|
+| 1 | 1 | 4 |
+| 2 | 3 | 15 |
+| 3 | 5 | 28 |
+| 4 | 7 | 42 |
+| 32 | 63 | 434 |
+| 64 | 127 | 882 |
+| 96 | 191 | 1,330 |
+| 400 | 799 | 5,586 |
+| 401 | 801 | 5,600 |
+| 512 | 1,023 | 7,154 |
+| 1,024 | 2,047 | 14,322 |
+| 4,096 | 8,191 | 57,330 |
+| 32,768 | 65,535 | 458,738 |
+| 65,536 | 131,071 | 917,490 |
+EOF
+cat > codex/report6/report.tail.md <<'EOF'
+## 4. 对所有 n 的可能论证
+
+**窗口数的线性增长可以严格证明。** 写 \\(F_\\ell\\) 为长度 \\(\\ell\\) 的因子集，\\(C(\\ell)=|F_\\ell|\\)，记 \\(f(x),g(x)\\) 为 \\(\\sigma(x)\\) 的首、尾字母。用第 1 节的完整枚举做三项有限检查，脚本为 ["'`complexity.py`](report6/complexity.py)：
+
+1. 长度 4 的偶起点因子有 9 个，奇起点因子有 13 个，两集合不交。因此任何长度至少 4 的因子都能唯一确定起点奇偶性。
+2. 在全部 28 个长度 5 的因子上，把首字母换为 '"\\(g(x)\\) 的映射是单射；把尾字母换为 \\(f(x)\\) 的映射也是单射。因此对于任意长度至少 5 的种子因子，单端截断后仍可恢复：分别查看前五个、后五个种子字母。若两端都截断，种子因子长度至少 6 时，恢复首尾所需的五字母片段均不受另一端截断影响。完整的二字母像 "'`12 23 14 32` 互异，因此其余种子字母可以逐块解码。
+3. '"\\(C(1),\\ldots,C(9)=(4,9,15,22,28,35,42,49,56)\\)。
+
+对 \\(m\\ge5\\)，长度 \\(2m\\) 的偶起点窗由 \\(m\\) 个完整块组成，奇起点窗由一个尾字母、\\(m-1\\) 个完整块和一个首字母组成。它们分别与 \\(F_m\\)、\\(F_{m+1}\\) 一一对应。长度 \\(2m+1\\) 的两类窗各有 \\(m\\) 个整块与一个端点字母，均与 \\(F_{m+1}\\) 一一对应。任意合法种子因子均能展开并截得相应窗口，两类窗口又由奇偶性区分，故
+
+\\[
+C(2m)=C(m)+C(m+1),\\qquad C(2m+1)=2C(m+1)\\quad(m\\ge5).
+\\]
+
+从 \\(6\\le\\ell\\le9\\) 的基例归纳，得到 **\\(C(\\ell)=7(\\ell-1)\\) 对全部 \\(\\ell\\ge6\\) 成立**。长度 5 也满足该式；因此对全部 \\(n\\ge3\\)，恰有 \\(14n-14\\) 个 Hankel 窗口。
+
+**从 \\(n\\) 到 \\(2n\\) 的非零性归约仍是假设。** 展开确实提供了一个具体的块结构。记 \\(F_s=(f(a_{t+s+i+j}))_{i,j<m}\\)，\\(G_s=(g(a_{t+s+i+j}))_{i,j<m}\\)。对 \\(H_{2m}(2t)\\) 和 \\(H_{2m}(2t+1)\\) 的矩阵分别把偶、奇行列分组，得
+
+\\[
+\\begin{pmatrix}F_0&G_0\\\\G_0&F_1\\end{pmatrix},\\qquad
+\\begin{pmatrix}G_0&F_1\\\\F_1&G_1\\end{pmatrix}.
+\\]
+
+这里行列同时做同一排列，行列式不变。块的矩由字母投影生成，并非原矩；即使某一块可逆，Schur 补也未必保留 Hankel 结构。甚至 \\(a_{10}a_{11}a_{12}=141\\) 时，原二阶行列式为 \\(-15\\)，而 \\(g(141)=222\\) 的二阶行列式为 0，不能假设所有投影块都可作主元。迭代到 \\(\\sigma"'^d'"\\) 时，按模 \\(2"'^d'"\\) 分类可得到更多这样的字母投影块。一个可检验的方向是：把四种字母的指示序列对应的 Hankel 块及其移位纳入同一组待证不变量，找出在分奇偶后闭合的行列式关系，再证明这些关系在所有合法窗口上不给出零。还需处理奇数阶的两个不同尺寸的组。这里没有得到闭合递推、主元选择或排除抵消的证明。窗口计数的双射只给出窗口的生成方式，不给出行列式的非零性。
+EOF" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+codex
+ 
+exec
+/bin/bash -lc 'date; ps -o pid,etime,time,%cpu,cmd -C certify -C recheck; ls -lh codex/report6/n131072; cat codex/report6/n131072/{main,timing}.log; du -sh codex/report6; head -3 /proc/loadavg' in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+Fri Dec  4 01:09:55 +08 2026
+    PID     ELAPSED     TIME %CPU CMD
+total 620M
+-rw-r--r-- 1 root root  213 Dec  4 01:04 complexity.log
+-rw-r--r-- 1 root root  161 Dec  4 00:56 contexts.tsv
+-rw-r--r-- 1 root root   32 Dec  4 01:09 exceptions.tsv
+-rw-r--r-- 1 root root  100 Dec  4 01:02 factors.log
+-rw-r--r-- 1 root root   31 Dec  4 00:57 factors.timing.log
+-rw-r--r-- 1 root root 3.5M Dec  4 01:02 factors.tsv
+-rw-r--r-- 1 root root  220 Dec  4 01:09 main.log
+-rw-r--r-- 1 root root   37 Dec  4 01:09 timing.log
+-rw-r--r-- 1 root root 617M Dec  4 01:09 wall.tsv
+n=131072 B=262144 depth=18 pairs=9 strips=72 primary=2305843009213693951 alternate=2147483647
+candidate_cells=309237645312 recurrence_cells=1546157555856 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 certified_N=131072
+real 767.12
+user 41320.70
+sys 113.09
+1005M	codex/report6
+37.98 71.00 71.42 23/8340 3651745
+
+codex
+ 
+exec
+/bin/bash -lc 'set -e
+out=codex/report6/n131072
+/usr/bin/time -p -o "$out/recheck.timing.log" codex/report6/recheck 131072 24 "$out/wall.tsv" "$out/samples.tsv" > "$out/recheck.log"
+cat "$out"/{recheck,recheck.timing}.log
+awk '"'"'$2==131072'"' \""'$out/samples.tsv"' in /data/projects/shallit9/shallit9
+codex
+ 
+exec
+/bin/bash -lc 'set -e
+out=codex/report6/n131072
+(cd "$out"; sha256sum wall.tsv > wall.uncompressed.sha256; zstd -q -T4 -3 -f wall.tsv -o wall.tsv.zst; zstd -q -t wall.tsv.zst; expected=$(cut -d'"' ' -f1 wall.uncompressed.sha256); actual="'$(zstd -qdc wall.tsv.zst | sha256sum | cut -d'"' ' -f1); test \""'$expected" = "$actual"; sha256sum wall.tsv.zst factors.tsv contexts.tsv exceptions.tsv)
+ls -lh "$out"' in /data/projects/shallit9/shallit9
+ succeeded in 3477ms:
+e3d940227ddaff650330cf5d3c528f4b1cdbb5d9996a0ec289d686d0643123a1  wall.tsv.zst
+f08a742623abce573bc6049f7d67fafe34ab19c9f779271f6f2e6f977947d7df  factors.tsv
+b7c3673f173da4713c3a4b53a05a1be692887599bba8d527540a87df5827c9b7  contexts.tsv
+9ffb6e035aa6719422bb751242c765b8f2c95bfbece32c716b10947a11c6ff37  exceptions.tsv
+total 830M
+-rw-r--r-- 1 root root  213 Dec  4 01:04 complexity.log
+-rw-r--r-- 1 root root  161 Dec  4 00:56 contexts.tsv
+-rw-r--r-- 1 root root   32 Dec  4 01:09 exceptions.tsv
+-rw-r--r-- 1 root root  100 Dec  4 01:02 factors.log
+-rw-r--r-- 1 root root   31 Dec  4 00:57 factors.timing.log
+-rw-r--r-- 1 root root 3.5M Dec  4 01:02 factors.tsv
+-rw-r--r-- 1 root root  220 Dec  4 01:09 main.log
+-rw-r--r-- 1 root root    0 Dec  4 01:10 recheck.log
+-rw-r--r-- 1 root root    0 Dec  4 01:10 recheck.timing.log
+-rw-r--r-- 1 root root   37 Dec  4 01:09 timing.log
+-rw-r--r-- 1 root root 617M Dec  4 01:09 wall.tsv
+-rw-r--r-- 1 root root 210M Dec  4 01:09 wall.tsv.zst
+-rw-r--r-- 1 root root   75 Dec  4 01:10 wall.uncompressed.sha256
+
+codex
+ 
+codex
+当前：\(131{,}072\) 阶主证书 / 309,237,645,312 个候选格均有非零模残基 / 正在等待第二素数的最高阶抽样，并校验归档和哈希。
+exec
+/bin/bash -lc "set -e
+out=codex/report6/n131072
+awk -F '\\t' 'NR==1 {next} {c+="'$4-$3; z1+=$8; z2+=$9; z3+=$10; zd+=$11; zero_first+=($6==0); top+=($5==131072)} END {printf "ledger_rows=%d target_cells=%.0f zero_p=%d zero_both=%d zero_exact=%d zero_denom=%d zero_first_residue=%d top_order_strips=%d'"\\n\", NR-1,c,z1,z2,z3,zd,zero_first,top; if(NR-1"'!=9437184 || c!=309237645312 || top!=72 || z1+z2+z3+zd+zero_first)exit 1}'"' \""'$out/wall.tsv" > "$out/ledger-check.log"
+cat "$out/ledger-check.log"
+cat "$out"/{main,recheck}.log
+ls -lh "$out"' in /data/projects/shallit9/shallit9
+ succeeded in 38817ms:
+prime=1000000007 starts=144 nonzero_order_start_cells=464896 max_order=131072 max_order_starts=2 primary_residue_matches=73728
+real 38.95
+user 71.53
+sys 0.32
+6160384	131072	833893594	1024	1058480450025584288
+2883584	131072	338642258	1024	1058480450025584288
+
+codex
+ 
+exec
+/bin/bash -lc 'out=codex/report6/n131072; ls -lh "$out"; cat "$out"/{main,timing,recheck,recheck.timing,ledger-check}.log; ps -o pid,etime,time,%cpu,cmd -C recheck -C zstd; test ! -f "$out/samples.tsv" || awk '"'"'$2==131072'"' \""'$out/samples.tsv"' in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+total 830M
+-rw-r--r-- 1 root root  213 Dec  4 01:04 complexity.log
+-rw-r--r-- 1 root root  161 Dec  4 00:56 contexts.tsv
+-rw-r--r-- 1 root root   32 Dec  4 01:09 exceptions.tsv
+-rw-r--r-- 1 root root  100 Dec  4 01:02 factors.log
+-rw-r--r-- 1 root root   31 Dec  4 00:57 factors.timing.log
+-rw-r--r-- 1 root root 3.5M Dec  4 01:02 factors.tsv
+-rw-r--r-- 1 root root    0 Dec  4 01:10 ledger-check.log
+-rw-r--r-- 1 root root  220 Dec  4 01:09 main.log
+-rw-r--r-- 1 root root  127 Dec  4 01:10 recheck.log
+-rw-r--r-- 1 root root   31 Dec  4 01:10 recheck.timing.log
+-rw-r--r-- 1 root root 5.3K Dec  4 01:10 samples.tsv
+-rw-r--r-- 1 root root   37 Dec  4 01:09 timing.log
+-rw-r--r-- 1 root root 617M Dec  4 01:09 wall.tsv
+-rw-r--r-- 1 root root 210M Dec  4 01:09 wall.tsv.zst
+-rw-r--r-- 1 root root   75 Dec  4 01:10 wall.uncompressed.sha256
+n=131072 B=262144 depth=18 pairs=9 strips=72 primary=2305843009213693951 alternate=2147483647
+candidate_cells=309237645312 recurrence_cells=1546157555856 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 certified_N=131072
+real 767.12
+user 41320.70
+sys 113.09
+prime=1000000007 starts=144 nonzero_order_start_cells=464896 max_order=131072 max_order_starts=2 primary_residue_matches=73728
+real 38.95
+user 71.53
+sys 0.32
+    PID     ELAPSED     TIME %CPU CMD
+6160384	131072	833893594	1024	1058480450025584288
+2883584	131072	338642258	1024	1058480450025584288
+
+codex
+ 
+ succeeded in 19343ms:
+ledger_rows=9437184 target_cells=309237645312 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 zero_first_residue=0 top_order_strips=72
+n=131072 B=262144 depth=18 pairs=9 strips=72 primary=2305843009213693951 alternate=2147483647
+candidate_cells=309237645312 recurrence_cells=1546157555856 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 certified_N=131072
+prime=1000000007 starts=144 nonzero_order_start_cells=464896 max_order=131072 max_order_starts=2 primary_residue_matches=73728
+total 830M
+-rw-r--r-- 1 root root  213 Dec  4 01:04 complexity.log
+-rw-r--r-- 1 root root  161 Dec  4 00:56 contexts.tsv
+-rw-r--r-- 1 root root   32 Dec  4 01:09 exceptions.tsv
+-rw-r--r-- 1 root root  100 Dec  4 01:02 factors.log
+-rw-r--r-- 1 root root   31 Dec  4 00:57 factors.timing.log
+-rw-r--r-- 1 root root 3.5M Dec  4 01:02 factors.tsv
+-rw-r--r-- 1 root root  134 Dec  4 01:11 ledger-check.log
+-rw-r--r-- 1 root root  220 Dec  4 01:09 main.log
+-rw-r--r-- 1 root root  127 Dec  4 01:10 recheck.log
+-rw-r--r-- 1 root root   31 Dec  4 01:10 recheck.timing.log
+-rw-r--r-- 1 root root 5.3K Dec  4 01:10 samples.tsv
+-rw-r--r-- 1 root root   37 Dec  4 01:09 timing.log
+-rw-r--r-- 1 root root 617M Dec  4 01:09 wall.tsv
+-rw-r--r-- 1 root root 210M Dec  4 01:09 wall.tsv.zst
+-rw-r--r-- 1 root root   75 Dec  4 01:10 wall.uncompressed.sha256
+
+codex
+ 
+codex
+ 
+ERROR: Reconnecting... 1/100
+codex
+ 
+exec
+/bin/bash -lc "ls -l codex/REPORT6* codex/report6/report*; ls -lh codex/report6/n131072; cat codex/report6/n131072/{main,recheck,ledger-check}.log; date '+%F %T %Z'" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+ls: cannot access 'codex/REPORT6*': No such file or directory
+-rw-r--r-- 1 root root 4607 Dec  4 01:09 codex/report6/report.body.md
+-rw-r--r-- 1 root root 2939 Dec  4 01:09 codex/report6/report.tail.md
+total 830M
+-rw-r--r-- 1 root root  213 Dec  4 01:04 complexity.log
+-rw-r--r-- 1 root root  161 Dec  4 00:56 contexts.tsv
+-rw-r--r-- 1 root root   32 Dec  4 01:09 exceptions.tsv
+-rw-r--r-- 1 root root  100 Dec  4 01:02 factors.log
+-rw-r--r-- 1 root root   31 Dec  4 00:57 factors.timing.log
+-rw-r--r-- 1 root root 3.5M Dec  4 01:02 factors.tsv
+-rw-r--r-- 1 root root  134 Dec  4 01:11 ledger-check.log
+-rw-r--r-- 1 root root  220 Dec  4 01:09 main.log
+-rw-r--r-- 1 root root  127 Dec  4 01:10 recheck.log
+-rw-r--r-- 1 root root   31 Dec  4 01:10 recheck.timing.log
+-rw-r--r-- 1 root root 5.3K Dec  4 01:10 samples.tsv
+-rw-r--r-- 1 root root   37 Dec  4 01:09 timing.log
+-rw-r--r-- 1 root root 617M Dec  4 01:09 wall.tsv
+-rw-r--r-- 1 root root 210M Dec  4 01:09 wall.tsv.zst
+-rw-r--r-- 1 root root   75 Dec  4 01:10 wall.uncompressed.sha256
+n=131072 B=262144 depth=18 pairs=9 strips=72 primary=2305843009213693951 alternate=2147483647
+candidate_cells=309237645312 recurrence_cells=1546157555856 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 certified_N=131072
+prime=1000000007 starts=144 nonzero_order_start_cells=464896 max_order=131072 max_order_starts=2 primary_residue_matches=73728
+ledger_rows=9437184 target_cells=309237645312 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 zero_first_residue=0 top_order_strips=72
+2026-12-04 01:12:17 +08
+
+codex
+ 
+ERROR: Reconnecting... 1/100
+codex
+ 
+exec
+/bin/bash -lc 'set -euo pipefail
+out=codex/report6/n131072
+(cd "$out"; sha256sum contexts.tsv exceptions.tsv factors.tsv samples.tsv wall.tsv > results.sha256; sha256sum -c results.sha256; zstd -qdc wall.tsv.zst | sha256sum -c wall.uncompressed.sha256 --ignore-missing >/dev/null 2>&1 || test "$(zstd -qdc wall.tsv.zst | sha256sum | cut -d'"' ' -f1)\" = \""'$(cut -d'"' ' -f1 wall.uncompressed.sha256)\"; cat results.sha256; sha256sum wall.tsv.zst)
+cat \""'$out"/{main,timing,factors,complexity,recheck,recheck.timing,ledger-check}.log
+awk '"'NR==1 || "'$2==131072'"' \""'$out/samples.tsv"' in /data/projects/shallit9/shallit9
+ succeeded in 2549ms:
+contexts.tsv: OK
+exceptions.tsv: OK
+factors.tsv: OK
+samples.tsv: OK
+wall.tsv: OK
+b7c3673f173da4713c3a4b53a05a1be692887599bba8d527540a87df5827c9b7  contexts.tsv
+9ffb6e035aa6719422bb751242c765b8f2c95bfbece32c716b10947a11c6ff37  exceptions.tsv
+f08a742623abce573bc6049f7d67fafe34ab19c9f779271f6f2e6f977947d7df  factors.tsv
+fc8a63b2f6cc9451c0266e77735f138c18c8a92ea4464abe3b36fec4bac061b4  samples.tsv
+f8010c3d00c4d59e0f6b91606b61e94c043dd24f402ee722d326a45feb1b4136  wall.tsv
+e3d940227ddaff650330cf5d3c528f4b1cdbb5d9996a0ec289d686d0643123a1  wall.tsv.zst
+n=131072 B=262144 depth=18 pairs=9 strips=72 primary=2305843009213693951 alternate=2147483647
+candidate_cells=309237645312 recurrence_cells=1546157555856 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 certified_N=131072
+real 767.12
+user 41320.70
+sys 113.09
+candidate_suffixes=2359296 automaton_terms=6553598 factors_length_1=4 factors_length_262143=1834994
+parity_fixed_at_length=4 even=9 odd=13
+endpoint_injectivity_on_length_5=28/28 each map
+factor_counts_length_1_to_9=4,9,15,22,28,35,42,49,56
+exhaustive_count_table_rows=262143 sum_of_odd_length_counts=120258166789
+prime=1000000007 starts=144 nonzero_order_start_cells=464896 max_order=131072 max_order_starts=2 primary_residue_matches=73728
+real 38.95
+user 71.53
+sys 0.32
+ledger_rows=9437184 target_cells=309237645312 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 zero_first_residue=0 top_order_strips=72
+k	q_max_order	H_mod_q_at_max_order	p_matching_orders	H_mod_p_at_last_match
+6160384	131072	833893594	1024	1058480450025584288
+2883584	131072	338642258	1024	1058480450025584288
+
+codex
+ 
+exec
+/bin/bash -lc "cat codex/report6/n131072/results.sha256; cat codex/report6/n131072/{main,timing,factors,complexity,recheck,ledger-check}.log; sed -n '1,6p' codex/report6/n131072/samples.tsv; ls -ld codex/report6/reproduce.*" in /data/projects/shallit9/shallit9
+ succeeded in 0ms:
+b7c3673f173da4713c3a4b53a05a1be692887599bba8d527540a87df5827c9b7  contexts.tsv
+9ffb6e035aa6719422bb751242c765b8f2c95bfbece32c716b10947a11c6ff37  exceptions.tsv
+f08a742623abce573bc6049f7d67fafe34ab19c9f779271f6f2e6f977947d7df  factors.tsv
+fc8a63b2f6cc9451c0266e77735f138c18c8a92ea4464abe3b36fec4bac061b4  samples.tsv
+f8010c3d00c4d59e0f6b91606b61e94c043dd24f402ee722d326a45feb1b4136  wall.tsv
+n=131072 B=262144 depth=18 pairs=9 strips=72 primary=2305843009213693951 alternate=2147483647
+candidate_cells=309237645312 recurrence_cells=1546157555856 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 certified_N=131072
+real 767.12
+user 41320.70
+sys 113.09
+candidate_suffixes=2359296 automaton_terms=6553598 factors_length_1=4 factors_length_262143=1834994
+parity_fixed_at_length=4 even=9 odd=13
+endpoint_injectivity_on_length_5=28/28 each map
+factor_counts_length_1_to_9=4,9,15,22,28,35,42,49,56
+exhaustive_count_table_rows=262143 sum_of_odd_length_counts=120258166789
+prime=1000000007 starts=144 nonzero_order_start_cells=464896 max_order=131072 max_order_starts=2 primary_residue_matches=73728
+ledger_rows=9437184 target_cells=309237645312 zero_p=0 zero_both=0 zero_exact=0 zero_denom=0 zero_first_residue=0 top_order_strips=72
+k	q_max_order	H_mod_q_at_max_order	p_matching_orders	H_mod_p_at_last_match
+0	8192	824209242	1024	1058480450025584288
+32767	1024	800502247	0	-
+32768	1024	316821034	1024	2267974677902771678
+65535	1024	452257005	0	-
+65536	1024	316821034	1024	2267974677902771678
+drwx------ 5 root root 4096 Dec  4 01:07 codex/report6/reproduce.OkEgah
+
+codex
+ 
+exec
+/bin/bash -lc "set -euo pipefail
+out=codex/report6/n131072
+cat > codex/REPORT6.md <<'EOF'
+# REPORT6 · 全部起点的 Hankel 非零证书
+
+**已证上限 \\(N=131{,}072\\)**：对任意 \\(k\\ge0\\) 和 \\(1\\le n\\le131{,}072\\)，
+\\(H_n(k)=\\det(a_{k+i+j})_{0\\le i,j<n}\\ne0\\)。在素数 \\(2"'^{61}-1'"\\) 下，主程序检查的 **309,237,645,312 个候选格**（含重复窗口）全部非零。去重后，各阶合计 **120,258,166,789 个 \\((n,\\text{因子})\\)**，最高阶有 **1,834,994 个不同因子**。另一种算法在另一素数下抽查了 **464,896 个 \\((n,k)\\)**，包括两处最高阶，全部非零。
+
+相邻对闭包沿用 [REPORT2](REPORT2.md) 和 [REPORT5](REPORT5.md) 的方法；第 4 节另外证明了全部 \\(n\\ge3\\) 的窗口数公式 \\(14n-14\\)。该公式不推出全阶行列式非零。
+
+EOF
+cat codex/report6/report.body.md >> codex/REPORT6.md
+cat >> codex/REPORT6.md <<'EOF'
+| 131,072 | 262,143 | 1,834,994 |
+
+[完整因子数表](report6/n131072/factors.tsv) 含 \\(\\ell=1,\\ldots,262{,}143\\) 的逐长度结果。对各奇数长度求和得到上述 \\((n,\\text{因子})\\) 总数。每阶主计算都处理九个邻对的 \\(262{,}144\\) 个对齐偏移，即 \\(2{,}359{,}296\\) 个候选窗口；同一阶内不同候选可能给出完全相同的窗口。
+
+EOF
+cat codex/report6/report.tail.md >> codex/REPORT6.md
+cat >> codex/REPORT6.md <<'EOF'
+
+## 5. 运行记录、复现与哈希
+
+| 检查项 | 实测结果 |
+|:--|--:|
+| 主计算：段数 / 块长度 | 72 / 262,144 |
+| 主计算：凝缩计算格数（含段间重复的辅助格，不含初始一阶） | 1,546,157,555,856 |
+| 主计算：零分母回退 / 目标格模 \\(p\\) 为零 / 整数零 | 0 / 0 / 0 |
+| 主计算：墙钟时间 | 767.12 秒 |
+| 独立复核：起点数 / 模 \\(q\\) 非零格数 | 144 / 464,896 |
+| 独立复核：与主表模 \\(p\\) 的逐格相符数 | 73,728 |
+| 独立复核：\\(H_{131072}(6160384)\\bmod q\\) | 833,893,594 |
+| 独立复核：\\(H_{131072}(2883584)\\bmod q\\) | 338,642,258 |
+
+在项目根目录运行，使用 g++ 15.2.0、OpenMP、GMP 6.3.0、Python 3.14.4。主运行请求 72 个 OpenMP 线程，有 96 个逻辑 CPU 可用；保存的独立复核请求 24 个线程。复现脚本在 "'`codex/report6/reproduce.*` 下创建目录，重算并比对五份未压缩结果的 SHA-256。复现允许不同线程数，8 段/邻对的分段和输出顺序不变。
+
+```bash
+# 校验交付文件；再校验归档解压后的 wall.tsv 字节
+sha256sum -c codex/REPORT6.sha256
+zstd -qdc codex/report6/n131072/wall.tsv.zst | sha256sum
+# 完整重算，或先跑 1024 阶烟测
+bash codex/run_report6.sh 72 131072
+bash codex/run_report6.sh 24 1024
+```
+
+[运行摘要](report6/n131072/main.log)、[独立复核记录](report6/n131072/samples.tsv)、[异常表](report6/n131072/exceptions.tsv)及[未压缩结果哈希](report6/n131072/results.sha256)均保存在 `codex/report6/n131072/`。`wall.tsv.zst` 解压得到 9,437,184 个“邻对－段－阶”记录；每条记录包含段首残基、该段残基的滚动摘要和回退计数，不是每个残基的明文副本。可重跑源程序复算，归档哈希只校验文件字节，不代替数学验证。
+
+| 文件 | SHA-256 |
+|:--|:--|
+| `wall.tsv.zst` | `e3d940227ddaff650330cf5d3c528f4b1cdbb5d9996a0ec289d686d0643123a1` |
+| `wall.tsv`（解压后） | `f8010c3d00c4d59e0f6b91606b61e94c043dd24f402ee722d326a45feb1b4136` |
+| `factors.tsv` | `f08a742623abce573bc6049f7d67fafe34ab19c9f779271f6f2e6f977947d7df` |
+| `samples.tsv` | `fc8a63b2f6cc9451c0266e77735f138c18c8a92ea4464abe3b36fec4bac061b4` |
+
+**未验证项。** 尚未检查 '"\\(n>131{,}072\\) 的全起点非零性；独立实现仅做抽样，未在第二素数上重跑全部候选格；正式运行不需要精确算出每个整数行列式；第 4 节的跨尺度非零性归约仍未建立。所有写入均在 "'`codex/` 下，本地结果未发布，`tools/` 文件清单及哈希在计算前后相同。
+EOF
+find tools -type f -print0 | sort -z | xargs -0 sha256sum > codex/report6/tools.after.sha256
+cmp codex/report6/tools.before.sha256 codex/report6/tools.after.sha256
+sha256sum codex/REPORT6.md codex/run_report6.sh codex/report6/{certify.cpp,factors.cpp,recheck.cpp,complexity.py,check_stress.py,tools.before.sha256,tools.after.sha256,stress/main.log,stress/check.log} "$out"/{contexts.tsv,exceptions.tsv,factors.tsv,samples.tsv,wall.tsv.zst,results.sha256,main.log,factors.log,complexity.log,recheck.log,timing.log,recheck.timing.log,ledger-check.log} > codex/REPORT6.sha256
+sha256sum -c codex/REPORT6.sha256
+expected=$(cut -d '"' ' -f1 \""'$out/wall.uncompressed.sha256")
+actual=$(zstd -qdc "$out/wall.tsv.zst" | sha256sum | cut -d '"' ' -f1)
+test \""'$expected" = "$actual"
+printf '"'Decompressed wall SHA-256 verified: %s\\n' \""'$actual"
+rm -- "$out/wall.tsv" codex/report6/report.body.md codex/report6/report.tail.md
+wc -l codex/REPORT6.md
+realpath codex/{REPORT6.md,REPORT6.sha256,run_report6.sh} "$out"/{factors.tsv,samples.tsv,wall.tsv.zst}
+sed -n '"'1,8p' codex/REPORT6.md; tail -4 codex/REPORT6.md" in /data/projects/shallit9/shallit9
+ succeeded in 1417ms:
+codex/REPORT6.md: OK
+codex/run_report6.sh: OK
+codex/report6/certify.cpp: OK
+codex/report6/factors.cpp: OK
+codex/report6/recheck.cpp: OK
+codex/report6/complexity.py: OK
+codex/report6/check_stress.py: OK
+codex/report6/tools.before.sha256: OK
+codex/report6/tools.after.sha256: OK
+codex/report6/stress/main.log: OK
+codex/report6/stress/check.log: OK
+codex/report6/n131072/contexts.tsv: OK
+codex/report6/n131072/exceptions.tsv: OK
+codex/report6/n131072/factors.tsv: OK
+codex/report6/n131072/samples.tsv: OK
+codex/report6/n131072/wall.tsv.zst: OK
+codex/report6/n131072/results.sha256: OK
+codex/report6/n131072/main.log: OK
+codex/report6/n131072/factors.log: OK
+codex/report6/n131072/complexity.log: OK
+codex/report6/n131072/recheck.log: OK
+codex/report6/n131072/timing.log: OK
+codex/report6/n131072/recheck.timing.log: OK
+codex/report6/n131072/ledger-check.log: OK
+Decompressed wall SHA-256 verified: f8010c3d00c4d59e0f6b91606b61e94c043dd24f402ee722d326a45feb1b4136
+121 codex/REPORT6.md
+/data/projects/shallit9/shallit9/codex/REPORT6.md
+/data/projects/shallit9/shallit9/codex/REPORT6.sha256
+/data/projects/shallit9/shallit9/codex/run_report6.sh
+/data/projects/shallit9/shallit9/codex/report6/n131072/factors.tsv
+/data/projects/shallit9/shallit9/codex/report6/n131072/samples.tsv
+/data/projects/shallit9/shallit9/codex/report6/n131072/wall.tsv.zst
+# REPORT6 · 全部起点的 Hankel 非零证书
+
+**已证上限 \(N=131{,}072\)**：对任意 \(k\ge0\) 和 \(1\le n\le131{,}072\)，
+\(H_n(k)=\det(a_{k+i+j})_{0\le i,j<n}\ne0\)。在素数 \(2^{61}-1\) 下，主程序检查的 **309,237,645,312 个候选格**（含重复窗口）全部非零。去重后，各阶合计 **120,258,166,789 个 \((n,\text{因子})\)**，最高阶有 **1,834,994 个不同因子**。另一种算法在另一素数下抽查了 **464,896 个 \((n,k)\)**，包括两处最高阶，全部非零。
+
+相邻对闭包沿用 [REPORT2](REPORT2.md) 和 [REPORT5](REPORT5.md) 的方法；第 4 节另外证明了全部 \(n\ge3\) 的窗口数公式 \(14n-14\)。该公式不推出全阶行列式非零。
+
+## 1. 为什么覆盖任意起点
+| `factors.tsv` | `f08a742623abce573bc6049f7d67fafe34ab19c9f779271f6f2e6f977947d7df` |
+| `samples.tsv` | `fc8a63b2f6cc9451c0266e77735f138c18c8a92ea4464abe3b36fec4bac061b4` |
+
+**未验证项。** 尚未检查 \(n>131{,}072\) 的全起点非零性；独立实现仅做抽样，未在第二素数上重跑全部候选格；正式运行不需要精确算出每个整数行列式；第 4 节的跨尺度非零性归约仍未建立。所有写入均在 `codex/` 下，本地结果未发布，`tools/` 文件清单及哈希在计算前后相同。
+
+codex
+ 
+codex
+ 
+codex
+当前：shallit9 Hankel 证书 / 已证至 \(N=131{,}072\) / 独立抽样与交付哈希均已通过。
+
+对任意 \(k\ge0\) 和 \(1\le n\le131{,}072\)，均有 **\(H_n(k)\ne0\)**。主程序用九种合法相邻对的替换闭包覆盖了所有起点，不依赖扫描有限前缀。最高阶有 **1,834,994** 个不同因子；全部阶数共检查 **309,237,645,312** 个候选格（含重复窗口），模 \(2^{61}-1\) 全部非零。
+
+独立实现用正交多项式递推，在另一素数 \(1{,}000{,}000{,}007\) 下抽查了 **464,896** 个 \((n,k)\)，包括两个最高阶起点，全部非零。正式运行未触发换素数或整数回退；这两条路径另用小素数测试，并以有理数高斯消元复核。
+
+[REPORT6.md](/data/projects/shallit9/shallit9/codex/REPORT6.md) 包含完备性证明、逐阶因子数表、复现命令、哈希和未验证项。报告还证明了对所有 \(n\ge3\)，长度 \(2n-1\) 的因子恰有 **\(14n-14\)** 个；用块替换把行列式非零性从 \(n\) 归约到 \(2n\) 仍是设想。
+
+所有写入均在 `codex/` 下，`tools/` 文件清单和哈希未变，未发布。
+tokens used
+867,164
+当前：shallit9 Hankel 证书 / 已证至 \(N=131{,}072\) / 独立抽样与交付哈希均已通过。
+
+对任意 \(k\ge0\) 和 \(1\le n\le131{,}072\)，均有 **\(H_n(k)\ne0\)**。主程序用九种合法相邻对的替换闭包覆盖了所有起点，不依赖扫描有限前缀。最高阶有 **1,834,994** 个不同因子；全部阶数共检查 **309,237,645,312** 个候选格（含重复窗口），模 \(2^{61}-1\) 全部非零。
+
+独立实现用正交多项式递推，在另一素数 \(1{,}000{,}000{,}007\) 下抽查了 **464,896** 个 \((n,k)\)，包括两个最高阶起点，全部非零。正式运行未触发换素数或整数回退；这两条路径另用小素数测试，并以有理数高斯消元复核。
+
+[REPORT6.md](/data/projects/shallit9/shallit9/codex/REPORT6.md) 包含完备性证明、逐阶因子数表、复现命令、哈希和未验证项。报告还证明了对所有 \(n\ge3\)，长度 \(2n-1\) 的因子恰有 **\(14n-14\)** 个；用块替换把行列式非零性从 \(n\) 归约到 \(2n\) 仍是设想。
+
+所有写入均在 `codex/` 下，`tools/` 文件清单和哈希未变，未发布。

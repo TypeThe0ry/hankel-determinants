@@ -1,0 +1,6 @@
+b=5: n<=80, k<=40: kernel vector constructed and verified in 2925 cases (l<=3)
+b=6: n<=90, k<=40: kernel vector constructed and verified in 4043 cases (l<=3)
+b=4: n<=80, k<=40: kernel vector constructed and verified in 951 cases (l<=3)
+b=7: n<=70, k<=30: kernel vector constructed and verified in 2051 cases (l<=3)
+b=3: n<=100, k<=40: kernel vector constructed and verified in 363 cases (l<=3)
+ALL CHECKS PASSED

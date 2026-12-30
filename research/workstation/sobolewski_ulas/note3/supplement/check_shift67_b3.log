@@ -1,0 +1,13 @@
+=== Lemma tri (j=1,2): det and 1^T adj 1 of H^(3j), n<120 ===
+ok 1.7 s
+=== Lemma G2, n<150 ===
+ok 2.6 s
+=== Lemma red7 (exact, up to sign and powers of 2), n<100 ===
+ok 2.9 s
+=== Lemma last3 (inverse entries), u<30 ===
+ok (22 cases) 3.1 s
+=== Propositions q71, q70 and cases (i)-(iii), needed q<150 ===
+ok (147 checks) 3.6 s
+=== Theorem sixseven (nonvanishing mod 2^61-1), n<400 ===
+ok 36.7 s
+all checks passed

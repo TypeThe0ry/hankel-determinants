@@ -1,0 +1,448 @@
+[0m
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 - <<'PY'
+import sympy as sp
+
+def gen(N):
+    mp={1:(1,2),2:(2,3),3:(1,4),4:(3,2)}
+    s=[1]
+    while len(s)<N:
+        s=[y for c in s for y in mp[c]]
+    return [0]+s[:N]
+
+N=800
+a=gen(N)
+print("a[1:61] =",a[1:61])
+
+def H(n,k):
+    M=sp.Matrix([[a[k+i+j] for j in range(n)] for i in range(n)])
+    return int(M.det())
+
+print("\nH_n(k), n=1..9, k=1..10:")
+for n in range(1,10):
+    print(n,[H(n,k) for k in range(1,11)])
+
+print("\nparity H mod 2 (n=1..10,k=1..14):")
+allodd=True
+for n in range(1,11):
+    row=[H(n,k)%2 for k in range(1,15)]
+    if any(x==0 for x in row): allodd=False
+    print(n,row)
+print("ALL ODD up to tested:",allodd)
+
+print("\nmod 3 (n=1..9,k=1..12):")
+for n in range(1,10):
+    print(n,[H(n,k)%3 for k in range(1,13)])
+
+print("\nsigns H_n(1):",[ (H(n,1)>0) for n in range(1,10)])
+print("abs(H_n(1)) / 3^(n-1):")
+for n in range(1,10):
+    print(n, abs(H(n,1)), sp.Rational(abs(H(n,1)),3**(n-1)))
+
+print("\nfactor H_n(1):")
+for n in range(1,9):
+    print(n, sp.factorint(abs(H(n,1))))
+
+def kernel_size(L=30, E=7):
+    seen=set()
+    for e in range(E):
+        for r in range(2**e):
+            seq=tuple(a[2**e*t+r] for t in range(1,L))
+            seen.add(seq)
+    return len(seen)
+print("\n2-kernel distinct (e<7,len30):", kernel_size())
+
+def has_overlap(w):
+    for i in range(len(w)):
+        for L in range(1,(len(w)-i)//3+1):
+            if w[i:i+L]==w[i+L:i+2*L]==w[i+2*L:i+3*L]:
+                return (i,L,w[i:i+3*L])
+    return None
+print("overlap in first 400:", has_overlap(a[1:401]))
+PY
+a[1:61] = [1, 2, 2, 3, 2, 3, 1, 4, 2, 3, 1, 4, 1, 2, 3, 2, 2, 3, 1, 4, 1, 2, 3, 2, 1, 2, 2, 3, 1, 4, 2, 3, 2, 3, 1, 4, 1, 2, 3, 2, 1, 2, 2, 3, 1, 4, 2, 3, 1, 2, 2, 3, 2, 3, 1, 4, 1, 2, 3, 2]
+
+H_n(k), n=1..9, k=1..10:
+1 [1, 2, 2, 3, 2, 3, 1, 4, 2, 3]
+2 [-2, 2, -5, 5, -7, 11, -14, 8, -7, 11]
+3 [3, -5, 5, 2, -23, -27, 17, 13, -16, -37]
+4 [2, -7, 17, -53, 80, -80, 63, -67, 55, -70]
+5 [-3, 41, 63, 80, -80, 107, 64, -45, 115, -17]
+6 [-110, 13, -143, -27, -263, 133, 97, 178, -163, 106]
+7 [247, -260, -461, -680, -675, -317, -413, 453, -43, -119]
+8 [1269, 1323, 575, -1805, 1838, -1765, 1150, -526, 288, -288]
+9 [2214, 3998, 3261, 607, 2425, -870, -1268, -576, -288, 407]
+
+parity H mod 2 (n=1..10,k=1..14):
+1 [1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0]
+2 [0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1]
+3 [1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 1]
+4 [0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1]
+5 [1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 0]
+6 [0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0]
+7 [1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+8 [1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1]
+9 [0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1]
+10 [0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1]
+ALL ODD up to tested: False
+
+mod 3 (n=1..9,k=1..12):
+1 [1, 2, 2, 0, 2, 0, 1, 1, 2, 0, 1, 1]
+2 [1, 2, 1, 2, 2, 2, 1, 2, 2, 2, 0, 1]
+3 [0, 1, 2, 2, 1, 0, 2, 1, 2, 2, 2, 0]
+4 [2, 2, 2, 1, 2, 1, 0, 2, 1, 2, 0, 0]
+5 [0, 2, 0, 2, 1, 2, 1, 0, 1, 1, 1, 1]
+6 [1, 1, 1, 0, 1, 1, 1, 1, 2, 1, 0, 1]
+7 [1, 1, 1, 1, 0, 1, 1, 0, 2, 1, 2, 1]
+8 [0, 0, 2, 1, 2, 2, 1, 2, 0, 0, 1, 2]
+9 [0, 2, 0, 1, 1, 0, 1, 0, 0, 2, 2, 0]
+
+signs H_n(1): [True, False, True, True, False, False, True, True, True]
+abs(H_n(1)) / 3^(n-1):
+1 1 1
+2 2 2/3
+3 3 1/3
+4 2 2/27
+5 3 1/27
+6 110 110/243
+7 247 247/729
+8 1269 47/81
+9 2214 82/243
+
+factor H_n(1):
+1 {}
+2 {2: 1}
+3 {3: 1}
+4 {2: 1}
+5 {3: 1}
+6 {2: 1, 5: 1, 11: 1}
+7 {13: 1, 19: 1}
+8 {3: 3, 47: 1}
+Traceback (most recent call last):
+  File "<stdin>", line 50, in <module>
+  File "<stdin>", line 47, in kernel_size
+  File "<stdin>", line 47, in <genexpr>
+IndexError: list index out of range
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 - <<'PY'
+import itertools, sympy as sp
+from collections import defaultdict
+
+def gen(N):
+    mp={1:(1,2),2:(2,3),3:(1,4),4:(3,2)}
+    s=[1]
+    while len(s)<N:
+        s=[y for c in s for y in mp[c]]
+    return [0]+s[:N]
+a=gen(400)
+
+def Hmat(n,k):
+    return [[a[k+i+j] for j in range(n)] for i in range(n)]
+def det(M): return int(sp.Matrix(M).det())
+
+# ---- Walsh-Hadamard 2D transform sparsity ----
+def popcount(x): return bin(x).count('1')
+def walsh(n):
+    return [[(-1)**popcount(i&j) for j in range(n)] for i in range(n)]
+def matmul(A,B):
+    n=len(A); m=len(B[0]); p=len(B)
+    return [[sum(A[i][t]*B[t][j] for t in range(p)) for j in range(m)] for i in range(n)]
+
+for n in [4,8,16]:
+    W=walsh(n)
+    for k in [1,2,3]:
+        H=Hmat(n,k)
+        T=matmul(matmul(W,H),W)
+        nz=sum(1 for i in range(n) for j in range(n) if T[i][j]!=0)
+        # triangular?
+        upper=all(T[i][j]==0 for i in range(n) for j in range(i))
+        lower=all(T[i][j]==0 for i in range(n) for j in range(i+1,n))
+        print(f"n={n} k={k}: nonzeros {nz}/{n*n}  upper-tri={upper} lower-tri={lower}")
+        if n<=8:
+            for row in T: print("   ",row)
+    print()
+
+# ---- product-class sign sums ----
+print("product-class signed sums (n,k):")
+for n in range(2,8):
+    for k in [1,2,3]:
+        cls=defaultdict(int)
+        for sig in itertools.permutations(range(n)):
+            # sign
+            inv=sum(1 for i in range(n) for j in range(i+1,n) if sig[i]>sig[j])
+            s=(-1)**inv
+            prod=1
+            for i in range(n):
+                prod*=a[k+i+sig[i]]
+            cls[prod]+=s
+        nz={v:c for v,c in cls.items() if c!=0}
+        print(f" n={n} k={k}: #classes={len(cls)} #nonzero-sums={len(nz)} total={sum(cls.values())} (H={det(Hmat(n,k))})")
+        if n<=5:
+            print("    nonzero classes:",nz)
+PY
+n=4 k=1: nonzeros 11/16  upper-tri=False lower-tri=False
+    [36, 0, -2, -2]
+    [0, -8, -2, 2]
+    [-2, -2, -4, 0]
+    [-2, 2, 0, 0]
+n=4 k=2: nonzeros 10/16  upper-tri=False lower-tri=False
+    [38, -2, 0, 0]
+    [-2, 10, 0, -4]
+    [0, 0, -2, -2]
+    [0, -4, -2, 2]
+n=4 k=3: nonzeros 16/16  upper-tri=False lower-tri=False
+    [39, 1, -1, 1]
+    [1, -13, 1, 3]
+    [-1, 1, 3, -3]
+    [1, 3, -3, -1]
+
+n=8 k=1: nonzeros 64/64  upper-tri=False lower-tri=False
+    [153, -1, -1, 1, -1, 1, -3, -5]
+    [-1, -55, 1, -1, 1, 7, -5, 5]
+    [-1, 1, -15, 7, -3, -5, -1, 1]
+    [1, -1, 7, 17, -5, 5, 1, -9]
+    [-1, 1, -3, -5, -7, -1, -1, 1]
+    [1, 7, -5, 5, -1, 9, 1, -1]
+    [-3, -5, -1, 1, -1, 1, 1, -9]
+    [-5, 5, 1, -9, 1, -1, -9, 1]
+n=8 k=2: nonzeros 64/64  upper-tri=False lower-tri=False
+    [153, 1, -1, -1, 3, -5, 1, 1]
+    [1, 53, -1, 3, -5, -1, 1, -11]
+    [-1, -1, -7, -15, 1, 1, -5, 3]
+    [-1, 3, -15, 5, 1, -11, 3, 7]
+    [3, -5, 1, 1, -7, 1, -1, -1]
+    [-5, -1, 1, -11, 1, -11, -1, 3]
+    [1, 1, -5, 3, -1, -1, 9, 1]
+    [1, -11, 3, 7, -1, 3, 1, -11]
+n=8 k=3: nonzeros 59/64  upper-tri=False lower-tri=False
+    [152, 0, 2, -2, 4, 4, -2, 2]
+    [0, -52, -2, -2, 4, -8, 2, 10]
+    [2, -2, 12, -4, -2, 2, 0, -8]
+    [-2, -2, -4, -16, 2, 10, -8, 4]
+    [4, 4, -2, 2, -4, -4, -2, 2]
+    [4, -8, 2, 10, -4, 16, 2, -6]
+    [-2, 2, 0, -8, -2, 2, 0, 8]
+    [2, 10, -8, 4, 2, -6, 8, 4]
+
+n=16 k=1: nonzeros 219/256  upper-tri=False lower-tri=False
+n=16 k=2: nonzeros 202/256  upper-tri=False lower-tri=False
+n=16 k=3: nonzeros 256/256  upper-tri=False lower-tri=False
+
+product-class signed sums (n,k):
+ n=2 k=1: #classes=2 #nonzero-sums=2 total=0 (H=-2)
+    nonzero classes: {2: 1, 4: -1}
+ n=2 k=2: #classes=2 #nonzero-sums=2 total=0 (H=2)
+    nonzero classes: {6: 1, 4: -1}
+ n=2 k=3: #classes=2 #nonzero-sums=2 total=0 (H=-5)
+    nonzero classes: {4: 1, 9: -1}
+ n=3 k=1: #classes=4 #nonzero-sums=4 total=0 (H=3)
+    nonzero classes: {4: 1, 9: -1, 8: -2, 12: 2}
+ n=3 k=2: #classes=4 #nonzero-sums=4 total=0 (H=-5)
+    nonzero classes: {18: 1, 8: -1, 12: 1, 27: -1}
+ n=3 k=3: #classes=4 #nonzero-sums=4 total=0 (H=5)
+    nonzero classes: {4: 1, 18: 1, 9: -1, 8: -1}
+ n=4 k=1: #classes=10 #nonzero-sums=8 total=0 (H=2)
+    nonzero classes: {4: 1, 18: 1, 9: -1, 8: -3, 12: 2, 54: -2, 16: 1, 81: 1}
+ n=4 k=2: #classes=13 #nonzero-sums=12 total=0 (H=-7)
+    nonzero classes: {72: 1, 6: -1, 32: -1, 12: 2, 54: -1, 48: 1, 4: 1, 8: -2, 36: -1, 108: -1, 81: 1, 16: 1}
+ n=4 k=3: #classes=13 #nonzero-sums=12 total=0 (H=17)
+    nonzero classes: {8: 1, 64: -1, 36: 1, 2: -1, 18: -4, 144: 1, 108: -2, 9: 2, 16: -1, 48: 2, 4: 1, 81: 1}
+ n=5 k=1: #classes=22 #nonzero-sums=20 total=0 (H=-3)
+    nonzero classes: {8: 3, 64: -3, 36: 3, 24: 6, 2: -1, 18: -3, 144: 3, 108: -6, 9: 2, 16: -6, 48: -2, 4: 2, 81: -1, 128: 2, 72: 1, 192: -2, 12: -6, 32: 4, 54: 2, 162: 2}
+ n=5 k=2: #classes=26 #nonzero-sums=25 total=0 (H=41)
+    nonzero classes: {216: 1, 72: 1, 18: -1, 384: -1, 96: -5, 32: -3, 36: 5, 8: -2, 64: 4, 162: -1, 288: 1, 24: -3, 2: 1, 144: 4, 12: 6, 256: 1, 192: -3, 54: -8, 108: 2, 16: 2, 6: -4, 324: -4, 432: 2, 243: 2, 27: 3}
+ n=5 k=3: #classes=25 #nonzero-sums=23 total=0 (H=63)
+    nonzero classes: {8: 2, 36: -4, 64: -4, 96: 2, 32: 2, 162: 1, 24: 6, 288: 2, 2: -1, 512: 1, 18: 3, 144: 4, 216: -2, 72: 1, 108: -2, 192: -2, 16: 1, 48: -4, 4: -2, 128: 1, 384: -2, 12: -4, 1: 1}
+ n=6 k=1: #classes=40 #nonzero-sums=40 total=0 (H=-110)
+ n=6 k=2: #classes=44 #nonzero-sums=40 total=0 (H=13)
+ n=6 k=3: #classes=38 #nonzero-sums=35 total=0 (H=-143)
+ n=7 k=1: #classes=52 #nonzero-sums=47 total=0 (H=247)
+ n=7 k=2: #classes=59 #nonzero-sums=59 total=0 (H=-260)
+ n=7 k=3: #classes=62 #nonzero-sums=60 total=0 (H=-461)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 - <<'PY'
+import sympy as sp
+
+def gen(N):
+    mp={1:(1,2),2:(2,3),3:(1,4),4:(3,2)}
+    s=[1]
+    while len(s)<N:
+        s=[y for c in s for y in mp[c]]
+    return [0]+s[:N]
+N=400
+a=gen(N)
+
+# suffix array of prefix a[1..N]
+sufs=sorted(range(1,N+1), key=lambda p: a[p:N+1])
+rank=[0]*(N+1)
+for r,p in enumerate(sufs): rank[p]=r
+
+def show(n,k):
+    ps=[k+i for i in range(n)]
+    order=sorted(range(n), key=lambda i: rank[ps[i]])
+    M=[[a[ps[order[r]]+c] for c in range(n)] for r in range(n)]
+    # check triangular
+    upper=all(M[r][c]==0 for r in range(n) for c in range(r))
+    lower=all(M[r][c]==0 for r in range(n) for c in range(r+1,n))
+    # count zeros above/below
+    print(f"n={n} k={k}: upper-tri={upper} lower-tri={lower}")
+    if n<=8:
+        for row in M: print("   ",row)
+    # det
+    print("   det(sorted M) =",int(sp.Matrix(M).det()), " vs H=",int(sp.Matrix([[a[k+i+j] for j in range(n)] for i in range(n)]).det()))
+
+for n in [8,16]:
+    for k in [1,2,3]:
+        show(n,k)
+    print()
+
+# Try: is the suffix order of consecutive positions a simple permutation? show ranks for k..k+n
+for k in [1,2]:
+    n=16
+    ps=[k+i for i in range(n)]
+    print("k",k,"ranks of consecutive positions:",[rank[p] for p in ps])
+    print("   positions sorted by rank:",[p for p in sorted(ps,key=lambda p:rank[p])])
+PY
+n=8 k=1: upper-tri=False lower-tri=False
+    [1, 2, 2, 3, 2, 3, 1, 4]
+    [1, 4, 2, 3, 1, 4, 1, 2]
+    [2, 2, 3, 2, 3, 1, 4, 2]
+    [2, 3, 1, 4, 2, 3, 1, 4]
+    [2, 3, 2, 3, 1, 4, 2, 3]
+    [3, 1, 4, 2, 3, 1, 4, 1]
+    [3, 2, 3, 1, 4, 2, 3, 1]
+    [4, 2, 3, 1, 4, 1, 2, 3]
+   det(sorted M) = 1269  vs H= 1269
+n=8 k=2: upper-tri=False lower-tri=False
+    [1, 4, 2, 3, 1, 4, 1, 2]
+    [2, 2, 3, 2, 3, 1, 4, 2]
+    [2, 3, 1, 4, 1, 2, 3, 2]
+    [2, 3, 1, 4, 2, 3, 1, 4]
+    [2, 3, 2, 3, 1, 4, 2, 3]
+    [3, 1, 4, 2, 3, 1, 4, 1]
+    [3, 2, 3, 1, 4, 2, 3, 1]
+    [4, 2, 3, 1, 4, 1, 2, 3]
+   det(sorted M) = -1323  vs H= 1323
+n=8 k=3: upper-tri=False lower-tri=False
+    [1, 4, 2, 3, 1, 4, 1, 2]
+    [2, 3, 1, 4, 1, 2, 3, 2]
+    [2, 3, 1, 4, 2, 3, 1, 4]
+    [2, 3, 2, 3, 1, 4, 2, 3]
+    [3, 1, 4, 1, 2, 3, 2, 2]
+    [3, 1, 4, 2, 3, 1, 4, 1]
+    [3, 2, 3, 1, 4, 2, 3, 1]
+    [4, 2, 3, 1, 4, 1, 2, 3]
+   det(sorted M) = -575  vs H= 575
+
+n=16 k=1: upper-tri=False lower-tri=False
+   det(sorted M) = 26872  vs H= -26872
+n=16 k=2: upper-tri=False lower-tri=False
+   det(sorted M) = 218784  vs H= -218784
+n=16 k=3: upper-tri=False lower-tri=False
+   det(sorted M) = -1031472  vs H= 1031472
+
+k 1 ranks of consecutive positions: [24, 149, 249, 349, 201, 301, 94, 394, 181, 281, 74, 374, 46, 228, 328, 121]
+   positions sorted by rank: [1, 13, 11, 7, 16, 2, 9, 5, 14, 3, 10, 6, 15, 4, 12, 8]
+k 2 ranks of consecutive positions: [149, 249, 349, 201, 301, 94, 394, 181, 281, 74, 374, 46, 228, 328, 121, 169]
+   positions sorted by rank: [13, 11, 7, 16, 2, 17, 9, 5, 14, 3, 10, 6, 15, 4, 12, 8]
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 - <<'PY'
+def gen(N):
+    mp={1:(1,2),2:(2,3),3:(1,4),4:(3,2)}
+    s=[1]
+    while len(s)<N:
+        s=[y for c in s for y in mp[c]]
+    return [0]+s[:N]
+
+def bareiss(A):
+    n=len(A)
+    if n==0: return 1
+    A=[row[:] for row in A]
+    sign=1; prev=1
+    for k in range(n-1):
+        if A[k][k]==0:
+            piv=None
+            for i in range(k+1,n):
+                if A[i][k]!=0: piv=i; break
+            if piv is None: return 0
+            A[k],A[piv]=A[piv],A[k]; sign=-sign
+        for i in range(k+1,n):
+            for j in range(k+1,n):
+                A[i][j]=(A[i][j]*A[k][k]-A[i][k]*A[k][j])//prev
+        prev=A[k][k]
+    return sign*A[n-1][n-1]
+
+M=1024
+a=gen(M+40)
+def H(n,k):
+    return bareiss([[a[k+i+j] for j in range(n)] for i in range(n)])
+
+for n in [2,3,4,5]:
+    f=[0]*(M+1)
+    for k in range(1,M+1):
+        f[k]=H(n,k)
+    emax=6; K0=M//(2**emax)
+    seen={}
+    for e in range(emax+1):
+        for r in range(2**e):
+            seq=tuple(f[2**e*k+r] for k in range(1,K0+1))
+            seen.setdefault(seq,[]).append((e,r))
+    print(f"n={n}: emax={emax} K0={K0}  #(e,r) pairs={sum(2**e for e in range(emax+1))}  distinct 2-kernel seqs={len(seen)}")
+    # also how many values does H_n take
+    print("    distinct values of H_n(k):", len(set(f[1:M+1])), " min/max:", min(f[1:M+1]), max(f[1:M+1]))
+PY
+Traceback (most recent call last):
+  File "<stdin>", line 39, in <module>
+  File "<stdin>", line 39, in <genexpr>
+IndexError: list index out of range
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 - <<'PY'
+def gen(N):
+    mp={1:(1,2),2:(2,3),3:(1,4),4:(3,2)}
+    s=[1]
+    while len(s)<N:
+        s=[y for c in s for y in mp[c]]
+    return [0]+s[:N]
+
+def bareiss(A):
+    n=len(A)
+    if n==0: return 1
+    A=[row[:] for row in A]
+    sign=1; prev=1
+    for k in range(n-1):
+        if A[k][k]==0:
+            piv=None
+            for i in range(k+1,n):
+                if A[i][k]!=0: piv=i; break
+            if piv is None: return 0
+            A[k],A[piv]=A[piv],A[k]; sign=-sign
+        for i in range(k+1,n):
+            for j in range(k+1,n):
+                A[i][j]=(A[i][j]*A[k][k]-A[i][k]*A[k][j])//prev
+        prev=A[k][k]
+    return sign*A[n-1][n-1]
+
+M=1024
+a=gen(M+60)
+def H(n,k):
+    return bareiss([[a[k+i+j] for j in range(n)] for i in range(n)])
+
+for n in [2,3,4,5,6]:
+    f=[0]*(M+1)
+    for k in range(1,M+1):
+        f[k]=H(n,k)
+    emax=6
+    K0=(M-(2**emax))//(2**emax)
+    seen={}
+    for e in range(emax+1):
+        for r in range(2**e):
+            seq=tuple(f[2**e*k+r] for k in range(1,K0+1))
+            seen.setdefault(seq,[]).append((e,r))
+    print(f"n={n}: K0={K0} pairs={sum(2**e for e in range(emax+1))} distinct-kernel-seqs={len(seen)} values={len(set(f[1:M+1]))} range=[{min(f[1:M+1])},{max(f[1:M+1])}]")
+PY
+n=2: K0=15 pairs=127 distinct-kernel-seqs=110 values=12 range=[-15,11]
+n=3: K0=15 pairs=127 distinct-kernel-seqs=121 values=19 range=[-37,17]
+n=4: K0=15 pairs=127 distinct-kernel-seqs=125 values=32 range=[-80,80]
+n=5: K0=15 pairs=127 distinct-kernel-seqs=127 values=48 range=[-80,212]
+n=6: K0=15 pairs=127 distinct-kernel-seqs=127 values=67 range=[-640,495]
+> build · deepseek-v4.1-flash-free

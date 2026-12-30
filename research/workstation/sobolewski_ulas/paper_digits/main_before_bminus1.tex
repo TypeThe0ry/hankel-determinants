@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[a4paper,left=30mm,right=30mm,top=30mm,bottom=30mm]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\M}{\mathfrak M}
+
+\title[Hankel determinants of digit counts]{Hankel determinants of digit-counting sequences:\\ a last-digit reduction and the bases $4$ and $5$}
+\author{Yutian Fu}
+\address{UWCSEA Dover, Singapore}
+\date{24 December 2026 (draft)}
+\subjclass[2020]{Primary 11B85; Secondary 11A63, 11C20, 15A15}
+\keywords{Hankel determinant, digit counting, block-counting sequence, automatic sequence}
+
+\emergencystretch=4em
+\begin{document}
+
+\begin{abstract}
+For a base $b\ge2$ and a digit $a\in\{1,\dots,b-1\}$ let $c(m)$ be the number of digits equal to $a$ in the base-$b$ expansion of $m$, and let $H_n=[c(i+j)]_{0\le i,j<n}$. We show that removing the last digit expresses $\det H_n$, together with the sum of the entries of its adjugate, through the corresponding quantities of order $\lceil n/b\rceil$ and four numbers attached to the Hankel matrices of the first differences of $c$ of orders $\lfloor n/b\rfloor$ and $\lfloor n/b\rfloor+1$; the same holds for these difference matrices themselves. The coefficients are rational functions (polynomials for $b\le5$) which come from the determinant of a matrix of fixed size, by a compression lemma for Kronecker products, and can be computed for every $b$ and $a$. For the digit $2$ in base $4$ the resulting rational recursions keep all relevant ratios in the interval $[-\frac14,\frac13]$, and we prove that $\det H_n\ne0$ for all $n\ge3$. The two ternary cases follow in a few lines. For the digits $a\ge3$ in bases $4$ and $5$ the matrices are singular for a set of orders of positive upper density, and we determine this set exactly in terms of the base-$b$ digits of $n-1$; for instance, for the digit $3$ in base $4$, $\det H_n=0$ exactly when $n-1$ is $0$, has leading digit $1$, or consists of a digit $2$ followed only by digits $1$ and $2$. This answers instances of Problem~6.9 of Sobolewski and Ulas. This leaves, among the bases $b\le5$, only the digit $1$ in bases $4$ and $5$ and the digit $2$ in base $5$. We report the zero sets for $b\le9$ and $n\le200$, and state conjectures for the digit $1$ in base $4$ and the digit $2$ in base $5$, verified with the recursions up to $n=10^6$ and $n=2\cdot10^5$. For the digit $1$ in base $5$ the singular orders up to $566$ are the $n$ with $2n-1$ a power of $5$, but $\det H_{567}=0$; this pattern therefore does not persist.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Fix a base $b\ge2$ and a digit $a\in\{1,\dots,b-1\}$, and let $c(m)$ be the number of digits equal to $a$ in the base-$b$ expansion of $m\ge0$. Put
+\[
+H_n=\bigl[c(i+j)\bigr]_{0\le i,j<n},\qquad \mathcal S_n=\one^T\adj(H_n)\one,\qquad d(m)=c(m+1)-c(m),
+\]
+\[
+D_q=\bigl[d(i+j)\bigr]_{0\le i,j<q},\qquad \delta_q=\det D_q,\qquad \tau_q=\one^T\adj(D_q)\one ,
+\]
+with $\delta_0=1$, $\tau_0=0$, $\mathcal S_0=0$, $\det H_0=1$. Here $\one$ is an all-ones vector and $\adj$ the adjugate. Sobolewski and Ulas determined the Hankel determinants of weighted binary sums of digits \cite{SU} and asked (\cite[Problem~6.9]{SU}) for similar results for other regular digital sequences, for instance sequences counting occurrences of a fixed block in base $b$. The sequence $c$ counts the block consisting of the single digit $a$. For $b=3$ both digits were treated in the manuscript \cite{F5}: $\det H_n=0$ exactly when $2n-1$ is a power of $3$ for $a=2$, and only for $n=1$ when $a=1$. A block-circulant identity for the orders $bq$ (\cite[Theorem~1.1]{F3}) is the case $\rho=0$ of the reduction below.
+
+\begin{theorem}\label{thm:42}
+Let $b=4$ and $a=2$. Then $\det H_n=0$ if and only if $n\in\{1,2\}$.
+\end{theorem}
+
+The proof rests on a reduction which works for all $b$ and $a$. Write $n=bq+\rho$ with $0\le\rho<b$ and put $n_0=\lceil n/b\rceil$.
+
+\begin{theorem}\label{thm:red}
+Let $b\ge2$, $a\in\{1,\dots,b-1\}$ and $\rho\in\{0,\dots,b-1\}$. There are $A_\rho,B_\rho,C_\rho,E_\rho\in\Z[u_0,v_0,u_1,v_1,u_1^{-1}]$, computable from $b$, $a$, $\rho$, and signs $\epsilon,\epsilon'\in\{\pm1\}$ depending only on $b$ and $q$, such that for all $q\ge0$ with $bq+\rho\ge1$ and $\delta_{q+1}\ne0$, writing $\Pi=(\delta_q,\tau_q,\delta_{q+1},\tau_{q+1})$,
+\[
+\delta_{bq+\rho}=\epsilon A_\rho(\Pi),\quad \tau_{bq+\rho}=\epsilon B_\rho(\Pi),\quad
+\begin{pmatrix}\det H_n\\ \mathcal S_n\end{pmatrix}=\epsilon'\begin{pmatrix}C_\rho(\Pi)&-E_\rho(\Pi)\\0&C_\rho(\Pi)\end{pmatrix}\begin{pmatrix}\det H_{n_0}\\ \mathcal S_{n_0}\end{pmatrix}.
+\]
+For $b\le5$ and all $a$, $\rho$, the functions $A_\rho,B_\rho,C_\rho,E_\rho$ are polynomials, and then these identities hold without the condition $\delta_{q+1}\ne0$.
+\end{theorem}
+
+Thus $x_q=\delta_q/\tau_q$ and $\theta_n=\det H_n/\mathcal S_n$ satisfy rational recursions, $\theta_n=\theta_{n_0}-E_\rho/C_\rho$, as long as the quantities divided by are not zero. The polynomials are explicit determinants of matrices of size at most $2b$ in three auxiliary variables (Lemma~\ref{lem:comp} and Section~\ref{sec:red}); we computed them with a computer algebra system for all $b\le5$ and display the resulting recursions for $(b,a)=(4,2)$, $(3,1)$, $(3,2)$ and $(4,1)$.
+For $(b,a)=(4,2)$ they give, with $f(x)=(2x-1)/(x^2+6)$,
+\[
+x_{4q}=\tfrac{x_q}4,\quad x_{4q+1}=f(x_q),\quad x_{4q+2}=\tfrac13,\quad x_{4q+3}=f(x_{q+1}),
+\]
+and the increments $\theta_n-\theta_{n_0}$ are $\frac{1+x-x^2}{(x+2)(x^2-2x+2)}$ with $x=x_q$ for $\rho\in\{0,1\}$, $\frac1{3-x_q}$ for $\rho=2$ and $\frac1{3-x_{q+1}}$ for $\rho=3$. All of them are positive on $[-\frac14,\frac13]$, which contains every $x_q$ with $q\ge1$; this proves Theorem~\ref{thm:42} (Section~\ref{sec:42}).
+
+For other pairs $(b,a)$ the increments change sign, and positivity alone does not decide the question. Computations (Section~\ref{sec:data}) suggest:
+
+\begin{conjecture}\label{conj}
+\textup{(i)} For $(b,a)=(4,1)$, $\det H_n\ne0$ for all $n\ge2$.
+\textup{(ii)} For $(b,a)=(5,2)$, $\det H_n=0$ if and only if $n\in\{1,2,4,7\}$.
+\end{conjecture}
+
+Part (i) holds for $n\le10^6$ and part (ii) for $n\le2\cdot10^5$; these ranges use the recursions of Theorem~\ref{thm:red}, which are proved, evaluated in exact rational arithmetic with every divisor checked to be nonzero. Both parts were also checked by direct computation of the determinants for $n\le700$. For $(b,a)=(5,1)$ the zeros with $n\le566$ are exactly the $n$ with $2n-1$ a power of $5$, as for the digit $2$ in base $3$; but $\det H_n=0$ also for $n=567,568,569$, and up to $700$ there are twelve such additional zeros. They come from coincidences $x_q=x_{q+1}$ in the recursion (Section~\ref{sec:data}). For the digits $a\ge3$ when $b\in\{4,5\}$ the zero sets are large, but Theorem~\ref{thm:large} in Section~\ref{sec:large} describes them exactly; the proof uses the same reduction, now with pairs $(\delta_q,\tau_q)$ that vanish identically on whole blocks of $q$. For $b\ge6$ the zero sets are again large (between $31$ and $193$ of the orders $n\le200$, Section~\ref{sec:data}); there the coefficients of Theorem~\ref{thm:red} need not be polynomials, and we have not attempted a description.
+
+\subsection*{Earlier work}
+The binary sum of digits is the case $b=2$, $a=1$, treated in \cite{SU}. The base-$b$ sum of digits is the subject of \cite{F2,F4}. Hankel determinants of automatic sequences related to digits have mostly been studied modulo a prime, see \cite{WW,HH}. I am not aware of results on the Hankel determinants of digit counts in bases $b\ge4$; a search of arXiv and Zenodo on 24 December 2026 found none.
+
+\section{Linear algebra}
+
+$U$ denotes an all-ones matrix of the appropriate shape, and for a set $T$ of indices $X_{TT}$, $X_{\cdot T}$, $X_{T\cdot}$ denote submatrices.
+
+\begin{lemma}\label{lem:la}
+\textup{(i)} Let $H$, $Z$ be square matrices and $w$ a vector of the size of $Z$. Then
+\[
+\det\begin{pmatrix}H&\one w^T\\ w\one^T&Z\end{pmatrix}=\det Z\det H-(w^T\adj(Z)w)\,(\one^T\adj(H)\one),\]\[
+\det\begin{pmatrix}H&\one w^T&\one\\ w\one^T&Z&0\\ \one^T&0&0\end{pmatrix}=\det Z\det\begin{pmatrix}H&\one\\ \one^T&0\end{pmatrix}.
+\]
+\textup{(ii)} For a square matrix $A$ and a vector $v$, $v^T\adj(A)v=\det(A+vv^T)-\det A=-\det\left(\begin{smallmatrix}A&v\\ v^T&0\end{smallmatrix}\right)$.\\
+\textup{(iii)} Let $A$ be $N\times N$, let $T'\subseteq\{1,\dots,N\}$ and let $E$ consist of the unit columns $e_k$, $k\in T'$. Then $\det\left(\begin{smallmatrix}A&E\\ E^T&0\end{smallmatrix}\right)=(-1)^{|T'|}\det A_{SS}$, where $S$ is the complement of $T'$.
+\end{lemma}
+\begin{proof}
+(ii) is the matrix determinant lemma and the expansion of the bordered determinant. (iii): for one index $k$, expanding along the last row and then the last column gives $-\det$ of $A$ with row and column $k$ removed; iterate. (i) is \cite[Lemma~2.1(i)]{F5}: both sides are polynomials in the entries, so we may assume $Z$ invertible; the Schur complement of $Z$ is $H-\kappa U$ with $\kappa=w^TZ^{-1}w$ in the first case, and $\det(H-\kappa U)=\det H-\kappa\,\one^T\adj(H)\one$ by (ii); in the second case it is $\left(\begin{smallmatrix}H-\kappa U&\one\\ \one^T&0\end{smallmatrix}\right)$, whose determinant does not depend on $\kappa$ (subtract $\kappa$ times the last row times $\one^T$ from the first rows).
+\end{proof}
+
+\begin{lemma}[compression]\label{lem:comp}
+Let $m\ge1$, let $P$, $K$ be $m\times m$ matrices with $P$ invertible, let $T\subseteq\{1,\dots,m\}$, $t=|T|$, $q\ge0$, and let $W$ be an invertible symmetric $(q+1)\times(q+1)$ matrix. Let $X$ be the block matrix with block rows and columns indexed by $r=1,\dots,m$, of sizes $n_r=q$ for $r\in T$ and $n_r=q+1$ otherwise, whose block $(r,r')$ is $P_{rr'}W_{n_r\times n_{r'}}+K_{rr'}U$, where $W_{k\times l}$ is the leading $k\times l$ submatrix of $W$. Let $\alpha=\one^TW^{-1}\one$, $\beta=e^TW^{-1}\one$, $\gamma=e^TW^{-1}e$, where $e$ is the last unit vector, and
+\[
+\M=\begin{pmatrix}I_m+\alpha KP^{-1}&\beta\,(KP^{-1})_{\cdot T}\\ \beta\,(P^{-1})_{T\cdot}&\gamma\,(P^{-1})_{TT}\end{pmatrix}\qquad(\text{size }m+t).
+\]
+Then $\det X=\det(P)^{q+1}\det(W)^m\det\M$. Moreover, with $W_q$ the leading $q\times q$ submatrix of $W$,
+\[
+\gamma=\frac{\det W_q}{\det W},\qquad \alpha=\frac{\one^T\adj(W)\one}{\det W},\qquad \alpha\gamma-\beta^2=\frac{\one^T\adj(W_q)\one}{\det W},
+\]
+and $\det\M$ is a polynomial in $\alpha$, $\beta^2$, $\gamma$, homogeneous of degree $t$ in $(\beta^2,\gamma)$.
+\end{lemma}
+\begin{proof}
+Let $V=I_m\otimes\one$ be the matrix of class indicators (size $m(q+1)\times m$), and let $E$ consist of the unit vectors of the last coordinates of the classes $r\in T$. The matrix $A=P\otimes W+VKV^T$ has the blocks $P_{rr'}W+K_{rr'}U$, and $X=A_{SS}$, where $S$ omits those last coordinates. By Lemma~\ref{lem:la}(iii), $\det X=(-1)^t\det\left(\begin{smallmatrix}A&E\\E^T&0\end{smallmatrix}\right)$. Let
+\[
+\Omega=\begin{pmatrix}P\otimes W&V&E\\ KV^T&-I_m&0\\ E^T&0&0\end{pmatrix}.
+\]
+The Schur complement of the block $-I_m$ gives $\det\Omega=(-1)^m\det\left(\begin{smallmatrix}A&E\\E^T&0\end{smallmatrix}\right)$. The Schur complement of $P\otimes W$, whose inverse is $P^{-1}\otimes W^{-1}$, gives
+\[
+\begin{aligned}\det\Omega&=\det(P\otimes W)\det\left(\begin{pmatrix}-I_m&0\\0&0\end{pmatrix}-\begin{pmatrix}KV^T\\E^T\end{pmatrix}(P^{-1}\otimes W^{-1})\begin{pmatrix}V&E\end{pmatrix}\right)\\&=\det(P)^{q+1}\det(W)^m\det(-\M),\end{aligned}
+\]
+since $V^T(P^{-1}\otimes W^{-1})V=\alpha P^{-1}$, $V^T(P^{-1}\otimes W^{-1})E=\beta(P^{-1})_{\cdot T}$ and $E^T(P^{-1}\otimes W^{-1})E=\gamma(P^{-1})_{TT}$. As $\det(-\M)=(-1)^{m+t}\det\M$, the signs cancel.
+The formula for $\gamma$ is the cofactor formula, that for $\alpha$ is Lemma~\ref{lem:la}(ii). For the last one, the Schur complement of $W$ in $\left(\begin{smallmatrix}W&\one&e\\ \one^T&0&0\\ e^T&0&0\end{smallmatrix}\right)$ gives $\det W\cdot(\alpha\gamma-\beta^2)$, while Lemma~\ref{lem:la}(iii) (removing the last coordinate) and (ii) give $-\det\left(\begin{smallmatrix}W_q&\one\\ \one^T&0\end{smallmatrix}\right)=\one^T\adj(W_q)\one$.
+Finally, in each term of the expansion of $\det\M$ the number of entries taken from the block $\beta(KP^{-1})_{\cdot T}$ equals the number taken from $\beta(P^{-1})_{T\cdot}$, so $\beta$ occurs only in even powers. Multiplying the last $t$ rows and the last $t$ columns of $\M$ by $\sqrt\lambda$ replaces $(\beta,\gamma)$ by $(\sqrt\lambda\beta,\lambda\gamma)$ and multiplies the determinant by $\lambda^t$; this is the homogeneity.
+\end{proof}
+
+For $q=0$ the lemma holds with $W_0$ empty, $\det W_0=1$ and $\one^T\adj(W_0)\one=0$ (then $X$ has only the classes of size $1$).
+
+\section{Removing the last digit}\label{sec:red}
+
+Put $h(s)=1$ if $s\equiv a\pmod b$ and $h(s)=0$ otherwise, for $s\in\Z$. Then $c(bm+r)=c(m)+h(r)$ for $0\le r<b$. Since $a\ne0$, $h(b)=h(0)=0$ and $h$ has period $b$, so $c(bm+s)=c(m+1)+h(s-b)=c(m+1)+h(s)$ for $b\le s\le 2b-1$; hence for $0\le s\le 2b-1$ (and for the second formula $0\le s\le 2b-2$),
+\begin{equation}\label{eq:digits}
+c(bm+s)=c(m+[s\ge b])+h(s),\qquad d(bm+s)=[s=b-1]\,d(m)+h(s+1)-h(s),
+\end{equation}
+where $[\cdot]$ is $1$ if the condition holds and $0$ otherwise. (For the second, $d(bm+s)=c(bm+s+1)-c(bm+s)$; the difference $c(m+[s+1\ge b])-c(m+[s\ge b])$ is $d(m)$ for $s=b-1$ and $0$ otherwise.)
+
+Let $n=bq+\rho\ge1$, $0\le\rho<b$. The indices $i<n$ with $i\equiv r\pmod b$ form the class $r$, of size $n_r=q+[r<\rho]$, and we write $i=bi'+r$; thus $n_0=\lceil n/b\rceil\ge n_1\ge\dots\ge n_{b-1}$. For $k,l\ge0$ let $D_{k\times l}=[d(i'+j')]_{i'<k,\,j'<l}$, the leading submatrix of $D_{q+1}$ when $k,l\le q+1$.
+
+\begin{proposition}[the matrices $D$]\label{prop:D}
+After sorting the indices by classes, $D_{bq+\rho}$ is the block matrix with classes $r=0,\dots,b-1$ and blocks $P^D_{rr'}D_{n_r\times n_{r'}}+K^D_{rr'}U$, where
+\[
+P^D_{rr'}=[r+r'=b-1],\qquad K^D_{rr'}=h(r+r'+1)-h(r+r').
+\]
+\end{proposition}
+\begin{proof}
+This is \eqref{eq:digits} with $i+j=b(i'+j')+(r+r')$. Sorting is a simultaneous permutation of rows and columns, which does not change $\delta$ or $\tau$.
+\end{proof}
+
+\begin{proposition}[the matrices $H$]\label{prop:H}
+Let $Z$ be the block matrix with classes $r=1,\dots,b-1$ and blocks $P^Z_{rr'}D_{n_r\times n_{r'}}+K^Z_{rr'}U$, where, with $s=r+r'$,
+\[
+P^Z_{rr'}=[s=b]-[s=b+1],\qquad K^Z_{rr'}=h(s)-2h(s-1)+h(s-2),
+\]
+and let $w$ be the vector equal to $h(r)-h(r-1)$ on the class $r$. Then
+\[
+\det H_n=\det Z\cdot\det H_{n_0}-(w^T\adj(Z)w)\,\mathcal S_{n_0},\qquad \mathcal S_n=\det Z\cdot\mathcal S_{n_0}.
+\]
+\end{proposition}
+\begin{proof}
+By \eqref{eq:digits}, the entry of $H_n$ at $i=bi'+r$, $j=bj'+r'$ is $c(i'+j'+[s\ge b])+h(s)$. Sort the indices by classes. For $r=b-1,b-2,\dots,1$ in turn subtract the row $bi'+r-1$ from the row $bi'+r$, for all $i'<n_r$ (possible as $n_{r-1}\ge n_r$); then do the same with the columns. A row of class $r\ge1$ becomes $c(i'+j'+[s\ge b])-c(i'+j'+[s-1\ge b])+h(s)-h(s-1)$, that is, $[s=b]\,d(i'+j')+h(s)-h(s-1)$. After the column operations the block $(r,r')$ with $r,r'\ge1$ is $([s=b]-[s=b+1])\,d(i'+j')+h(s)-2h(s-1)+h(s-2)$, the blocks $(0,r')$ and $(r,0)$ are $(h(r')-h(r'-1))U$ and $(h(r)-h(r-1))U$, and the block $(0,0)$ is $[c(i'+j')]=H_{n_0}$. So $H_n$ is transformed into $\left(\begin{smallmatrix}H_{n_0}&\one w^T\\ w\one^T&Z\end{smallmatrix}\right)$. The same operations transform $\left(\begin{smallmatrix}H_n&\one\\ \one^T&0\end{smallmatrix}\right)$ into the matrix of the second formula of Lemma~\ref{lem:la}(i), because the border $\one$ becomes the indicator vector of the class $0$. Lemma~\ref{lem:la}(i) and (ii) give both claims.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:red}]
+Apply Lemma~\ref{lem:comp} with $W=D_{q+1}$ and $T=\{r:r\ge\rho\}$: to Proposition~\ref{prop:D} with $(P,K)=(P^D,K^D)$ and with $(P^D,K^D+J)$, where $J$ is the $b\times b$ all-ones matrix (since $\det(D+U)=\delta+\tau$ by Lemma~\ref{lem:la}(ii)), and to Proposition~\ref{prop:H} with $(P^Z,K^Z)$ and $(P^Z,K^Z+\omega\omega^T)$, where $\omega_r=h(r)-h(r-1)$ (Lemma~\ref{lem:la}(ii) with $v=w$). The matrices $P^D$ (a permutation matrix) and $P^Z$ (zero above the antidiagonal $r+r'=b$ and $1$ on it) are invertible, with $\det P^D,\det P^Z\in\{\pm1\}$; put $\epsilon=(\det P^D)^{q+1}$, $\epsilon'=(\det P^Z)^{q+1}$. By the last part of Lemma~\ref{lem:comp}, $\det(W)^m\det\M$ is obtained from a polynomial in $\alpha,\beta^2,\gamma$ by the substitution $\gamma=\delta_q/\delta_{q+1}$, $\alpha=\tau_{q+1}/\delta_{q+1}$, $\beta^2=\alpha\gamma-\tau_q/\delta_{q+1}$ and multiplication by $\delta_{q+1}^m$, which gives an element of $\Z[\Pi,\delta_{q+1}^{-1}]$. Then Proposition~\ref{prop:H} gives the formula for $(\det H_n,\mathcal S_n)$. For $b\le5$ the program \texttt{identities.py} of the supplement carries out this computation for every $a$ and $\rho$ and finds polynomials (logs \texttt{id\_$b$\_$a$.log}); then the identities, proved for invertible $D_{q+1}$, hold for all $D_{q+1}$: replace $D_{q+1}$ by a symmetric matrix with independent entries, so that both sides are polynomials in these entries which agree where the matrix is invertible.
+\end{proof}
+
+\begin{remark}[bidegrees]\label{rem:bideg}
+In the substitution above $\gamma$ and $\beta^2=(\tau_{q+1}\delta_q-\tau_q\delta_{q+1})/\delta_{q+1}^2$ are linear in $(\delta_q,\tau_q)$ and homogeneous of degree $-1$ in $(\delta_{q+1},\tau_{q+1})$, and $\alpha$ is of degree $0$ in both. By the homogeneity in Lemma~\ref{lem:comp}, each of $A_\rho,B_\rho,C_\rho,E_\rho$ is therefore bihomogeneous of bidegree $(t,m-t)$ in $\bigl((\delta_q,\tau_q),(\delta_{q+1},\tau_{q+1})\bigr)$, where $m=b$, $t=b-\rho$ for $A_\rho,B_\rho$ and $m=b-1$, $t=|\{r\ge1:r\ge\rho\}|$ for $C_\rho,E_\rho$. Hence the ratios $x_{bq+\rho}$ and $E_\rho/C_\rho$ are, where defined, functions of $x_q$ and $x_{q+1}$ alone, which is what makes the recursions of the following sections one-dimensional.
+\end{remark}
+
+\begin{remark}
+The program \texttt{identities.py} of the supplement computes $A_\rho,B_\rho,C_\rho,E_\rho$ from Lemma~\ref{lem:comp} in this way, and \texttt{check\_identities.py} compares them with the determinants of the actual matrices $D_{bq+\rho}$ and $Z$ for $q<16$ (for $(b,a)\in\{(3,1),(3,2),(4,1),(4,2),(5,2)\}$, no discrepancy). Logs \texttt{id\_$b$\_$a$.log} are included for $b\le5$ and all $a$. For $\rho=0$ all classes have size $q$ and only $\delta_q,\tau_q$ occur; here one always finds $x_{bq}=x_q/b$, which is the block-circulant identity of \cite{F3}.
+\end{remark}
+
+\section{The digit \texorpdfstring{$2$}{2} in base \texorpdfstring{$4$}{4}}\label{sec:42}
+
+Let $b=4$, $a=2$. Then $h(s)=[s\equiv2\pmod4]$, and
+\[
+K^D=\begin{pmatrix}0&1&-1&0\\1&-1&0&0\\-1&0&0&1\\0&0&1&-1\end{pmatrix},\quad
+\]\[
+P^Z=\begin{pmatrix}0&0&1\\0&1&-1\\1&-1&0\end{pmatrix},\quad
+K^Z=\begin{pmatrix}1&-2&1\\-2&1&0\\1&0&1\end{pmatrix},\quad \omega=\begin{pmatrix}0\\1\\-1\end{pmatrix},
+\]
+with $P^D$ the antidiagonal permutation matrix of size $4$, $\det P^D=1$, $\det P^Z=-1$. Write $\delta=\delta_q$, $\tau=\tau_q$, $\delta^+=\delta_{q+1}$, $\tau^+=\tau_{q+1}$,
+\[
+g_q=\delta^+\tau-\delta\tau^+,\qquad N_q=(\delta+2\tau)(\delta^2-2\delta\tau+2\tau^2)=\delta^3-2\delta\tau^2+4\tau^3 .
+\]
+
+\begin{proposition}\label{prop:42}
+For $q\ge0$ and $\epsilon_q=(-1)^{q+1}$,
+\[
+\begin{array}{c|c|c|c|c}
+\rho&\delta_{4q+\rho}&\tau_{4q+\rho}&\epsilon_q\det Z&\epsilon_q\,w^T\adj(Z)w\\ \hline
+0&\delta N_q&4\tau N_q&-N_q&\tau(\tau^2+\delta\tau-\delta^2)\\
+1&\tau(\tau-2\delta)g_q&-(\delta^2+6\tau^2)g_q&-N_q&\tau(\tau^2+\delta\tau-\delta^2)\\
+2&-g_q^2&-3g_q^2&-(3\tau-\delta)g_q&\tau g_q\\
+3&-\tau^+(\tau^+-2\delta^+)g_q&(\delta^{+2}+6\tau^{+2})g_q&-(3\tau^+-\delta^+)g_q&\tau^+g_q
+\end{array}
+\]
+where $Z$ and $w$ are those of Proposition~\ref{prop:H} for $n=4q+\rho\ge1$.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:comp} as in the proof of Theorem~\ref{thm:red}, with $m=4$ resp.\ $3$ and $T=\{\rho,\dots,3\}$ resp.\ $\{\max(\rho,1),\dots,3\}$; the determinants of the matrices $\M$ (of size at most $8$) were expanded and simplified with SymPy (\texttt{identities.py}; output in \texttt{id\_4\_2.log}). In every entry the result is a polynomial in $\Pi$, so by Theorem~\ref{thm:red} the table holds for all $q\ge0$, also when $D_{q+1}$ is singular (as for $q=0$, where $D_1=[0]$).
+\end{proof}
+
+For $q\ge1$ with $\tau_q\ne0$ put $x_q=\delta_q/\tau_q$, and for $n\ge1$ with $\mathcal S_n\ne0$ put $\theta_n=\det H_n/\mathcal S_n$. We have $c(0)=c(1)=0$, $c(2)=1$, so $\delta_1=d(0)=0$, $\tau_1=1$, $x_1=0$, $g_0=\delta_1\tau_0-\delta_0\tau_1=-1$, $\det H_1=0$, $\mathcal S_1=1$, $\theta_1=0$.
+
+\begin{lemma}\label{lem:x42}
+For all $q\ge1$: $\tau_q\ne0$, $x_q\in I=[-\frac14,\frac13]$, and $g_q\ne0$. Moreover, with $f(x)=\frac{2x-1}{x^2+6}$, for $q\ge1$
+\[
+x_{4q}=\tfrac{x_q}4,\qquad x_{4q+1}=f(x_q),\qquad x_{4q+2}=\tfrac13,\qquad x_{4q+3}=f(x_{q+1}),
+\]
+and $x_2=\frac13$, $x_3=f(x_1)=-\frac16$.
+\end{lemma}
+\begin{proof}
+On $I$ we have $x^3-2x+4=(x+2)(x^2-2x+2)>0$, and $f$ is increasing on $I$ (the numerator of $f'$ is $2(6+x-x^2)>0$), so $f(I)=[f(-\frac14),f(\frac13)]=[-\frac{24}{97},-\frac3{55}]\subset I$; also $\frac14I\subset I$ and $\frac13\in I$. For $q'\ge1$ let $\mathcal A(q')$ be the statement: $\tau_{q'}\ne0$, $x_{q'}\in I$, $g_{q'-1}\ne0$, and, if $q'\ge4$, $x_{q'}$ is given by the displayed formula. We prove $\mathcal A(q')$ by strong induction on $q'$.
+
+\emph{$q'\in\{1,2,3\}$.} We have $x_1=0$ and $g_0=-1$. Proposition~\ref{prop:42} with $q=0$, $\delta=1$, $\tau=0$, $\delta^+=0$, $\tau^+=1$ gives $(\delta_2,\tau_2)=(-1,-3)$ and $(\delta_3,\tau_3)=(1,-6)$, so $x_2=\frac13$ and $x_3=-\frac16=f(0)$; also $g_1=\delta_2\tau_1-\delta_1\tau_2=-1$ and $g_2=\delta_3\tau_2-\delta_2\tau_3=-9$. (Here $D_1=[0]$ is singular; Proposition~\ref{prop:42} still applies because its entries are polynomials, see Theorem~\ref{thm:red}.)
+
+\emph{$q'\ge4$.} Write $q'=4q+\rho$ with $0\le\rho\le3$; then $q\ge1$ and $q+1<q'$, so $\mathcal A(q)$ and $\mathcal A(q+1)$ give $\tau_q,\tau_{q+1}\ne0$, $x_q,x_{q+1}\in I$ and $g_q\ne0$. By Proposition~\ref{prop:42}:
+$\tau_{4q}=4\tau_q^4(x_q^3-2x_q+4)\ne0$ and $x_{4q}=x_q/4$;
+$\tau_{4q+1}=-\tau_q^2(x_q^2+6)g_q\ne0$ and $x_{4q+1}=\frac{\tau_q^2(1-2x_q)}{-\tau_q^2(x_q^2+6)}=f(x_q)$;
+$\tau_{4q+2}=-3g_q^2\ne0$ and $x_{4q+2}=\frac13$;
+$\tau_{4q+3}=\tau_{q+1}^2(x_{q+1}^2+6)g_q\ne0$ and $x_{4q+3}=f(x_{q+1})$.
+In each case $x_{q'}\in I$. It remains to show $g_{q'-1}\ne0$. As $\tau_{q'-1},\tau_{q'}\ne0$ and $g_{q'-1}=\tau_{q'-1}\tau_{q'}(x_{q'}-x_{q'-1})$, this means $x_{q'-1}\ne x_{q'}$. For $q'=4$ this holds as $x_3=-\frac16$ and $x_4=x_1/4=0$. For $q'\ge5$ write $q'-1=4p+\sigma$ with $p\ge1$; the formulas for $x_{q'-1}$ (from $\mathcal A(q'-1)$) and for $x_{q'}$ (just proved) give:
+if $\sigma=0$, $x_{q'-1}=x_p/4$ and $x_{q'}=f(x_p)$, and $x/4=f(x)$ means $x^3-2x+4=0$, impossible on $I$;
+if $\sigma=1$, $x_{q'-1}=f(x_p)<0<\frac13=x_{q'}$;
+if $\sigma=2$, $x_{q'-1}=\frac13>0>f(x_{p+1})=x_{q'}$;
+if $\sigma=3$, $x_{q'-1}=f(x_{p+1})$ and $x_{q'}=x_{p+1}/4$, as for $\sigma=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:42}]
+We show $\mathcal S_n\ne0$ for all $n\ge1$, $\theta_1=\theta_2=0$ and $\theta_n>0$ for $n\ge3$; since $\det H_n=\theta_n\mathcal S_n$, this proves the theorem. Let $n=4q+\rho\ge2$. By Proposition~\ref{prop:H}, $\mathcal S_n=\det Z\cdot\mathcal S_{n_0}$ and, if $\det Z\ne0$, $\theta_n=\theta_{n_0}-w^T\adj(Z)w/\det Z$. By Proposition~\ref{prop:42} and Lemma~\ref{lem:x42}:
+\begin{itemize}
+\item $\rho\in\{0,1\}$ (so $q\ge1$): $\det Z=\pm\tau_q^3(x_q^3-2x_q+4)\ne0$ and $\theta_n-\theta_{n_0}=\dfrac{1+x_q-x_q^2}{x_q^3-2x_q+4}>0$, as $1+x-x^2$ is concave and equals $\frac{11}{16}$ and $\frac{11}9$ at the endpoints of $I$;
+\item $\rho=2$: $\det Z=\pm(3\tau_q-\delta_q)g_q$ and the increment is $\dfrac{\tau_q}{3\tau_q-\delta_q}$. For $q=0$ ($\delta_0=1$, $\tau_0=0$) this is $0$, with $\det Z=\pm g_0\ne0$; for $q\ge1$ it is $\dfrac1{3-x_q}>0$, with $\det Z=\pm\tau_q(3-x_q)g_q\ne0$;
+\item $\rho=3$: likewise $\det Z=\pm\tau_{q+1}(3-x_{q+1})g_q\ne0$ and the increment is $\dfrac1{3-x_{q+1}}>0$ (also for $q=0$, where it is $\frac13$).
+\end{itemize}
+By induction on $n$ (note $n_0<n$ for $n\ge2$), $\mathcal S_n\ne0$ for all $n\ge1$. Further $\theta_2=\theta_1+0=0$, $\theta_3=\theta_1+\frac13=\frac13$, and for $n\ge4$, $\theta_n=\theta_{n_0}+(\text{positive})$ with $\theta_{n_0}\ge0$, so $\theta_n>0$.
+\end{proof}
+
+\section{The ternary digits}\label{sec:3}
+
+For $b=3$ the same computation (\texttt{id\_3\_1.log}, \texttt{id\_3\_2.log}) gives, with $x=x_q$, $y=x_{q+1}$:
+\[
+\begin{array}{c|ccc|ccc}
+&\multicolumn{3}{c|}{a=1}&\multicolumn{3}{c}{a=2}\\
+\rho&0&1&2&0&1&2\\ \hline
+x_{3q+\rho}&\frac x3&\frac{x-1}{x+3}&\frac{y-1}{y+3}&\frac x3&\frac1{3-x}&\frac1{3-y}\\[3pt]
+\theta_n-\theta_{n_0}&\frac{x+1}{x^2+3}&\frac{x+1}{x^2+3}&\frac12&\frac1{x^2-3x+3}&\frac1{x^2-3x+3}&0
+\end{array}
+\]
+These come from the following values, given up to the signs $\epsilon,\epsilon'$ of Theorem~\ref{thm:red} (which affect neither $x$ nor $\theta$), with $\delta=\delta_q$, $\tau=\tau_q$, $\delta^+=\delta_{q+1}$, $\tau^+=\tau_{q+1}$, $g=g_q=\delta^+\tau-\delta\tau^+$, $Q_1=\delta^2+3\tau^2$ and $Q_2=\delta^2-3\delta\tau+3\tau^2$:
+\[
+\begin{array}{c|c|cccc}
+a&\rho&\delta_{3q+\rho}&\tau_{3q+\rho}&\det Z&w^T\adj(Z)w\\ \hline
+1&0&-\delta Q_1&-3\tau Q_1&-Q_1&\tau(\delta+\tau)\\
+1&1&(\delta-\tau)g&(\delta+3\tau)g&-Q_1&\tau(\delta+\tau)\\
+1&2&(\delta^+-\tau^+)g&(\delta^++3\tau^+)g&-2g&g\\ \hline
+2&0&-\delta Q_2&-3\tau Q_2&-Q_2&\tau^2\\
+2&1&-\tau g&(\delta-3\tau)g&-Q_2&\tau^2\\
+2&2&-\tau^+g&(\delta^+-3\tau^+)g&g&0
+\end{array}
+\]
+Note $Q_1,Q_2>0$ unless $\delta=\tau=0$. As in Section~\ref{sec:42}, $g_0=\delta_1\tau_0-\delta_0\tau_1=-\tau_1=-1$.
+
+\begin{corollary}[\cite{F5}]\label{cor:3}
+For $b=3$: if $a=1$, then $\det H_n\ne0$ for all $n\ge2$; if $a=2$, then $\det H_n=0$ if and only if $2n-1$ is a power of $3$.
+\end{corollary}
+\begin{proof}
+We have $\theta_1=c(0)=0$, $\delta_0=1$, $\tau_0=0$, $\tau_1=1$. As in Lemma~\ref{lem:x42} (with the recursion formulas valid from $q'\ge3$) one proves by strong induction on $q'\ge1$: $\tau_{q'}\ne0$, $x_{q'}\in I$ and $g_{q'-1}\ne0$, where $I=(-1,1]$ for $a=1$ and $I=[0,\frac12]$ for $a=2$.
+
+For $a=1$: $x_1=d(0)=1$, $x_2=\frac{x_1-1}{x_1+3}=0$ (from $\rho=2$, $q=0$: $\tau_2=\pm(\delta_1+3\tau_1)g_0=\pm4\ne0$, $\delta_2=0$) and $x_3=x_1/3=\frac13$. The map $x\mapsto x/3$ sends $I$ into $(-\frac13,\frac13]$ and the increasing map $x\mapsto\frac{x-1}{x+3}$ sends $I$ onto $(-1,0]$. In the step, $\tau_{3q}=-3\tau_q^3(x_q^2+3)$, $\tau_{3q+1}=\tau_q(x_q+3)g_q$ and $\tau_{3q+2}=\tau_{q+1}(x_{q+1}+3)g_q$ are nonzero on $I$. For $x_{q'-1}\ne x_{q'}$ with $q'-1=3p+\sigma$, $p\ge1$: for $\sigma\in\{0,2\}$ the two values are $u/3$ and $\frac{u-1}{u+3}$ for the same $u$, which agree only if $u^2+3=0$; for $\sigma=1$ they are $\frac{u-1}{u+3}$ at $u=x_p$ and $u=x_{p+1}$, distinct since $g_p\ne0$ and the map is injective. The cases $q'\le3$ follow from $x_1,x_2,x_3=1,0,\frac13$. Hence $\det Z\ne0$ in all cases ($Q_1=\tau_q^2(x_q^2+3)$ for $q\ge1$; $\det Z=-2g_q$ for $\rho=2$, including $q=0$), and the increments $\frac{x+1}{x^2+3}$ and $\frac12$ are positive on $I$. So $\mathcal S_n\ne0$ for all $n$, $\theta_2=\theta_1+\frac12>0$, and $\theta_n>0$ for all $n\ge2$.
+
+For $a=2$: $x_1=0$, $x_2=\frac1{3-x_1}=\frac13$ (by the table with $q=0$, $(\delta_2,\tau_2)=\pm(-\tau_1g_0,(\delta_1-3\tau_1)g_0)=\pm(1,3)$) and $x_3=x_1/3=0$. The maps $x\mapsto x/3$ and $x\mapsto\frac1{3-x}$ send $I$ into $[0,\frac16]$ and $[\frac13,\frac25]$. In the step $\tau_{3q}=-3\tau_q^3(x_q^2-3x_q+3)$, $\tau_{3q+1}=\tau_q(x_q-3)g_q$ and $\tau_{3q+2}=\tau_{q+1}(x_{q+1}-3)g_q$ are nonzero on $I$, and $u/3=\frac1{3-u}$ only if $u^2-3u+3=0$, which has no real root; the rest is as for $a=1$. Hence $\det Z\ne0$ always ($\det Z=g_q$ for $\rho=2$), the increment $\frac1{x^2-3x+3}$ for $\rho\in\{0,1\}$ is positive, and the increment for $\rho=2$ is $0$ (for $q=0$ too, as $w^T\adj(Z)w=0$). By induction $\theta_n\ge0$ for all $n$, and $\theta_n=0$ if and only if every step of $n\mapsto\lceil n/3\rceil\mapsto\dots\mapsto1$ starts at a number $\equiv2\pmod 3$, i.e.\ $n$ is obtained from $1$ by iterating $m\mapsto3m-1$, i.e.\ $2n-1$ is a power of $3$.
+\end{proof}
+
+\section{The digits \texorpdfstring{$a\ge3$}{a>=3} in bases \texorpdfstring{$4$}{4} and \texorpdfstring{$5$}{5}}\label{sec:large}
+
+For these three pairs the zero sets are large, but they can be described exactly. We write $m=n-1$ in base $b$; ``$m$ starts with $1$'' means that the leading digit of $m\ge1$ is $1$.
+
+\begin{theorem}\label{thm:large}
+Let $n\ge1$ and $m=n-1$.
+\begin{enumerate}
+\item[\textup{(a)}] For $(b,a)=(4,3)$: $\det H_n=0$ if and only if $m=0$, or $m$ starts with $1$, or the base-$4$ digits of $m$ are a $2$ followed only by digits $1$ and $2$.
+\item[\textup{(b)}] For $(b,a)=(5,3)$: $\det H_n=0$ if and only if $m=0$, or $m$ starts with $1$, or all base-$5$ digits of $m$ are $2$.
+\item[\textup{(c)}] For $(b,a)=(5,4)$: $\det H_n=0$ if and only if $m=0$, or $m$ starts with $1$, or $m$ has a digit $2$, or the base-$5$ digits of $m$ are a $3$ followed only by digits $1$ and $3$.
+\end{enumerate}
+\end{theorem}
+
+For instance, for $(4,3)$ the matrix $H_n$ is singular for $4^k<n\le2\cdot4^k$, and for $(5,4)$ for all $n\equiv3\pmod5$. Write $\pi_q=(\delta_q,\tau_q)$, $g_q=\delta_{q+1}\tau_q-\delta_q\tau_{q+1}$, $\delta=\delta_q$, $\tau=\tau_q$, $\delta^+=\delta_{q+1}$, $\tau^+=\tau_{q+1}$. By Theorem~\ref{thm:red} (\texttt{id\_4\_3.log}, \texttt{id\_5\_3.log}, \texttt{id\_5\_4.log}) we have, for all $q\ge0$, with $\pi\sim v$ meaning $\pi=\pm v$ and with $(C,E)$ the pair $(\epsilon'\det Z,\epsilon'w^T\adj(Z)w)$ of Proposition~\ref{prop:H}, so that $(\det H_n,\mathcal S_n)=(C\det H_{n_0}-E\mathcal S_{n_0},\,C\mathcal S_{n_0})$ up to a common sign:
+
+\smallskip\noindent\emph{$(4,3)$}, with $Q=\delta^2-2\delta\tau+2\tau^2$, $V(\delta,\tau)=\delta^2-4\delta\tau+6\tau^2$:
+\[\begin{array}{c|c|c|c}
+\rho&\pi_{4q+\rho}&C&E\\ \hline
+0&(2\tau-\delta)Q\,(\delta,4\tau)&(2\tau-\delta)Q&-\tau^3\\
+1&g\,(\tau^2,V(\delta,\tau))&(2\tau-\delta)Q&-\tau^3\\
+2&(0,g^2)&-\tau g&0\\
+3&g\,(\tau^{+2},V(\delta^+,\tau^+))&-\tau^+g&0
+\end{array}\]
+\emph{$(5,3)$}, with $P=\delta^4-5\delta\tau^3+5\tau^4$, $V_1=\delta^2-3\delta\tau+\tau^2$, $V_2=\delta^3-5\delta\tau^2+10\tau^3$ (and $V_i^+$ the same in $\delta^+,\tau^+$):
+\[\begin{array}{c|c|c|c}
+\rho&\pi_{5q+\rho}&C&E\\ \hline
+0&P\,(\delta,5\tau)&P&-\tau^2(\tau-\delta)(2\delta+\tau)\\
+1&g\,(\tau V_1,-V_2)&P&-\tau^2(\tau-\delta)(2\delta+\tau)\\
+2&g^2(\tau,6\tau-\delta)&\tau(4\tau-3\delta)g&-\tau^2g\\
+3&g^2(\tau^+,6\tau^+-\delta^+)&-g^2&0\\
+4&g\,(\tau^+V_1^+,-V_2^+)&-\tau^+(4\tau^+-3\delta^+)g&\tau^{+2}g
+\end{array}\]
+\emph{$(5,4)$}, with $R=\delta^4-5\delta^3\tau+10\delta^2\tau^2-10\delta\tau^3+5\tau^4$, $U=10\tau^3-10\delta\tau^2+5\delta^2\tau-\delta^3$:
+\[\begin{array}{c|c|c|c}
+\rho&\pi_{5q+\rho}&C&E\\ \hline
+0&R\,(\delta,5\tau)&R&-\tau^4\\
+1&g\,(\tau^3,U(\delta,\tau))&R&-\tau^4\\
+2&(0,\tau g^2)&-\tau^2g&0\\
+3&(0,\tau^+g^2)&0&0\\
+4&g\,(\tau^{+3},U(\delta^+,\tau^+))&\tau^{+2}g&0
+\end{array}\]
+The forms $Q$ and $R$ vanish only at $(0,0)$, and $P=\tau^4(x^4-5x+5)$ with $x^4-5x+5\ge4-\frac1{625}>0$ for $|x|\le\frac15$ (and $P=\delta^4$ if $\tau=0$): $Q=(\delta-\tau)^2+\tau^2$, and $R(\delta,\tau)\delta=(\delta-\tau)^5+\tau^5$, so $R=0$ forces $\delta=0=\tau$ (for $\delta=0$, $R=5\tau^4$). For all three pairs $c(0)=c(1)=c(2)=0$, so $\pi_0=(1,0)$, $\pi_1=(0,1)$ and $g_0=-1$.
+
+\begin{lemma}\label{lem:largeD}
+For $q\ge1$, if $\pi_q\ne0$ then $\tau_q\ne0$ and $x_q=\delta_q/\tau_q\in J$, where $J=[0,\frac12]$ for $(4,3)$ and $(5,4)$ and $J=[-\frac15,\frac15]$ for $(5,3)$. Moreover, in base $b$:
+\begin{enumerate}
+\item[\textup{(a)}] for $(4,3)$ and $(5,3)$: $\pi_q=0$ if and only if $q$ starts with $1$ and is not a power of $b$; and $g_q=0$ if and only if $q\ge1$ starts with $1$;
+\item[\textup{(b)}] for $(5,4)$: $\pi_q=0$ if and only if $q$ starts with $2$, or $q$ starts with $1$ and is not a power of $5$, or $q$ starts with $3$ or $4$ and has a digit $2$ followed (not necessarily immediately) by a nonzero digit; and $g_q=0$ if and only if $q\ge1$ starts with $1$ or $2$, or $q$ starts with $3$ or $4$ and has a digit $2$ (equivalently, for $q\ge5$: $q\equiv2\pmod5$, or $\pi_q=0$, or $\pi_{q+1}=0$).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The maps $x\mapsto\pi$ of the tables give, where $\tau_q,\tau_{q+1}\ne0$ and $g_q\ne0$: for $(4,3)$, $x_{4q}=\frac x4$, $x_{4q+1}=\eta(x)$, $x_{4q+2}=0$, $x_{4q+3}=\eta(y)$ with $\eta(x)=1/((x-2)^2+2)$, $x=x_q$, $y=x_{q+1}$; for $(5,3)$, $x_{5q}=\frac x5$, $x_{5q+1}=\phi(x)$, $x_{5q+2}=\psi(x)$, $x_{5q+3}=\psi(y)$, $x_{5q+4}=\phi(y)$ with $\phi(x)=-\frac{x^2-3x+1}{x^3-5x+10}$, $\psi(x)=\frac1{6-x}$; for $(5,4)$, $x_{5q}=\frac x5$, $x_{5q+1}=\chi(x)$, $x_{5q+2}=x_{5q+3}=0$, $x_{5q+4}=\chi(y)$ with $\chi(x)=1/(10-10x+5x^2-x^3)$. On $J$: $\eta(J)\subseteq[\frac16,\frac4{17}]$; for $(5,3)$ the numerator $x^2-3x+1$ of $-\phi$ lies in $[0.44,1.64]$ and the denominator $x^3-5x+10$ in $[9.008,10.992]$ (both are decreasing), so $\phi(J)\subseteq[-\frac{1.64}{9.008},-\frac{0.44}{10.992}]\subset[-\frac15,0)$, and $\psi(J)\subseteq[\frac1{6.2},\frac1{5.8}]\subset(0,\frac15)$; $10-10x+5x^2-x^3$ is decreasing with values in $[6.125,10]$ on $[0,\frac12]$, so $\chi(J)\subseteq[\frac1{10},\frac8{49}]$. So $J$ is mapped into itself, and the maps $\frac x4,\eta$, resp.\ $\frac x5,\phi$, resp.\ $\frac x5,\chi$ disagree everywhere on $J$: $\frac x4=\eta(x)$ means $(x-2)(x^2-2x+2)=0$, $\frac x5=\phi(x)$ means $x^4-5x+5=0$, impossible for $|x|\le\frac15$, and $\frac x5=\chi(x)$ means $R(x,1)=0$. Also $\eta,\chi>0$, $\phi<0<\psi$ on $J$, and $\psi$ is injective.
+
+The second factors of $\pi$ in the tables do not vanish on $J$ when $\tau\ne0$: $(2\tau-\delta)Q=\tau^3(2-x)Q(x,1)$, $V(\delta,\tau)=\tau^2((x-2)^2+2)$, $V_2=\tau^3(x^3-5x+10)$, $6\tau-\delta=\tau(6-x)$, $P=\tau^4(x^4-5x+5)$, $U=\tau^3(10-10x+5x^2-x^3)$, all with nonzero second factor on $J$. Hence, by strong induction on $q$, using the tables: $\pi_{bq}=0$ iff $\pi_q=0$; for $\rho\ge1$, $\pi_{bq+\rho}=0$ iff $g_q=0$, except that for $(5,4)$ and $\rho\in\{2,3\}$ the condition is $\tau_qg_q=0$ resp.\ $\tau_{q+1}g_q=0$; and if $\pi_{q'}\ne0$, $q'\ge1$, then $\tau_{q'}\ne0$ and $x_{q'}\in J$. (If $g_q\ne0$ then $\pi_q,\pi_{q+1}\ne0$, so $\tau_{q+1}\ne0$, and $\tau_q\ne0$ unless $q=0$; for $q=0$ one checks the rows directly: $\pi_1=(0,1)$, and, up to sign, $(\pi_2,\pi_3)=((0,1),(1,6))$ for $(4,3)$, $(\pi_2,\pi_3,\pi_4)=((0,1),(1,6),(1,-10))$ for $(5,3)$ and $((0,0),(0,1),(1,10))$ for $(5,4)$; with $x_b=x_1/b=0$ this gives $x_1,\dots,x_b$ equal to $0,0,\frac16,0$, resp.\ $0,0,\frac16,-\frac1{10},0$, resp.\ $0,\ast,0,\frac1{10},0$.)
+
+Next, $g_q$. Since $\tau_q,\tau_{q+1}\ne0$ when both pairs are nonzero, $g_q=\tau_q\tau_{q+1}(x_{q+1}-x_q)$ then. Let $q=bp+\sigma$ with $p\ge1$ and both pairs nonzero. For $\sigma=0$ and $\sigma=b-1$ the two values are $\frac u b$ and $\eta(u)$ (resp.\ $\phi(u)$, $\chi(u)$) for the same $u$, which differ. For $(4,3)$ and $\sigma\in\{1,2\}$ they are $\eta(u)>0$ and $0$. For $(5,3)$: $\sigma=1$ and $\sigma=3$ give values of $\phi$ and $\psi$, of opposite signs, and $\sigma=2$ gives $\psi(x_p)\ne\psi(x_{p+1})$ since $g_p\ne0$. For $(5,4)$: $\sigma\in\{1,3\}$ give $\chi(u)>0$ and $0$, while $\sigma=2$ gives $0$ and $0$, so $g_q=0$ for every $q\equiv2\pmod5$. Thus for $q\ge b$: $g_q=0$ iff $\pi_q=0$ or $\pi_{q+1}=0$, or (for $(5,4)$) $q\equiv2\pmod5$. For $q<b$ the values above give $g_0\ne0$, $g_1=0$ and $g_2,g_3\ne0$ (and $g_4\ne0$) for $(4,3)$, $(5,3)$, and $g_1=g_2=0$, $g_3,g_4\ne0$ for $(5,4)$.
+
+These recursions determine the sets $\mathcal Z=\{q\ge1:\pi_q=0\}$ and $\mathcal G=\{q\ge0:g_q=0\}$ by induction on $q$: $bp\in\mathcal Z$ iff $p\in\mathcal Z$, and for $\rho\ge1$, $bp+\rho\in\mathcal Z$ iff $p\in\mathcal G$ (for $p\ge1$; for $p=0$ see the values above). It remains to check that the descriptions in (a), (b) satisfy these rules and the initial values.
+
+(a) Let $\mathcal Z'$ be the set of $q$ starting with $1$ that are not powers of $b$, and $\mathcal G'$ the set of $q\ge1$ starting with $1$. For $p\ge1$: $bp\in\mathcal Z'$ iff $p\in\mathcal Z'$, and for $\rho\ge1$, $bp+\rho$ (never a power of $b$) is in $\mathcal Z'$ iff $p$ starts with $1$, i.e.\ $p\in\mathcal G'$. For $q\ge b$: $q\in\mathcal Z'$ or $q+1\in\mathcal Z'$ iff $q\in\mathcal G'$ (if $q=b^k$ then $q+1\in\mathcal Z'$; if $q$ starts with a digit $\ge2$, then $q+1$ starts with a digit $\ge2$ or is a power of $b$). The initial values agree ($g_1=0$; $\pi_1,\dots,\pi_{b-1}\ne0$; $g_0,g_2,\dots,g_{b-1}\ne0$).
+
+(b) Call $q$ \emph{bad} if it has a digit $2$ followed later by a nonzero digit. Let $\mathcal Z'$ consist of the $q$ starting with $2$, the $q$ starting with $1$ that are not powers of $5$, and the bad $q$ starting with $3$ or $4$; and let $\mathcal G'$ consist of the $q\ge1$ starting with $1$ or $2$ and of the $q$ starting with $3$ or $4$ that have a digit $2$. For $p$ starting with $1$ or $2$ the rules are checked as in (a) (now $p\in\mathcal G'$ always, $bp+\rho$ starts with the same digit as $p$, and a $q\ge5$ starting with $1$ or $2$ has $q\in\mathcal Z'$ or $q+1\in\mathcal Z'$). Let $p\ge5$ start with $3$ or $4$ (for $p\in\{3,4\}$ see the initial values; note $4+1=5$). Then $5p$ is bad iff $p$ is bad, and for $\rho\ge1$, $5p+\rho$ is bad iff $p$ has a digit $2$, i.e.\ iff $p\in\mathcal G'$. Finally, $p\in\mathcal G'$ iff $p\equiv2\pmod5$ or $p\in\mathcal Z'$ or $p+1\in\mathcal Z'$: if $p$ has a digit $2$, then either $p$ ends in $2$, or $p$ is bad, or $p$ ends in $20\cdots0$ and $p+1$ (ending in $20\cdots01$) is bad; if $p$ has no digit $2$, then $p\not\equiv2$, $p$ is not bad, and $p+1$ is a power of $5$ (if $p=4\cdots4$) or arises from $p$ by replacing a final block $d4\cdots4$, $d\ne4$, by $(d+1)0\cdots0$, so that its only possible digit $2$ is followed by zeros; hence $p+1\notin\mathcal Z'$. The initial values agree ($\pi_2=0$, $\pi_1,\pi_3,\pi_4\ne0$, $g_1=g_2=0$, $g_0,g_3,g_4\ne0$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:large}]
+Call $n$ of type Z if $\det H_n=\mathcal S_n=0$, of type O if $\det H_n=0\ne\mathcal S_n$, and of type P if $\mathcal S_n\ne0$ and $\theta_n>0$. We show that every $n$ has one of these types and determine it by induction on $n$; $n=1$ has type O ($\det H_1=c(0)=0$, $\mathcal S_1=1$). Let $n=bq+\rho\ge2$. If $n_0$ has type Z, so has $n$. Otherwise:
+\begin{itemize}
+\item $\rho\in\{0,1\}$ (then $q\ge1$): if $\pi_q=0$ then $C=E=0$ and $n$ has type Z. If not, $C\ne0$ and the increment $-E/C$ is $\frac1{(2-x)((x-1)^2+1)}$, $\frac{(1-x)(1+2x)}{x^4-5x+5}$, resp.\ $\frac1{R(x,1)}$ with $x=x_q\in J$, which is positive (for $(5,3)$: $1-x>0$, $1+2x\ge\frac35$, and the denominator is at least $4$); so $n$ has type P.
+\item $\rho\ge2$: here $E=0$ for $(4,3)$, for $(5,4)$, and for $(5,3)$ with $\rho=3$, so $n$ has the type of $n_0$ if $C\ne0$ and type Z if $C=0$. For $(5,3)$ and $\rho\in\{2,4\}$, $C=0$ implies $E=0$ (with $(\delta,\tau)=\pi_q$, resp.\ $\pi_{q+1}$: $C=\tau(4\tau-3\delta)g$ up to sign and $E=\mp\tau^2g$; if $\tau=0$ or $g=0$ then $E=0$, and if $\tau\ne0$ then $4\tau-3\delta=\tau(4-3x)\ne0$ as $x\in J$), and if $C\ne0$ the increment is $\frac1{4-3x_q}$ resp.\ $\frac1{4-3x_{q+1}}$, positive; so $n$ has type P.
+\end{itemize}
+Here $C=0$ exactly when $g_q=0$, or $\rho=2$ and $q=0$ (for $(5,4)$ also when $\rho=3$), by Lemma~\ref{lem:largeD} and the tables.
+
+Now pass to $m=n-1$: with $m'=\lfloor m/b\rfloor=n_0-1$ and $e=m-bm'$, we have $\rho=e+1$, $q=m'$ for $e\le b-2$, and $\rho=0$, $q=m'+1$ for $e=b-1$. Speaking of the type of $m$ for the type of $n=m+1$, the type of $m$ is obtained from the type of $m'$ by reading the last digit $e$, starting from type O for $m=0$; if $m'$ has type Z, so has $m$, and otherwise:
+\begin{itemize}
+\item $e=0$ or $e=b-1$: Z if $\pi_{m'}=0$, resp.\ $\pi_{m'+1}=0$; otherwise P;
+\item $1\le e\le b-2$: Z if $g_{m'}=0$, or $e=1$ and $m'=0$ (and, for $(5,4)$, if $e=2$); otherwise the type of $m'$ for the digits $e$ with $E=0$ ($e\in\{1,2\}$ for $(4,3)$, $e=2$ for $(5,3)$, $e\in\{1,3\}$ for $(5,4)$), and P for the others ($e\in\{1,3\}$ for $(5,3)$).
+\end{itemize}
+If $m$ starts with $1$, its first digit is read with $m'=0$ and $e=1$, which gives Z, and Z persists. For $(5,4)$ the same holds if $m$ starts with $2$, and any digit $2$ gives Z. Otherwise (leading digit at least $2$, at least $3$ for $(5,4)$, and no digit $2$ for $(5,4)$), every proper prefix $m'\ge1$ of $m$ has $g_{m'}\ne0$, $\pi_{m'}\ne0$ and $\pi_{m'+1}\ne0$ by Lemma~\ref{lem:largeD}: $m'$ does not start with $1$ (or $2$), and $m'+1$ is either a power of $b$ or starts with the same digit as $m'$, or with the next one, and for $(5,4)$ its digits $2$ can only be followed by zeros. So no Z occurs. The first digit of $m$ gives O if it is $2$ for $(4,3)$, $(5,3)$, resp.\ $3$ for $(5,4)$ (types kept from $m=0$, since $g_0\ne0$) and P otherwise (for $e=b-1$, since $\pi_1\ne0$; for $(5,3)$ and $e=3$, by the increment). Every later digit gives P, except the digits that keep the type: $1,2$ for $(4,3)$, $2$ for $(5,3)$, and $1,3$ for $(5,4)$. Hence $m$ has type O exactly in the cases listed in the theorem, and type P otherwise; since $\det H_n=0$ iff the type is Z or O, the theorem follows.
+\end{proof}
+
+\section{Other bases}\label{sec:data}
+
+\subsection*{Zero sets} The following table lists, for $n\le200$, the number of $n$ with $\det H_n=0$ (\texttt{zero\_sets.py}). The determinants were computed modulo the two primes $2^{61}-1$ and $10^9+7$, and $n$ is counted when both residues vanish; so the counts are of presumed zeros, but for $(3,1)$, $(3,2)$, $(4,2)$ they agree with Theorem~\ref{thm:42} and Corollary~\ref{cor:3}, for $(4,1)$ and $(5,2)$ with the exact recursions below, and for $(5,1)$ with exact integer determinants for $n<140$.
+\begin{center}\small
+\begin{tabular}{c|cccccccc}
+$b\backslash a$&1&2&3&4&5&6&7&8\\ \hline
+3&1&6&&&&&&\\
+4&1&2&101&&&&&\\
+5&4&4&110&165&&&&\\
+6&43&31&47&94&173&&&\\
+7&115&62&71&122&179&193&&\\
+8&116&74&118&156&171&182&193&\\
+9&127&106&162&166&162&171&182&193\\
+\end{tabular}
+\end{center}
+For $(4,3)$, $(5,3)$ and $(5,4)$ the counts agree with Theorem~\ref{thm:large}. The pairs with few zeros are $(3,1)$, $(3,2)$, $(4,1)$, $(4,2)$, $(5,1)$, $(5,2)$; for them the zero sets up to $200$ are $\{1\}$, $\{1,2,5,14,41,122\}$, $\{1\}$, $\{1,2\}$, $\{1,3,13,63\}$, $\{1,2,4,7\}$.
+
+\subsection*{Conjecture~\ref{conj}} For $(4,1)$ the recursions read
+\[
+x_{4q}=\tfrac{x_q}4,\quad x_{4q+1}=\phi(x_q),\quad x_{4q+2}=-\tfrac13,\quad x_{4q+3}=\phi(x_{q+1}),\qquad \phi(x)=\frac{x^2+1}{x^2+4x-2},
+\]
+with increments $-\frac{2x_q+1}{(x_q-2)(x_q^2+2x_q+2)}$ ($\rho\in\{0,1\}$), $\frac{x_q}{2x_q+1}$ ($\rho=2$) and $\frac{x_{q+1}}{2x_{q+1}+1}$ ($\rho=3$) (\texttt{id\_4\_1.log}). For $q\le1250$ the $x_q$ lie in $(-1.87,2.59)$, the increments take both signs, and $\theta_n$ comes close to $0$ (for instance $|\theta_n|<10^{-7}$ for some $n\le10^6$), so an argument by positivity is not available. Evaluating these recursions in exact arithmetic, and checking that every quantity divided by is nonzero (\texttt{check\_41\_recursion.py}), shows $\theta_n\ne0$ for $2\le n\le10^6$, hence part (i) of the conjecture in this range. The same is done for $(5,2)$ with $n\le2\cdot10^5$ by \texttt{recursion\_general.py}, which tracks the pair $(\det H_n,\mathcal S_n)$ up to a common nonzero factor; this gives part (ii). A direct computation of $\det H_n$ modulo two primes for $n\le700$ (\texttt{zero\_sets.py}) gives the zero sets $\{1\}$ for $(4,1)$ and $\{1,2,4,7\}$ for $(5,2)$.
+
+\subsection*{The digit \texorpdfstring{$1$}{1} in base \texorpdfstring{$5$}{5}} Here the same direct computation gives the zeros
+\[
+1,\ 3,\ 13,\ 63,\ 313,\quad 567,568,569,\quad 582,583,584,\quad 667,668,669,\quad 682,683,684
+\]
+for $n\le700$; for $n=567$ the vanishing was also confirmed in exact integer arithmetic, and the zeros $n=(5^k+1)/2$ are exact, since for $\rho=3$ the increment is $0$ (\texttt{id\_5\_1.log}), as in Corollary~\ref{cor:3}. The first five are the $n$ with $2n-1$ a power of $5$. The others are explained by the recursions (\texttt{id\_5\_1.log}): for $\rho\in\{2,3,4\}$ both $\det Z$ and $w^T\adj(Z)w$ have the factor $g_q$, so $g_q=0$ forces $\det H_{5q+\rho}=\mathcal S_{5q+\rho}=0$ for $\rho=2,3,4$. Moreover
+\[
+x_{5q+1}=\frac{x^3-x-1}{x^2(x+5)},\quad x_{5q+2}=\frac{-x}{3x-1}\ (x=x_q),\qquad x_{5q+3}=\frac{-y}{3y-1},\quad x_{5q+4}=\frac{y^3-y-1}{y^2(y+5)}\ (y=x_{q+1}),
+\]
+and both pairs agree at $x=\frac12$ (value $-1$). Starting from $x_5=x_1/5=\frac15$ one gets $x_{23}=x_{27}=\frac12$, hence (by the recursion, and confirmed by \texttt{check\_51\_gq.py}) $x_{113}=x_{114}=x_{116}=x_{117}=x_{133}=x_{134}=x_{136}=x_{137}=-1$ and $g_{113}=g_{116}=g_{133}=g_{136}=0$; these are the only $q<179$ with $g_q=0$ (exact computation of $\delta_q,\tau_q$). Moreover, the rows $\rho=1,\dots,4$ of the recursion for $(\delta,\tau)$ contain the factor $g_q$, so $\delta_q=\tau_q=0$ for $q=566,\dots,569$. By Remark~\ref{rem:bideg} (with $m=4$, $t=4$ for $\rho\le1$ and $t=5-\rho$ for $\rho\ge2$), $C_\rho$ and $E_\rho$ have positive degree in $(\delta_q,\tau_q)$ for every $\rho$, and in $(\delta_{q+1},\tau_{q+1})$ for $\rho\ge2$. Hence $\det H_n=\mathcal S_n=0$ for $n=5q+\rho$ whenever $q\in\{566,\dots,569\}$, or $q=565$ and $\rho\ge2$, that is, for $2827\le n\le2849$. A computation modulo two primes (\texttt{check\_51\_2827.py}) confirms this for $2827\le n\le2836$ and gives $\det H_{2826}\ne0$. We do not know whether further coincidences $x_q=x_{q+1}$ occur, or whether this zero set has a simple description.
+
+\subsection*{Longer blocks} For the binary block counts, where $c(m)$ is the number of occurrences of a block $w$ in the binary expansion of $m$, the same direct computation (\texttt{zero\_sets\_blocks.py}) gives the zero sets $\{1,2,3,5\}$ for $w=11$ (the block behind the Rudin--Shapiro sequence), $\{1,2,4\}$ for $w=10$ and $\{1,2,3,4,5,7\}$ for $w=101$, for $n\le500$. Here $c(2m+s)$ depends on the parity of $m$, and the reduction of Section~\ref{sec:red} has to be carried out with the border $(\one,p)$, $p$ the parity vector, instead of $\one$; the ratio $\theta_n$ then takes both signs, and we have no proof.
+
+\section*{Verification}
+The proofs of Lemmas~\ref{lem:la} and~\ref{lem:comp} and of Propositions~\ref{prop:D} and~\ref{prop:H} are by hand. The polynomials of Proposition~\ref{prop:42} and of Section~\ref{sec:3} are determinants of explicit matrices of size at most $8$ with entries in $\Z[\alpha,\beta,\gamma]$, expanded with SymPy~1.14.0. The supplement contains the programs (Python~3.12.16, python-flint~0.9.0, SymPy~1.14.0) and their logs: \texttt{check\_compression\_lemma.py} tests Lemma~\ref{lem:comp} on random integer matrices; \texttt{check\_H\_step.py} tests Proposition~\ref{prop:H} for eight pairs $(b,a)$ and $n<60$; \texttt{check\_identities.py} compares the computed polynomials with the actual determinants; \texttt{recursion\_general.py} and \texttt{check\_41\_recursion.py} evaluate the recursions; \texttt{zero\_sets.py} produces the table and \texttt{zero\_sets\_700.py} the zero sets for $n\le700$; \texttt{check\_51\_gq.py}, \texttt{check\_51\_n567.py} and \texttt{check\_51\_2827.py} give the exact data for $(5,1)$ quoted in Section~\ref{sec:data}; \texttt{check\_large\_zero\_sets.py} compares the descriptions of Theorem~\ref{thm:large} with the recursions for $n\le2\cdot10^5$ and with the determinants modulo two primes for $n\le700$. They are checks; the proof of Theorem~\ref{thm:42} uses only Proposition~\ref{prop:42}.
+
+\section*{Statements and declarations}
+\emph{Funding.} No funding was received for this work.\\
+\emph{Competing interests.} The author has no competing interests to declare.\\
+\emph{Data availability.} No data sets were generated or analyzed. The programs and their logs are in the supplementary material.
+
+\section*{Use of AI tools}
+This work was carried out with substantial assistance from AI systems. The statements, the proofs, the programs and this text were produced by Claude Opus~5.5 (Anthropic; model identifier \texttt{claude-opus-5-5}), used through Claude Code version 2.1.354, under the direction of the author, on 24 December 2026. A draft was then read by one further instance of the same model, run as an independent sub-agent with only the draft and the supplement and asked to act as a referee; it found that a conjecture of the draft (the analogue of Corollary~\ref{cor:3} for the digit $1$ in base $5$) is false, as well as several gaps in the exposition. The conjecture was withdrawn after the counterexample had been confirmed independently (Section~\ref{sec:data}), and the gaps were corrected. The revised version was read by a second such sub-agent, which found no error in the proofs; it corrected two signs at $q=0$ in Section~\ref{sec:3} (which do not affect the ratios), a false remark on the case $(5,1)$ (replaced by the propagation statement of Section~\ref{sec:data}) and an overstatement in the abstract, all of which were fixed. Section~\ref{sec:large} was added afterwards and read by a third such sub-agent, which recomputed the relevant determinants independently, found no error affecting correctness, and pointed out one wrong interval and four small gaps in the exposition; these were corrected. The paper has not been read by a human referee. The author is responsible for the content.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{F2} Y.~Fu, \emph{The vanishing pattern of Hankel determinants of the base-$b$ sum of digits}, manuscript, 2026.
+\bibitem{F3} Y.~Fu, \emph{A block-circulant identity for digit-counting sequences and the Hankel determinants of the shifted sum of digits}, manuscript, 2026.
+\bibitem{F4} Y.~Fu, \emph{The singular Hankel matrices of the shifted sum of digits in every base}, manuscript, 2026.
+\bibitem{F5} Y.~Fu, \emph{Hankel determinants of the sequences counting a fixed digit in ternary expansions}, manuscript, 2026.
+\bibitem{HH} Y.~Hu and G.-N. Han, \emph{On the automaticity of the Hankel determinants of a family of automatic sequences}, preprint, arXiv:1806.05864, 2018.
+\bibitem{SU} B.~Sobolewski and M.~Ulas, \emph{Hankel determinants of weighted binary sums of digits}, preprint, arXiv:2607.09376v1, 2026.
+\bibitem{WW} Z.-X. Wen and W.~Wu, \emph{Hankel determinants of the Cantor sequence}, preprint, arXiv:1407.3578, 2014.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,11 @@
+b 16 e 4 r 13 L 15 rank 15 ok
+b 32 e 6 r 7 L 28 rank 28 ok
+b 32 e 6 r 13 L 28 rank 28 ok
+b 64 e 9 r 13 L 55 rank 55 ok
+b 128 e 14 r 13 L 120 rank 120 ok
+b 256 e 21 r 13 L 253 rank 253 ok
+b 512 e 30 r 7 L 496 rank 496 ok
+b 512 e 30 r 13 L 496 rank 496 ok
+b 1024 e 43 r 13 L 990 rank 990 ok
+b 2048 e 62 r 7 L 2016 rank 2016 ok
+b 4096 e 88 r 13 L 4005 rank 4005 ok

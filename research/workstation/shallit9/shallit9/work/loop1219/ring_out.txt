@@ -1,0 +1,52 @@
+j 5 p 32 v_j 3 eps -1 Smith exps desc [8, 6, 5] h 19
+  ring 0 pred 19 #cells 4 deviation histogram (v2-pred: count) {0: 4} right-half only: {0: 3}
+  ring 1 pred 11 #cells 12 deviation histogram (v2-pred: count) {0: 12} right-half only: {0: 7}
+  ring 2 pred 5 #cells 20 deviation histogram (v2-pred: count) {0: 20} right-half only: {0: 11}
+  ring 3 pred 0 #cells 28 deviation histogram (v2-pred: count) {0: 28} right-half only: {0: 15}
+  ring 4 pred 0 #cells 36 deviation histogram (v2-pred: count) {0: 17, 1: 11, 2: 3, 3: 3, 4: 2} right-half only: {0: 9, 1: 5, 2: 2, 3: 2, 4: 1}
+  ring 5 pred 0 #cells 44 deviation histogram (v2-pred: count) {0: 30, 1: 9, 2: 3, 3: 1, 4: 1} right-half only: {0: 19, 1: 2, 2: 0, 3: 1, 4: 1}
+j 6 p 64 v_j 5 eps 2 Smith exps desc [10, 8, 7, 5, 4] h 34
+  ring 0 pred 34 #cells 4 deviation histogram (v2-pred: count) {0: 3, 1: 1} right-half only: {0: 3, 1: 0}
+  ring 1 pred 24 #cells 12 deviation histogram (v2-pred: count) {0: 7, 1: 2, 2: 2, 3: 1} right-half only: {0: 7, 1: 0, 2: 0, 3: 0}
+  ring 2 pred 16 #cells 20 deviation histogram (v2-pred: count) {0: 11, 1: 2, 2: 2, 3: 2, 4: 2, 5: 1} right-half only: {0: 11, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
+  ring 3 pred 9 #cells 28 deviation histogram (v2-pred: count) {0: 15, 1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2, 7: 1} right-half only: {0: 15, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0}
+  ring 4 pred 4 #cells 36 deviation histogram (v2-pred: count) {0: 19, 1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2, 7: 2, 8: 2, 10: 1} right-half only: {0: 19, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 10: 0}
+  ring 5 pred 0 #cells 44 deviation histogram (v2-pred: count) {0: 23, 1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2, 8: 2, 9: 2, 10: 5} right-half only: {0: 23, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 8: 0, 9: 0, 10: 0}
+  ring 6 pred 0 #cells 52 deviation histogram (v2-pred: count) {0: 16, 1: 8, 2: 7, 3: 4, 4: 10, 5: 2, 6: 5} right-half only: {0: 14, 1: 4, 2: 3, 3: 0, 4: 3, 5: 2, 6: 1}
+  ring 7 pred 0 #cells 60 deviation histogram (v2-pred: count) {0: 52, 1: 4, 2: 3, 5: 1} right-half only: {0: 25, 1: 2, 2: 3, 5: 1}
+j 7 p 128 v_j 9 eps -1 Smith exps desc [12, 10, 9, 7, 6, 5, 5, 5, 4] h 63
+  ring 0 pred 63 #cells 4 deviation histogram (v2-pred: count) {0: 4} right-half only: {0: 3}
+  ring 1 pred 51 #cells 12 deviation histogram (v2-pred: count) {0: 12} right-half only: {0: 7}
+  ring 2 pred 41 #cells 20 deviation histogram (v2-pred: count) {0: 20} right-half only: {0: 11}
+  ring 3 pred 32 #cells 28 deviation histogram (v2-pred: count) {0: 28} right-half only: {0: 15}
+  ring 4 pred 25 #cells 36 deviation histogram (v2-pred: count) {0: 36} right-half only: {0: 19}
+  ring 5 pred 19 #cells 44 deviation histogram (v2-pred: count) {0: 44} right-half only: {0: 23}
+  ring 6 pred 14 #cells 52 deviation histogram (v2-pred: count) {0: 26, 1: 10, 3: 8, 4: 4, 5: 2, 6: 1, 13: 1} right-half only: {0: 14, 1: 5, 3: 4, 4: 2, 5: 1, 6: 1, 13: 0}
+  ring 7 pred 9 #cells 60 deviation histogram (v2-pred: count) {0: 30, 1: 14, 3: 8, 4: 4, 5: 2, 6: 1, 8: 1} right-half only: {0: 16, 1: 7, 3: 4, 4: 2, 5: 1, 6: 1, 8: 0}
+  ring 8 pred 4 #cells 68 deviation histogram (v2-pred: count) {0: 68} right-half only: {0: 35}
+  ring 9 pred 0 #cells 76 deviation histogram (v2-pred: count) {0: 76} right-half only: {0: 39}
+  ring 10 pred 0 #cells 84 deviation histogram (v2-pred: count) {0: 43, 1: 25, 2: 11, 3: 3, 4: 1, 6: 1} right-half only: {0: 23, 1: 11, 2: 7, 3: 2, 4: 0, 6: 0}
+  ring 11 pred 0 #cells 92 deviation histogram (v2-pred: count) {0: 71, 1: 11, 2: 6, 3: 2, 4: 2} right-half only: {0: 34, 1: 6, 2: 4, 3: 1, 4: 2}
+j 8 p 256 v_j 19 eps -1 Smith exps desc [14, 12, 11, 9, 8, 7, 7, 7, 6, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4] h 128
+  ring 0 pred 128 #cells 4 deviation histogram (v2-pred: count) {0: 4} right-half only: {0: 3}
+  ring 1 pred 114 #cells 12 deviation histogram (v2-pred: count) {0: 12} right-half only: {0: 7}
+  ring 2 pred 102 #cells 20 deviation histogram (v2-pred: count) {0: 20} right-half only: {0: 11}
+  ring 3 pred 91 #cells 28 deviation histogram (v2-pred: count) {0: 28} right-half only: {0: 15}
+  ring 4 pred 82 #cells 36 deviation histogram (v2-pred: count) {0: 36} right-half only: {0: 19}
+  ring 5 pred 74 #cells 44 deviation histogram (v2-pred: count) {0: 44} right-half only: {0: 23}
+  ring 6 pred 67 #cells 52 deviation histogram (v2-pred: count) {0: 26, 1: 10, 3: 8, 4: 4, 5: 4} right-half only: {0: 14, 1: 5, 3: 4, 4: 2, 5: 2}
+  ring 7 pred 60 #cells 60 deviation histogram (v2-pred: count) {0: 30, 1: 14, 3: 8, 4: 4, 5: 4} right-half only: {0: 16, 1: 7, 3: 4, 4: 2, 5: 2}
+  ring 8 pred 53 #cells 68 deviation histogram (v2-pred: count) {0: 68} right-half only: {0: 35}
+  ring 9 pred 47 #cells 76 deviation histogram (v2-pred: count) {0: 76} right-half only: {0: 39}
+  ring 10 pred 42 #cells 84 deviation histogram (v2-pred: count) {0: 18, 1: 36, 2: 18, 3: 4, 5: 4, 6: 3, 7: 1} right-half only: {0: 10, 1: 18, 2: 9, 3: 2, 5: 3, 6: 0, 7: 1}
+  ring 11 pred 37 #cells 92 deviation histogram (v2-pred: count) {0: 22, 1: 12, 2: 30, 3: 16, 4: 8, 5: 4} right-half only: {0: 12, 1: 6, 2: 15, 3: 8, 4: 4, 5: 2}
+  ring 12 pred 32 #cells 100 deviation histogram (v2-pred: count) {0: 26, 1: 14, 2: 20, 3: 20, 4: 8, 5: 12} right-half only: {0: 13, 1: 8, 2: 10, 3: 10, 4: 4, 5: 6}
+  ring 13 pred 27 #cells 108 deviation histogram (v2-pred: count) {0: 30, 1: 12, 2: 20, 3: 22, 4: 16, 5: 4, 6: 4} right-half only: {0: 15, 1: 6, 2: 10, 3: 12, 4: 8, 5: 2, 6: 2}
+  ring 14 pred 22 #cells 116 deviation histogram (v2-pred: count) {0: 32, 1: 14, 2: 24, 3: 14, 4: 8, 5: 12, 6: 8, 7: 3, 11: 1} right-half only: {0: 16, 1: 7, 2: 12, 3: 8, 4: 4, 5: 6, 6: 4, 7: 1, 11: 1}
+  ring 15 pred 17 #cells 124 deviation histogram (v2-pred: count) {0: 32, 1: 44, 2: 16, 3: 16, 4: 8, 5: 4, 6: 3, 7: 1} right-half only: {0: 16, 1: 23, 2: 8, 3: 8, 4: 4, 5: 2, 6: 2, 7: 0}
+  ring 16 pred 12 #cells 132 deviation histogram (v2-pred: count) {0: 132} right-half only: {0: 67}
+  ring 17 pred 8 #cells 140 deviation histogram (v2-pred: count) {0: 68, 1: 36, 2: 20, 3: 4, 4: 4, 5: 3, 6: 2, 7: 3} right-half only: {0: 35, 1: 18, 2: 10, 3: 2, 4: 3, 5: 1, 6: 0, 7: 2}
+  ring 18 pred 4 #cells 148 deviation histogram (v2-pred: count) {0: 76, 1: 36, 2: 16, 3: 8, 4: 6, 5: 2, 6: 1, 7: 1, 8: 1, 9: 1} right-half only: {0: 39, 1: 18, 2: 8, 3: 4, 4: 2, 5: 1, 6: 0, 7: 1, 8: 1, 9: 1}
+  ring 19 pred 0 #cells 156 deviation histogram (v2-pred: count) {0: 156} right-half only: {0: 79}
+  ring 20 pred 0 #cells 164 deviation histogram (v2-pred: count) {0: 82, 1: 48, 2: 21, 3: 7, 4: 1, 5: 1, 6: 2, 7: 2} right-half only: {0: 41, 1: 22, 2: 12, 3: 4, 4: 1, 5: 0, 6: 2, 7: 1}
+  ring 21 pred 0 #cells 172 deviation histogram (v2-pred: count) {0: 133, 1: 23, 2: 7, 3: 3, 4: 3, 5: 2, 7: 1} right-half only: {0: 68, 1: 9, 2: 4, 3: 3, 4: 1, 5: 1, 7: 1}

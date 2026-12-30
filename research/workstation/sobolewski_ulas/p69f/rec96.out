@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/data/projects/math/sobolewski_ulas/p69f/rec.py", line 32, in <module>
+    pickle.dump({'D':{q:(str(v[0]),str(v[1])) for q,v in DS.items()},'H':{n:(str(v[0]),str(v[1])) for n,v in HS.items()}},open('rec_%d_%d.pkl'%(b,a),'wb'))
+                                                                             ^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/fractions.py", line 415, in __str__
+    return '%s/%s' % (self._numerator, self._denominator)
+                      ^^^^^^^^^^^^^^^
+ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit

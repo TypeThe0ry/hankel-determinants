@@ -1,0 +1,21 @@
+A_d vs (i)/(ii): d=2 n<65536 mismatches=0 []
+A_d vs (i)/(ii): d=3 n<65536 mismatches=0 []
+A_d vs (i)/(ii): d=4 n<65536 mismatches=0 []
+A_d vs (i)/(ii): d=5 n<65536 mismatches=0 []
+A_d vs (i)/(ii): d=6 n<32768 mismatches=0 []
+A_d vs (i)/(ii): d=7 n<32768 mismatches=0 []
+A_d vs (i)/(ii): d=8 n<32768 mismatches=0 []
+exact t=-2, 2<=n<110 mismatches=0 []
+d=2 nonvanishing == {n_k-1,n_k,n_k+1}, n<2^18: mismatches=0
+d=2 explicit word list, n<2^18: mismatches=0
+mod p=3000000019 d=3, 2 conjugates, n<260: predicted-zero but nonzero=0, predicted-nonzero but 0 mod p=0
+mod p=3000000037 d=4, 2 conjugates, n<260: predicted-zero but nonzero=0, predicted-nonzero but 0 mod p=0
+mod p=3000000151 d=5, 4 conjugates, n<160: predicted-zero but nonzero=0, predicted-nonzero but 0 mod p=0
+mod p=3000000109 d=7, 6 conjugates, n<120: predicted-zero but nonzero=0, predicted-nonzero but 0 mod p=0
+prop:run H/G form and c=±2^a, 80 random n<700 mod 2^61-1: bad=0
+Z=empty, zeta non-principal: n with top <= sum of others: 68550 first (5, 2, 7, '110', 1.0514622242382672, 1.1135163644116066, 0.8718264197577161)
+ALL OK
+Cor count per length d=2, l<=16: mismatches=0
+Cor count per length d=3, l<=16: mismatches=0
+Cor count per length d=4, l<=16: mismatches=0
+Cor count per length d=5, l<=16: mismatches=0

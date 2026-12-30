@@ -1,0 +1,28 @@
+Welcome to Walnut v8.0-alpha! Type "help;" to see all available commands.
+Starting Walnut session: Session/2026_12_24_00_59_56/
+
+[Walnut]$ load book.txt;
+reg gd msd_3 msd_3 "([0,0]|[1,0]|[2,0])*[1,1]([0,0]|[1,0]|[2,0])*";
+Set from brics:2 states - 32ms
+def idd "?msd_3 $gd(x,p) & (E y y+1=x & $gd(y,p))";
+Converted from brics:2 states - 3ms
+def itt "?msd_3 E y y+1=x & $gd(y,p)";
+def ihh "?msd_3 $idd(p,x) & (E y y+1=x & $idd(p,y))";
+def gg "?msd_3 E p $gd(a,p) & $gd(b,p)";
+def dd "?msd_3 E p $idd(p,a) & $idd(p,b)";
+def tt "?msd_3 E p $itt(p,a) & $itt(p,b)";
+def hh "?msd_3 E p $ihh(p,a) & $ihh(p,b)";
+eval s1 "?msd_3 A a,b $dd(a,b) => $gg(a,b)";
+____
+TRUE
+eval s2 "?msd_3 $dd(4,4) & ~$dd(3,3) & $gg(3,3) & $hh(5,5) & ~$hh(4,4) & $tt(6,6) & ~$tt(7,7) & $gg(1,4) & $hh(14,15)";
+____
+TRUE
+eval s3 "?msd_3 A a,b $hh(a,b) => $dd(a,b)";
+____
+TRUE
+eval s4 "?msd_3 A a,b ($dd(a+1,b+1) => $gg(a,b))";
+____
+TRUE
+
+[Walnut]$ 

@@ -1,0 +1,1 @@
+N=1000000: theta_n=0 exactly for n in [1] ; min |theta_n| (n>=2) = 7.32e-08

@@ -1,0 +1,22 @@
+[Date]
+
+To the Editors, Experimental Mathematics
+
+Dear Editors,
+
+I submit the manuscript "Roots and zero sets of Hankel determinants of weighted binary sums of digits" for consideration in Experimental Mathematics.
+
+Content. B. Sobolewski and M. Ulas (arXiv:2607.09376) studied the determinants H(n,t) = det[s_t(i+j)], where s_t is the weighted binary sum of digits with weights t^j, and ended with a list of conjectures and questions.  The manuscript answers three of them, and a fourth in one case: every complex root of every H(n,t) satisfies |t| < (3+sqrt 5)/2, and this constant is best possible (their Question 6.3); all roots are algebraic integers (Question 6.4); the zero set at t = -1 is not 2-automatic (Problem 6.1 at t = -1, with the classification for rational t as a consequence of known results); and their Conjecture 4.7(1) fails at n = 25.  It also exhibits infinite periodic families of zeros for further algebraic t.  The questions, and several of the answers, were found experimentally, which is why I think the paper fits this journal.
+
+Computer assistance.  One step of the sharp root bound (Lemma 6.4) is verified by two independent interval-arithmetic programs.  All programs and the logs of the runs are supplied as supplementary material, with a README.
+
+Relation to other work.  The recursion used is due to Sobolewski and Ulas.  Their Conjecture 5.7, Conjecture 4.7(2) and Question 6.2 were settled by others (the trureturing Lean project and the Lean4Human repositories, cited in the manuscript); these are not claimed.  A run-length formula of the kind stated as Proposition 3.3 is, according to a public record of the trureturing project, contained in unpublished work in correspondence with B. Sobolewski; I have not seen it and claim no priority for that proposition.
+
+Use of AI tools.  I state this plainly because it goes beyond language editing.  The work was carried out with substantial assistance from an AI system, Claude Mythos 5.2 (Anthropic, model identifier claude-mythos-5-2, used through Claude Code 2.1.348): it proposed the run decomposition and the proofs, wrote and ran the programs, searched for prior work, and drafted the text.  A second AI system, OpenAI Codex (codex-cli 0.177.4, model gpt-6.1-sol), was used once as a referee of Section 7, and a separate instance of the first system proof-read the complete draft.  The same statement is in the manuscript.  I directed the project and take responsibility for the content.  I am aware of the Taylor & Francis AI policy and would be grateful if the editors would tell me at the outset should this degree of AI use be unacceptable for the journal.
+
+The manuscript is not under consideration elsewhere.  [A preprint has / has not been posted on ...]
+
+Sincerely,
+Yutian Fu
+UWCSEA Dover, Singapore
+[email address]

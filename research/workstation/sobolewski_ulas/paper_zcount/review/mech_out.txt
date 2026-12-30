@@ -1,0 +1,13 @@
+eq.(runs) and Lemma swap verified exactly (random tests, d=2,3,4,6)
+concatenation identity verified
+d=2 r=3: I_r=1, bound=0.78, I_r>=bound True, I_r | den(a_r) True
+d=2 r=5: I_r=11, bound=2.07, I_r>=bound True, I_r | den(a_r) True
+d=2 r=7: I_r=43, bound=6.05, I_r>=bound True, I_r | den(a_r) True
+d=2 r=11: I_r=683, bound=62.03, I_r>=bound True, I_r | den(a_r) True
+d=2 r=13: I_r=2731, bound=210.03, I_r>=bound True, I_r | den(a_r) True
+d=2 r=17: I_r=43691, bound=2570.02, I_r>=bound True, I_r | den(a_r) True
+d=2 r=19: I_r=174763, bound=9198.02, I_r>=bound True, I_r | den(a_r) True
+d=2 r=23: I_r=2796203, bound=121574.01, I_r>=bound True, I_r | den(a_r) True
+Lemma indep brute force d=2 r=[5, 7, 11] |u_i|<=2: nontrivial solutions 0
+Lemma indep brute force d=2 r=[7, 11, 13] |u_i|<=6: nontrivial solutions 0
+Lemma indep brute force d=3 r=[11, 13, 17] |u_i|<=62: nontrivial solutions 0

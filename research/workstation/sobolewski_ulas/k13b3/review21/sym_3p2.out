@@ -1,0 +1,5 @@
+den = 2*a*(t + 1)/(a + tau + 1)  claim 2a(1+t)/(1+tau') diff: 0
+mu 2 formula - claim = 0 ; simplified = (6*t**2 - 2*t*tau - 2*tau + 3)/(4*(t + 1))
+mu 1 formula - claim = 0 ; simplified = (3*t**2 - t*tau - t - tau - 2)/(2*(t + 1))
+grid min f2 = -0.825765306122449 (claim > -1); grid min f1 = -2.5 (claim >= -5/2)
+at t=1 (actual value of t at u=3p+2): f2 = 9/8 - tau/2 , f1 = -tau/2

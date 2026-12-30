@@ -1,0 +1,5 @@
+load book.txt;
+eval s1 "?msd_3 A a,b $dd(a,b) => $gg(a,b)";
+eval s2 "?msd_3 $dd(4,4) & ~$dd(3,3) & $gg(3,3) & $hh(5,5) & ~$hh(4,4) & $tt(6,6) & ~$tt(7,7) & $gg(1,4) & $hh(14,15)";
+eval s3 "?msd_3 A a,b $hh(a,b) => $dd(a,b)";
+eval s4 "?msd_3 A a,b ($dd(a+1,b+1) => $gg(a,b))";

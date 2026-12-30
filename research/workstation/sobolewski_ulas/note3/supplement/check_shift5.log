@@ -1,0 +1,5 @@
+b=5 (orders up to 520, theorem/corank up to 260): T:260 J:38 A:9 B:9 C:10 D:38 E:10 all checks passed
+b=6 (orders up to 260, theorem/corank up to 220): T:220 J:28 A:7 B:7 C:7 D:28 E:14 all checks passed
+b=7 (orders up to 350, theorem/corank up to 200): T:200 J:28 A:7 B:7 C:7 D:28 E:14 all checks passed
+b=8 (orders up to 140, theorem/corank up to 140): T:140 J:12 A:3 B:3 C:3 D:12 E:6 all checks passed
+b=9 (orders up to 170, theorem/corank up to 170): T:170 J:12 A:3 B:3 C:3 D:12 E:6 all checks passed
